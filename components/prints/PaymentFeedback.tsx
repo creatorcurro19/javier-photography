@@ -2,24 +2,62 @@
 
 import { useEffect, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import { clearCart } from "@/lib/cart";
+import { trackEvent } from "@/lib/analytics";
+import { clearCart, getCart } from "@/lib/cart";
 import { useLanguage } from "@/lib/i18n";
 
 export default function PaymentFeedback() {
-  const { t, href } = useLanguage();
+  const { lang, t, href } = useLanguage();
   const searchParams = useSearchParams();
   const router = useRouter();
   const pago = searchParams.get("pago");
   const ref = searchParams.get("ref");
+  const amtParam = searchParams.get("amt");
+  const curParam = searchParams.get("cur");
 
   // El aviso se deriva de la URL; solo guardamos si el usuario lo ha cerrado.
   const [dismissed, setDismissed] = useState(false);
   const visible = !dismissed && (pago === "confirmado" || pago === "cancelado");
 
-  // Efecto con sistema externo (localStorage del carrito): vaciar la cesta tras pago confirmado.
+  // Efecto con sistema externo (localStorage del carrito + analítica de compra):
+  // registra una única conversión de compra por referencia y vacía la cesta tras pago confirmado.
   useEffect(() => {
-    if (pago === "confirmado") clearCart();
-  }, [pago]);
+    if (pago !== "confirmado") return;
+    const dedupeKey = `jaral_purchase_tracked:${ref || "latest"}`;
+    const alreadyTracked =
+      typeof window !== "undefined" && window.sessionStorage.getItem(dedupeKey) === "1";
+
+    if (!alreadyTracked) {
+      const parsedAmt = amtParam ? Number(amtParam) : NaN;
+      const cartSubtotal = getCart().reduce((acc, item) => acc + item.totalPrice, 0);
+      const amount =
+        Number.isFinite(parsedAmt) && parsedAmt > 0
+          ? parsedAmt
+          : cartSubtotal > 0
+            ? cartSubtotal
+            : null;
+      const currency =
+        curParam && /^[A-Z]{3}$/.test(curParam)
+          ? curParam
+          : lang === "en"
+            ? "USD"
+            : "EUR";
+
+      trackEvent("compra_confirmada", {
+        referencia: ref || "sin-ref",
+        divisa: currency,
+        ...(amount !== null ? { importe: amount } : {}),
+      });
+
+      try {
+        window.sessionStorage.setItem(dedupeKey, "1");
+      } catch {
+        // Ignorar en navegación privada estricta
+      }
+    }
+
+    clearCart();
+  }, [pago, ref, amtParam, curParam, lang]);
 
   const handleDismiss = () => {
     setDismissed(true);

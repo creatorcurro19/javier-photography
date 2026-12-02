@@ -130,6 +130,31 @@ function appendLineItems(
   });
 }
 
+function appendJaralCheckoutBranding(
+  params: URLSearchParams,
+  checkoutLang: SiteLang
+): void {
+  const isEn = checkoutLang === "en";
+  params.append(
+    "branding_settings[display_name]",
+    isEn ? "JARAL · Fine Art Editions" : "JARAL · Ediciones Fine Art"
+  );
+  params.append("branding_settings[background_color]", "#0B0C0E");
+  params.append("branding_settings[button_color]", "#C5A880");
+  params.append("branding_settings[border_style]", "rectangular");
+  params.append("branding_settings[font_family]", "inter");
+  if (SITE_URL.startsWith("https://")) {
+    params.append("branding_settings[icon][type]", "url");
+    params.append("branding_settings[icon][url]", `${SITE_URL}/icon-512.png`);
+  }
+  params.append(
+    "custom_text[submit][message]",
+    isEn
+      ? "Signed & numbered Hahnemühle Photo Rag 308g limited edition · Includes Certificate of Authenticity · Insured rigid-tube delivery · 30-day return guarantee."
+      : "Edición limitada firmada y numerada en Hahnemühle Photo Rag 308g · Incluye Certificado de Autenticidad · Envío asegurado en tubo rígido."
+  );
+}
+
 export async function POST(request: Request) {
   let checkoutLang: SiteLang = "es";
 
@@ -216,10 +241,7 @@ export async function POST(request: Request) {
       params.append("locale", checkoutLang);
       params.append("client_reference_id", expressRes.orderId);
       params.append("phone_number_collection[enabled]", "true");
-      params.append(
-        "branding_settings[display_name]",
-        isEn ? "JARAL · Fine Art Editions" : "JARAL · Ediciones Fine Art"
-      );
+      appendJaralCheckoutBranding(params, checkoutLang);
 
       EXPRESS_ALLOWED_COUNTRIES.forEach((cc, i) => {
         params.append(`shipping_address_collection[allowed_countries][${i}]`, cc);
@@ -246,15 +268,21 @@ export async function POST(request: Request) {
         params.append("billing_address_collection", "required");
       }
 
+      const expressSubtotalMajor =
+        currency === "usd"
+          ? eurToUsd(expressRes.subtotal, fxRate)
+          : expressRes.subtotal;
+
       params.append(
         "success_url",
-        `${SITE_URL}${printsPath}?pago=confirmado&ref=${encodeURIComponent(expressRes.orderId)}&session_id={CHECKOUT_SESSION_ID}`
+        `${SITE_URL}${printsPath}?pago=confirmado&ref=${encodeURIComponent(expressRes.orderId)}&amt=${encodeURIComponent(String(expressSubtotalMajor))}&cur=${currency.toUpperCase()}&session_id={CHECKOUT_SESSION_ID}`
       );
       params.append(
         "cancel_url",
         `${SITE_URL}${printsPath}?pago=cancelado&ref=${encodeURIComponent(expressRes.orderId)}`
       );
       params.append("payment_intent_data[description]", `JARAL Fine Art · ${expressRes.orderId}`);
+      params.append("payment_intent_data[statement_descriptor_suffix]", "JARAL");
       params.append("payment_intent_data[metadata][orderId]", expressRes.orderId);
       params.append("payment_intent_data[metadata][checkoutFlow]", "express");
       params.append("metadata[orderId]", expressRes.orderId);
@@ -421,10 +449,7 @@ export async function POST(request: Request) {
     params.append("locale", checkoutLang);
     params.append("customer_email", order.customer.email);
     params.append("client_reference_id", order.orderId);
-    params.append(
-      "branding_settings[display_name]",
-      isEn ? "JARAL · Fine Art Editions" : "JARAL · Ediciones Fine Art"
-    );
+    appendJaralCheckoutBranding(params, checkoutLang);
     if (adaptivePricingEnabled) {
       params.append("adaptive_pricing[enabled]", "true");
     }
@@ -433,15 +458,19 @@ export async function POST(request: Request) {
       params.append("tax_id_collection[enabled]", "true");
       params.append("billing_address_collection", "required");
     }
+    const orderTotalEur = order.total ?? order.subtotal;
+    const orderTotalMajor =
+      currency === "usd" ? eurToUsd(orderTotalEur, fxRate) : orderTotalEur;
     params.append(
       "success_url",
-      `${SITE_URL}${printsPath}?pago=confirmado&ref=${encodeURIComponent(order.orderId)}&session_id={CHECKOUT_SESSION_ID}`
+      `${SITE_URL}${printsPath}?pago=confirmado&ref=${encodeURIComponent(order.orderId)}&amt=${encodeURIComponent(String(orderTotalMajor))}&cur=${currency.toUpperCase()}&session_id={CHECKOUT_SESSION_ID}`
     );
     params.append(
       "cancel_url",
       `${SITE_URL}${printsPath}?pago=cancelado&ref=${encodeURIComponent(order.orderId)}`
     );
     params.append("payment_intent_data[description]", `JARAL Fine Art · ${order.orderId}`);
+    params.append("payment_intent_data[statement_descriptor_suffix]", "JARAL");
     params.append("payment_intent_data[receipt_email]", order.customer.email);
     params.append("payment_intent_data[metadata][orderId]", order.orderId);
     params.append(

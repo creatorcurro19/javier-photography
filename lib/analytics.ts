@@ -10,6 +10,7 @@ import { track } from "@vercel/analytics";
 export type ConversionEvent =
   | "contacto_enviado"
   | "checkout_iniciado"
+  | "compra_confirmada"
   | "newsletter_alta"
   | "whatsapp_click"
   | "anadir_cesta"
@@ -24,6 +25,7 @@ declare global {
     gtag?: (...args: unknown[]) => void;
     fbq?: (...args: unknown[]) => void;
     pintrk?: (...args: unknown[]) => void;
+    clarity?: (...args: unknown[]) => void;
   }
 }
 
@@ -44,12 +46,28 @@ export function trackEvent(name: ConversionEvent, props?: EventProps): void {
         ? props.precio
         : undefined;
     const currency = typeof props?.divisa === "string" ? props.divisa : "USD";
+    const transactionId =
+      typeof props?.referencia === "string" ? props.referencia : undefined;
+
+    if (typeof window.clarity === "function") {
+      window.clarity("set", "conversion", name);
+      if (transactionId) {
+        window.clarity("set", "order_ref", transactionId);
+      }
+    }
 
     if (typeof window.gtag === "function") {
       if (name === "anadir_cesta") {
         window.gtag("event", "add_to_cart", { currency, value, ...(props ?? {}) });
       } else if (name === "checkout_iniciado") {
         window.gtag("event", "begin_checkout", { currency, value, ...(props ?? {}) });
+      } else if (name === "compra_confirmada") {
+        window.gtag("event", "purchase", {
+          transaction_id: transactionId,
+          currency,
+          value,
+          ...(props ?? {}),
+        });
       } else if (name === "contacto_enviado") {
         window.gtag("event", "generate_lead", { ...(props ?? {}) });
       } else if (name === "newsletter_alta") {
@@ -66,6 +84,8 @@ export function trackEvent(name: ConversionEvent, props?: EventProps): void {
         window.fbq("track", "AddToCart", { currency, value });
       } else if (name === "checkout_iniciado") {
         window.fbq("track", "InitiateCheckout", { currency, value });
+      } else if (name === "compra_confirmada") {
+        window.fbq("track", "Purchase", { currency, value });
       } else if (name === "contacto_enviado") {
         window.fbq("track", "Lead");
       } else if (name === "newsletter_alta") {
@@ -80,6 +100,12 @@ export function trackEvent(name: ConversionEvent, props?: EventProps): void {
         window.pintrk("track", "addtocart", { currency, value });
       } else if (name === "checkout_iniciado") {
         window.pintrk("track", "checkout", { currency, value });
+      } else if (name === "compra_confirmada") {
+        window.pintrk("track", "checkout", {
+          order_id: transactionId,
+          currency,
+          value,
+        });
       } else if (name === "contacto_enviado" || name === "newsletter_alta") {
         window.pintrk("track", "lead");
       }
