@@ -84,6 +84,15 @@ export default function PhotoMeta({ photo: rawPhoto }: PhotoMetaProps) {
       <p className="mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-[#EBE7DF]/80 font-light">
         {photo.description}
       </p>
+
+      {photo.story && photo.story.trim().length > 0 && (
+        <blockquote className="mt-5 max-w-2xl border-l border-[#C5A880]/45 pl-4 text-sm leading-relaxed text-[#A39E93] font-light">
+          <span className="mb-1 block font-mono text-[10px] uppercase tracking-[0.22em] text-[#C5A880]/85">
+            {t("Nota de campo", "Field note")}
+          </span>
+          {photo.story}
+        </blockquote>
+      )}
     </header>
   );
 }
