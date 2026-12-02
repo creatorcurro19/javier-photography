@@ -56,7 +56,7 @@ export default function AboutInteractiveStudio() {
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-7 lg:pr-4">
             <p className="font-mono text-xs uppercase tracking-[0.28em] text-[#C5A880]">
-              {t("Sobre mí", "About")}
+              {t("JARAL · Sobre el autor", "JARAL · The Artist & Origin")}
             </p>
             <h1 className="mt-3 font-serif text-3xl font-light leading-[1.1] tracking-wide text-[#EBE7DF] sm:text-5xl">
               {t("Observar antes de ", "Observe before ")}
@@ -74,17 +74,18 @@ export default function AboutInteractiveStudio() {
 
             <div className="mt-6 space-y-4 text-sm font-light leading-relaxed text-[#EBE7DF]/80 sm:text-base sm:leading-7">
               <p>
-                {t("Soy ", "I am ")}
+                <strong className="font-medium text-[#EBE7DF]">JARAL</strong>
+                {t(" es la casa de ediciones Fine Art de ", " is the Fine Art print house of ")}
                 <strong className="font-medium text-[#EBE7DF]">Javier Espinosa</strong>
                 {t(
-                  ", fotógrafo independiente, actualmente residiendo en Tenerife.",
-                  ", an independent photographer currently based in Tenerife."
+                  ", fotógrafo independiente nacido en Despeñaperros —tierra indómita de Sierra Morena, Jaén— y actualmente afincado en Tenerife.",
+                  ", an independent photographer born in Despeñaperros—the wild mountain pass of Sierra Morena in Jaén, Andalusia—and now based in Tenerife in the Canary Islands."
                 )}
               </p>
               <p>
                 {t(
-                  "Me gusta perderme en lugares nuevos, observar lo que normalmente pasa desapercibido y encontrar imágenes en situaciones cotidianas. Mi fotografía se mueve entre la naturaleza, los paisajes, la arquitectura y la cultura, sin demasiadas etiquetas ni límites.",
-                  "I enjoy getting lost in unfamiliar places, noticing what usually passes unseen, and finding frames inside quiet everyday scenes. My work moves across wildlife, landscapes, architecture, and culture without rigid boundaries."
+                  "El nombre nace del jaral que cubre los montes de mi infancia: paisaje seco, aroma a monte bravo y silencio. Me gusta perderme en lugares nuevos, observar lo que normalmente pasa desapercibido y encontrar imágenes honestas entre la naturaleza, los paisajes, la arquitectura y la cultura.",
+                  "Named after the wild rockrose scrubland (jaral) of my home sierra, every photograph carries that same quiet, untamed spirit. I enjoy getting lost in unfamiliar places, noticing what usually passes unseen, and finding frames across wildlife, landscapes, architecture, and culture without rigid boundaries."
                 )}
               </p>
               <p>

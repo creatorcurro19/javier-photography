@@ -891,12 +891,17 @@ const DEFAULT_SITE_URL =
     ? "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL
     : "https://javier-photography.vercel.app");
 
+const DEFAULT_CONTACT_EMAIL =
+  process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || SITE_SETTINGS.contactEmail;
+
 export const SITE_CONFIG = {
   siteUrl: DEFAULT_SITE_URL,
   siteHost: DEFAULT_SITE_URL.replace(/^https?:\\/\\//, "").replace(/\\/$/, ""),
-  siteName: "Javier Espinosa Fotografía",
+  brandName: "JARAL",
+  siteName: "JARAL — Ediciones Fine Art de Javier Espinosa",
+  siteNameEn: "JARAL — Fine Art Editions by Javier Espinosa",
   authorName: "Javier Espinosa Martínez",
-  contactEmail: SITE_SETTINGS.contactEmail,
+  contactEmail: DEFAULT_CONTACT_EMAIL,
   locationLabel: SITE_SETTINGS.locationLabel,
   locationLabelEn: "Puerto de la Cruz · Tenerife (Canary Islands)",
   pagosActivos: PAGOS_ACTIVOS,

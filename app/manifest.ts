@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Javier Espinosa Martínez | Fotografía de Autor & Fine Art",
-    short_name: "Javier Espinosa",
+    name: "JARAL | Fine Art Editions by Javier Espinosa",
+    short_name: "JARAL",
     description:
-      "Archivo fotográfico de autor, naturaleza salvaje a 600mm, rally histórico, arquitectura vernácula y obra gráfica Fine Art.",
+      "JARAL de Javier Espinosa: ediciones limitadas Fine Art en papel 100% algodón Hahnemühle, fauna salvaje, paisajes, rally histórico y arquitectura.",
     start_url: "/",
     display: "standalone",
     background_color: "#0B0C0E",

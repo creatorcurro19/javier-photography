@@ -220,8 +220,8 @@ export default function Hero() {
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       aria-label={t(
-        "Museo de Fotografía de Autor — Javier Espinosa",
-        "Fine Art Photography Archive — Javier Espinosa"
+        "JARAL — Ediciones Fine Art de Javier Espinosa",
+        "JARAL — Fine Art Editions by Javier Espinosa"
       )}
     >
       {/* Escenario fotográfico: en móvil respeta la orientación de la foto; en escritorio a pantalla completa */}
@@ -334,8 +334,8 @@ export default function Hero() {
         <div className="mx-auto max-w-2xl">
           <p className="inline-block rounded-full border border-[#C5A880]/30 bg-[#0B0C0E]/60 px-3.5 py-1 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#E5D3B3] backdrop-blur-sm">
             {t(
-              "Ediciones Limitadas Firmadas · Envío Asegurado desde Tenerife",
-              "Signed Limited Edition Fine Art Prints · Insured US Shipping"
+              "JARAL · Ediciones Limitadas de Javier Espinosa",
+              "JARAL · Signed Fine Art Editions by Javier Espinosa"
             )}
           </p>
 

@@ -76,8 +76,8 @@ export function getHomeMetadata(lang: SiteLang): Metadata {
     lang,
     title:
       lang === "en"
-        ? "Fine Art Photographer & Prints | Javier Espinosa"
-        : "Fotógrafo en Tenerife | Javier Espinosa",
+        ? "Fine Art Photographer & Prints | JARAL"
+        : "Fotógrafo en Tenerife | JARAL",
     description:
       lang === "en"
         ? "Limited edition wildlife, landscape, rally & architecture Fine Art prints on cotton rag paper, shipped worldwide from Tenerife."
@@ -112,8 +112,8 @@ export function getPortfolioMetadata(lang: SiteLang): Metadata {
     lang,
     title:
       lang === "en"
-        ? `Photography Archive (${total} Works) | Javier Espinosa`
-        : `Colecciones y Archivo (${total} obras) | Javier Espinosa`,
+        ? `Photography Archive (${total} Works) | JARAL`
+        : `Colecciones y Archivo (${total} obras) | JARAL`,
     description:
       lang === "en"
         ? `Explore ${total} Fine Art photographs across ${PHOTO_CATEGORIES.length} themes: wildlife, volcanic landscapes, classic rally, architecture, and crafts. Prints shipped to the US.`
@@ -260,8 +260,8 @@ export function getSelectedWorkMetadata(lang: SiteLang): Metadata {
     lang,
     title:
       lang === "en"
-        ? "Selected Works · Portfolio | Javier Espinosa"
-        : "Obras Seleccionadas | Javier Espinosa",
+        ? "Selected Works · Portfolio | JARAL"
+        : "Obras Seleccionadas | JARAL",
     description:
       lang === "en"
         ? "Curated Fine Art highlights across wildlife, volcanic landscapes, classic rally, architecture, and documentary craft. Archival prints shipped worldwide."
@@ -326,8 +326,8 @@ export function getProjectsMetadata(lang: SiteLang): Metadata {
     lang,
     title:
       lang === "en"
-        ? "Documentary Photo Series | Javier Espinosa"
-        : "Series Fotográficas Documentales | Javier Espinosa",
+        ? "Documentary Photo Series | JARAL"
+        : "Series Fotográficas Documentales | JARAL",
     description:
       lang === "en"
         ? "Monographic documentary series from Tenerife volcanic peaks, the Sahara Desert, rural Spanish villages, classic historic rallies, wildlife, and craftsmen."
@@ -388,7 +388,7 @@ export function getProjectDetailMetadata(slug: string, lang: SiteLang): Metadata
   const project = getLocalizedProject(raw, lang);
   return buildPageMetadata({
     lang,
-    title: `${project.title} | Javier Espinosa`,
+    title: `${project.title} | JARAL`,
     description: project.description,
     path: `/projects/${project.slug}`,
     image: project.coverImage,
@@ -446,8 +446,8 @@ export function getPrintsMetadata(lang: SiteLang): Metadata {
     lang,
     title:
       lang === "en"
-        ? "Buy Limited Edition Fine Art Prints | Javier Espinosa"
-        : "Comprar Láminas Fine Art | Javier Espinosa",
+        ? "Buy Limited Edition Fine Art Prints | JARAL"
+        : "Comprar Láminas Fine Art | JARAL",
     description:
       lang === "en"
         ? "Signed limited edition Fine Art photography prints on 100% cotton Hahnemuhle Photo Rag 308g paper. Shipped unframed in rigid tubes to the US & worldwide."
@@ -550,8 +550,8 @@ export function getServiciosMetadata(lang: SiteLang): Metadata {
     lang,
     title:
       lang === "en"
-        ? "Photography Commissions & Licensing | Javier Espinosa"
-        : "Servicios y Encargos | Javier Espinosa",
+        ? "Photography Commissions & Licensing | JARAL"
+        : "Servicios y Encargos | JARAL",
     description:
       lang === "en"
         ? "Commission photography across historic rally, architecture, documentary projects, and curated Fine Art interior prints from Javier Espinosa."
@@ -698,8 +698,8 @@ export function getLicensingMetadata(lang: SiteLang): Metadata {
     lang,
     title:
       lang === "en"
-        ? "Image Licensing · 16-bit TIFF | Javier Espinosa"
-        : "Licencias de Imagen Editorial | Javier Espinosa",
+        ? "Image Licensing · 16-bit TIFF | JARAL"
+        : "Licencias de Imagen Editorial | JARAL",
     description:
       lang === "en"
         ? "Rights-Managed editorial, book, and commercial image licensing. 32.5 MP uncompressed 16-bit TIFF and 300 DPI masters available worldwide."
@@ -745,7 +745,7 @@ export function getAboutMetadata(lang: SiteLang): Metadata {
     title:
       lang === "en"
         ? "About Javier Espinosa | Fine Art Photographer"
-        : "Sobre mí | Javier Espinosa",
+        : "Sobre mí | JARAL",
     description:
       lang === "en"
         ? "Javier Espinosa Martinez is an independent Fine Art and documentary photographer based in Tenerife capturing wildlife, landscapes, historic rallies, and crafts."
@@ -785,8 +785,8 @@ export function getContactMetadata(lang: SiteLang): Metadata {
     lang,
     title:
       lang === "en"
-        ? "Contact & Print Inquiries | Javier Espinosa"
-        : "Contacto y Consultas | Javier Espinosa",
+        ? "Contact & Print Inquiries | JARAL"
+        : "Contacto y Consultas | JARAL",
     description:
       lang === "en"
         ? "Contact Javier Espinosa to order limited edition Fine Art prints shipped to the US & worldwide, request image licensing, or discuss a commission."
@@ -817,8 +817,8 @@ export function getDossierMetadata(lang: SiteLang): Metadata {
     lang,
     title:
       lang === "en"
-        ? "Author & Press Dossier | Javier Espinosa"
-        : "Dossier de Autor y Prensa | Javier Espinosa",
+        ? "Author & Press Dossier | JARAL"
+        : "Dossier de Autor y Prensa | JARAL",
     description:
       lang === "en"
         ? "Printable A4 author dossier featuring selected Fine Art works, gear specifications, edition sizes, and direct contact for galleries and press."
@@ -855,8 +855,8 @@ export function getCondicionesMetadata(lang: SiteLang): Metadata {
     lang,
     title:
       lang === "en"
-        ? "Shipping, Returns & Licensing | Javier Espinosa"
-        : "Condiciones de Compra y Licencias | Javier Espinosa",
+        ? "Shipping, Returns & Licensing | JARAL"
+        : "Condiciones de Compra y Licencias | JARAL",
     description:
       lang === "en"
         ? "Terms for limited edition Fine Art prints: rigid tube shipping to US & worldwide, applicable taxes, 14-day return policy, and Rights-Managed licenses."
@@ -893,8 +893,8 @@ export function getLegalMetadata(lang: SiteLang): Metadata {
     lang,
     title:
       lang === "en"
-        ? "Legal Notice & Privacy Policy | Javier Espinosa"
-        : "Aviso Legal y Privacidad | Javier Espinosa",
+        ? "Legal Notice & Privacy Policy | JARAL"
+        : "Aviso Legal y Privacidad | JARAL",
     description:
       lang === "en"
         ? "Legal notice, GDPR privacy terms, AI TDM copyright reservation, and trademark/personality disclosures for Javier Espinosa Photography."
@@ -928,8 +928,8 @@ export function getClienteMetadata(lang: SiteLang): Metadata {
     lang,
     title:
       lang === "en"
-        ? "Private Client Access | Javier Espinosa"
-        : "Acceso Clientes | Javier Espinosa",
+        ? "Private Client Access | JARAL"
+        : "Acceso Clientes | JARAL",
     description:
       lang === "en"
         ? "Private client proof gallery and master image selection portal for commissioned shoots and press agencies."
@@ -962,8 +962,8 @@ export function getCuadernoMetadata(lang: SiteLang): Metadata {
     lang,
     title:
       lang === "en"
-        ? "Field Journal & Photo Notes | Javier Espinosa"
-        : "Cuaderno de Campo | Javier Espinosa",
+        ? "Field Journal & Photo Notes | JARAL"
+        : "Cuaderno de Campo | JARAL",
     description:
       lang === "en"
         ? "Field notes and stories behind 600mm wildlife encounters, Tenerife mountain light, and classic rally service parks by Javier Espinosa."
@@ -1057,8 +1057,8 @@ export function getStoriesMetadata(lang: SiteLang): Metadata {
     lang,
     title:
       lang === "en"
-        ? "Field Journal & Stories | Javier Espinosa"
-        : "Cuaderno de Campo y Relatos | Javier Espinosa",
+        ? "Field Journal & Stories | JARAL"
+        : "Cuaderno de Campo y Relatos | JARAL",
     description:
       lang === "en"
         ? "Technical context and field stories behind wildlife, landscape, historic rally, and cultural photographs by Javier Espinosa."

@@ -73,15 +73,15 @@ export async function POST(req: Request) {
           to: [rawEmail],
           replyTo: DESTINATION_EMAIL,
           subject: isEn
-            ? "Welcome to the Collector's Circle — Javier Espinosa"
-            : "Bienvenido/a al Círculo de Coleccionistas — Javier Espinosa",
+            ? "Welcome to the Collector's Circle — JARAL"
+            : "Bienvenido/a al Círculo de Coleccionistas — JARAL",
           html: buildWelcomeSubscriberEmailHtml({
             lang: reqLang,
             promoCode: promoCode || undefined,
           }),
           text: isEn
-            ? `Welcome to the Javier Espinosa Collector's Circle!${promoCode ? ` Your welcome code for 10% off your first print: ${promoCode}.` : ""}`
-            : `¡Bienvenido/a al Círculo de Coleccionistas de Javier Espinosa!${promoCode ? ` Tu código de bienvenida del 10%: ${promoCode}.` : ""}`,
+            ? `Welcome to the JARAL Collector's Circle (by Javier Espinosa)!${promoCode ? ` Your welcome code for 10% off your first print: ${promoCode}.` : ""}`
+            : `¡Bienvenido/a al Círculo de Coleccionistas de JARAL (Javier Espinosa)!${promoCode ? ` Tu código de bienvenida del 10%: ${promoCode}.` : ""}`,
         },
         "subscribe-welcome"
       ).catch(() => false);

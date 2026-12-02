@@ -7,21 +7,24 @@ export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
     const isEn = searchParams.get("lang") === "en";
-    const title = (searchParams.get("title") || "JAVIER ESPINOSA").slice(0, 90);
+    const title = (searchParams.get("title") || "JARAL").slice(0, 90);
     const badge = (
       searchParams.get("badge") ||
-      (isEn ? "FINE ART PHOTOGRAPHY" : "FOTOGRAFÍA DE AUTOR")
+      (isEn ? "FINE ART EDITIONS" : "EDICIONES FINE ART")
     )
       .toUpperCase()
       .slice(0, 36);
-    const subtitle = (searchParams.get("subtitle") || "The Art of Seeing").slice(0, 110);
+    const subtitle = (
+      searchParams.get("subtitle") ||
+      (isEn ? "Fine Art Editions by Javier Espinosa" : "Ediciones Fine Art de Javier Espinosa")
+    ).slice(0, 110);
     const meta = (
       searchParams.get("meta") ||
       (isEn
-        ? "Fine Art Editions · Hahnemühle Photo Rag 308g · Worldwide & US Shipping"
-        : "Fine Art Editions · Hahnemühle Photo Rag 308g · Tenerife")
+        ? "Hahnemühle Photo Rag 308g · Hand-Signed by Javier Espinosa"
+        : "Hahnemühle Photo Rag 308g · Firmado por Javier Espinosa")
     ).slice(0, 90);
-    const roleLabel = isEn ? "FINE ART PHOTOGRAPHY" : "FOTOGRAFÍA DE AUTOR";
+    const roleLabel = isEn ? "BY JAVIER ESPINOSA" : "POR JAVIER ESPINOSA";
     const originRight = isEn ? "WORLDWIDE & US SHIPPING" : "ESPAÑA";
 
     return new ImageResponse(
@@ -123,29 +126,28 @@ export async function GET(req: NextRequest) {
                 </svg>
                 <span
                   style={{
-                    fontSize: "18px",
-                    letterSpacing: "2px",
+                    fontSize: "20px",
                     color: "#F7F4EE",
                     fontWeight: 600,
-                    fontFamily: "sans-serif",
+                    fontFamily: "serif",
                   }}
                 >
-                  JE
+                  J
                 </span>
               </div>
 
               <div style={{ display: "flex", flexDirection: "column" }}>
                 <span
                   style={{
-                    fontSize: "13px",
-                    letterSpacing: "4px",
+                    fontSize: "16px",
+                    letterSpacing: "6px",
                     textTransform: "uppercase",
                     color: "#F7F4EE",
-                    fontFamily: "sans-serif",
+                    fontFamily: "serif",
                     fontWeight: 500,
                   }}
                 >
-                  JAVIER ESPINOSA
+                  JARAL
                 </span>
                 <span
                   style={{

@@ -150,7 +150,7 @@ export async function POST(request: Request) {
     const cleanMensaje = String(mensaje).trim().slice(0, 4000);
     const plazos = getPlazos(reqLang);
 
-    const subject = `[Web Javier Espinosa · ${cleanMotivo.toUpperCase()}${isEn ? " · EN" : ""}] ${cleanNombre}`;
+    const subject = `[JARAL · ${cleanMotivo.toUpperCase()}${isEn ? " · EN" : ""}] ${cleanNombre}`;
 
     const whatsappUrl = buildWhatsAppReplyUrl(
       cleanTelefono,
@@ -235,8 +235,8 @@ export async function POST(request: Request) {
           to: [cleanEmail],
           replyTo: DESTINATION_EMAIL,
           subject: isEn
-            ? "Inquiry Received — Javier Espinosa Photography"
-            : "Confirmación de consulta recibida — Javier Espinosa Fotografía",
+            ? "Inquiry Received — JARAL by Javier Espinosa"
+            : "Confirmación de consulta recibida — JARAL",
           html: buildContactCustomerEmailHtml({
             nombre: cleanNombre,
             motivo: cleanMotivo,
@@ -244,8 +244,8 @@ export async function POST(request: Request) {
             lang: reqLang,
           }),
           text: isEn
-            ? `Hi ${cleanNombre},\n\nThank you for contacting Javier Espinosa Photography regarding ${cleanMotivo}${cleanReferencia ? ` (${cleanReferencia})` : ""}.\n${plazos.respuesta}\n\nJavier Espinosa Martínez\nTenerife, Canary Islands`
-            : `Hola ${cleanNombre},\n\nHemos recibido tu consulta (${cleanMotivo} · ${cleanReferencia || "General"}).\n${plazos.respuesta}\n\nJavier Espinosa Martínez\nTenerife, Islas Canarias`,
+            ? `Hi ${cleanNombre},\n\nThank you for contacting JARAL regarding ${cleanMotivo}${cleanReferencia ? ` (${cleanReferencia})` : ""}.\n${plazos.respuesta}\n\nJARAL — Javier Espinosa Martínez\nTenerife, Canary Islands`
+            : `Hola ${cleanNombre},\n\nHemos recibido tu consulta en JARAL (${cleanMotivo} · ${cleanReferencia || "General"}).\n${plazos.respuesta}\n\nJARAL — Javier Espinosa Martínez\nTenerife, Islas Canarias`,
         },
         "contact-customer"
       ).catch(() => false);

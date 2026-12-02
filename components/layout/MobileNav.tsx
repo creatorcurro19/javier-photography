@@ -176,9 +176,9 @@ export default function MobileNav() {
           <div className="mt-8 border-t border-white/[0.08] pt-6 text-xs text-[#8E8A80] space-y-4">
             <div className="flex items-center justify-between gap-3">
               <div className="min-w-0">
-                <p className="font-serif text-sm text-[#EBE7DF]">Javier Espinosa Studio</p>
+                <p className="font-serif text-base tracking-[0.22em] text-[#F7F4EE]">JARAL</p>
                 <p className="mt-0.5 font-mono text-[10px] text-[#A39E93]">
-                  {t("Envío asegurado a EE. UU. y UE", "Insured US & Worldwide Shipping")}
+                  {t("Fine Art por Javier Espinosa · Envío asegurado", "Fine Art by Javier Espinosa · Ships to US")}
                 </p>
               </div>
               <Link

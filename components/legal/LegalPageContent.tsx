@@ -26,8 +26,8 @@ export default function LegalPageContent() {
             </h1>
             <p className="mt-4 font-mono text-xs text-neutral-400">
               {t(
-                "Titular: Javier Espinosa Martínez · Contacto oficial: ",
-                "Owner: Javier Espinosa Martínez · Official contact: "
+                "Marca: JARAL · Titular: Javier Espinosa Martínez · Contacto oficial: ",
+                "Brand: JARAL · Studio Owner: Javier Espinosa Martínez · Official contact: "
               )}
               <a
                 href={`mailto:${SITE_CONFIG.contactEmail}`}

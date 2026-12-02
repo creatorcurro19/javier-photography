@@ -36,7 +36,7 @@ export async function GET() {
       loc: `${SITE_URL}/portfolio/${category}`,
       images: getPhotosByCategory(category).map((p) => ({
         url: `${SITE_URL}${p.image}`,
-        title: `${p.title} — Javier Espinosa`,
+        title: `${p.title} — JARAL · Javier Espinosa`,
         caption: p.alt || p.description,
         geo: formatGeo(p.location, p.country),
       })),
@@ -55,7 +55,7 @@ export async function GET() {
       images: [
         {
           url: `${SITE_URL}${photo.image}`,
-          title: `${photo.title} — Javier Espinosa Fotografía`,
+          title: `${photo.title} — JARAL · Javier Espinosa`,
           caption: `${photo.description} (${photo.alt})`,
           geo: formatGeo(photo.location, photo.country),
         },
@@ -70,7 +70,7 @@ export async function GET() {
         const p = getLocalizedPhoto(raw, "en");
         return {
           url: `${SITE_URL}${p.image}`,
-          title: `${p.title} — Javier Espinosa Fine Art Prints`,
+          title: `${p.title} — JARAL Fine Art Prints`,
           caption: p.alt || p.description,
           geo: formatGeo(p.location, p.country),
         };
@@ -98,7 +98,7 @@ export async function GET() {
         images: [
           {
             url: `${SITE_URL}${photo.image}`,
-            title: `${photo.title} — Javier Espinosa Photography`,
+            title: `${photo.title} — JARAL by Javier Espinosa`,
             caption: `${photo.description} (${photo.alt})`,
             geo: formatGeo(photo.location, photo.country),
           },

@@ -34,8 +34,8 @@ export default function CondicionesPageContent() {
             </h1>
             <p className="mt-4 font-mono text-xs text-[#A39E93]">
               {t(
-                "Titular: Javier Espinosa Martínez · Domicilio e identificación fiscal en el ",
-                "Studio Owner: Javier Espinosa Martínez · Full legal notice and privacy details in "
+                "Marca: JARAL · Titular: Javier Espinosa Martínez · Domicilio e identificación fiscal en el ",
+                "Brand: JARAL · Studio Owner: Javier Espinosa Martínez · Full legal notice and privacy details in "
               )}
               <Link
                 href={href("/legal")}

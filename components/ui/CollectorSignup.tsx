@@ -95,8 +95,8 @@ export default function CollectorSignup({ compact = false }: CollectorSignupProp
             <div className="lg:col-span-6">
               <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#C5A880]">
                 {t(
-                  "Círculo de Coleccionistas · Acceso Anticipado",
-                  "Collector's Circle · Private Releases"
+                  "JARAL · Círculo de Coleccionistas",
+                  "JARAL · Collector's Circle"
                 )}
               </p>
               <h2 className="mt-2 font-serif text-2xl sm:text-3xl font-light text-[#F7F4EE] tracking-tight">

@@ -12,7 +12,7 @@
       <stop offset="100%" stop-color="#8A6F4E"/>
     </linearGradient>
 
-    <linearGradient id="ivoryGrad" gradientUnits="userSpaceOnUse" x1="256" y1="176" x2="256" y2="350">
+    <linearGradient id="ivoryGrad" gradientUnits="userSpaceOnUse" x1="256" y1="168" x2="256" y2="352">
       <stop offset="0%" stop-color="#F7F4EE"/>
       <stop offset="100%" stop-color="#D4CEC3"/>
     </linearGradient>
@@ -49,7 +49,7 @@
     <rect x="14" y="14" width="484" height="484" rx="98" fill="none" stroke="url(#goldGrad)" stroke-width="2.5" stroke-opacity="0.45"/>
     <rect x="24" y="24" width="464" height="464" rx="88" fill="none" stroke="url(#goldGrad)" stroke-width="1" stroke-opacity="0.25" stroke-dasharray="4 6"/>
 
-    <!-- Andalusian 8-Pointed Star (Rub el Hizb / Estrella Nazarí) Framing the Monogram -->
+    <!-- Andalusian 8-Pointed Star (Rub el Hizb / Estrella Nazari) Framing the Emblem -->
     <g fill="none" stroke="url(#goldGrad)">
       <!-- Outer interlocked squares -->
       <rect x="96" y="96" width="320" height="320" stroke-width="5.5" stroke-opacity="0.88"/>
@@ -60,7 +60,7 @@
       <rect x="112" y="112" width="288" height="288" stroke-width="2" stroke-opacity="0.5" transform="rotate(45 256 256)"/>
     </g>
 
-    <!-- Inner dark medallion backing so JE reads crisp even at 16px/32px -->
+    <!-- Inner dark medallion backing so J reads crisp even at 16px/32px -->
     <circle cx="256" cy="256" r="154" fill="#0C0D10" fill-opacity="0.92" stroke="url(#goldGrad)" stroke-width="2.2" stroke-opacity="0.65"/>
     <circle cx="256" cy="256" r="142" fill="none" stroke="url(#goldGrad)" stroke-width="1.2" stroke-opacity="0.35" stroke-dasharray="4 6"/>
 
@@ -76,22 +76,22 @@
       <circle cx="398" cy="398" r="5"/>
     </g>
 
-    <!-- Center Monogram: JE -->
+    <!-- Center Emblem: JARAL Sculpted Monogram J -->
     <g filter="url(#monogramShadow)">
-      <!-- Letter J -->
-      <path d="M 228 176 L 228 302 C 228 334 209 350 179 350 C 154 350 139 336 132 322 L 151 307 C 157 318 166 326 179 326 C 195 326 202 315 202 295 L 202 176 Z"
+      <!-- Sculpted Architectural J -->
+      <path d="M 294 172 L 294 294 C 294 333 270 354 234 354 C 204 354 185 339 175 322 L 198 304 C 206 318 217 327 234 327 C 254 327 263 313 263 290 L 263 172 Z"
             fill="url(#ivoryGrad)"/>
-      <!-- J serif top bar -->
-      <path d="M 190 176 L 240 176 L 240 189 L 190 189 Z" fill="url(#ivoryGrad)"/>
+      <!-- Balanced Serif Top Bar -->
+      <path d="M 230 172 L 326 172 L 326 188 L 230 188 Z" fill="url(#ivoryGrad)"/>
 
-      <!-- Letter E -->
-      <path d="M 272 176 L 372 176 L 372 200 L 300 200 L 300 247 L 360 247 L 360 270 L 300 270 L 300 324 L 376 324 L 376 348 L 272 348 Z"
-            fill="url(#ivoryGrad)"/>
-
-      <!-- Miniature 8-Pointed Gold Star Emblem between J and E -->
-      <g transform="translate(251, 258)" fill="url(#goldGrad)">
-        <rect x="-5.5" y="-5.5" width="11" height="11"/>
-        <rect x="-5.5" y="-5.5" width="11" height="11" transform="rotate(45)"/>
+      <!-- Subtle Symmetrical 8-Pointed Gold Star Flanks -->
+      <g transform="translate(178, 244)" fill="url(#goldGrad)">
+        <rect x="-6.5" y="-6.5" width="13" height="13"/>
+        <rect x="-6.5" y="-6.5" width="13" height="13" transform="rotate(45)"/>
+      </g>
+      <g transform="translate(334, 244)" fill="url(#goldGrad)">
+        <rect x="-6.5" y="-6.5" width="13" height="13"/>
+        <rect x="-6.5" y="-6.5" width="13" height="13" transform="rotate(45)"/>
       </g>
     </g>
   </g>

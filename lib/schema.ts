@@ -18,8 +18,10 @@ export function generateWebSiteSchema(lang: SiteLang = "es") {
     "@context": "https://schema.org",
     "@type": ["WebSite", "ArtGallery"],
     "@id": absoluteUrl("/#website"),
-    name: isEn ? "Javier Espinosa Photography" : "Javier Espinosa Fotografía",
-    alternateName: "Javier Espinosa — Fine Art & Documentary Photography",
+    name: "JARAL",
+    alternateName: isEn
+      ? "JARAL — Fine Art Editions by Javier Espinosa"
+      : "JARAL — Ediciones Fine Art de Javier Espinosa",
     url: absoluteUrl(localizeHref("/", lang)),
     image: absoluteUrl("/images/portfolio/paisajes-documental/mar-de-dunas-al-ocaso.jpg"),
     inLanguage: isEn ? "en-US" : "es-ES",
@@ -35,8 +37,8 @@ export function generateWebSiteSchema(lang: SiteLang = "es") {
       SITE_CONFIG.social.getty,
     ],
     description: isEn
-      ? "Official gallery and Fine Art print archive of independent photographer Javier Espinosa: wildlife at 600mm, volcanic landscapes, classic rally, architecture, and documentary photography on Hahnemühle Photo Rag 308g cotton paper shipped worldwide."
-      : "Galería oficial y archivo fotográfico de Javier Espinosa, fotógrafo independiente afincado en Tenerife: naturaleza, paisajes, arquitectura, motor clásico y cultura con luz natural. Copias Fine Art en papel Hahnemühle Photo Rag 308g.",
+      ? "JARAL is the independent Fine Art print house of Javier Espinosa: signed limited-edition wildlife, volcanic landscape, classic rally, and architecture photographs on 100% cotton Hahnemühle Photo Rag 308g paper shipped worldwide."
+      : "JARAL es la casa de ediciones Fine Art de Javier Espinosa: fotografía de naturaleza, paisajes, arquitectura, motor clásico y cultura con luz natural sobre papel 100% algodón Hahnemühle Photo Rag 308g.",
     publisher: {
       "@id": absoluteUrl("/#author"),
     },
@@ -62,6 +64,8 @@ export function generatePersonSchema(lang: SiteLang = "es") {
     "@id": absoluteUrl("/#author"),
     name: "Javier Espinosa Martínez",
     alternateName: [
+      "JARAL",
+      "JARAL Fine Art Editions",
       "Javier Espinosa Fotografía",
       "Javier Espinosa Photography",
     ],
@@ -273,7 +277,7 @@ export function generatePhotoSchema(rawPhoto: Photo, lang: SiteLang = "es") {
     schema.mpn = photo.id;
     schema.brand = {
       "@type": "Brand",
-      name: "Javier Espinosa",
+      name: "JARAL",
     };
     schema.category = catMeta
       ? isEn

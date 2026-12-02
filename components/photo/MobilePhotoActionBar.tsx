@@ -32,10 +32,10 @@ export default function MobilePhotoActionBar({ photo: rawPhoto }: { photo: Photo
 
   const handleShare = async () => {
     const url = window.location.href;
-    const title = `${photo.title} — ${t("Javier Espinosa Fotografía", "Javier Espinosa Photography")}`;
+    const title = `${photo.title} — ${t("JARAL · Javier Espinosa", "JARAL · Fine Art Editions")}`;
     const text = t(
-      `Fotografía de autor por Javier Espinosa: «${photo.title}» (${photo.focalLength} · ${photo.camera})`,
-      `Fine Art photograph by Javier Espinosa: "${photo.title}" (${photo.focalLength} · ${photo.camera})`
+      `JARAL · Fotografía de autor por Javier Espinosa: «${photo.title}» (${photo.focalLength} · ${photo.camera})`,
+      `JARAL · Fine Art photograph by Javier Espinosa: "${photo.title}" (${photo.focalLength} · ${photo.camera})`
     );
 
     if (navigator.share) {

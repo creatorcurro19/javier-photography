@@ -75,7 +75,7 @@ export default function DossierPageContent({
           <header className="flex flex-col items-center text-center border-b border-[#C5A880]/25 pb-10 print:border-neutral-300">
             <Image
               src="/icon.svg"
-              alt={t("Monograma JE — Javier Espinosa", "JE Monogram — Javier Espinosa")}
+              alt={t("Emblema JARAL — Javier Espinosa", "JARAL Emblem — Javier Espinosa")}
               width={64}
               height={64}
               className="h-14 w-14 rounded-xl ring-1 ring-[#C5A880]/40"
@@ -83,21 +83,21 @@ export default function DossierPageContent({
             <div className="mt-5 flex items-center gap-2.5">
               <AndalusianStarMark className="h-3.5 w-3.5 text-[#C5A880]" />
               <p className="font-mono text-[10px] uppercase tracking-[0.4em] text-[#C5A880] print:text-neutral-600">
-                {t("Dossier de Autor y Prensa", "Author & Press Dossier")}
+                {t("Dossier de Marca y Prensa", "Brand & Press Dossier")}
               </p>
               <AndalusianStarMark className="h-3.5 w-3.5 text-[#C5A880]" />
             </div>
 
-            <h1 className="mt-3 font-sans text-3xl sm:text-5xl font-light tracking-[0.22em] uppercase text-[#F7F4EE] print:text-neutral-900">
-              Javier Espinosa
+            <h1 className="mt-3 font-serif text-4xl sm:text-5xl font-light tracking-[0.34em] uppercase text-[#F7F4EE] print:text-neutral-900">
+              JARAL
             </h1>
             <p className="mt-2 font-serif italic text-xl text-[#E5D3B3] print:text-neutral-700">
-              {t("The Art of Seeing · Fotografía de Autor", "The Art of Seeing · Author Photography")}
+              {t("Ediciones Fine Art · por Javier Espinosa", "Fine Art Editions · by Javier Espinosa")}
             </p>
             <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.22em] text-[#8E8A80] print:text-neutral-600">
               {t(
-                "Residiendo en Tenerife, Canarias · Disponibilidad para desplazamientos",
-                "Based in Tenerife, Canary Islands · Available to travel"
+                "Origen Sierra Morena (Jaén) · Estudio en Tenerife · Envíos Internacionales",
+                "Rooted in Sierra Morena (Andalusia) · Studio in Tenerife · Ships Worldwide"
               )}
             </p>
           </header>

@@ -32,12 +32,12 @@ export const adminViewport: Viewport = {
 export function buildRootMetadata(lang: SiteLang): Metadata {
   const isEn = lang === "en";
   const ogUrl = `${SITE_URL}/api/og?title=${encodeURIComponent(
-    isEn ? "Fine Art & Documentary Photography" : "Fotógrafo en Tenerife"
+    isEn ? "JARAL — Fine Art Prints" : "JARAL — Fotografía de Autor"
   )}&subtitle=${encodeURIComponent(
     isEn
-      ? "Wildlife, Landscape, Historic Rally & Architecture · Hahnemuhle Prints"
-      : "Fauna, paisaje, rally histórico, arquitectura y documental"
-  )}&badge=${isEn ? "FINE%20ART%20PRINTS" : "FINE%20ART"}&lang=${lang}`;
+      ? "Signed Limited Editions by Javier Espinosa · Wildlife, Landscape & Rally"
+      : "Ediciones Fine Art firmadas por Javier Espinosa · Fauna, paisaje y rally"
+  )}&badge=${isEn ? "FINE%20ART%20EDITIONS" : "EDICIONES%20FINE%20ART"}&lang=${lang}`;
 
   return {
     metadataBase: new URL(SITE_URL),
@@ -50,18 +50,16 @@ export function buildRootMetadata(lang: SiteLang): Metadata {
 
     title: {
       default: isEn
-        ? "Fine Art Photographer & Prints | Javier Espinosa"
-        : "Fotógrafo en Tenerife | Javier Espinosa",
-      template: "%s | Javier Espinosa",
+        ? "JARAL | Signed Limited Edition Fine Art Prints by Javier Espinosa"
+        : "JARAL | Fotografía de Autor y Láminas Fine Art — Javier Espinosa",
+      template: "%s | JARAL",
     },
 
     description: isEn
-      ? "Limited edition wildlife, landscape, rally & architecture Fine Art prints on cotton rag paper, shipped worldwide from Tenerife."
-      : "Fotografía de fauna, paisaje, rally histórico, arquitectura y documental desde Tenerife. Copias Fine Art, encargos y licencias.",
+      ? "JARAL by Javier Espinosa: signed limited-edition wildlife, volcanic landscape, classic rally & architecture Fine Art prints on 100% cotton Hahnemühle paper, shipped insured to the US & worldwide."
+      : "JARAL de Javier Espinosa: ediciones limitadas numeradas y firmadas de fauna, paisaje, rally histórico y arquitectura sobre papel 100% algodón Hahnemühle 308g.",
 
-    applicationName: isEn
-      ? "Javier Espinosa Photography"
-      : "Javier Espinosa Fotografía",
+    applicationName: "JARAL",
 
     authors: [{ name: "Javier Espinosa Martínez" }],
     creator: "Javier Espinosa Martínez",
@@ -82,17 +80,15 @@ export function buildRootMetadata(lang: SiteLang): Metadata {
       type: "website",
       locale: isEn ? "en_US" : "es_ES",
       alternateLocale: isEn ? ["es_ES", "en_GB"] : ["en_US", "en_GB"],
-      siteName: isEn
-        ? "Javier Espinosa Photography"
-        : "Javier Espinosa Fotografía",
+      siteName: "JARAL",
       images: [
         {
           url: ogUrl,
           width: 1200,
           height: 630,
           alt: isEn
-            ? "Javier Espinosa Photography — Fine Art Prints & Licensing"
-            : "Javier Espinosa Fotografía — Copias Fine Art y Licencias",
+            ? "JARAL — Fine Art Editions by Javier Espinosa"
+            : "JARAL — Ediciones Fine Art de Javier Espinosa",
         },
       ],
     },

@@ -45,12 +45,12 @@ export default function ShareButton({
         `${title}${location ? ` (${location})` : ""} — ${
           prints
             ? t(
-                "Copia Fine Art en papel Hahnemühle Photo Rag 308g · Javier Espinosa",
-                "Fine Art Print on Hahnemühle Photo Rag 308g · Javier Espinosa Photography"
+                "Copia Fine Art en papel Hahnemühle Photo Rag 308g · JARAL por Javier Espinosa",
+                "Fine Art Print on Hahnemühle Photo Rag 308g · JARAL by Javier Espinosa"
               )
             : t(
-                "Fotografía de autor · Javier Espinosa",
-                "Fine Art Photography · Javier Espinosa"
+                "Fotografía de autor · JARAL por Javier Espinosa",
+                "Fine Art Photography · JARAL by Javier Espinosa"
               )
         }`
       )}`
@@ -62,7 +62,7 @@ export default function ShareButton({
         ? window.location.origin
         : SITE_CONFIG.siteUrl;
     const url = `${origin}${href(`/portfolio/${slug}`)}`;
-    const brandSuffix = t("Javier Espinosa Fotografía", "Javier Espinosa Photography");
+    const brandSuffix = t("JARAL · Javier Espinosa", "JARAL · Fine Art Editions");
     const text = location
       ? `${title} (${location}) — ${brandSuffix}`
       : `${title} — ${brandSuffix}`;

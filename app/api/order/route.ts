@@ -71,7 +71,7 @@ export async function POST(request: Request) {
     const subject = `[NUEVO PEDIDO FINE ART · REF: ${orderId}] ${customer.nombre} — ${total} €`;
 
     const textBody = [
-      `SOLICITUD DE PEDIDO FINE ART — JAVIER ESPINOSA PHOTOGRAPHY`,
+      `SOLICITUD DE PEDIDO FINE ART — JARAL (JAVIER ESPINOSA)`,
       `============================================================`,
       `Referencia de Pedido: ${orderId}`,
       `Fecha: ${new Date().toLocaleString("es-ES", { timeZone: "Europe/Madrid" })}`,
@@ -166,10 +166,10 @@ export async function POST(request: Request) {
           to: [customer.email],
           replyTo: DESTINATION_EMAIL,
           subject: isEn
-            ? `Fine Art Print Order Confirmation · Ref. ${orderId} — Javier Espinosa`
-            : `Confirmación de Reserva Fine Art · Ref. ${orderId} — Javier Espinosa`,
+            ? `Fine Art Print Order Confirmation · Ref. ${orderId} — JARAL`
+            : `Confirmación de Reserva Fine Art · Ref. ${orderId} — JARAL`,
           text: isEn
-            ? `Dear ${customer.nombre},\n\nThank you for your Fine Art print order (${orderId}).\nWe have logged your request and will send confirmation and insured tracking details shortly.\n\nJavier Espinosa Photography`
+            ? `Dear ${customer.nombre},\n\nThank you for your Fine Art print order (${orderId}).\nWe have logged your request and will send confirmation and insured tracking details shortly.\n\nJARAL — Fine Art Editions by Javier Espinosa`
             : textBody,
           html: buildOrderCustomerEmailHtml(order, orderLang),
         },

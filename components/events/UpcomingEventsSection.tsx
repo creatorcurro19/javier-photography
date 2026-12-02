@@ -16,7 +16,7 @@ function buildEventsJsonLd(events: UpcomingEvent[]) {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Próximas Coberturas y Desplazamientos — Javier Espinosa Fotografía",
+    name: "Próximas Coberturas y Desplazamientos — JARAL (Javier Espinosa)",
     itemListElement: events.map((ev, index) => ({
       "@type": "ListItem",
       position: index + 1,

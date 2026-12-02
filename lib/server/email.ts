@@ -17,7 +17,7 @@ export const DESTINATION_EMAIL = SITE_CONFIG.contactEmail;
 export const RESEND_OWNER_EMAIL = (process.env.RESEND_TO_EMAIL ?? "").trim() || DESTINATION_EMAIL;
 
 export const FROM_EMAIL =
-  process.env.RESEND_FROM_EMAIL || "Javier Espinosa Fotografía <onboarding@resend.dev>";
+  process.env.RESEND_FROM_EMAIL || "JARAL · Javier Espinosa <onboarding@resend.dev>";
 
 export interface ResendPayload {
   to: string[];

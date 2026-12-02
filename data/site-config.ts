@@ -69,7 +69,9 @@ const DEFAULT_CONTACT_EMAIL =
 export const SITE_CONFIG = {
   siteUrl: DEFAULT_SITE_URL,
   siteHost: DEFAULT_SITE_URL.replace(/^https?:\/\//, "").replace(/\/$/, ""),
-  siteName: "Javier Espinosa Fotografía",
+  brandName: "JARAL",
+  siteName: "JARAL — Ediciones Fine Art de Javier Espinosa",
+  siteNameEn: "JARAL — Fine Art Editions by Javier Espinosa",
   authorName: "Javier Espinosa Martínez",
   contactEmail: DEFAULT_CONTACT_EMAIL,
   locationLabel: SITE_SETTINGS.locationLabel,

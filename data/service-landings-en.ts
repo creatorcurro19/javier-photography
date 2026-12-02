@@ -38,7 +38,7 @@ export const SERVICE_LANDINGS_EN: Record<string, ServiceLandingTranslation> = {
   "fotografo-rally-motorsport": {
     kicker: "Motorsport · Historic Rally & Competition",
     title: "Rally, Motorsport & Classic Car Photography",
-    seoTitle: "Historic Rally & Motorsport Photographer | Javier Espinosa",
+    seoTitle: "Historic Rally & Motorsport Photographer | JARAL",
     seoDescription:
       "Special-stage and service park photography for historic rally teams, classic car collectors, and media. High-resolution 32.5 MP masters.",
     subtitle: `Full special-stage, service park, and paddock coverage for rally teams, drivers, and organizers from ${SERVICE_AREA_EN.base} with travel across Spain.`,
@@ -112,7 +112,7 @@ export const SERVICE_LANDINGS_EN: Record<string, ServiceLandingTranslation> = {
   "fotografo-arquitectura-espacio-urbano": {
     kicker: "Architecture · Heritage & Urban Geometry",
     title: "Architecture, Heritage & Interior Photography",
-    seoTitle: "Architecture & Heritage Photographer | Javier Espinosa",
+    seoTitle: "Architecture & Heritage Photographer | JARAL",
     seoDescription:
       "Natural-light architectural, heritage, and interior space photography for design studios, publishers, and architects.",
     subtitle:
@@ -184,7 +184,7 @@ export const SERVICE_LANDINGS_EN: Record<string, ServiceLandingTranslation> = {
   "proyectos-documentales-fotografia-editorial": {
     kicker: "Documentary · Crafts, Territory & Editorial",
     title: "Documentary Projects & Editorial Photography",
-    seoTitle: "Documentary & Editorial Photography | Javier Espinosa",
+    seoTitle: "Documentary & Editorial Photography | JARAL",
     seoDescription:
       "Commissioned documentary essays on living crafts, cultural heritage, and daily life for editorial publications and exhibitions.",
     subtitle:
@@ -255,7 +255,7 @@ export const SERVICE_LANDINGS_EN: Record<string, ServiceLandingTranslation> = {
   "licencias-fotografia-fauna-naturaleza": {
     kicker: "Wildlife & Nature · 600mm Archive",
     title: "Wildlife Photography & Nature Editorial Licensing",
-    seoTitle: "Wildlife & Nature Image Licensing | Javier Espinosa",
+    seoTitle: "Wildlife & Nature Image Licensing | JARAL",
     seoDescription:
       "Rights-Managed 16-bit TIFF wildlife and birdlife licensing at 600mm for magazines, publishers, and conservation projects.",
     subtitle:
@@ -320,7 +320,7 @@ export const SERVICE_LANDINGS_EN: Record<string, ServiceLandingTranslation> = {
   "copias-fine-art-coleccionismo": {
     kicker: "Limited Editions · Hahnemühle Photo Rag® 308g",
     title: "Fine Art Editions for Collectors & Interiors",
-    seoTitle: "Fine Art Prints for Interiors & Homes | Javier Espinosa",
+    seoTitle: "Fine Art Prints for Interiors & Homes | JARAL",
     seoDescription:
       "Signed museum-grade archival prints on 100% cotton Hahnemuhle 308g paper for US and global collectors. Shipped unframed in rigid tubes.",
     subtitle:

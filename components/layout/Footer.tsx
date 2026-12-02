@@ -20,19 +20,19 @@ export default function Footer() {
             >
               <Image
                 src="/icon.svg"
-                alt="Monograma JE"
+                alt={t("Emblema JARAL", "JARAL Emblem")}
                 width={36}
                 height={36}
                 className="h-9 w-9 rounded-lg ring-1 ring-[#C5A880]/35"
               />
               <div className="flex flex-col">
-                <span className="font-sans font-medium text-sm tracking-[0.24em] text-[#EBE7DF]">
-                  JAVIER ESPINOSA
+                <span className="font-serif font-medium text-base tracking-[0.34em] text-[#F7F4EE] leading-none">
+                  JARAL
                 </span>
-                <span className="text-[10px] tracking-[0.2em] text-[#C5A880] uppercase">
+                <span className="mt-1 font-mono text-[9px] tracking-[0.2em] text-[#C5A880] uppercase">
                   {t(
-                    "Fine Art Studio · Tenerife",
-                    "Fine Art Print Studio · Ships Worldwide"
+                    "Ediciones Fine Art · Javier Espinosa",
+                    "Fine Art Editions · by Javier Espinosa"
                   )}
                 </span>
               </div>
@@ -40,8 +40,8 @@ export default function Footer() {
 
             <p className="max-w-sm text-xs font-light leading-relaxed text-[#A39E93]">
               {t(
-                "Ediciones limitadas numeradas y firmadas en papel 100% algodón Hahnemühle 308g. Envío asegurado en tubo rígido desde Tenerife.",
-                "Signed, numbered limited-edition photographs on 100% cotton Hahnemühle museum paper. Insured tracked air delivery to the United States & worldwide."
+                "Ediciones limitadas numeradas y firmadas por Javier Espinosa en papel 100% algodón Hahnemühle 308g. De raíz andaluza (Sierra Morena) al Atlántico en Tenerife.",
+                "Signed, numbered limited-edition photographs by Javier Espinosa on 100% cotton Hahnemühle museum paper. Rooted in Sierra Morena (Andalusia) and crafted in Tenerife for collectors worldwide."
               )}
             </p>
           </div>
@@ -112,7 +112,7 @@ export default function Footer() {
         {/* Barra Inferior */}
         <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/[0.08] pt-6 text-[11px] font-mono tracking-wider text-[#8E8A80]/80 sm:flex-row sm:items-center">
           <p>
-            © {new Date().getFullYear()} Javier Espinosa Martínez.{" "}
+            © {new Date().getFullYear()} JARAL — Javier Espinosa Martínez.{" "}
             {t(
               "Archivo fotográfico original protegido por derechos de autor.",
               "Original Fine Art photographic archive · All rights reserved."

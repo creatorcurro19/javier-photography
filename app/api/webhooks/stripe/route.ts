@@ -252,8 +252,8 @@ async function handlePaidSession(session: Record<string, unknown>) {
         replyTo: DESTINATION_EMAIL,
         subject:
           ctx.lang === "en"
-            ? `Payment Confirmed · Order ${ctx.orderId} — Javier Espinosa`
-            : `Pago Confirmado · Pedido ${ctx.orderId} — Javier Espinosa`,
+            ? `Payment Confirmed · Order ${ctx.orderId} — JARAL`
+            : `Pago Confirmado · Pedido ${ctx.orderId} — JARAL`,
         text:
           ctx.lang === "en"
             ? `Dear ${ctx.customerName}, we received your Stripe payment (${ctx.amountLabel}) for order ${ctx.orderId}. Reference: ${ctx.gatewayRef}.`

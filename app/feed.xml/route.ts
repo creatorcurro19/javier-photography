@@ -58,9 +58,9 @@ export async function GET() {
      xmlns:atom="http://www.w3.org/2005/Atom"
      xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
-    <title>Javier Espinosa Fotografía — Tenerife · Fine Art &amp; Naturaleza</title>
+    <title>JARAL — Ediciones Fine Art de Javier Espinosa · Tenerife</title>
     <link>${escapeXml(SITE_URL)}</link>
-    <description>Archivo fotográfico de Javier Espinosa Martínez en Tenerife: fauna salvaje, paisajes, rally histórico, arquitectura y documental. Láminas Fine Art en papel de algodón.</description>
+    <description>JARAL de Javier Espinosa Martínez: fauna salvaje, paisajes, rally histórico, arquitectura y documental. Láminas Fine Art en papel 100% algodón.</description>
     <language>es-ES</language>
     <lastBuildDate>${FEED_BUILD_DATE}</lastBuildDate>
     <atom:link href="${escapeXml(`${SITE_URL}/feed.xml`)}" rel="self" type="application/rss+xml" />

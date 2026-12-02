@@ -41,8 +41,8 @@ function wrapEmailShell(
           <!-- Header Monogram -->
           <tr>
             <td align="center" style="padding:36px 32px 24px 32px;border-bottom:1px solid rgba(197,168,128,0.2);">
-              <div style="display:inline-block;border:1px solid rgba(197,168,128,0.55);padding:8px 16px;font-family:Arial,Helvetica,sans-serif;font-size:18px;letter-spacing:6px;color:#F7F4EE;margin-bottom:16px;">
-                JE
+              <div style="display:inline-block;border:1px solid rgba(197,168,128,0.55);padding:8px 18px;font-family:Georgia,'Times New Roman',serif;font-size:18px;letter-spacing:8px;color:#F7F4EE;margin-bottom:16px;padding-left:24px;">
+                JARAL
               </div>
               <div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:#C5A880;">
                 ${escapeHtml(subtitle)}
@@ -64,7 +64,7 @@ function wrapEmailShell(
           <tr>
             <td align="center" style="padding:24px 32px;background-color:#0E0F11;border-top:1px solid rgba(197,168,128,0.2);font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#8E8A80;letter-spacing:1px;">
               <p style="margin:0 0 6px 0;color:#C5A880;letter-spacing:3px;text-transform:uppercase;">
-                JAVIER ESPINOSA · THE ART OF SEEING
+                JARAL · FINE ART EDITIONS BY JAVIER ESPINOSA
               </p>
               <p style="margin:0;">
                 ${
@@ -234,7 +234,7 @@ export function buildOrderCustomerEmailHtml(
 
   return wrapEmailShell(
     isEn ? `Order Received · ${orderId}` : `Confirmación de Reserva · ${orderId}`,
-    isEn ? "Fine Art Collection · Javier Espinosa" : "Colección Fine Art · Javier Espinosa",
+    isEn ? "JARAL · Fine Art Editions" : "JARAL · Ediciones Fine Art",
     body,
     lang
   );
@@ -261,7 +261,7 @@ export function buildContactOwnerEmailHtml(payload: {
 
   return wrapEmailShell(
     payload.asunto || "Nueva Consulta Privada",
-    "Contacto Directo · Estudio Javier Espinosa",
+    "Contacto Directo · JARAL",
     body,
     "es"
   );
@@ -281,7 +281,7 @@ export function buildContactCustomerEmailHtml(params: {
       Hi <strong style="color:#F7F4EE;">${escapeHtml(params.nombre)}</strong>,
     </p>
     <p style="margin:0 0 16px 0;">
-      Thank you for reaching out to Javier Espinosa Studio. Your inquiry regarding
+      Thank you for reaching out to JARAL (Javier Espinosa). Your inquiry regarding
       <strong style="color:#C5A880;">${escapeHtml(params.motivo)}</strong>${
         params.referencia ? ` (${escapeHtml(params.referencia)})` : ""
       } has been received.
@@ -307,7 +307,7 @@ export function buildContactCustomerEmailHtml(params: {
 
   return wrapEmailShell(
     isEn ? "We Received Your Inquiry" : "Hemos recibido tu consulta",
-    isEn ? "Javier Espinosa · Fine Art Studio" : "Javier Espinosa · Fotografía de Autor",
+    isEn ? "JARAL · Fine Art Editions" : "JARAL · Ediciones Fine Art",
     body,
     params.lang
   );
@@ -332,7 +332,7 @@ export function buildWelcomeSubscriberEmailHtml(params: {
   const body = isEn
     ? `
     <p style="margin:0 0 16px 0;">
-      Welcome to the <strong style="color:#F7F4EE;">Javier Espinosa Collector's Circle</strong>.
+      Welcome to the <strong style="color:#F7F4EE;">JARAL Collector's Circle</strong> by Javier Espinosa.
     </p>
     <p style="margin:0 0 16px 0;">
       You now have priority access to newly released limited editions (strictly capped at 12–25 signed prints on 100% cotton Hahnemühle Photo Rag 308 gsm paper), studio field notes, and private collector releases.
@@ -344,7 +344,7 @@ export function buildWelcomeSubscriberEmailHtml(params: {
   `
     : `
     <p style="margin:0 0 16px 0;">
-      Bienvenido/a al <strong style="color:#F7F4EE;">Círculo de Coleccionistas de Javier Espinosa</strong>.
+      Bienvenido/a al <strong style="color:#F7F4EE;">Círculo de Coleccionistas de JARAL</strong> (Javier Espinosa).
     </p>
     <p style="margin:0 0 16px 0;">
       Recibirás acceso anticipado a nuevas ediciones limitadas (numeradas y firmadas sobre papel 100% algodón Hahnemühle Photo Rag 308 g/m²) y crónicas de campo antes de su publicación general.
@@ -357,7 +357,7 @@ export function buildWelcomeSubscriberEmailHtml(params: {
 
   return wrapEmailShell(
     isEn ? "Welcome to the Collector's Circle" : "Bienvenido/a al Círculo de Coleccionistas",
-    isEn ? "Javier Espinosa · Fine Art Studio" : "Javier Espinosa · Fotografía de Autor",
+    isEn ? "JARAL · Fine Art Editions" : "JARAL · Ediciones Fine Art",
     body,
     params.lang
   );
@@ -409,7 +409,7 @@ export function buildStripePaymentCustomerEmailHtml(params: {
 
   return wrapEmailShell(
     isEn ? `Payment Confirmed · ${params.orderId}` : `Pago Confirmado · ${params.orderId}`,
-    isEn ? "Fine Art Collection · Javier Espinosa" : "Colección Fine Art · Javier Espinosa",
+    isEn ? "JARAL · Fine Art Editions" : "JARAL · Ediciones Fine Art",
     body,
     isEn ? "en" : "es"
   );

@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Javier Espinosa — The Art of Seeing · Fotografía de Autor";
+export const alt = "JARAL — Fine Art Editions by Javier Espinosa";
 export const size = {
   width: 1200,
   height: 630,
@@ -93,14 +93,14 @@ export default function OpenGraphImage() {
           </svg>
           <span
             style={{
-              fontSize: "34px",
-              letterSpacing: "4px",
+              fontSize: "40px",
+              letterSpacing: "2px",
               color: "#F7F4EE",
               fontWeight: 500,
-              fontFamily: "sans-serif",
+              fontFamily: "serif",
             }}
           >
-            JE
+            J
           </span>
         </div>
 
@@ -117,22 +117,23 @@ export default function OpenGraphImage() {
             fontFamily: "monospace",
           }}
         >
-          <span>MUSEO DIGITAL DE FOTOGRAFÍA DE AUTOR</span>
+          <span>FINE ART PHOTOGRAPHY EDITIONS</span>
         </div>
 
         {/* Título principal */}
         <div
           style={{
             marginTop: "18px",
-            fontSize: "64px",
-            letterSpacing: "14px",
+            fontSize: "76px",
+            letterSpacing: "24px",
             textTransform: "uppercase",
             fontWeight: 300,
             color: "#F7F4EE",
-            fontFamily: "sans-serif",
+            fontFamily: "serif",
+            paddingLeft: "24px",
           }}
         >
-          JAVIER ESPINOSA
+          JARAL
         </div>
 
         {/* Subtítulo editorial */}
@@ -142,7 +143,7 @@ export default function OpenGraphImage() {
             display: "flex",
             alignItems: "center",
             gap: "18px",
-            fontSize: "28px",
+            fontSize: "26px",
             fontStyle: "italic",
             color: "#E5D3B3",
           }}
@@ -154,7 +155,7 @@ export default function OpenGraphImage() {
               backgroundColor: "rgba(197, 168, 128, 0.55)",
             }}
           />
-          <span>The Art of Seeing</span>
+          <span>by Javier Espinosa</span>
           <div
             style={{
               width: "48px",

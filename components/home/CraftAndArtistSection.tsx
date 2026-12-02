@@ -72,7 +72,7 @@ export default function CraftAndArtistSection() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="font-mono text-xs uppercase tracking-[0.28em] text-[#C5A880]">
-              {t("Del Estudio a Tu Pared", "From Studio to Wall")}
+              {t("JARAL · Del Estudio a Tu Pared", "JARAL · From Studio to Wall")}
             </p>
             <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-light text-[#F7F4EE] leading-tight">
               {t(
@@ -82,8 +82,8 @@ export default function CraftAndArtistSection() {
             </h2>
             <p className="mt-4 text-sm font-light leading-relaxed text-[#A39E93]">
               {isEn
-                ? "I am Javier Espinosa, an independent Fine Art photographer working with natural light across the Canary Islands, Morocco's Sahara, and wild Europe—never AI, never staged. Collecting directly from the studio means every print passes through my hands before it reaches yours."
-                : "Soy Javier Espinosa, fotógrafo independiente afincado en Tenerife. Trabajo únicamente con luz natural y respeto documental, supervisando personalmente cada copia antes de numerarla y firmarla."}
+                ? "Born in Despeñaperros, the wild mountain pass of Sierra Morena (Jaén, Andalusia), and based in Tenerife, I founded JARAL to publish natural-light Fine Art editions—never AI, never staged. Every print is inspected, numbered, and signed by Javier Espinosa before it reaches your wall."
+                : "Nacido en Despeñaperros (Sierra Morena, Jaén) y afincado en Tenerife, fundé JARAL para publicar fotografía real con luz natural y respeto documental. Cada edición limitada pasa por mis manos antes de numerarse y firmarse."}
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
