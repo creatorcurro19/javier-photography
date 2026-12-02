@@ -38,6 +38,16 @@ export default function AdminPortal({
   const [loadingWorks, setLoadingWorks] = useState(false);
   const [isRefreshingInbox, setIsRefreshingInbox] = useState(false);
   const [dataVersion, setDataVersion] = useState(0);
+  const [activeTab, setActiveTab] = useState<AdminSectionTab>(initialTab);
+
+  const handleSelectTab = useCallback((nextTab: AdminSectionTab) => {
+    setActiveTab(nextTab);
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      url.searchParams.set("tab", nextTab);
+      window.history.replaceState(null, "", `${url.pathname}${url.search}`);
+    }
+  }, []);
 
   const refreshInbox = useCallback(async () => {
     setIsRefreshingInbox(true);
@@ -94,7 +104,10 @@ export default function AdminPortal({
 
   useEffect(() => {
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/admin-sw.js", { scope: "/admin" }).catch(() => null);
+      navigator.serviceWorker
+        .register("/admin-sw.js", { scope: "/admin", updateViaCache: "none" })
+        .then((reg) => reg.update().catch(() => null))
+        .catch(() => null);
     }
   }, []);
 
@@ -209,7 +222,10 @@ export default function AdminPortal({
       )}
       <AdminDashboard
         key={dataVersion}
-        initialTab={initialTab}
+        initialTab={activeTab}
+        onTabChange={handleSelectTab}
+        onReloadAll={loadWorks}
+        isReloading={loadingWorks}
         initialWorks={works}
         initialSeries={series}
         initialSiteSettings={siteSettings}

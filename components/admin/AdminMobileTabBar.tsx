@@ -1,9 +1,21 @@
 "use client";
 
 import React from "react";
-import { BellIcon, InboxIcon, LayersIcon, PhotoGridIcon, SlidersIcon } from "./AdminIcons";
+import {
+  BookOpenIcon,
+  InboxIcon,
+  LayersIcon,
+  PhotoGridIcon,
+  SlidersIcon,
+} from "./AdminIcons";
 
-export type AdminSectionTab = "photos" | "series" | "inbox" | "alerts" | "settings";
+export type AdminSectionTab =
+  | "photos"
+  | "series"
+  | "cuaderno"
+  | "inbox"
+  | "alerts"
+  | "settings";
 
 interface AdminMobileTabBarProps {
   activeSection: AdminSectionTab;
@@ -23,11 +35,12 @@ export default function AdminMobileTabBar({
     label: string;
     badge?: number;
     dot?: boolean;
+    activeMatch?: AdminSectionTab[];
     icon: React.ReactNode;
   }> = [
     {
       id: "inbox",
-      label: "Consultas",
+      label: "Pedidos",
       badge: pendingCount,
       icon: <InboxIcon className="h-5 w-5" />,
     },
@@ -42,14 +55,15 @@ export default function AdminMobileTabBar({
       icon: <LayersIcon className="h-5 w-5" />,
     },
     {
-      id: "alerts",
-      label: "Avisos",
-      dot: alertsReady === false,
-      icon: <BellIcon className="h-5 w-5" />,
+      id: "cuaderno",
+      label: "Cuaderno",
+      icon: <BookOpenIcon className="h-5 w-5" />,
     },
     {
       id: "settings",
       label: "Ajustes",
+      dot: alertsReady === false,
+      activeMatch: ["settings", "alerts"],
       icon: <SlidersIcon className="h-5 w-5" />,
     },
   ];
@@ -61,7 +75,9 @@ export default function AdminMobileTabBar({
     >
       <div className="mx-auto grid max-w-lg grid-cols-5 px-1.5 pt-1.5">
         {items.map((item) => {
-          const active = activeSection === item.id;
+          const active = item.activeMatch
+            ? item.activeMatch.includes(activeSection)
+            : activeSection === item.id;
           return (
             <button
               key={item.id}
@@ -71,7 +87,9 @@ export default function AdminMobileTabBar({
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }}
               className={`relative flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[10px] font-medium transition cursor-pointer ${
-                active ? "text-[#C5A880]" : "text-[#8E8A81] hover:text-[#EBE7DF]"
+                active
+                  ? "bg-[#C5A880]/12 text-[#C5A880]"
+                  : "text-[#8E8A81] hover:text-[#EBE7DF]"
               }`}
             >
               <span className="relative flex h-6 w-6 items-center justify-center">

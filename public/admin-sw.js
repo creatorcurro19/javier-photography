@@ -1,20 +1,33 @@
-// Service Worker privado para la App PWA de Administración (/admin)
+// Service Worker privado para la App PWA de Administración (/admin) — v2
 self.addEventListener("install", () => {
   self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(
+    Promise.all([
+      caches
+        .keys()
+        .then((keys) => Promise.all(keys.map((key) => caches.delete(key))))
+        .catch(() => undefined),
+      self.clients.claim(),
+    ])
+  );
 });
 
-// Red siempre directa para que consultas, pedidos y catálogo estén siempre en vivo
+// Red siempre directa sin caché para que la App PWA muestre siempre la última versión desplegada
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
   if (!url.pathname.startsWith("/admin")) return;
 
+  const networkRequest =
+    event.request.mode === "navigate"
+      ? new Request(event.request, { cache: "no-store" })
+      : event.request;
+
   event.respondWith(
-    fetch(event.request).catch(
+    fetch(networkRequest).catch(
       () =>
         new Response(
           '<!doctype html><html lang="es"><body style="background:#0B0C0E;color:#EBE7DF;font-family:sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px;text-align:center"><div><h1 style="font-size:20px;margin-bottom:8px">Sin conexión</h1><p style="color:#A39E93;font-size:14px">Comprueba tu conexión a internet para consultar la bandeja de entrada.</p></div></body></html>',

@@ -9,6 +9,7 @@ import BatchUploadModal from "./BatchUploadModal";
 import BulkPricesModal from "./BulkPricesModal";
 import SeriesManagerSection from "./SeriesManagerSection";
 import SiteSettingsSection from "./SiteSettingsSection";
+import CuadernoManagerSection from "./CuadernoManagerSection";
 import { type AdminSeries, type BulkWorksParams } from "./categoryEditorConfig";
 import PhotoSeriesAssignModal from "./PhotoSeriesAssignModal";
 import type { CuadernoPost, SiteSettings } from "@/data/site-config";
@@ -26,6 +27,12 @@ import {
   UploadIcon,
   TagIcon,
   BellIcon,
+  BookOpenIcon,
+  LayersIcon,
+  PhotoGridIcon,
+  InboxIcon,
+  SlidersIcon,
+  RefreshIcon,
 } from "./AdminIcons";
 import InboxSection from "./InboxSection";
 import MobileAlertsPanel from "./MobileAlertsPanel";
@@ -41,6 +48,9 @@ interface UndoSnapshot {
 
 interface AdminDashboardProps {
   initialTab?: AdminSectionTab;
+  onTabChange?: (tab: AdminSectionTab) => void;
+  onReloadAll?: () => void;
+  isReloading?: boolean;
   initialWorks: Photo[];
   initialSeries: AdminSeries[];
   initialSiteSettings: SiteSettings;
@@ -56,6 +66,9 @@ interface AdminDashboardProps {
 
 export default function AdminDashboard({
   initialTab = "photos",
+  onTabChange,
+  onReloadAll,
+  isReloading = false,
   initialWorks,
   initialSeries,
   initialSiteSettings,
@@ -77,6 +90,12 @@ export default function AdminDashboard({
   const setInboxItems = onInboxItemsChange ?? setLocalInboxItems;
   const [activeSection, setActiveSection] = useState<AdminSectionTab>(initialTab);
   const [alertsReady, setAlertsReady] = useState<boolean | null>(null);
+  const [showAdvancedTools, setShowAdvancedTools] = useState(false);
+
+  const selectSection = (tab: AdminSectionTab) => {
+    setActiveSection(tab);
+    onTabChange?.(tab);
+  };
 
   useEffect(() => {
     fetch("/api/health", { cache: "no-store", credentials: "same-origin" })
@@ -699,6 +718,19 @@ export default function AdminDashboard({
               </button>
             )}
 
+            {onReloadAll && (
+              <button
+                type="button"
+                onClick={onReloadAll}
+                disabled={isReloading}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#2B2D35] px-2.5 sm:px-3 py-1.5 text-xs text-[#A39E93] hover:text-[#EBE7DF] hover:border-[#C5A880] disabled:opacity-50 transition cursor-pointer"
+                title="Recargar catálogo, pedidos y artículos"
+              >
+                <RefreshIcon className={`h-3.5 w-3.5 ${isReloading ? "animate-spin text-[#C5A880]" : ""}`} />
+                <span className="hidden lg:inline">Actualizar</span>
+              </button>
+            )}
+
             <a
               href="/"
               target="_blank"
@@ -762,39 +794,89 @@ export default function AdminDashboard({
           </div>
         )}
 
-        {/* Conmutador principal (en escritorio; en móvil se complementa con barra inferior App) */}
-        <div className="mb-6 hidden md:flex flex-wrap items-center gap-2 border-b border-[#22242B] pb-3">
+        {/* Barra móvil horizontal para ver todas las secciones de un vistazo */}
+        <div className="mb-4 flex md:hidden items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+          {(
+            [
+              { id: "inbox", label: `Pedidos (${inboxItems.filter((i) => i.status === "pendiente").length})` },
+              { id: "photos", label: `Obras (${works.length})` },
+              { id: "series", label: `Series (${series.length})` },
+              { id: "cuaderno", label: `Cuaderno (${cuadernoPosts.length})` },
+              { id: "alerts", label: "Avisos" },
+              { id: "settings", label: "Ajustes" },
+            ] as const
+          ).map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => selectSection(tab.id)}
+              className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium transition cursor-pointer ${
+                activeSection === tab.id
+                  ? "bg-[#C5A880] text-[#0B0C0E] font-semibold"
+                  : "border border-[#262830] bg-[#141519] text-[#A39E93]"
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Conmutador principal de escritorio (6 secciones claras con iconos) */}
+        <div className="mb-6 hidden md:flex flex-wrap items-center gap-2 border-b border-[#22242B] pb-3.5">
           <button
             type="button"
-            onClick={() => setActiveSection("photos")}
-            className={`rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium transition cursor-pointer ${
+            onClick={() => selectSection("photos")}
+            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium transition cursor-pointer ${
               activeSection === "photos"
-                ? "bg-[#C5A880] text-[#0B0C0E] font-semibold"
-                : "border border-[#262830] bg-[#141519] text-[#A39E93] hover:text-[#EBE7DF]"
+                ? "bg-[#C5A880] text-[#0B0C0E] font-semibold shadow-lg shadow-[#C5A880]/10"
+                : "border border-[#262830] bg-[#141519] text-[#A39E93] hover:text-[#EBE7DF] hover:border-[#3A3D49]"
             }`}
           >
-            Fotos ({works.length})
+            <PhotoGridIcon className="h-4 w-4" />
+            <span>Fotos ({works.length})</span>
           </button>
           <button
             type="button"
-            onClick={() => setActiveSection("series")}
-            className={`rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium transition cursor-pointer ${
+            onClick={() => selectSection("series")}
+            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium transition cursor-pointer ${
               activeSection === "series"
-                ? "bg-[#C5A880] text-[#0B0C0E] font-semibold"
-                : "border border-[#262830] bg-[#141519] text-[#A39E93] hover:text-[#EBE7DF]"
+                ? "bg-[#C5A880] text-[#0B0C0E] font-semibold shadow-lg shadow-[#C5A880]/10"
+                : "border border-[#262830] bg-[#141519] text-[#A39E93] hover:text-[#EBE7DF] hover:border-[#3A3D49]"
             }`}
           >
-            Colecciones y Series ({series.length})
+            <LayersIcon className="h-4 w-4" />
+            <span>Colecciones y Series ({series.length})</span>
           </button>
           <button
             type="button"
-            onClick={() => setActiveSection("inbox")}
-            className={`relative flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium transition cursor-pointer ${
-              activeSection === "inbox"
-                ? "bg-[#C5A880] text-[#0B0C0E] font-semibold"
-                : "border border-[#262830] bg-[#141519] text-[#A39E93] hover:text-[#EBE7DF]"
+            onClick={() => selectSection("cuaderno")}
+            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium transition cursor-pointer ${
+              activeSection === "cuaderno"
+                ? "bg-[#C5A880] text-[#0B0C0E] font-semibold shadow-lg shadow-[#C5A880]/10"
+                : "border border-[#262830] bg-[#141519] text-[#A39E93] hover:text-[#EBE7DF] hover:border-[#3A3D49]"
             }`}
           >
+            <BookOpenIcon className="h-4 w-4" />
+            <span>Cuaderno ({cuadernoPosts.length})</span>
+            {siteSettings.showCuaderno && (
+              <span
+                className={`h-2 w-2 rounded-full ${
+                  activeSection === "cuaderno" ? "bg-[#0B0C0E]" : "bg-emerald-400"
+                }`}
+                title="Visible en la web"
+              />
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={() => selectSection("inbox")}
+            className={`relative inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium transition cursor-pointer ${
+              activeSection === "inbox"
+                ? "bg-[#C5A880] text-[#0B0C0E] font-semibold shadow-lg shadow-[#C5A880]/10"
+                : "border border-[#262830] bg-[#141519] text-[#A39E93] hover:text-[#EBE7DF] hover:border-[#3A3D49]"
+            }`}
+          >
+            <InboxIcon className="h-4 w-4" />
             <span>Pedidos y Mensajes</span>
             <span
               className={`rounded-full px-2 py-0.5 text-[10px] font-mono font-semibold ${
@@ -810,11 +892,11 @@ export default function AdminDashboard({
           </button>
           <button
             type="button"
-            onClick={() => setActiveSection("alerts")}
-            className={`relative flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium transition cursor-pointer ${
+            onClick={() => selectSection("alerts")}
+            className={`relative inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium transition cursor-pointer ${
               activeSection === "alerts"
-                ? "bg-[#C5A880] text-[#0B0C0E] font-semibold"
-                : "border border-[#262830] bg-[#141519] text-[#A39E93] hover:text-[#EBE7DF]"
+                ? "bg-[#C5A880] text-[#0B0C0E] font-semibold shadow-lg shadow-[#C5A880]/10"
+                : "border border-[#262830] bg-[#141519] text-[#A39E93] hover:text-[#EBE7DF] hover:border-[#3A3D49]"
             }`}
           >
             <BellIcon className="h-4 w-4" />
@@ -828,25 +910,107 @@ export default function AdminDashboard({
           </button>
           <button
             type="button"
-            onClick={() => setActiveSection("settings")}
-            className={`rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium transition cursor-pointer ${
+            onClick={() => selectSection("settings")}
+            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium transition cursor-pointer ${
               activeSection === "settings"
-                ? "bg-[#C5A880] text-[#0B0C0E] font-semibold"
-                : "border border-[#262830] bg-[#141519] text-[#A39E93] hover:text-[#EBE7DF]"
+                ? "bg-[#C5A880] text-[#0B0C0E] font-semibold shadow-lg shadow-[#C5A880]/10"
+                : "border border-[#262830] bg-[#141519] text-[#A39E93] hover:text-[#EBE7DF] hover:border-[#3A3D49]"
             }`}
           >
-            Ajustes
+            <SlidersIcon className="h-4 w-4" />
+            <span>Ajustes</span>
           </button>
         </div>
 
         {activeSection === "inbox" ? (
-          <InboxSection
-            initialItems={inboxItems}
-            onToast={showToast}
-            onItemsChange={setInboxItems}
-            onRefresh={onRefreshInbox}
-            isRefreshing={isRefreshingInbox}
-          />
+          <div className="space-y-5">
+            {/* Resumen rápido del Estudio al abrir la App */}
+            <section className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <button
+                type="button"
+                onClick={() => selectSection("photos")}
+                className="flex items-center justify-between gap-2 rounded-2xl border border-[#24262E] bg-[#14151A] p-3.5 text-left hover:border-[#C5A880]/50 transition cursor-pointer"
+              >
+                <div className="min-w-0">
+                  <span className="block font-mono text-[10px] uppercase tracking-wider text-[#8E8A81]">
+                    Catálogo
+                  </span>
+                  <span className="mt-0.5 block font-serif text-lg text-[#EBE7DF]">
+                    {works.length} obras
+                  </span>
+                  <span className="block text-[11px] text-[#C5A880]">
+                    {stats.prints} a la venta →
+                  </span>
+                </div>
+                <PhotoGridIcon className="h-5 w-5 flex-shrink-0 text-[#C5A880]/70" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => selectSection("series")}
+                className="flex items-center justify-between gap-2 rounded-2xl border border-[#24262E] bg-[#14151A] p-3.5 text-left hover:border-[#C5A880]/50 transition cursor-pointer"
+              >
+                <div className="min-w-0">
+                  <span className="block font-mono text-[10px] uppercase tracking-wider text-[#8E8A81]">
+                    Colecciones
+                  </span>
+                  <span className="mt-0.5 block font-serif text-lg text-[#EBE7DF]">
+                    {series.length} series
+                  </span>
+                  <span className="block text-[11px] text-[#C5A880]">
+                    Editar portadas →
+                  </span>
+                </div>
+                <LayersIcon className="h-5 w-5 flex-shrink-0 text-[#C5A880]/70" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => selectSection("cuaderno")}
+                className="flex items-center justify-between gap-2 rounded-2xl border border-[#C5A880]/30 bg-[#171612] p-3.5 text-left hover:border-[#C5A880] transition cursor-pointer"
+              >
+                <div className="min-w-0">
+                  <span className="block font-mono text-[10px] uppercase tracking-wider text-[#C5A880]">
+                    Cuaderno SEO
+                  </span>
+                  <span className="mt-0.5 block font-serif text-lg text-[#EBE7DF]">
+                    {cuadernoPosts.length} artículos
+                  </span>
+                  <span className="block text-[11px] text-emerald-300">
+                    Editar textos →
+                  </span>
+                </div>
+                <BookOpenIcon className="h-5 w-5 flex-shrink-0 text-[#C5A880]" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => selectSection("settings")}
+                className="flex items-center justify-between gap-2 rounded-2xl border border-[#24262E] bg-[#14151A] p-3.5 text-left hover:border-[#C5A880]/50 transition cursor-pointer"
+              >
+                <div className="min-w-0">
+                  <span className="block font-mono text-[10px] uppercase tracking-wider text-[#8E8A81]">
+                    Web y Tarifas
+                  </span>
+                  <span className="mt-0.5 block font-serif text-lg text-[#EBE7DF]">
+                    Ajustes
+                  </span>
+                  <span className="block text-[11px] text-[#C5A880]">
+                    Retrato y precios →
+                  </span>
+                </div>
+                <SlidersIcon className="h-5 w-5 flex-shrink-0 text-[#C5A880]/70" />
+              </button>
+            </section>
+
+            <InboxSection
+              initialItems={inboxItems}
+              onToast={showToast}
+              onItemsChange={setInboxItems}
+              onRefresh={onRefreshInbox}
+              isRefreshing={isRefreshingInbox}
+            />
+          </div>
         ) : activeSection === "alerts" ? (
           <MobileAlertsPanel
             onToast={showToast}
@@ -861,124 +1025,170 @@ export default function AdminDashboard({
             onSaveSeries={handleSaveSeries}
             onDeleteSeries={handleDeleteSeries}
           />
-        ) : activeSection === "settings" ? (
-          <SiteSettingsSection
-            initialSettings={siteSettings}
-            initialPosts={cuadernoPosts}
+        ) : activeSection === "cuaderno" ? (
+          <CuadernoManagerSection
+            settings={siteSettings}
+            posts={cuadernoPosts}
             works={works}
             isSaving={isSaving}
             onSaveConfig={handleSaveSiteConfig}
           />
+        ) : activeSection === "settings" ? (
+          <SiteSettingsSection
+            initialSettings={siteSettings}
+            posts={cuadernoPosts}
+            isSaving={isSaving}
+            alertsReady={alertsReady}
+            onOpenSection={selectSection}
+            onSaveConfig={handleSaveSiteConfig}
+          />
         ) : (
           <>
-            {/* Botones Grandes de Acción Rápida para Catálogo */}
-            <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {/* Botones Compactos de Acción Rápida (2 columnas incluso en móvil) */}
+            <div className="mb-4 grid grid-cols-2 gap-2.5 sm:gap-3">
               <button
                 type="button"
                 onClick={() => setIsBatchModalOpen(true)}
-                className="flex items-center justify-center gap-2.5 rounded-2xl border border-[#C5A880]/50 bg-gradient-to-r from-[#C5A880] to-[#A88C64] px-5 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#0B0C0E] shadow-xl shadow-[#C5A880]/10 transition hover:opacity-95 cursor-pointer"
+                className="flex min-h-[46px] items-center justify-center gap-2 rounded-2xl border border-[#C5A880]/50 bg-gradient-to-r from-[#C5A880] to-[#A88C64] px-3.5 py-2.5 text-[11px] sm:text-sm font-semibold uppercase tracking-wider text-[#0B0C0E] shadow-lg shadow-[#C5A880]/10 transition hover:opacity-95 cursor-pointer"
               >
-                <UploadIcon className="h-5 w-5" />
-                <span>Subir fotos en lote</span>
+                <UploadIcon className="h-4 w-4 sm:h-5 sm:w-5 flex-shrink-0" />
+                <span className="truncate">Subir fotos</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setIsBulkPricesOpen(true)}
-                className="flex items-center justify-center gap-2.5 rounded-2xl border border-[#2D303A] bg-[#14151A] px-5 py-3.5 text-xs sm:text-sm font-medium uppercase tracking-wider text-[#EBE7DF] transition hover:border-[#C5A880] hover:text-[#C5A880] cursor-pointer"
+                className="flex min-h-[46px] items-center justify-center gap-2 rounded-2xl border border-[#2D303A] bg-[#14151A] px-3.5 py-2.5 text-[11px] sm:text-sm font-medium uppercase tracking-wider text-[#EBE7DF] transition hover:border-[#C5A880] hover:text-[#C5A880] cursor-pointer"
               >
-                <TagIcon className="h-4 w-4 text-[#C5A880]" />
-                <span>Cambiar precios en bloque</span>
+                <TagIcon className="h-4 w-4 text-[#C5A880] flex-shrink-0" />
+                <span className="sm:hidden">Precios lote</span>
+                <span className="hidden sm:inline">Cambiar precios en bloque</span>
               </button>
             </div>
-            {/* Banner de Métricas Rápidas (oculto en versión minimalista) */}
-            <section className="grid grid-cols-2 gap-3 sm:grid-cols-4 mb-6">
-              <div className="rounded-xl border border-[#22242B] bg-[#141519] p-3.5 sm:p-4">
-                <span className="font-mono text-[10px] text-[#8E8A81] uppercase tracking-wider">
-                  Total Archivo
-                </span>
-                <div className="mt-1 flex items-baseline justify-between">
-                  <span className="font-serif text-2xl font-light text-[#EBE7DF]">{stats.total}</span>
-                  <span className="font-mono text-[10px] text-[#C5A880]">100% catalogado</span>
-                </div>
-              </div>
 
-              <div className="rounded-xl border border-[#22242B] bg-[#141519] p-3.5 sm:p-4">
-                <span className="font-mono text-[10px] text-[#8E8A81] uppercase tracking-wider">
-                  Venta Fine Art
+            {/* Indicadores interactivos compactos (toca cualquiera para filtrar al instante) */}
+            <section className="grid grid-cols-2 gap-2 sm:grid-cols-4 mb-4">
+              <button
+                type="button"
+                onClick={() => {
+                  setFilterPrintsOnly(false);
+                  setFilterFeaturedOnly(false);
+                  setFilterCoversOnly(false);
+                  setFilterStoryOnly(false);
+                }}
+                className={`flex items-center justify-between rounded-xl border px-3 py-2 text-left transition cursor-pointer ${
+                  !filterPrintsOnly && !filterFeaturedOnly && !filterCoversOnly && !filterStoryOnly
+                    ? "border-[#C5A880]/60 bg-[#191815]"
+                    : "border-[#22242B] bg-[#141519] hover:border-[#343742]"
+                }`}
+              >
+                <span className="font-mono text-[10px] uppercase tracking-wider text-[#8E8A81]">
+                  Total
                 </span>
-                <div className="mt-1 flex items-baseline justify-between">
-                  <span className="font-serif text-2xl font-light text-[#C5A880]">{stats.prints}</span>
-                  <span className="font-mono text-[10px] text-emerald-400">Activas</span>
-                </div>
-              </div>
+                <span className="font-serif text-lg font-medium text-[#EBE7DF]">
+                  {stats.total}
+                </span>
+              </button>
 
-              <div className="rounded-xl border border-[#22242B] bg-[#141519] p-3.5 sm:p-4">
-                <span className="font-mono text-[10px] text-[#8E8A81] uppercase tracking-wider">
-                  En Portada
+              <button
+                type="button"
+                onClick={() => setFilterPrintsOnly((v) => !v)}
+                className={`flex items-center justify-between rounded-xl border px-3 py-2 text-left transition cursor-pointer ${
+                  filterPrintsOnly
+                    ? "border-emerald-400/60 bg-emerald-950/30"
+                    : "border-[#22242B] bg-[#141519] hover:border-[#343742]"
+                }`}
+              >
+                <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-300/90">
+                  En venta
                 </span>
-                <div className="mt-1 flex items-baseline justify-between">
-                  <span className="font-serif text-2xl font-light text-[#EBE7DF]">{stats.featured}</span>
-                  <span className="font-mono text-[10px] text-[#C5A880]">Destacadas</span>
-                </div>
-              </div>
+                <span className="font-serif text-lg font-medium text-[#C5A880]">
+                  {stats.prints}
+                </span>
+              </button>
 
-              <div className="rounded-xl border border-[#22242B] bg-[#141519] p-3.5 sm:p-4">
-                <span className="font-mono text-[10px] text-[#8E8A81] uppercase tracking-wider">
-                  Historias de Campo
+              <button
+                type="button"
+                onClick={() => setFilterFeaturedOnly((v) => !v)}
+                className={`flex items-center justify-between rounded-xl border px-3 py-2 text-left transition cursor-pointer ${
+                  filterFeaturedOnly
+                    ? "border-[#C5A880]/60 bg-[#C5A880]/12"
+                    : "border-[#22242B] bg-[#141519] hover:border-[#343742]"
+                }`}
+              >
+                <span className="font-mono text-[10px] uppercase tracking-wider text-[#C5A880]">
+                  Portada
                 </span>
-                <div className="mt-1 flex items-baseline justify-between">
-                  <span className="font-serif text-2xl font-light text-[#EBE7DF]">{stats.withStory}</span>
-                  <span className="font-mono text-[10px] text-[#A39E93]">Narradas</span>
-                </div>
-              </div>
+                <span className="font-serif text-lg font-medium text-[#EBE7DF]">
+                  {stats.featured}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setFilterStoryOnly((v) => !v)}
+                className={`flex items-center justify-between rounded-xl border px-3 py-2 text-left transition cursor-pointer ${
+                  filterStoryOnly
+                    ? "border-[#C5A880]/60 bg-[#C5A880]/12"
+                    : "border-[#22242B] bg-[#141519] hover:border-[#343742]"
+                }`}
+              >
+                <span className="font-mono text-[10px] uppercase tracking-wider text-[#A39E93]">
+                  Con historia
+                </span>
+                <span className="font-serif text-lg font-medium text-[#EBE7DF]">
+                  {stats.withStory}
+                </span>
+              </button>
             </section>
 
-            {/* Barra de Filtros y Búsqueda */}
-            <section className="mb-6 space-y-3 rounded-2xl border border-[#202227] bg-[#131418] p-4 sm:p-5">
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            {/* Barra compacta de Búsqueda, Categorías y Filtros Avanzados */}
+            <section className="mb-4 space-y-2.5 rounded-2xl border border-[#202227] bg-[#131418] p-3.5 sm:p-4">
+              <div className="flex items-center gap-2">
                 <div className="relative flex-1">
-                  <SearchIcon className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8E8A81]" />
+                  <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8E8A81]" />
                   <input
                     type="text"
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    placeholder="Buscar por título, serie, lugar o etiquetas…"
-                    className="w-full rounded-xl border border-[#2A2C34] bg-[#18191F] py-2.5 pl-10 pr-9 text-xs sm:text-sm text-[#EBE7DF] placeholder-[#66635C] transition focus:border-[#C5A880] focus:outline-none"
+                    placeholder="Buscar obra, lugar, cámara o etiqueta…"
+                    className="w-full rounded-xl border border-[#2A2C34] bg-[#18191F] py-2 pl-9 pr-8 text-xs sm:text-sm text-[#EBE7DF] placeholder-[#66635C] transition focus:border-[#C5A880] focus:outline-none"
                   />
                   {searchTerm && (
                     <button
+                      type="button"
                       onClick={() => setSearchTerm("")}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#8E8A81] hover:text-[#EBE7DF] p-1"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#8E8A81] hover:text-[#EBE7DF] p-1 cursor-pointer"
                     >
                       <CloseIcon className="h-4 w-4" />
                     </button>
                   )}
                 </div>
 
-                <div className="flex items-center gap-2">
-                  <label className="text-[11px] font-mono uppercase text-[#8E8A81] whitespace-nowrap">
-                    Ordenar:
-                  </label>
-                  <select
-                    value={sortBy}
-                    onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-                    className="rounded-lg border border-[#2A2C34] bg-[#18191F] px-3 py-2 text-xs text-[#EBE7DF] focus:border-[#C5A880] focus:outline-none"
-                  >
-                    <option value="id">Catálogo (ID)</option>
-                    <option value="featuredOrder">Orden en Portada (1º, 2º…)</option>
-                    <option value="title">Título (A-Z)</option>
-                    <option value="year">Año de captura</option>
-                    <option value="price">Precio Estudio (€)</option>
-                  </select>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowAdvancedTools((v) => !v)}
+                  className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border px-3 text-xs font-medium whitespace-nowrap transition cursor-pointer ${
+                    showAdvancedTools ||
+                    selectedPhotoIds.length > 0 ||
+                    sortBy !== "id" ||
+                    filterCoversOnly
+                      ? "border-[#C5A880]/50 bg-[#C5A880]/12 text-[#C5A880]"
+                      : "border-[#2A2C34] bg-[#18191F] text-[#A39E93] hover:text-[#EBE7DF]"
+                  }`}
+                >
+                  <SlidersIcon className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Orden y lote</span>
+                  <span className="sm:hidden">Filtros</span>
+                </button>
               </div>
 
               {/* Pastillas de Categoría */}
-              <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar pt-1">
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
                 <button
+                  type="button"
                   onClick={() => setSelectedCategory("todas")}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                  className={`rounded-full px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                     selectedCategory === "todas"
                       ? "bg-[#C5A880] text-[#0B0C0E] font-semibold"
                       : "border border-[#282A31] bg-[#17181D] text-[#8E8A81] hover:text-[#EBE7DF]"
@@ -993,8 +1203,9 @@ export default function AdminDashboard({
                   return (
                     <button
                       key={cat}
+                      type="button"
                       onClick={() => setSelectedCategory(cat)}
-                      className={`rounded-full px-3.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                      className={`rounded-full px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                         selectedCategory === cat
                           ? "bg-[#C5A880] text-[#0B0C0E] font-semibold"
                           : "border border-[#282A31] bg-[#17181D] text-[#8E8A81] hover:text-[#EBE7DF]"
@@ -1006,103 +1217,99 @@ export default function AdminDashboard({
                 })}
               </div>
 
-              {/* Filtros rápidos secundarios */}
-              <div className="flex flex-wrap items-center gap-4 pt-1 border-t border-[#1F2126] text-xs">
-                <label className="flex items-center gap-2 cursor-pointer text-[#A39E93] hover:text-[#EBE7DF]">
-                  <input
-                    type="checkbox"
-                    checked={filterPrintsOnly}
-                    onChange={(e) => setFilterPrintsOnly(e.target.checked)}
-                    className="h-3.5 w-3.5 rounded border-[#383A43] bg-[#1A1C22] text-[#C5A880]"
-                  />
-                  <span>En venta</span>
-                </label>
+              {/* Herramientas secundarias desplegables (siempre visibles al pulsar «Orden y lote» o si hay selección) */}
+              {(showAdvancedTools ||
+                selectedPhotoIds.length > 0 ||
+                sortBy !== "id" ||
+                filterCoversOnly) && (
+                <div className="space-y-3 border-t border-[#1F2126] pt-3 text-xs">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <div className="flex items-center gap-2">
+                      <label className="text-[11px] font-mono uppercase text-[#8E8A81] whitespace-nowrap">
+                        Ordenar:
+                      </label>
+                      <select
+                        value={sortBy}
+                        onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
+                        className="rounded-lg border border-[#2A2C34] bg-[#18191F] px-2.5 py-1.5 text-xs text-[#EBE7DF] focus:border-[#C5A880] focus:outline-none"
+                      >
+                        <option value="id">Catálogo (ID)</option>
+                        <option value="featuredOrder">Orden en Portada (1º, 2º…)</option>
+                        <option value="title">Título (A-Z)</option>
+                        <option value="year">Año de captura</option>
+                        <option value="price">Precio Estudio (€)</option>
+                      </select>
+                    </div>
 
-                <label className="flex items-center gap-2 cursor-pointer text-[#A39E93] hover:text-[#EBE7DF]">
-                  <input
-                    type="checkbox"
-                    checked={filterFeaturedOnly}
-                    onChange={(e) => setFilterFeaturedOnly(e.target.checked)}
-                    className="h-3.5 w-3.5 rounded border-[#383A43] bg-[#1A1C22] text-[#C5A880]"
-                  />
-                  <span>Solo Destacadas</span>
-                </label>
+                    <label className="flex items-center gap-2 cursor-pointer text-[#A39E93] hover:text-[#EBE7DF]">
+                      <input
+                        type="checkbox"
+                        checked={filterCoversOnly}
+                        onChange={(e) => setFilterCoversOnly(e.target.checked)}
+                        className="h-3.5 w-3.5 accent-[#C5A880]"
+                      />
+                      <span>Solo Portadas (Hero)</span>
+                    </label>
 
-                <label className="flex items-center gap-2 cursor-pointer text-[#A39E93] hover:text-[#EBE7DF]">
-                  <input
-                    type="checkbox"
-                    checked={filterCoversOnly}
-                    onChange={(e) => setFilterCoversOnly(e.target.checked)}
-                    className="h-3.5 w-3.5 rounded border-[#383A43] bg-[#1A1C22] text-[#C5A880]"
-                  />
-                  <span>Solo Portadas (Hero)</span>
-                </label>
+                    <span className="ml-auto font-mono text-[11px] text-[#8E8A81]">
+                      Mostrando {filteredWorks.length} de {works.length}
+                    </span>
+                  </div>
 
-                <label className="flex items-center gap-2 cursor-pointer text-[#A39E93] hover:text-[#EBE7DF]">
-                  <input
-                    type="checkbox"
-                    checked={filterStoryOnly}
-                    onChange={(e) => setFilterStoryOnly(e.target.checked)}
-                    className="h-3.5 w-3.5 rounded border-[#383A43] bg-[#1A1C22] text-[#C5A880]"
-                  />
-                  <span>Solo con Historia</span>
-                </label>
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#23252D] bg-[#15161B] px-3 py-2">
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const visibleIds = filteredWorks.map((w) => w.id);
+                          const allSelected = visibleIds.every((id) =>
+                            selectedPhotoIds.includes(id)
+                          );
+                          if (allSelected) {
+                            setSelectedPhotoIds((prev) =>
+                              prev.filter((id) => !visibleIds.includes(id))
+                            );
+                          } else {
+                            setSelectedPhotoIds((prev) =>
+                              Array.from(new Set([...prev, ...visibleIds]))
+                            );
+                          }
+                        }}
+                        className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-mono text-[11px] transition cursor-pointer ${
+                          selectedPhotoIds.length > 0
+                            ? "border border-[#C5A880]/50 bg-[#C5A880]/15 text-[#C5A880]"
+                            : "border border-[#2D3038] bg-[#1A1C22] text-[#A39E93] hover:text-[#EBE7DF]"
+                        }`}
+                      >
+                        <CheckIcon className="h-3.5 w-3.5" />
+                        <span>
+                          {filteredWorks.length > 0 &&
+                          filteredWorks.every((w) => selectedPhotoIds.includes(w.id))
+                            ? "Desmarcar visibles"
+                            : `Seleccionar visibles (${filteredWorks.length})`}
+                        </span>
+                      </button>
 
-                <span className="ml-auto font-mono text-[11px] text-[#8E8A81]">
-                  {filteredWorks.length} de {works.length} fotos
-                </span>
-              </div>
+                      {selectedPhotoIds.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => setSelectedPhotoIds([])}
+                          className="font-mono text-[11px] text-[#8E8A81] hover:text-red-400 transition cursor-pointer"
+                        >
+                          Limpiar ({selectedPhotoIds.length})
+                        </button>
+                      )}
+                    </div>
+
+                    <span className="font-mono text-[11px] text-[#8E8A81]">
+                      {selectedPhotoIds.length > 0
+                        ? `✓ ${selectedPhotoIds.length} marcada(s) para lote`
+                        : "Marca el recuadro de las fotos para acciones en lote"}
+                    </span>
+                  </div>
+                </div>
+              )}
             </section>
-
-            {/* Barra de Gestión por Lote (oculta en versión minimalista cuando no hay selección) */}
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#23252D] bg-[#15161B] px-4 py-2.5">
-              <div className="flex items-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    const visibleIds = filteredWorks.map((w) => w.id);
-                    const allSelected = visibleIds.every((id) => selectedPhotoIds.includes(id));
-                    if (allSelected) {
-                      setSelectedPhotoIds((prev) => prev.filter((id) => !visibleIds.includes(id)));
-                    } else {
-                      setSelectedPhotoIds((prev) => Array.from(new Set([...prev, ...visibleIds])));
-                    }
-                  }}
-                  className={`flex items-center gap-2 rounded-lg px-3 py-1.5 font-mono text-xs transition cursor-pointer ${
-                    selectedPhotoIds.length > 0
-                      ? "border border-[#C5A880]/50 bg-[#C5A880]/15 text-[#C5A880]"
-                      : "border border-[#2D3038] bg-[#1A1C22] text-[#A39E93] hover:text-[#EBE7DF]"
-                  }`}
-                >
-                  <CheckIcon className="h-3.5 w-3.5" />
-                  <span>
-                    {filteredWorks.length > 0 && filteredWorks.every((w) => selectedPhotoIds.includes(w.id))
-                      ? "Desmarcar todas las visibles"
-                      : `Seleccionar todas las visibles (${filteredWorks.length})`}
-                  </span>
-                </button>
-
-                {selectedPhotoIds.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => setSelectedPhotoIds([])}
-                    className="font-mono text-xs text-[#8E8A81] hover:text-red-400 transition cursor-pointer"
-                  >
-                    Deseleccionar ({selectedPhotoIds.length})
-                  </button>
-                )}
-              </div>
-
-              <div className="font-mono text-xs text-[#8E8A81]">
-                {selectedPhotoIds.length > 0 ? (
-                  <span className="text-[#C5A880] font-semibold">
-                    ✓ {selectedPhotoIds.length} foto(s) marcada(s) para acciones en lote
-                  </span>
-                ) : (
-                  <span>Marca el recuadro de cualquier foto para gestionarla en lote o asignarla a colecciones</span>
-                )}
-              </div>
-            </div>
 
             {/* Cuadrícula de Obras */}
             {filteredWorks.length === 0 ? (
@@ -1727,7 +1934,7 @@ export default function AdminDashboard({
         activeSection={activeSection}
         pendingCount={inboxItems.filter((i) => i.status === "pendiente").length}
         alertsReady={alertsReady}
-        onSelectSection={setActiveSection}
+        onSelectSection={selectSection}
       />
     </div>
   );

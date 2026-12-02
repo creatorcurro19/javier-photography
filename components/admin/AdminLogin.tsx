@@ -82,7 +82,7 @@ export default function AdminLogin({ onLoginSuccess }: AdminLoginProps) {
             Panel de Control
           </h1>
           <p className="mt-1 text-xs text-[#A39E93]">
-            Introduce tu PIN de 5 dígitos
+            Introduce tu clave PIN de acceso
           </p>
         </div>
 

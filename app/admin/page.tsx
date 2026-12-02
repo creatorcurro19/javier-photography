@@ -10,7 +10,14 @@ import { AndalusianPageBackdrop } from "@/components/ui/AndalusianMotif";
 
 export const dynamic = "force-dynamic";
 
-const ALLOWED_TABS = new Set<AdminSectionTab>(["photos", "series", "inbox", "alerts", "settings"]);
+const ALLOWED_TABS = new Set<AdminSectionTab>([
+  "photos",
+  "series",
+  "cuaderno",
+  "inbox",
+  "alerts",
+  "settings",
+]);
 
 export const metadata: Metadata = {
   title: {
