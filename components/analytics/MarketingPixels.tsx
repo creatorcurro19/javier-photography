@@ -3,12 +3,14 @@ import Script from "next/script";
 /**
  * Carga píxeles de medición y atribución para EE.UU. únicamente si las variables
  * de entorno públicas están configuradas en Vercel (cero sobrecarga si quedan vacías):
+ * - NEXT_PUBLIC_GTM_ID (Google Tag Manager, ej. GTM-XXXXXXXX)
  * - NEXT_PUBLIC_GA_MEASUREMENT_ID (Google Analytics 4, ej. G-XXXXXXXXXX)
  * - NEXT_PUBLIC_META_PIXEL_ID (Meta Pixel)
  * - NEXT_PUBLIC_PINTEREST_TAG_ID (Pinterest Tag — clave para decoración y wall art en EE.UU.)
  * - NEXT_PUBLIC_CLARITY_ID (Microsoft Clarity — mapas de calor y grabaciones de sesión)
  */
 export default function MarketingPixels() {
+  const gtmId = process.env.NEXT_PUBLIC_GTM_ID?.trim();
   const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
   const metaId = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim();
   const pinterestId = process.env.NEXT_PUBLIC_PINTEREST_TAG_ID?.trim();
@@ -16,6 +18,18 @@ export default function MarketingPixels() {
 
   return (
     <>
+      {gtmId && /^GTM-[A-Z0-9]+$/i.test(gtmId) && (
+        <>
+          <Script id="gtm-init" strategy="afterInteractive">
+            {`window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});function gtag(){window.dataLayer.push(arguments);}window.gtag=window.gtag||gtag;gtag('js',new Date());`}
+          </Script>
+          <Script
+            src={`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`}
+            strategy="afterInteractive"
+          />
+        </>
+      )}
+
       {gaId && /^[A-Z0-9-]+$/i.test(gaId) && (
         <>
           <Script

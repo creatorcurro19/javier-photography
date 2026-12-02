@@ -17,10 +17,17 @@ const nextConfig: NextConfig = {
     const extraConnectHosts: string[] = [];
     const extraImgHosts: string[] = [];
 
-    if (process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID) {
+    if (process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || process.env.NEXT_PUBLIC_GTM_ID) {
       extraScriptHosts.push("https://www.googletagmanager.com");
-      extraConnectHosts.push("https://www.google-analytics.com", "https://region1.google-analytics.com");
-      extraImgHosts.push("https://www.google-analytics.com");
+      extraConnectHosts.push(
+        "https://www.googletagmanager.com",
+        "https://*.google-analytics.com",
+        "https://*.analytics.google.com"
+      );
+      extraImgHosts.push(
+        "https://www.googletagmanager.com",
+        "https://*.google-analytics.com"
+      );
     }
     if (process.env.NEXT_PUBLIC_META_PIXEL_ID) {
       extraScriptHosts.push("https://connect.facebook.net");
@@ -34,8 +41,8 @@ const nextConfig: NextConfig = {
     }
     if (process.env.NEXT_PUBLIC_CLARITY_ID) {
       extraScriptHosts.push("https://www.clarity.ms", "https://scripts.clarity.ms");
-      extraConnectHosts.push("https://*.clarity.ms");
-      extraImgHosts.push("https://*.clarity.ms");
+      extraConnectHosts.push("https://*.clarity.ms", "https://c.bing.com");
+      extraImgHosts.push("https://*.clarity.ms", "https://c.bing.com");
     }
 
     const contentSecurityPolicy = [
