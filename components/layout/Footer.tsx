@@ -3,6 +3,7 @@
 import JaralEmblem from "@/components/ui/JaralEmblem";
 import Link from "@/components/ui/LocalizedLink";
 import { SITE_CONFIG, SITE_SETTINGS } from "@/data/site-config";
+import { openCookiePreferences } from "@/lib/cookie-consent";
 import { useLanguage } from "@/lib/i18n";
 
 export default function Footer() {
@@ -93,6 +94,13 @@ export default function Footer() {
                 <Link href="/legal" className="hover:text-[#C5A880] transition">
                   {t("Privacidad y Aviso Legal", "Privacy & Legal")}
                 </Link>
+                <button
+                  type="button"
+                  onClick={openCookiePreferences}
+                  className="text-left hover:text-[#C5A880] transition cursor-pointer"
+                >
+                  {t("Preferencias de Cookies", "Cookie Preferences")}
+                </button>
                 <a
                   href={SITE_CONFIG.social.instagram}
                   target="_blank"

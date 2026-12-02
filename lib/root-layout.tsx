@@ -10,6 +10,7 @@ import SavedCollectionDrawer from "@/components/photo/SavedCollectionDrawer";
 import CartDrawer from "@/components/cart/CartDrawer";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
 import PhotoProtection from "@/components/ui/PhotoProtection";
+import CookieBanner from "@/components/ui/CookieBanner";
 import MarketingPixels from "@/components/analytics/MarketingPixels";
 import JsonLd from "@/components/seo/JsonLd";
 import { LangProvider } from "@/lib/i18n";
@@ -152,6 +153,7 @@ export function SiteRootShell({
               <WhatsAppButton />
               <PhotoProtection />
               <Footer />
+              <CookieBanner />
             </>
           )}
         </LangProvider>

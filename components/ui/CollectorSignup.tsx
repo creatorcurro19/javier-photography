@@ -14,7 +14,7 @@ export default function CollectorSignup({ compact = false }: CollectorSignupProp
   const { lang, t } = useLanguage();
   const isEn = lang === "en";
   const [email, setEmail] = useState("");
-  const [consent, setConsent] = useState(true);
+  const [consent, setConsent] = useState(false);
   const [honeypot, setHoneypot] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");

@@ -1,15 +1,34 @@
+"use client";
+
+import { useSyncExternalStore } from "react";
 import Script from "next/script";
+import {
+  getCookieConsent,
+  getCookieConsentServerSnapshot,
+  subscribeCookieConsent,
+} from "@/lib/cookie-consent";
 
 /**
- * Carga píxeles de medición y atribución para EE.UU. únicamente si las variables
- * de entorno públicas están configuradas en Vercel (cero sobrecarga si quedan vacías):
+ * Carga píxeles de medición y atribución únicamente cuando:
+ * 1) La variable pública correspondiente está configurada en Vercel, Y
+ * 2) El visitante ha aceptado expresamente las cookies de analítica (RGPD / LSSI-CE).
  * - NEXT_PUBLIC_GTM_ID (Google Tag Manager, ej. GTM-XXXXXXXX)
  * - NEXT_PUBLIC_GA_MEASUREMENT_ID (Google Analytics 4, ej. G-XXXXXXXXXX)
  * - NEXT_PUBLIC_META_PIXEL_ID (Meta Pixel)
- * - NEXT_PUBLIC_PINTEREST_TAG_ID (Pinterest Tag — clave para decoración y wall art en EE.UU.)
+ * - NEXT_PUBLIC_PINTEREST_TAG_ID (Pinterest Tag)
  * - NEXT_PUBLIC_CLARITY_ID (Microsoft Clarity — mapas de calor y grabaciones de sesión)
  */
 export default function MarketingPixels() {
+  const consent = useSyncExternalStore(
+    subscribeCookieConsent,
+    getCookieConsent,
+    getCookieConsentServerSnapshot
+  );
+
+  if (consent !== "accepted") {
+    return null;
+  }
+
   const gtmId = process.env.NEXT_PUBLIC_GTM_ID?.trim();
   const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
   const metaId = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim();
@@ -37,7 +56,7 @@ export default function MarketingPixels() {
             strategy="afterInteractive"
           />
           <Script id="ga4-init" strategy="afterInteractive">
-            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${gaId}',{anonymize_ip:true});`}
+            {`window['ga-disable-${gaId}']=false;window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${gaId}',{anonymize_ip:true});`}
           </Script>
         </>
       )}
@@ -56,7 +75,7 @@ export default function MarketingPixels() {
 
       {clarityId && /^[a-z0-9]+$/i.test(clarityId) && (
         <Script id="clarity-init" strategy="afterInteractive">
-          {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${clarityId}");`}
+          {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${clarityId}");window.clarity&&window.clarity('consent',true);`}
         </Script>
       )}
     </>

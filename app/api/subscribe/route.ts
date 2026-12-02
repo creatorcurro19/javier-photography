@@ -64,7 +64,7 @@ export async function POST(req: Request) {
     const apiKey = process.env.RESEND_API_KEY;
     const audienceId = process.env.NEWSLETTER_AUDIENCE_ID;
     const webhookUrl = process.env.NEWSLETTER_WEBHOOK_URL;
-    const promoCode = process.env.NEXT_PUBLIC_WELCOME_PROMO_CODE?.trim() || "";
+    const promoCode = process.env.NEXT_PUBLIC_WELCOME_PROMO_CODE?.trim() || "COLLECTOR10";
     const timestamp = new Date().toISOString();
 
     const sendWelcomeEmail = () =>

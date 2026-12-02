@@ -7,6 +7,7 @@ import {
   AndalusianPageBackdrop,
 } from "@/components/ui/AndalusianMotif";
 import { SITE_CONFIG } from "@/data/site-config";
+import { openCookiePreferences } from "@/lib/cookie-consent";
 import { useLanguage } from "@/lib/i18n";
 
 export default function LegalPageContent() {
@@ -231,44 +232,104 @@ export default function LegalPageContent() {
                       "Data Processors & Technical Infrastructure"
                     )}
                   </p>
-                  <p className="mt-1 text-xs text-[#EBE7DF]">
+                  <p className="mt-1 text-xs text-[#EBE7DF] leading-relaxed">
                     {t(
-                      "No se ceden datos a terceros salvo obligación legal. Actúan como encargados técnicos del tratamiento: ",
-                      "Data is never sold or shared with third parties unless legally required. Technical processors are: "
+                      "No se ceden ni venden datos personales a terceros salvo obligación legal. Actúan como encargados técnicos del tratamiento: ",
+                      "Personal data is never sold or shared with third-party data brokers unless legally required. Technical data processors are: "
                     )}
                     <strong className="text-white">Vercel Inc.</strong>{" "}
                     {t(
-                      "(alojamiento e infraestructura de servidor web) y ",
-                      "(web hosting and serverless infrastructure) and "
+                      "(alojamiento web, CDN y analítica agregada sin cookies), ",
+                      "(web hosting, CDN, and cookieless aggregate analytics), "
                     )}
-                    <strong className="text-white">
-                      {t(
-                        "servicios de correo transaccional (FormSubmit / Resend)",
-                        "transactional mail providers (FormSubmit / Resend)"
-                      )}
-                    </strong>{" "}
+                    <strong className="text-white">Stripe Payments Europe, Ltd.</strong>{" "}
                     {t(
-                      "para la recepción y confirmación de mensajes enviados por los formularios de contacto y solicitud de copias.",
-                      "for delivering and confirming inquiries sent via contact and print request forms."
+                      "(procesamiento seguro de pagos con tarjeta, Apple Pay y Google Pay bajo certificación PCI-DSS), ",
+                      "(PCI-DSS certified payment processing for cards, Apple Pay & Google Pay), "
                     )}
+                    <strong className="text-white">Resend / ImprovMX</strong>{" "}
+                    {t(
+                      "(envío de confirmaciones automáticas y recepción de consultas en studio@jaraleditions.com), ",
+                      "(transactional order/inquiry emails and routing for studio@jaraleditions.com), "
+                    )}
+                    <strong className="text-white">Cloudflare, Inc.</strong>{" "}
+                    {t(
+                      "(protección antispam Turnstile en formularios) y —únicamente si aceptas cookies de analítica— ",
+                      "(Turnstile anti-spam verification on forms), and —strictly upon your analytics cookie consent— "
+                    )}
+                    <strong className="text-white">Google Ireland Ltd. (Google Analytics 4 / Tag Manager)</strong>{" "}
+                    {t("y ", "and ")}
+                    <strong className="text-white">Microsoft Corporation (Microsoft Clarity)</strong>.
                   </p>
                 </div>
               </div>
               <p className="text-xs text-[#A39E93]">
                 {t(
-                  "No vendemos ni cedemos datos personales a intermediarios publicitarios. Solo se emplea almacenamiento local técnico (`localStorage`) en el navegador para guardar tu cesta o selección de favoritos, y analítica agregada cuando esté activada.",
-                  "We never sell personal data to third-party data brokers (consistent with GDPR and US state privacy standards including CCPA/CPRA). Browser `localStorage` is used for your collector bag, saved favorites, and language preference."
+                  "No vendemos datos personales a intermediarios publicitarios (conforme al RGPD europeo y estándares de privacidad estadounidenses como CCPA/CPRA).",
+                  "We never sell personal data to third-party data brokers (consistent with EU GDPR and US state privacy standards including CCPA/CPRA)."
                 )}
               </p>
             </section>
 
-            {/* 4. Derechos de Imagen de Personas y Marcas/Libreas de Vehículos */}
+            {/* 4. Política de Cookies (LSSI-CE) */}
+            <section
+              id="cookies"
+              className="space-y-4 border-t border-[#202226] pt-12"
+            >
+              <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.28em] text-[#C5A880]">
+                <span>04</span>
+                <span>/</span>
+                <h2>
+                  {t(
+                    "Política de Cookies y Almacenamiento Local (LSSI-CE)",
+                    "Cookie Policy & Local Storage (LSSI-CE / ePrivacy)"
+                  )}
+                </h2>
+              </div>
+              <p>
+                {t(
+                  "En cumplimiento del artículo 22.2 de la LSSI-CE y las directrices de la AEPD, las cookies opcionales de analítica permanecen desactivadas hasta que otorgues tu consentimiento expreso.",
+                  "In compliance with Article 22.2 of Spain's LSSI-CE and EU ePrivacy guidelines, optional analytics cookies remain disabled until you grant explicit consent."
+                )}
+              </p>
+              <ul className="list-disc space-y-2 pl-5 text-[#EBE7DF]/85">
+                <li>
+                  <strong className="font-medium text-[#EBE7DF]">
+                    {t("Técnicas y estrictamente necesarias (siempre activas):", "Strictly necessary technical storage (always active):")}
+                  </strong>{" "}
+                  {t(
+                    "Almacenamiento local (`localStorage`) para conservar tu cesta de láminas, obras guardadas y tu elección de cookies (`jaral_cookie_consent`), cookie de idioma (`javier_lang_pref`), validación antispam Cloudflare Turnstile y cookie de sesión segura en el área privada de administración.",
+                    "Browser `localStorage` to retain your collector bag, saved works, and cookie preference (`jaral_cookie_consent`), language preference cookie (`javier_lang_pref`), Cloudflare Turnstile anti-spam validation, and secure session cookie for the private admin area."
+                  )}
+                </li>
+                <li>
+                  <strong className="font-medium text-[#EBE7DF]">
+                    {t("Analítica opcional (solo tras pulsar «Aceptar analítica»):", "Optional analytics (loaded only after clicking 'Accept analytics'):")}
+                  </strong>{" "}
+                  {t(
+                    "Google Analytics 4 (`_ga`, `_ga_*`, anonimización de IP activa), Google Tag Manager y Microsoft Clarity (`_clck`, `_clsk`) para medir qué colecciones y formatos de lámina resultan más útiles y detectar fricciones en la compra.",
+                    "Google Analytics 4 (`_ga`, `_ga_*`, IP anonymization enabled), Google Tag Manager, and Microsoft Clarity (`_clck`, `_clsk`) to understand which collections and print formats resonate most and remove checkout friction."
+                  )}
+                </li>
+              </ul>
+              <div className="pt-2">
+                <button
+                  type="button"
+                  onClick={openCookiePreferences}
+                  className="inline-flex border border-[#C5A880]/60 px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.22em] text-[#C5A880] transition hover:border-[#C5A880] hover:bg-[#C5A880] hover:text-[#0B0C0E] cursor-pointer"
+                >
+                  {t("Gestionar preferencias de cookies", "Manage cookie preferences")}
+                </button>
+              </div>
+            </section>
+
+            {/* 5. Derechos de Imagen de Personas y Marcas/Libreas de Vehículos */}
             <section
               id="derechos-imagen-marcas"
               className="space-y-4 border-t border-[#202226] pt-12"
             >
               <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.28em] text-[#C5A880]">
-                <span>04</span>
+                <span>05</span>
                 <span>/</span>
                 <h2>
                   {t(
@@ -318,13 +379,13 @@ export default function LegalPageContent() {
               </ul>
             </section>
 
-            {/* 5. Condiciones de Obra Gráfica */}
+            {/* 6. Condiciones de Obra Gráfica */}
             <section
               id="condiciones-prints"
               className="space-y-4 border-t border-[#202226] pt-12"
             >
               <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.28em] text-[#A39E93]">
-                <span>05</span>
+                <span>06</span>
                 <span>/</span>
                 <h2>
                   {t(
