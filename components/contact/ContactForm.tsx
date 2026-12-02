@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "@/components/ui/LocalizedLink";
+import TurnstileWidget from "@/components/ui/TurnstileWidget";
 import { useSearchParams } from "next/navigation";
 import { useState, Suspense, useCallback } from "react";
 import { getSavedWorks } from "@/components/photo/FavoriteButton";
@@ -567,22 +568,22 @@ export default function ContactForm() {
           />
         </div>
 
-        {/* Protección Antispam: Honeypot + Cloudflare Turnstile */}
-        <div className="border border-white/[0.06] bg-[#0B0C0E]/70 px-4 py-3 font-mono text-[10px] text-[#A39E93] flex flex-wrap items-center justify-between gap-2">
-          <span>
-            {t(
-              "Protección Antispam activa (Honeypot + Cloudflare Turnstile)",
-              "Active spam protection (Honeypot + Cloudflare Turnstile)"
-            )}
-          </span>
-          {process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ? (
-            <input
-              type="hidden"
-              name="cf-turnstile-response"
-              value={turnstileToken}
-              onChange={(e) => setTurnstileToken(e.target.value)}
-            />
-          ) : null}
+        {/* Protección Antispam: Honeypot + Cloudflare Turnstile (activo cuando se configuran las claves) */}
+        <div className="border border-white/[0.06] bg-[#0B0C0E]/70 px-4 py-3 font-mono text-[10px] text-[#A39E93] space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span>
+              {process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
+                ? t(
+                    "Protección Antispam activa (Honeypot + Cloudflare Turnstile)",
+                    "Active spam protection (Honeypot + Cloudflare Turnstile)"
+                  )
+                : t(
+                    "Protección Antispam activa (Honeypot y control de tasa)",
+                    "Active spam protection (Honeypot & rate limiting)"
+                  )}
+            </span>
+          </div>
+          <TurnstileWidget onToken={setTurnstileToken} lang={lang} />
         </div>
 
         <div className="flex items-start gap-3 pt-1">

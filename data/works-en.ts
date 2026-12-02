@@ -152,6 +152,8 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     alt: "Pair of griffon vultures watching over the canyon from a limestone crag in Monfragüe",
     description:
       "Two winged silhouettes keep watch along the limestone edge where the cliff drops into wind and open air.",
+    story:
+      "From the vantage overlooking Monfragüe’s limestone crag, 150mm (f/6.3 · 1/800s) kept the steep rock face and canyon drop framing both griffon vultures.",
   },
   "fn-06": {
     title: "Poise on Stone",
@@ -166,6 +168,8 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     alt: "Two Spanish ibex standing alert atop granite boulders in the Sierra de Gredos mountains",
     description:
       "Two motionless silhouettes perched on rough granite, merged with the silence of the high peaks.",
+    story:
+      "At 92mm (f/8.0 · 1/1000s), balanced depth of field held both alert Spanish ibex and the rough granite ridge of Sierra de Gredos in crisp focus.",
   },
   "fn-08": {
     title: "Shadow Through the Leaves",
@@ -180,6 +184,8 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     alt: "Two palm silhouettes framed against the Atlantic Ocean during a crimson and golden sunset in Tenerife",
     description:
       "Two dark silhouettes bid farewell to the day as the sky burns above a quiet Atlantic horizon.",
+    story:
+      "As sunset faded over Tenerife’s Atlantic horizon, shooting at 29mm and 1/25s (ISO 200) preserved the warm sky gradient while turning both palms into clean silhouettes.",
   },
   "pd-02": {
     title: "Dawn Over the Volcano",
@@ -194,30 +200,40 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     alt: "Backlit wooden coastal boardwalk facing the Atlantic Ocean with a kitesurf sail on the horizon",
     description:
       "The wooden walkway leads the eye straight toward sea glare and a solitary sail suspended in the sky.",
+    story:
+      "The wooden boardwalk leads straight toward the Atlantic glare; at 50mm and 1/1250s (ISO 100), crisp coastal light holds clean silver reflections.",
   },
   "pd-04": {
     title: "Golden Sea Mist",
     alt: "Volcanic coastal cliffs wrapped in ocean spray and golden sunset light on Tenerife's north shore",
     description:
       "Atlantic mist wraps black volcanic cliffs in salt and gold as evening settles over the water.",
+    story:
+      "At wide 18mm (1/1250s · ISO 250), fine sea spray drifting across Tenerife’s dark northern cliffs softened the late-afternoon contrast into natural golden haze.",
   },
   "pd-05": {
     title: "Fire in Shadow",
     alt: "Bird of paradise flowers lit by grazing sunlight against a dark architectural wall in Tenerife",
     description:
       "Like tongues of living flame, orange petals ignite against a shadowed backdrop.",
+    story:
+      "Metering directly for the sunlit orange petals at 35mm (f/5.0 · 1/400s · ISO 200) let the shaded wall fall naturally into a clean dark backdrop.",
   },
   "pd-06": {
     title: "Path of Light",
     alt: "Setting sun over the Atlantic casting a golden trail across wet black volcanic sand",
     description:
       "The sun sinks to touch the sea and lays a trail of liquid gold across wet volcanic sand.",
+    story:
+      "With low sun brushing the ocean, stopping down to f/7.1 at 1/1250s (18mm) preserved both the luminous trail across receding surf and the wet volcanic shore.",
   },
   "pd-07": {
     title: "Wind Calligraphy",
     alt: "Wind-sculpted ripples and textures across warm Sahara sand dunes in low grazing light",
     description:
       "Delicate lines written and erased each day by desert wind across warm reddish sand.",
+    story:
+      "Low raking light across the Sahara reveals every wind-carved ripple; at 18mm (f/6.3 · 1/640s), the frame isolates the quiet geometric rhythm of the sand.",
   },
   "pd-08": {
     title: "Age of Limestone",
@@ -232,6 +248,8 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     alt: "Classic historic rally car parked in the service area beneath mountain ridges",
     description:
       "Beneath mountain peaks, the classic rally machine waits quietly before its engine roars back to life.",
+    story:
+      "Inside the 52nd Rallye Isla Tenerife Histórico service park, 18mm at f/8.0 frames the resting classic against the mountain backdrop moments before the stage.",
   },
   "cr-02": {
     title: "Reflections of a Legend",
@@ -246,24 +264,32 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     alt: "Symmetrical rear view of historic rally car #30 inside the service marquee during pre-stage checks",
     description:
       "Classic bodywork and rally numbers lined up in paddock twilight minutes before hitting the tarmac.",
+    story:
+      "Under subdued service-tent light, 31mm (f/8.0 · 1/160s · ISO 320) keeps everything from door numbers to the paddock background sharp without intruding on the crew.",
   },
   "cr-04": {
     title: "On the Apex Limit",
     alt: "Classic rally car #29 carving a hairpin turn on three wheels with the inside front tire airborne",
     description:
       "With one tire suspended clear of the tarmac, the classic coupe leans hard through the heart of the bend.",
+    story:
+      "From a safe elevated bank along the El Tanque stage, 150mm at 1/1000s (f/5.6 · ISO 400) freezes hard chassis roll and the inside tire lifting clean off the tarmac.",
   },
   "cr-05": {
     title: "The Hand Ritual",
     alt: "Hands applying competition decals and rally numbers to bodywork before scrutineering",
     description:
       "Quiet attention to every number and stripe before the stage stopwatch begins.",
+    story:
+      "At 56mm (f/8.0 · 1/160s · ISO 160), the frame focuses closely on the unhurried craft of bodywork preparations before engines fire up.",
   },
   "cr-06": {
     title: "Period Spirit",
     alt: "Three-quarter view of classic rally car #5 with deep-dish red wheels in parc fermé",
     description:
       "Vintage colors standing in clean sunlight, keeping the character of classic tarmac stages alive.",
+    story:
+      "Shot at 30mm and f/8.0 (1/160s · ISO 160), clean daylight renders every crease of classic metalwork and period livery with documentary clarity.",
   },
   "cr-07": {
     title: "Committed Through the Bend",
@@ -322,6 +348,8 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     alt: "Classic wrought-iron streetlamp illuminating historic facade tiles and balcony grille at night in El Puerto de Santa María, Cádiz",
     description:
       "A lit streetlamp wakes old glazed tiles and ironwork in the quiet of an Andalusian night.",
+    story:
+      "At night in El Puerto de Santa María, warm lantern light illuminates glazed tile and wrought iron without flash; 45mm (1/60s · ISO 5000) preserves the quiet nocturnal glow.",
   },
   "au-02": {
     title: "Night Footsteps",
@@ -356,30 +384,40 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     alt: "Symmetrical view through a wrought-iron brick-wall grille looking onto bright autumn foliage",
     description:
       "Through dark wrought-iron geometry, glowing autumn leaves signal the turn of the season.",
+    story:
+      "The iron lattice acts as a natural geometric frame for autumn leaves; at 28mm and f/8.0 (1/1250s), both foreground ironwork and garden depth stay crisp.",
   },
   "au-07": {
     title: "Crescent Above the Walk",
     alt: "Tree-lined urban promenade lit by streetlamps beneath a crisp crescent moon at night",
     description:
       "Above glowing trees and receding streetlamps, a slender silver crescent watches over the night walk.",
+    story:
+      "Handheld with stabilization at 79mm and 1/15s (f/6.3 · ISO 6400), gentle telephoto compression draws the crescent moon down above the lit boulevard trees and streetlamps.",
   },
   "vc-01": {
     title: "Colors on the Corner",
     alt: "Vibrant neighborhood fruit shop display during morning market hours",
     description:
       "Simple neighborhood life distilled into bright seasonal fruit and unhurried morning conversation.",
+    story:
+      "Captured at 50mm (f/5.6 · 1/640s · ISO 500) in natural street light with zero posing, documenting the everyday rhythm of a neighborhood corner shop in El Puerto de Santa María.",
   },
   "vc-02": {
     title: "Stillness by the Door",
     alt: "Elderly local resident resting beside an open doorway in slanted afternoon light along a historic lane",
     description:
       "Seated beside a familiar threshold as slanted afternoon sun slides quietly down the narrow street.",
+    story:
+      "Shooting at 100mm (f/6.3 · 1/640s · ISO 160) kept respectful distance so the scene stayed undisturbed as late side light traced the doorway.",
   },
   "vc-03": {
     title: "Prayer in Gold",
     alt: "Dim church interior with worshippers gathered quietly before an illuminated baroque altarpiece during May Crosses in Los Realejos, Tenerife",
     description:
       "Inside the shadowed nave, warm candlelight on the gilded altarpiece gathers a moment of quiet devotion.",
+    story:
+      "Photographed quietly without flash during Los Realejos’ Cruces de Mayo at 28mm (1/40s · ISO 5000), preserving the warm candlelit hush of the altarpiece.",
   },
   "vc-04": {
     title: "Night of Vow & Fire",
@@ -394,12 +432,16 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     alt: "Backlit columns of charcoal grill smoke rising at dusk across Jemaa el-Fna Square in Marrakech",
     description:
       "Warm charcoal smoke rises into evening backlight as the square wakes beneath the distant minaret.",
+    story:
+      "Shooting into dusk backlight across Jemaa el-Fna, stopping down to f/11.0 (86mm · 1/100s · ISO 100) gave texture to rising grill smoke against the distant minaret silhouette.",
   },
   "vc-06": {
     title: "Pearl of Water",
     alt: "Close-up of a mute swan against dark water with a single clear droplet hanging from its orange bill",
     description:
       "One clear drop trembles at the tip of the bill before returning to the dark mirror of the pond.",
+    story:
+      "At 403mm and 1/1000s (f/6.0 · ISO 400), a fast shutter froze the water drop poised on the swan’s bill while shaded water simplified the background.",
   },
   "vc-07": {
     title: "Whisper in Fog",
@@ -432,6 +474,8 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     alt: "Two young craftsmen sharing lunch on the threshold of a traditional workshop in the Medina of Marrakech",
     description:
       "At the workshop door, tools rest briefly for shared lunch and midday conversation.",
+    story:
+      "At 50mm (f/5.0 · 1/250s · ISO 2000) in soft doorway daylight inside Marrakech’s medina, the frame captures an unhurried midday break without interrupting the moment.",
   },
   "vc-12": {
     title: "Crown of the Woodland",
@@ -466,6 +510,8 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     alt: "Symmetrical colonnade with zellij tilework, carved stucco, and arches in a Marrakech madrasa courtyard",
     description:
       "Marble, glazed tile, and carved cedar arrange into quiet harmony where afternoon light rests across the courtyard.",
+    story:
+      "An ultra-wide 10mm lens (f/4.5 · 1/160s · ISO 4000) takes in the full symmetry of marble columns, zellij tilework, and carved cedar lit solely by natural courtyard daylight.",
   },
   "vc-17": {
     title: "Bronze Sculpture",
@@ -478,6 +524,8 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     alt: "Wrought-iron lantern casting sharp geometric shadow onto a whitewashed facade in Villanueva de la Vera",
     description:
       "Afternoon sun sketches the crisp shadow twin of wrought iron across a limewashed wall.",
+    story:
+      "Under clear afternoon sun in Villanueva de la Vera, exposing for the whitewashed wall at 44mm (f/8.0 · 1/1250s · ISO 200) turns the iron lamp’s shadow into a sharp graphic silhouette.",
   },
   "vc-19": {
     title: "Stone Lane",
@@ -690,6 +738,8 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     alt: "Canary Islands raven perched in the foreground overlooking volcanic rock spires and misty gorges in Anaga, Tenerife",
     description:
       "Black feathers look across emerald ravines while trade-wind mist wraps Anaga's volcanic peaks.",
+    story:
+      "Along the windswept ridges of Anaga, shooting at 50mm (f/5.6 · 1/800s) from a respectful distance preserved the Canary raven’s true scale against mist and volcanic cliffs.",
   },
   "fn-16": {
     title: "Wind Fan",

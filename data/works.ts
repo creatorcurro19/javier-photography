@@ -498,7 +498,8 @@ export const WORKS: Photo[] = [
     "wildlifeCondition": "libre",
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 500) apto para ampliación hasta Gran Colección (70 × 88 cm).",
-    "condiciones": "sin indicar"
+    "condiciones": "sin indicar",
+    "story": "Desde el mirador frente a la peña caliza en Monfragüe, la focal de 150mm (f/6.3 · 1/800s) mantuvo el peso de la roca y el vacío del cañón acompañando a los dos buitres leonados."
   },
   {
     "id": "fn-06",
@@ -601,7 +602,8 @@ export const WORKS: Photo[] = [
     "wildlifeCondition": "libre",
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 1000) apto para ampliación hasta Gran Colección (60 × 90 cm).",
-    "condiciones": "sin indicar"
+    "condiciones": "sin indicar",
+    "story": "A f/8.0 y 1/1000s con el 18-150mm a 92mm, la profundidad de campo mantuvo nítida tanto la silueta atenta de ambas cabras monteses como el relieve áspero del granito en Gredos."
   },
   {
     "id": "fn-08",
@@ -705,7 +707,8 @@ export const WORKS: Photo[] = [
     "series": "Entre la Bruma y el Volcán: Paisaje Insular",
     "seriesSlug": "entre-la-bruma-y-el-volcan",
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 200) apto para ampliación hasta Gran Colección (60 × 90 cm)."
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 200) apto para ampliación hasta Gran Colección (60 × 90 cm).",
+    "story": "Al caer el sol sobre el Atlántico en Tenerife, disparar a 29mm y 1/25s (ISO 200) conservó el degradado cálido del cielo recortando las dos palmeras en contraluz limpio."
   },
   {
     "id": "pd-02",
@@ -805,7 +808,8 @@ export const WORKS: Photo[] = [
       "score": 79
     },
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 100) apto para ampliación hasta Gran Colección (60 × 90 cm)."
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 100) apto para ampliación hasta Gran Colección (60 × 90 cm).",
+    "story": "La pasarela de madera dibuja una línea directa hacia el brillo del Atlántico; a 50mm y 1/1250s (ISO 100), la luz limpia del litoral queda contenida en reflejos plateados."
   },
   {
     "id": "pd-04",
@@ -854,7 +858,8 @@ export const WORKS: Photo[] = [
     "series": "Entre la Bruma y el Volcán: Paisaje Insular",
     "seriesSlug": "entre-la-bruma-y-el-volcan",
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 250) apto para ampliación hasta Gran Colección (70 × 100 cm)."
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 250) apto para ampliación hasta Gran Colección (70 × 100 cm).",
+    "story": "En gran angular a 18mm (1/1250s · ISO 250), el aerosol marino suspendido frente a los acantilados oscuros del norte de Tenerife suavizó el contraste con una neblina dorada natural."
   },
   {
     "id": "pd-05",
@@ -904,7 +909,8 @@ export const WORKS: Photo[] = [
     "wildlifeCondition": "parque",
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 200) apto para ampliación hasta Gran Colección (70 × 100 cm).",
-    "condiciones": "sin indicar"
+    "condiciones": "sin indicar",
+    "story": "Medir la luz sobre los pétalos naranjas iluminados por el sol a 35mm (f/5.0 · 1/400s · ISO 200) permitió que el muro en sombra cayera de forma natural hacia un fondo oscuro y limpio."
   },
   {
     "id": "pd-06",
@@ -953,7 +959,8 @@ export const WORKS: Photo[] = [
     "series": "Entre la Bruma y el Volcán: Paisaje Insular",
     "seriesSlug": "entre-la-bruma-y-el-volcan",
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 2000) apto para ampliación hasta Gran Colección (60 × 90 cm)."
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 2000) apto para ampliación hasta Gran Colección (60 × 90 cm).",
+    "story": "Con el sol rasante sobre el océano, cerrar a f/7.1 y disparar a 1/1250s (18mm) preservó el trazo luminoso sobre el agua en retirada y la textura oscura de la orilla volcánica."
   },
   {
     "id": "pd-07",
@@ -1002,7 +1009,8 @@ export const WORKS: Photo[] = [
     "series": "El Silencio del Desierto",
     "seriesSlug": "silencio-del-desierto",
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 800) apto para ampliación hasta Gran Colección (60 × 90 cm)."
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 800) apto para ampliación hasta Gran Colección (60 × 90 cm).",
+    "story": "La luz oblicua del Sahara dibuja cada arista y rizo de la arena; a 18mm (f/6.3 · 1/640s), la composición busca el ritmo geométrico de las dunas sin elementos distractores."
   },
   {
     "id": "pd-08",
@@ -1100,7 +1108,8 @@ export const WORKS: Photo[] = [
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 640) apto para ampliación hasta Gran Colección (70 × 100 cm).",
     "evento": "52º Rallye Orvecame Isla Tenerife Histórico",
-    "lugar": "Tenerife"
+    "lugar": "Tenerife",
+    "story": "En el parque de trabajo del 52º Rallye Isla Tenerife Histórico, el gran angular de 18mm a f/8.0 integra el clásico en reposo con el perfil montañoso antes de salir a tramo."
   },
   {
     "id": "cr-02",
@@ -1205,7 +1214,8 @@ export const WORKS: Photo[] = [
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 320) apto para ampliación hasta Gran Colección (70 × 100 cm).",
     "evento": "52º Rallye Orvecame Isla Tenerife Histórico",
-    "lugar": "Tenerife"
+    "lugar": "Tenerife",
+    "story": "Bajo la luz contenida de la asistencia, trabajar a 31mm (f/8.0 · 1/160s · ISO 320) mantiene la nitidez desde el dorsal hasta el fondo del paddock sin estorbar al equipo."
   },
   {
     "id": "cr-04",
@@ -1259,7 +1269,8 @@ export const WORKS: Photo[] = [
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 400) apto para ampliación hasta Gran Colección (70 × 100 cm).",
     "evento": "52º Rallye Orvecame Isla Tenerife Histórico",
-    "lugar": "Tramo de El Tanque, Tenerife"
+    "lugar": "Tramo de El Tanque, Tenerife",
+    "story": "Desde posición elevada y segura en el tramo de El Tanque, 150mm a 1/1000s (f/5.6 · ISO 400) congela la transferencia de pesos y la rueda interior en el aire en pleno apoyo."
   },
   {
     "id": "cr-05",
@@ -1308,7 +1319,8 @@ export const WORKS: Photo[] = [
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 160) apto para ampliación hasta Gran Colección (70 × 100 cm).",
     "evento": "52º Rallye Orvecame Isla Tenerife Histórico",
-    "lugar": "Tenerife"
+    "lugar": "Tenerife",
+    "story": "A 56mm (f/8.0 · 1/160s · ISO 160), el encuadre se concentra en la precisión tranquila de los preparativos sobre la carrocería antes de encender motores."
   },
   {
     "id": "cr-06",
@@ -1357,7 +1369,8 @@ export const WORKS: Photo[] = [
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 160) apto para ampliación hasta Gran Colección (70 × 100 cm).",
     "evento": "52º Rallye Orvecame Isla Tenerife Histórico",
-    "lugar": "Tenerife"
+    "lugar": "Tenerife",
+    "story": "Con 30mm y apertura f/8.0 (1/160s · ISO 160), la luz limpia del día deja leer cada arista de la chapa y la librea histórica con fidelidad documental."
   },
   {
     "id": "cr-07",
@@ -1822,7 +1835,8 @@ export const WORKS: Photo[] = [
       "score": 81
     },
     "maxRecommendedFormat": "galeria",
-    "maxFormatReason": "Captura nocturna o en penumbra a ISO 5000: formato máximo recomendado Galería (50 × 70 cm) para preservar la textura orgánica del grano sin sobredimensionarlo en 70 × 100 cm."
+    "maxFormatReason": "Captura nocturna o en penumbra a ISO 5000: formato máximo recomendado Galería (50 × 70 cm) para preservar la textura orgánica del grano sin sobredimensionarlo en 70 × 100 cm.",
+    "story": "De noche en El Puerto de Santa María, la luz cálida del farol ilumina la cerámica y la forja sin flash; disparar a 45mm (1/60s · ISO 5000) conserva intacta la atmósfera nocturna."
   },
   {
     "id": "au-02",
@@ -2065,7 +2079,8 @@ export const WORKS: Photo[] = [
       "score": 79
     },
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 640) apto para ampliación hasta Gran Colección (60 × 90 cm)."
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 640) apto para ampliación hasta Gran Colección (60 × 90 cm).",
+    "story": "La reja de hierro sirve de marco geométrico natural frente al follaje otoñal; a 28mm y f/8.0 (1/1250s), se mantienen definidas tanto la celosía en primer plano como la profundidad del jardín."
   },
   {
     "id": "au-07",
@@ -2110,7 +2125,8 @@ export const WORKS: Photo[] = [
       "score": 79
     },
     "maxRecommendedFormat": "galeria",
-    "maxFormatReason": "Captura nocturna o en penumbra a ISO 6400: formato máximo recomendado Galería (50 × 70 cm) para preservar la textura orgánica del grano sin sobredimensionarlo en 70 × 100 cm."
+    "maxFormatReason": "Captura nocturna o en penumbra a ISO 6400: formato máximo recomendado Galería (50 × 70 cm) para preservar la textura orgánica del grano sin sobredimensionarlo en 70 × 100 cm.",
+    "story": "A pulso con estabilización a 79mm y 1/15s (f/6.3 · ISO 6400), la compresión del teleobjetivo acerca la luna creciente sobre la hilera iluminada de farolas y copas."
   },
   {
     "id": "vc-01",
@@ -2159,7 +2175,8 @@ export const WORKS: Photo[] = [
     "series": "Custodios: Oficios y Costumbres",
     "seriesSlug": "custodios",
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 500) apto para ampliación hasta Gran Colección (60 × 90 cm)."
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 500) apto para ampliación hasta Gran Colección (60 × 90 cm).",
+    "story": "Capturada a 50mm (f/5.6 · 1/640s · ISO 500) con luz natural a pie de calle, sin poses ni artificio, reflejando el pulso diario del comercio de barrio en El Puerto de Santa María."
   },
   {
     "id": "vc-02",
@@ -2206,7 +2223,8 @@ export const WORKS: Photo[] = [
       "score": 79
     },
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 160) apto para ampliación hasta Gran Colección (60 × 90 cm)."
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 160) apto para ampliación hasta Gran Colección (60 × 90 cm).",
+    "story": "Usar 100mm (f/6.3 · 1/640s · ISO 160) permitió mantener distancia discreta para no romper la quietud de la escena mientras la luz lateral recorría la fachada."
   },
   {
     "id": "vc-03",
@@ -2253,7 +2271,8 @@ export const WORKS: Photo[] = [
       "score": 79
     },
     "maxRecommendedFormat": "galeria",
-    "maxFormatReason": "Captura nocturna o en penumbra a ISO 5000: formato máximo recomendado Galería (50 × 70 cm) para preservar la textura orgánica del grano sin sobredimensionarlo en 70 × 100 cm."
+    "maxFormatReason": "Captura nocturna o en penumbra a ISO 5000: formato máximo recomendado Galería (50 × 70 cm) para preservar la textura orgánica del grano sin sobredimensionarlo en 70 × 100 cm.",
+    "story": "En silencio dentro del templo durante las Cruces de Mayo en Los Realejos, trabajar sin flash a 28mm (1/40s · ISO 5000) respetó la penumbra dorada del retablo."
   },
   {
     "id": "vc-04",
@@ -2350,7 +2369,8 @@ export const WORKS: Photo[] = [
     "series": "Custodios: Oficios y Costumbres",
     "seriesSlug": "custodios",
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 100) apto para ampliación hasta Gran Colección (60 × 90 cm)."
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 100) apto para ampliación hasta Gran Colección (60 × 90 cm).",
+    "story": "A contraluz al caer la tarde en Jemaa el-Fna, cerrar a f/11.0 (86mm · 1/100s · ISO 100) dio cuerpo a las columnas de humo mientras el alminar se recortaba al fondo."
   },
   {
     "id": "vc-06",
@@ -2400,7 +2420,8 @@ export const WORKS: Photo[] = [
     "wildlifeCondition": "parque",
     "maxRecommendedFormat": "galeria",
     "maxFormatReason": "Sensor de origen Canon EOS 750D (24 MP): formato máximo recomendado Galería (50 × 70 cm) para garantizar densidad óptica ≥ 240 ppp. Formato 70 × 100 cm deshabilitado.",
-    "condiciones": "sin indicar"
+    "condiciones": "sin indicar",
+    "story": "Con el teleobjetivo a 403mm y 1/1000s (f/6.0 · ISO 400), la velocidad alta congeló la gota suspendida en el pico mientras el agua en sombra simplificaba por completo el fondo."
   },
   {
     "id": "vc-07",
@@ -2647,7 +2668,8 @@ export const WORKS: Photo[] = [
     "series": "Custodios: Oficios y Costumbres",
     "seriesSlug": "custodios",
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 2000) apto para ampliación hasta Gran Colección (60 × 90 cm)."
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 2000) apto para ampliación hasta Gran Colección (60 × 90 cm).",
+    "story": "A 50mm (f/5.0 · 1/250s · ISO 2000) con la luz que entra por la puerta del taller en la medina, la escena recoge una pausa real del oficio sin alterar la conversación."
   },
   {
     "id": "vc-12",
@@ -2898,7 +2920,8 @@ export const WORKS: Photo[] = [
     "series": "Medina, Atlas y Kasbah",
     "seriesSlug": "medina-y-kasbah",
     "maxRecommendedFormat": "galeria",
-    "maxFormatReason": "Captura nocturna o en penumbra a ISO 4000: formato máximo recomendado Galería (50 × 70 cm) para preservar la textura orgánica del grano sin sobredimensionarlo en 70 × 100 cm."
+    "maxFormatReason": "Captura nocturna o en penumbra a ISO 4000: formato máximo recomendado Galería (50 × 70 cm) para preservar la textura orgánica del grano sin sobredimensionarlo en 70 × 100 cm.",
+    "story": "El ultra gran angular de 10mm (f/4.5 · 1/160s · ISO 4000) recoge la simetría completa de la columnata, el zellij y el cedro labrado respetando únicamente la luz natural del patio."
   },
   {
     "id": "vc-17",
@@ -2995,7 +3018,8 @@ export const WORKS: Photo[] = [
     "series": "Villanueva de la Vera: Piedra, Adobe y Madera",
     "seriesSlug": "villanueva-de-la-vera",
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 200) apto para ampliación hasta Gran Colección (60 × 90 cm)."
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 200) apto para ampliación hasta Gran Colección (60 × 90 cm).",
+    "story": "Bajo el sol limpio de la tarde en Villanueva de la Vera, exponer para la pared encalada a 44mm (f/8.0 · 1/1250s · ISO 200) convierte la sombra del farol en un trazo gráfico preciso."
   },
   {
     "id": "vc-19",
@@ -4643,7 +4667,8 @@ export const WORKS: Photo[] = [
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 400) apto para ampliación hasta Gran Colección (60 × 105 cm).",
     "heroOrder": 4,
-    "condiciones": "sin indicar"
+    "condiciones": "sin indicar",
+    "story": "En las crestas ventosas de Anaga, trabajar a 50mm (f/5.6 · 1/800s) sin acercarse de más permitió situar al cuervo canario en su escala real frente a la bruma y las laderas volcánicas."
   },
   {
     "id": "fn-16",

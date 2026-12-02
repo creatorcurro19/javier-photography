@@ -9,6 +9,7 @@ import {
   AndalusianStarMark,
 } from "@/components/ui/AndalusianMotif";
 import LightboxModal from "@/components/ui/LightboxModal";
+import TurnstileWidget from "@/components/ui/TurnstileWidget";
 import { SITE_CONFIG } from "@/data/site-config";
 import { trackEvent } from "@/lib/analytics";
 import { useLanguage } from "@/lib/i18n";
@@ -34,6 +35,7 @@ export default function ClientPortal({ initialCode = "" }: ClientPortalProps) {
   const [error, setError] = useState("");
   const [favorites, setFavorites] = useState<string[]>([]);
   const [clientEmail, setClientEmail] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
   const [sending, setSending] = useState(false);
   const [sentOk, setSentOk] = useState(false);
   const [sendError, setSendError] = useState("");
@@ -114,6 +116,7 @@ export default function ClientPortal({ initialCode = "" }: ClientPortalProps) {
           motivo: "Selección Galería Privada",
           referencia: `${unlocked.projectTitle} [${unlocked.code}]`,
           mensaje: `Selección final de ${favorites.length} fotografías desde el Portal de Clientes:\n\n${selectedTitles}`,
+          turnstileToken,
         }),
       });
       const data = await res.json().catch(() => null);
@@ -394,24 +397,27 @@ export default function ClientPortal({ initialCode = "" }: ClientPortalProps) {
               )}
             </div>
 
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-              <input
-                type="email"
-                required
-                value={clientEmail}
-                onChange={(e) => setClientEmail(e.target.value)}
-                placeholder={t("Tu correo electrónico...", "Your email address...")}
-                className="border border-white/15 bg-[#0B0C0E] px-4 py-3 font-mono text-xs text-[#F7F4EE] placeholder-[#8E8A80]/60 focus:border-[#C5A880] focus:outline-none sm:w-64"
-              />
-              <button
-                type="submit"
-                disabled={favorites.length === 0 || sending}
-                className="border border-[#EBE7DF] bg-[#EBE7DF] px-6 py-3 font-mono text-[10px] uppercase tracking-[0.25em] font-medium text-[#0B0C0E] transition hover:bg-transparent hover:text-white disabled:opacity-40 disabled:cursor-not-allowed"
-              >
-                {sending
-                  ? t("Enviando...", "Submitting...")
-                  : t(`Enviar Selección (${favorites.length}) →`, `Submit Selection (${favorites.length}) →`)}
-              </button>
+            <div className="flex flex-col gap-3">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                <input
+                  type="email"
+                  required
+                  value={clientEmail}
+                  onChange={(e) => setClientEmail(e.target.value)}
+                  placeholder={t("Tu correo electrónico...", "Your email address...")}
+                  className="border border-white/15 bg-[#0B0C0E] px-4 py-3 font-mono text-xs text-[#F7F4EE] placeholder-[#8E8A80]/60 focus:border-[#C5A880] focus:outline-none sm:w-64"
+                />
+                <button
+                  type="submit"
+                  disabled={favorites.length === 0 || sending}
+                  className="border border-[#EBE7DF] bg-[#EBE7DF] px-6 py-3 font-mono text-[10px] uppercase tracking-[0.25em] font-medium text-[#0B0C0E] transition hover:bg-transparent hover:text-white disabled:opacity-40 disabled:cursor-not-allowed"
+                >
+                  {sending
+                    ? t("Enviando...", "Submitting...")
+                    : t(`Enviar Selección (${favorites.length}) →`, `Submit Selection (${favorites.length}) →`)}
+                </button>
+              </div>
+              <TurnstileWidget onToken={setTurnstileToken} lang={lang} />
             </div>
           </form>
         )}
