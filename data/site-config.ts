@@ -44,7 +44,7 @@ export interface SiteSettings {
 export const SITE_SETTINGS: SiteSettings = {
   "authorPortraitUrl": "/images/portfolio/hero/hero.jpg",
   "showAuthorPortrait": false,
-  "showCuaderno": false,
+  "showCuaderno": true,
   "contactEmail": "studio@jaraleditions.com",
   "whatsappNumber": "",
   "instagramUrl": "https://www.instagram.com/Javier.espinosa19/",
