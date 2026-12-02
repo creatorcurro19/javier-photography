@@ -4,7 +4,7 @@ export type InboxStatus = "pendiente" | "pagado" | "atendido" | "enviado" | "arc
 export interface InboxItem {
   id: string;
   type: InboxType;
-  createdAt: string; // ISO
+  createdAt: string;
   customerName: string;
   customerEmail: string;
   customerPhone?: string;
@@ -12,7 +12,6 @@ export interface InboxItem {
   message: string;
   status: InboxStatus;
   notes?: string;
-  // Específico de pedidos
   orderTotal?: number;
   items?: Array<{
     title: string;
@@ -21,9 +20,19 @@ export interface InboxItem {
     price: number;
   }>;
   shippingAddress?: string;
-  // Específico de fotos de rally o consultas de obra
   photoTitle?: string;
   photoSlug?: string;
 }
 
-export const INITIAL_INBOX_ITEMS: InboxItem[] = [];
+export const INITIAL_INBOX_ITEMS: InboxItem[] = [
+  {
+    "type": "consulta",
+    "customerName": "Bot Test",
+    "customerEmail": "bot@example.com",
+    "subject": "Consulta",
+    "message": "Intento sin Turnstile",
+    "status": "pendiente",
+    "id": "CON-2026-9216",
+    "createdAt": "2026-12-02T12:55:55.552Z"
+  }
+];
