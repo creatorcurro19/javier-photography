@@ -63,12 +63,15 @@ const DEFAULT_SITE_URL =
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : "https://javier-photography.vercel.app");
 
+const DEFAULT_CONTACT_EMAIL =
+  process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || SITE_SETTINGS.contactEmail;
+
 export const SITE_CONFIG = {
   siteUrl: DEFAULT_SITE_URL,
   siteHost: DEFAULT_SITE_URL.replace(/^https?:\/\//, "").replace(/\/$/, ""),
   siteName: "Javier Espinosa Fotografía",
   authorName: "Javier Espinosa Martínez",
-  contactEmail: SITE_SETTINGS.contactEmail,
+  contactEmail: DEFAULT_CONTACT_EMAIL,
   locationLabel: SITE_SETTINGS.locationLabel,
   locationLabelEn: "Puerto de la Cruz · Tenerife (Canary Islands)",
   pagosActivos: PAGOS_ACTIVOS,
@@ -76,7 +79,7 @@ export const SITE_CONFIG = {
     instagram: SITE_SETTINGS.instagramUrl,
     saatchi: "https://www.saatchiart.com/javier-espinosa-photography",
     getty:
-      "https://www.istockphoto.com/portfolio/JavierEspinosa?sort=purerecency&assettype=image",
+      "https://www.istockphoto.com/en/portfolio/JavierEspinosa?sort=purerecency&assettype=image",
   },
   plazos: PLAZOS,
   navigation: [

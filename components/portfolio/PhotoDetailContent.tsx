@@ -9,6 +9,9 @@ import PhotoMeta from "@/components/photo/PhotoMeta";
 import MobilePhotoActionBar from "@/components/photo/MobilePhotoActionBar";
 import PrintCTA from "@/components/photo/PrintCTA";
 import RelatedPhotos from "@/components/photo/RelatedPhotos";
+import PrintCardAction from "@/components/cart/PrintCardAction";
+import { BASE_PRINT_FORMATS } from "@/data/formatos";
+import { formatUsd, useUsdRate } from "@/lib/currency";
 import { useLanguage } from "@/lib/i18n";
 import { getLocalizedPhoto } from "@/lib/i18n-works";
 import { CATEGORY_METADATA, type Photo } from "@/types/photo";
@@ -29,15 +32,19 @@ export default function PhotoDetailContent({
   totalInCat,
 }: PhotoDetailContentProps) {
   const { lang, t } = useLanguage();
+  const isEn = lang === "en";
+  const usdRate = useUsdRate(isEn);
   const photo = getLocalizedPhoto(rawPhoto, lang);
   const prevLoc = prev ? getLocalizedPhoto(prev, lang) : undefined;
   const nextLoc = next ? getLocalizedPhoto(next, lang) : undefined;
   const categoryInfo = CATEGORY_METADATA[rawPhoto.category];
   const categoryTitle = categoryInfo
-    ? lang === "en"
+    ? isEn
       ? categoryInfo.titleEn
       : categoryInfo.title
     : rawPhoto.category;
+  const baseEur = rawPhoto.pricing?.estudio ?? BASE_PRINT_FORMATS.estudio.defaultPrice;
+  const editionTotal = rawPhoto.pricing?.editionTotal ?? 25;
 
   return (
     <article className="relative min-h-screen overflow-hidden bg-[#0B0C0E] pb-36 lg:pb-28 text-[#EBE7DF]">
@@ -71,16 +78,64 @@ export default function PhotoDetailContent({
         </Container>
       </div>
 
-      <div className="relative z-10 pt-4">
-        <PhotoHero photo={rawPhoto} categoryPhotos={categoryPhotos} />
-      </div>
+      {/* Above-the-fold Gallery Layout: 2 Columns on Desktop so Title, Price & CTA are immediately visible */}
+      <Container className="relative z-10 pt-6 lg:pt-8">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-7">
+            <PhotoHero photo={rawPhoto} categoryPhotos={categoryPhotos} />
+          </div>
 
-      <Container className="relative z-10 mt-10 space-y-12">
-        <ChillReveal>
-          <PhotoMeta photo={rawPhoto} />
-        </ChillReveal>
+          <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
+            <PhotoMeta photo={rawPhoto} />
 
-        <ChillReveal delayMs={80}>
+            {rawPhoto.prints ? (
+              <div className="rounded-xl border border-[#C5A880]/30 bg-[#151618] p-5 space-y-4">
+                <div className="flex items-baseline justify-between gap-3">
+                  <div>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#C5A880]">
+                      {t(`Edición Limitada de ${editionTotal}`, `Signed Edition of ${editionTotal}`)}
+                    </p>
+                    <p className="mt-1 font-serif text-2xl font-light text-[#F7F4EE]">
+                      {t("Desde", "From")}{" "}
+                      {isEn ? formatUsd(baseEur, usdRate) : `${baseEur}\u00A0€`}
+                    </p>
+                  </div>
+                  <PrintCardAction photo={rawPhoto} />
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] pt-3 font-mono text-[10px] text-[#A39E93]">
+                  <span>
+                    {isEn
+                      ? "✓ Free US shipping over $240 · 12–20d delivery"
+                      : "✓ Tubo rígido asegurado · Gratis en Canarias y +220 €"}
+                  </span>
+                  <a
+                    href="#adquirir-copia"
+                    className="text-[#C5A880] underline underline-offset-4 hover:text-white"
+                  >
+                    {t("Ver en pared y tamaños ↓", "Wall preview & sizes ↓")}
+                  </a>
+                </div>
+              </div>
+            ) : (
+              <div className="rounded-xl border border-white/[0.1] bg-[#151618] p-5 flex items-center justify-between gap-3">
+                <p className="font-mono text-[11px] text-[#A39E93]">
+                  {t("Obra de archivo · Solicitud directa", "Archive work · Direct studio inquiry")}
+                </p>
+                <a
+                  href="#adquirir-copia"
+                  className="shrink-0 rounded border border-[#C5A880] bg-[#C5A880] px-4 py-2 font-mono text-[10px] uppercase tracking-[0.18em] font-semibold text-[#0B0C0E] hover:bg-white hover:border-white transition"
+                >
+                  {t("Solicitar ↓", "Inquire ↓")}
+                </a>
+              </div>
+            )}
+          </div>
+        </div>
+      </Container>
+
+      <Container className="relative z-10 mt-12 space-y-12">
+        <ChillReveal delayMs={60}>
           <PrintCTA photo={rawPhoto} />
         </ChillReveal>
 

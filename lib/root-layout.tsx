@@ -10,6 +10,7 @@ import SavedCollectionDrawer from "@/components/photo/SavedCollectionDrawer";
 import CartDrawer from "@/components/cart/CartDrawer";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
 import PhotoProtection from "@/components/ui/PhotoProtection";
+import MarketingPixels from "@/components/analytics/MarketingPixels";
 import JsonLd from "@/components/seo/JsonLd";
 import { LangProvider } from "@/lib/i18n";
 import type { SiteLang } from "@/lib/i18n-helpers";
@@ -158,6 +159,7 @@ export function SiteRootShell({
             </>
           )}
         </LangProvider>
+        <MarketingPixels />
         {process.env.VERCEL === "1" && (
           <>
             <Analytics />

@@ -8,11 +8,13 @@ import { getSavedWorks } from "@/components/photo/FavoriteButton";
 import AddToCartModal from "@/components/cart/AddToCartModal";
 import { useLanguage } from "@/lib/i18n";
 import { getLocalizedPhoto } from "@/lib/i18n-works";
+import { formatUsdShort, useUsdRate } from "@/lib/currency";
 
 const STORAGE_KEY = "javier_selected_works";
 
 export default function MobilePhotoActionBar({ photo: rawPhoto }: { photo: Photo }) {
   const { lang, t } = useLanguage();
+  const usdRate = useUsdRate(lang === "en");
   const photo = getLocalizedPhoto(rawPhoto, lang);
   const [saved, setSaved] = useState(() => getSavedWorks().includes(rawPhoto.title));
   const [copied, setCopied] = useState(false);
@@ -115,9 +117,16 @@ export default function MobilePhotoActionBar({ photo: rawPhoto }: { photo: Photo
           >
             <span className="whitespace-nowrap">
               {PAGOS_ACTIVOS
-                ? t("Copia Fine Art", "Fine Art Print")
+                ? t("Comprar Lámina", "Collect Print")
                 : t("Solicitar copia", "Request print")}{" "}
-              · {t("Desde", "From")} {photo.pricing?.estudio ?? BASE_PRINT_FORMATS.estudio.defaultPrice}&nbsp;€ →
+              · {t("Desde", "From")}{" "}
+              {lang === "en"
+                ? formatUsdShort(
+                    photo.pricing?.estudio ?? BASE_PRINT_FORMATS.estudio.defaultPrice,
+                    usdRate
+                  )
+                : `${photo.pricing?.estudio ?? BASE_PRINT_FORMATS.estudio.defaultPrice}\u00A0€`}{" "}
+              →
             </span>
           </button>
         ) : (

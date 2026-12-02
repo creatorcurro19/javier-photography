@@ -1,8 +1,9 @@
 import { SITE_CONFIG } from "@/data/site-config";
+import { DEFAULT_EUR_USD_RATE, eurToUsd } from "@/lib/fx-constants";
 import { localizeHref, translatePaper, type SiteLang } from "@/lib/i18n-helpers";
 import { getLocalizedPhoto, getLocalizedProject } from "@/lib/i18n-works";
 import { absoluteUrl } from "@/lib/metadata";
-import { getFormatsForPhoto } from "@/types/cart";
+import { FREE_INTL_SHIPPING_THRESHOLD_EUR, getFormatsForPhoto } from "@/types/cart";
 import {
   CATEGORY_METADATA,
   type Photo,
@@ -31,7 +32,6 @@ export function generateWebSiteSchema(lang: SiteLang = "es") {
     },
     sameAs: [
       SITE_CONFIG.social.instagram,
-      SITE_CONFIG.social.saatchi,
       SITE_CONFIG.social.getty,
     ],
     description: isEn
@@ -124,7 +124,6 @@ export function generatePersonSchema(lang: SiteLang = "es") {
     },
     sameAs: [
       SITE_CONFIG.social.instagram,
-      SITE_CONFIG.social.saatchi,
       SITE_CONFIG.social.getty,
     ],
   };
@@ -258,8 +257,8 @@ export function generatePhotoSchema(rawPhoto: Photo, lang: SiteLang = "es") {
       "@type": "ShippingDeliveryTime",
       handlingTime: {
         "@type": "QuantitativeValue",
-        minValue: 2,
-        maxValue: 4,
+        minValue: 7,
+        maxValue: 10,
         unitCode: "DAY",
       },
       transitTime: {
@@ -282,67 +281,74 @@ export function generatePhotoSchema(rawPhoto: Photo, lang: SiteLang = "es") {
         : catMeta.title
       : photo.category;
 
-    const shippingDetails = [
-      {
-        "@type": "OfferShippingDetails",
-        shippingRate: {
-          "@type": "MonetaryAmount",
-          value: "48.00",
-          currency: "EUR",
+    const offerCurrency = isEn ? "USD" : "EUR";
+    const toCurrencyAmount = (eur: number) =>
+      isEn ? `${eurToUsd(eur, DEFAULT_EUR_USD_RATE)}.00` : `${eur}.00`;
+
+    const buildShippingForPrice = (eurPrice: number) => {
+      const freeOverThreshold = eurPrice >= FREE_INTL_SHIPPING_THRESHOLD_EUR;
+      return [
+        {
+          "@type": "OfferShippingDetails",
+          shippingRate: {
+            "@type": "MonetaryAmount",
+            value: freeOverThreshold ? "0.00" : toCurrencyAmount(29),
+            currency: offerCurrency,
+          },
+          shippingDestination: {
+            "@type": "DefinedRegion",
+            addressCountry: ["US", "CA", "AU", "JP", "MX"],
+          },
+          deliveryTime: makeDeliveryTime(12, 20),
         },
-        shippingDestination: {
-          "@type": "DefinedRegion",
-          addressCountry: ["US", "CA", "AU", "JP", "MX"],
+        {
+          "@type": "OfferShippingDetails",
+          shippingRate: {
+            "@type": "MonetaryAmount",
+            value: freeOverThreshold ? "0.00" : toCurrencyAmount(29),
+            currency: offerCurrency,
+          },
+          shippingDestination: {
+            "@type": "DefinedRegion",
+            addressCountry: ["GB", "DE", "FR", "IT", "NL", "PT", "BE", "AT", "SE", "IE"],
+          },
+          deliveryTime: makeDeliveryTime(10, 14),
         },
-        deliveryTime: makeDeliveryTime(5, 10),
-      },
-      {
-        "@type": "OfferShippingDetails",
-        shippingRate: {
-          "@type": "MonetaryAmount",
-          value: "32.00",
-          currency: "EUR",
+        {
+          "@type": "OfferShippingDetails",
+          shippingRate: {
+            "@type": "MonetaryAmount",
+            value: "0.00",
+            currency: offerCurrency,
+          },
+          shippingDestination: {
+            "@type": "DefinedRegion",
+            addressRegion: "Canarias",
+            addressCountry: "ES",
+          },
+          deliveryTime: makeDeliveryTime(3, 6),
         },
-        shippingDestination: {
-          "@type": "DefinedRegion",
-          addressCountry: ["GB", "DE", "FR", "IT", "NL", "PT", "BE", "AT", "SE", "IE"],
+        {
+          "@type": "OfferShippingDetails",
+          shippingRate: {
+            "@type": "MonetaryAmount",
+            value: freeOverThreshold ? "0.00" : toCurrencyAmount(18),
+            currency: offerCurrency,
+          },
+          shippingDestination: {
+            "@type": "DefinedRegion",
+            addressCountry: "ES",
+          },
+          deliveryTime: makeDeliveryTime(6, 10),
         },
-        deliveryTime: makeDeliveryTime(4, 7),
-      },
-      {
-        "@type": "OfferShippingDetails",
-        shippingRate: {
-          "@type": "MonetaryAmount",
-          value: "0.00",
-          currency: "EUR",
-        },
-        shippingDestination: {
-          "@type": "DefinedRegion",
-          addressRegion: "Canarias",
-          addressCountry: "ES",
-        },
-        deliveryTime: makeDeliveryTime(1, 3),
-      },
-      {
-        "@type": "OfferShippingDetails",
-        shippingRate: {
-          "@type": "MonetaryAmount",
-          value: "18.00",
-          currency: "EUR",
-        },
-        shippingDestination: {
-          "@type": "DefinedRegion",
-          addressCountry: "ES",
-        },
-        deliveryTime: makeDeliveryTime(2, 5),
-      },
-    ];
+      ];
+    };
 
     const merchantReturnPolicy = {
       "@type": "MerchantReturnPolicy",
       applicableCountry: isEn ? ["US", "ES"] : ["ES", "US"],
       returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-      merchantReturnDays: 14,
+      merchantReturnDays: isEn ? 30 : 14,
       returnMethod: "https://schema.org/ReturnByMail",
     };
 
@@ -350,14 +356,17 @@ export function generatePhotoSchema(rawPhoto: Photo, lang: SiteLang = "es") {
     const availableFormats = ([formats.estudio, formats.galeria, formats.coleccion]).filter(
       (fmt) => !fmt.disabled
     );
-    const prices = availableFormats.map((fmt) => fmt.price);
-    const lowPrice = String(Math.min(...prices));
-    const highPrice = String(Math.max(...prices));
+    const eurPrices = availableFormats.map((fmt) => fmt.price);
+    const minEur = Math.min(...eurPrices);
+    const maxEur = Math.max(...eurPrices);
+    const lowPrice = String(isEn ? eurToUsd(minEur, DEFAULT_EUR_USD_RATE) : minEur);
+    const highPrice = String(isEn ? eurToUsd(maxEur, DEFAULT_EUR_USD_RATE) : maxEur);
     const tubeTag = isEn ? "Rigid tube" : "Tubo rígido";
+    const defaultShippingDetails = buildShippingForPrice(minEur);
 
     schema.offers = {
       "@type": "AggregateOffer",
-      priceCurrency: "EUR",
+      priceCurrency: offerCurrency,
       lowPrice,
       highPrice,
       offerCount: String(availableFormats.length),
@@ -369,17 +378,17 @@ export function generatePhotoSchema(rawPhoto: Photo, lang: SiteLang = "es") {
         "@id": absoluteUrl("/#author"),
         name: "Javier Espinosa Martínez",
       },
-      shippingDetails,
+      shippingDetails: defaultShippingDetails,
       hasMerchantReturnPolicy: merchantReturnPolicy,
       offers: availableFormats.map((fmt) => ({
         "@type": "Offer",
         name: `${photo.title} — ${fmt.name} (${fmt.dimensions} · Ed. ${editionTotal} · ${tubeTag})`,
-        price: String(fmt.price),
-        priceCurrency: "EUR",
+        price: String(isEn ? eurToUsd(fmt.price, DEFAULT_EUR_USD_RATE) : fmt.price),
+        priceCurrency: offerCurrency,
         priceValidUntil: "2027-12-31",
         availability: "https://schema.org/InStock",
         url: offerUrl,
-        shippingDetails,
+        shippingDetails: buildShippingForPrice(fmt.price),
         hasMerchantReturnPolicy: merchantReturnPolicy,
       })),
     };
@@ -497,7 +506,6 @@ export function generateServiceSchema(lang: SiteLang = "es") {
     },
     sameAs: [
       SITE_CONFIG.social.instagram,
-      SITE_CONFIG.social.saatchi,
       SITE_CONFIG.social.getty,
     ],
     areaServed: isEn

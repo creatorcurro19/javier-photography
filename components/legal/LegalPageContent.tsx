@@ -256,8 +256,8 @@ export default function LegalPageContent() {
               </div>
               <p className="text-xs text-[#A39E93]">
                 {t(
-                  "Este sitio web no utiliza cookies publicitarias ni rastreadores de terceros con fines de perfilado comercial. Solo se emplea almacenamiento local técnico (`localStorage`) en el navegador del propio usuario cuando guarda voluntariamente sus obras favoritas o su cesta.",
-                  "This website uses no advertising cookies or third-party behavioral tracking. Only functional browser storage (`localStorage`) is used locally when you choose to save favorite works, language preference, or cart items."
+                  "No vendemos ni cedemos datos personales a intermediarios publicitarios. Solo se emplea almacenamiento local técnico (`localStorage`) en el navegador para guardar tu cesta o selección de favoritos, y analítica agregada cuando esté activada.",
+                  "We never sell personal data to third-party data brokers (consistent with GDPR and US state privacy standards including CCPA/CPRA). Browser `localStorage` is used for your collector bag, saved favorites, and language preference."
                 )}
               </p>
             </section>
@@ -343,8 +343,8 @@ export default function LegalPageContent() {
                   className="text-[#C5A880] underline underline-offset-4 hover:text-white"
                 >
                   {t(
-                    "Condiciones de Contratación y Licencias (/condiciones) →",
-                    "Terms of Sale & Licensing (/condiciones) →"
+                    "Condiciones de Compra, Envío y Licencias →",
+                    "Shipping, Returns & Licensing Terms →"
                   )}
                 </Link>
               </p>

@@ -40,8 +40,41 @@ export function getPhotosWithStory(): Photo[] {
   return getAllPhotos().filter((photo) => photo.story && photo.story.trim().length > 0);
 }
 
+const SIGNATURE_PRINT_SLUGS = [
+  "mar-de-dunas-al-ocaso",
+  "mirada-del-lince-boreal",
+  "cumbre-nevada-al-alba",
+  "despliegue-de-alas-en-la-cresta",
+  "el-paso-del-lobo",
+  "luz-en-la-laurisilva",
+  "cuervo-canario-ante-las-cumbres",
+  "dunas-en-el-crepusculo",
+  "el-oficio-y-la-chispa",
+  "paseo-nocturno-bajo-las-farolas",
+  "el-aliento-del-monte",
+  "descenso-en-la-roca",
+];
+
+function printCuratorialRank(photo: Photo): number {
+  const sigIdx = SIGNATURE_PRINT_SLUGS.indexOf(photo.slug);
+  if (sigIdx !== -1) return sigIdx;
+  if (photo.heroOrder) return 20 + photo.heroOrder;
+  if (photo.featured) return 40 + (photo.featuredOrder ?? 50);
+  return 200;
+}
+
 export function getPrintablePhotos(): Photo[] {
-  return getAllPhotos().filter((photo) => photo.prints);
+  return [...photos]
+    .filter((photo) => photo.prints)
+    .sort((a, b) => {
+      const rankDiff = printCuratorialRank(a) - printCuratorialRank(b);
+      if (rankDiff !== 0) return rankDiff;
+      return b.year - a.year || a.title.localeCompare(b.title);
+    });
+}
+
+export function getCollectorFavoritePrints(limit = 6): Photo[] {
+  return getPrintablePhotos().slice(0, limit);
 }
 
 export function getLicensedPhotos(): Photo[] {

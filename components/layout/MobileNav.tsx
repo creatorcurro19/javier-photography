@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import { useLanguage } from "@/lib/i18n";
 import { normalizeRoutePath } from "@/lib/i18n-helpers";
-import LanguageToggle from "@/components/layout/LanguageToggle";
 import { SITE_CONFIG, SITE_SETTINGS } from "@/data/site-config";
 import { WORKS } from "@/data/works";
 import { PHOTO_CATEGORIES } from "@/types/photo";
@@ -15,19 +14,19 @@ const primaryLinks = [
     const notes: Record<string, { noteEs: string; noteEn: string }> = {
       "/portfolio": {
         noteEs: `${WORKS.length} fotos (${PHOTO_CATEGORIES.length} colecciones)`,
-        noteEn: `${WORKS.length} photos (${PHOTO_CATEGORIES.length} collections)`,
+        noteEn: `${WORKS.length} works · ${PHOTO_CATEGORIES.length} collections`,
       },
       "/prints": {
-        noteEs: "Copias en papel de algodón",
-        noteEn: "Hahnemühle cotton paper editions",
+        noteEs: "Ediciones firmadas · Algodón 308g",
+        noteEn: "Signed editions · Free US $240+",
       },
       "/about": {
-        noteEs: "Mirada, equipo y forma de trabajar",
-        noteEn: "Approach, gear & way of working",
+        noteEs: "Autor, equipo y papel de museo",
+        noteEn: "Artist, gear & archival craft",
       },
       "/contact": {
-        noteEs: "Tenerife · Disponibilidad",
-        noteEn: "Tenerife · Availability",
+        noteEs: "Respuesta en < 24 h",
+        noteEn: "Direct reply within 24h",
       },
     };
     return {
@@ -44,7 +43,7 @@ const primaryLinks = [
           es: "Cuaderno",
           en: "Journal",
           noteEs: "Crónicas de campo y técnica",
-          noteEn: "Field notes & camera craft",
+          noteEn: "Field notes & craft",
         },
       ]
     : []),
@@ -79,9 +78,17 @@ export default function MobileNav() {
         type="button"
         aria-expanded={open}
         aria-controls="mobile-menu"
-        aria-label={open ? (lang === "en" ? "Close menu" : "Cerrar menú") : (lang === "en" ? "Open navigation menu" : "Abrir menú de navegación")}
+        aria-label={
+          open
+            ? lang === "en"
+              ? "Close menu"
+              : "Cerrar menú"
+            : lang === "en"
+            ? "Open navigation menu"
+            : "Abrir menú de navegación"
+        }
         onClick={() => setOpen((value) => !value)}
-        className="flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 border border-white/[0.12] bg-[#151618] px-3 py-2 sm:px-3.5 text-[11px] uppercase tracking-[0.26em] text-[#EBE7DF] transition hover:border-white/30 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C5A880] font-mono"
+        className="flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 border border-white/[0.12] bg-[#151618] px-3 py-2 sm:px-3.5 text-[11px] uppercase tracking-[0.26em] text-[#EBE7DF] transition hover:border-white/30 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C5A880] font-mono cursor-pointer"
       >
         {open ? (
           <svg className="h-4 w-4 sm:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -92,49 +99,19 @@ export default function MobileNav() {
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d="M4 8h16M4 16h16" />
           </svg>
         )}
-        <span className="hidden sm:inline">{open ? (lang === "en" ? "Close" : "Cerrar") : (lang === "en" ? "Menu" : "Menú")}</span>
+        <span className="hidden sm:inline">
+          {open ? (lang === "en" ? "Close" : "Cerrar") : lang === "en" ? "Menu" : "Menú"}
+        </span>
       </button>
       {open ? (
         <nav
           id="mobile-menu"
           aria-label={lang === "en" ? "Mobile navigation" : "Navegación móvil"}
-          className="fixed inset-x-0 top-[71px] sm:top-[87px] bottom-0 z-50 flex flex-col justify-between border-b border-white/[0.08] bg-[#0B0C0E]/98 px-5 py-6 shadow-2xl backdrop-blur-2xl overflow-y-auto no-scrollbar sm:px-8 sm:py-8"
+          className="fixed inset-x-0 top-[65px] sm:top-[81px] bottom-0 z-50 flex flex-col justify-between border-b border-white/[0.08] bg-[#0B0C0E]/98 px-5 py-6 shadow-2xl backdrop-blur-2xl overflow-y-auto no-scrollbar sm:px-8 sm:py-8"
         >
-          <div>
-            {/* Selector de idioma */}
-            <div className="mb-3 flex items-center justify-between gap-3 border border-white/[0.08] bg-[#151618] px-4 py-2.5">
-              <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#A39E93]">
-                {t("Idioma", "Language")}
-              </span>
-              <LanguageToggle />
-            </div>
-
-            {/* Acceso a Cesta */}
-            <button
-              type="button"
-              onClick={() => {
-                setOpen(false);
-                setTimeout(() => {
-                  window.dispatchEvent(new Event("open-cart-drawer"));
-                }, 120);
-              }}
-              className="mb-6 flex w-full items-center justify-between rounded-lg border border-[#C5A880]/30 bg-[#151618] px-4 py-3.5 text-left transition hover:border-[#C5A880]"
-            >
-              <div className="flex items-center gap-3">
-                <svg className="h-4 w-4 text-[#C5A880]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-                </svg>
-                <span className="font-mono text-xs uppercase tracking-wider text-[#EBE7DF]">
-                  {t("Ver Cesta de Compra", "View Shopping Bag")}
-                </span>
-              </div>
-              <span className="font-mono text-xs text-[#C5A880]">
-                →
-              </span>
-            </button>
-
-            {/* 4 Enlaces Principales Claros */}
-            <ul className="flex flex-col gap-2">
+          <div className="space-y-6">
+            {/* Enlaces principales limpios (sin duplicar Idioma/Cesta ya fijos arriba) */}
+            <ul className="flex flex-col gap-2.5">
               {primaryLinks.map((link) => {
                 const isActive =
                   pathname === link.href || pathname.startsWith(`${link.href}/`);
@@ -144,16 +121,16 @@ export default function MobileNav() {
                     <Link
                       href={link.href}
                       onClick={() => setOpen(false)}
-                      className={`group flex min-h-[54px] items-center justify-between rounded-lg border px-4 py-3 transition ${
+                      className={`group flex min-h-[56px] items-center justify-between gap-3 rounded-lg border px-4 py-3 transition ${
                         isActive
                           ? "border-[#C5A880] bg-[#C5A880]/10 text-[#EBE7DF] font-medium"
                           : "border-white/[0.08] bg-[#151618]/60 text-[#EBE7DF] hover:border-white/25"
                       }`}
                     >
-                      <span className="text-base uppercase tracking-[0.18em]">
+                      <span className="shrink-0 whitespace-nowrap text-sm uppercase tracking-[0.18em]">
                         {lang === "en" ? link.en : link.es}
                       </span>
-                      <span className="font-mono text-[11px] text-[#A39E93] transition group-hover:text-[#EBE7DF]">
+                      <span className="truncate font-mono text-[10px] text-[#A39E93] transition group-hover:text-[#EBE7DF]">
                         {lang === "en" ? link.noteEn : link.noteEs} →
                       </span>
                     </Link>
@@ -161,26 +138,55 @@ export default function MobileNav() {
                 );
               })}
             </ul>
+
+            {/* Enlaces secundarios de alto valor */}
+            <div className="grid grid-cols-2 gap-2 font-mono text-[11px] uppercase tracking-wider text-[#A39E93]">
+              <Link
+                href="/projects"
+                onClick={() => setOpen(false)}
+                className="rounded border border-white/[0.08] bg-[#151618]/40 px-3.5 py-2.5 hover:border-[#C5A880]/50 hover:text-white transition"
+              >
+                {t("Series", "Photo Series")} →
+              </Link>
+              <Link
+                href="/licensing"
+                onClick={() => setOpen(false)}
+                className="rounded border border-white/[0.08] bg-[#151618]/40 px-3.5 py-2.5 hover:border-[#C5A880]/50 hover:text-white transition"
+              >
+                {t("Licencias", "Licensing")} →
+              </Link>
+              <Link
+                href="/servicios"
+                onClick={() => setOpen(false)}
+                className="rounded border border-white/[0.08] bg-[#151618]/40 px-3.5 py-2.5 hover:border-[#C5A880]/50 hover:text-white transition"
+              >
+                {t("Encargos", "Commissions")} →
+              </Link>
+              <Link
+                href="/condiciones"
+                onClick={() => setOpen(false)}
+                className="rounded border border-white/[0.08] bg-[#151618]/40 px-3.5 py-2.5 hover:border-[#C5A880]/50 hover:text-white transition"
+              >
+                {t("Envíos", "US Shipping")} →
+              </Link>
+            </div>
           </div>
 
           {/* Bloque de Contacto Directo al Pie */}
-          <div className="border-t border-white/[0.08] pt-6 text-xs text-[#8E8A80] space-y-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="font-serif text-sm text-[#EBE7DF]">Javier Espinosa Martínez</p>
-                <a
-                  href={`mailto:${SITE_CONFIG.contactEmail}`}
-                  className="mt-0.5 block font-mono text-[11px] text-[#8E8A80] hover:text-[#EBE7DF]"
-                >
-                  {SITE_CONFIG.contactEmail}
-                </a>
+          <div className="mt-8 border-t border-white/[0.08] pt-6 text-xs text-[#8E8A80] space-y-4">
+            <div className="flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="font-serif text-sm text-[#EBE7DF]">Javier Espinosa Studio</p>
+                <p className="mt-0.5 font-mono text-[10px] text-[#A39E93]">
+                  {t("Envío asegurado a EE. UU. y UE", "Insured US & Worldwide Shipping")}
+                </p>
               </div>
               <Link
-                href="/contact"
+                href="/prints"
                 onClick={() => setOpen(false)}
-                className="border border-[#C5A880] bg-[#C5A880] px-3.5 py-1.5 font-mono text-[10px] uppercase font-semibold tracking-wider text-[#0B0C0E]"
+                className="shrink-0 rounded border border-[#C5A880] bg-[#C5A880] px-4 py-2 font-mono text-[10px] uppercase font-semibold tracking-wider text-[#0B0C0E]"
               >
-                {t("Escribir →", "Contact →")}
+                {t("Tienda →", "Shop Prints →")}
               </Link>
             </div>
 
@@ -189,28 +195,14 @@ export default function MobileNav() {
                 href={SITE_CONFIG.social.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-white"
+                className="text-[#C5A880] hover:text-white"
               >
                 Instagram ↗
               </a>
               <span className="text-white/20">·</span>
-              <a
-                href={SITE_CONFIG.social.saatchi}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-white"
-              >
-                Saatchi Art ↗
-              </a>
-              <span className="text-white/20">·</span>
-              <a
-                href={SITE_CONFIG.social.getty}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-white"
-              >
-                Getty / iStock ↗
-              </a>
+              <Link href="/legal" onClick={() => setOpen(false)} className="hover:text-white">
+                {t("Legal & Privacidad", "Privacy & Legal")}
+              </Link>
             </div>
           </div>
         </nav>

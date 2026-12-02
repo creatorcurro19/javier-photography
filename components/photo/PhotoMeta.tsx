@@ -18,7 +18,10 @@ export default function PhotoMeta({ photo: rawPhoto }: PhotoMetaProps) {
   const photo = getLocalizedPhoto(rawPhoto, lang);
   const categoryInfo = CATEGORY_METADATA[photo.category];
   const categoryTitle = lang === "en" ? categoryInfo?.titleEn : categoryInfo?.title;
-  const condLabel = translateCondiciones(photo.condiciones, lang);
+  const condLabel =
+    photo.condiciones && photo.condiciones !== "sin indicar"
+      ? translateCondiciones(photo.condiciones, lang)
+      : undefined;
   const locLower = (photo.location ?? "").toLowerCase();
   const extraParts = [
     photo.evento,

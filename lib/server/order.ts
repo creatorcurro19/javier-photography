@@ -1,6 +1,7 @@
 import "server-only";
 
 import {
+  computeShippingCost,
   getFormatsForPhoto,
   SHIPPING_ZONES,
   type CartItem,
@@ -9,6 +10,7 @@ import {
   type PrintFormat,
   type ShippingZoneId,
 } from "@/types/cart";
+import type { SiteLang } from "@/lib/i18n-helpers";
 import { getAllPhotos } from "@/lib/photos";
 import type { Photo } from "@/types/photo";
 
@@ -28,6 +30,18 @@ export type OrderValidationResult =
   | { ok: true; order: CartOrder }
   | { ok: false; error: string };
 
+export type ExpressItemsValidationResult =
+  | {
+      ok: true;
+      orderId: string;
+      items: CartItem[];
+      subtotal: number;
+      shippingZone: ShippingZoneId;
+      shippingCost: number;
+      total: number;
+    }
+  | { ok: false; error: string };
+
 function str(value: unknown, max: number): string {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
 }
@@ -42,40 +56,20 @@ function findPhoto(item: Partial<CartItem>): Photo | undefined {
   );
 }
 
-function normalizeCustomer(raw: unknown): OrderCustomer | null {
-  if (!raw || typeof raw !== "object") return null;
-  const c = raw as Record<string, unknown>;
-  const customer: OrderCustomer = {
-    nombre: str(c.nombre, 120),
-    email: str(c.email, 160).toLowerCase(),
-    telefono: str(c.telefono, 40),
-    direccion: str(c.direccion, 200),
-    ciudad: str(c.ciudad, 100),
-    codigoPostal: str(c.codigoPostal, 20),
-    pais: str(c.pais, 80) || "España",
-    notas: str(c.notas, 1000) || undefined,
-  };
-  if (!customer.nombre || !customer.direccion || !EMAIL_RE.test(customer.email)) return null;
-  return customer;
-}
-
-export function normalizeOrder(raw: unknown): OrderValidationResult {
-  if (!raw || typeof raw !== "object") {
-    return { ok: false, error: "Datos de pedido incompletos." };
-  }
-  const input = raw as Partial<CartOrder>;
-
-  const customer = normalizeCustomer(input.customer);
-  if (!customer) {
-    return { ok: false, error: "Datos del comprador incompletos o correo no válido." };
-  }
-
-  if (!Array.isArray(input.items) || input.items.length === 0 || input.items.length > MAX_ITEMS) {
-    return { ok: false, error: "La cesta está vacía o no es válida." };
+function normalizeItemsList(
+  rawItems: unknown,
+  lang: SiteLang
+): { ok: true; items: CartItem[] } | { ok: false; error: string } {
+  const isEn = lang === "en";
+  if (!Array.isArray(rawItems) || rawItems.length === 0 || rawItems.length > MAX_ITEMS) {
+    return {
+      ok: false,
+      error: isEn ? "Your bag is empty or invalid." : "La cesta está vacía o no es válida.",
+    };
   }
 
   const items: CartItem[] = [];
-  for (const rawItem of input.items as Partial<CartItem>[]) {
+  for (const rawItem of rawItems as Partial<CartItem>[]) {
     const photo = findPhoto(rawItem);
     const formatId = rawItem?.format?.id as PrintFormat["id"] | undefined;
     const photoFormats = photo ? getFormatsForPhoto(photo) : undefined;
@@ -93,7 +87,9 @@ export function normalizeOrder(raw: unknown): OrderValidationResult {
     ) {
       return {
         ok: false,
-        error: "Una de las obras o formatos seleccionados no está disponible para pedido directo.",
+        error: isEn
+          ? "One of the selected works or print sizes is not available for direct checkout."
+          : "Una de las obras o formatos seleccionados no está disponible para pedido directo.",
       };
     }
 
@@ -116,16 +112,65 @@ export function normalizeOrder(raw: unknown): OrderValidationResult {
     });
   }
 
+  return { ok: true, items };
+}
+
+function normalizeCustomer(raw: unknown, lang: SiteLang): OrderCustomer | null {
+  if (!raw || typeof raw !== "object") return null;
+  const c = raw as Record<string, unknown>;
+  const customer: OrderCustomer = {
+    nombre: str(c.nombre, 120),
+    email: str(c.email, 160).toLowerCase(),
+    telefono: str(c.telefono, 40),
+    direccion: str(c.direccion, 200),
+    ciudad: str(c.ciudad, 100),
+    estado: str(c.estado, 60) || undefined,
+    codigoPostal: str(c.codigoPostal, 20),
+    pais: str(c.pais, 80) || (lang === "en" ? "United States" : "España"),
+    notas: str(c.notas, 1000) || undefined,
+  };
+  if (!customer.nombre || !customer.direccion || !EMAIL_RE.test(customer.email)) return null;
+  return customer;
+}
+
+export function normalizeOrder(raw: unknown, lang: SiteLang = "es"): OrderValidationResult {
+  const isEn = lang === "en";
+  if (!raw || typeof raw !== "object") {
+    return {
+      ok: false,
+      error: isEn ? "Incomplete order details." : "Datos de pedido incompletos.",
+    };
+  }
+  const input = raw as Partial<CartOrder>;
+
+  const customer = normalizeCustomer(input.customer, lang);
+  if (!customer) {
+    return {
+      ok: false,
+      error: isEn
+        ? "Incomplete shipping details or invalid email address."
+        : "Datos del comprador incompletos o correo no válido.",
+    };
+  }
+
+  const normalizedItems = normalizeItemsList(input.items, lang);
+  if (!normalizedItems.ok) return normalizedItems;
+
   const orderId =
     typeof input.orderId === "string" && ORDER_ID_RE.test(input.orderId)
       ? input.orderId
       : `JE-${new Date().getFullYear()}-${Math.floor(10000 + Math.random() * 90000)}`;
 
-  const rawZone = typeof input.shippingZone === "string" ? input.shippingZone : "canarias";
+  const rawZone =
+    typeof input.shippingZone === "string"
+      ? input.shippingZone
+      : isEn
+      ? "internacional"
+      : "canarias";
   const shippingZone: ShippingZoneId =
-    rawZone in SHIPPING_ZONES ? (rawZone as ShippingZoneId) : "canarias";
-  const shippingCost = SHIPPING_ZONES[shippingZone].cost;
-  const subtotal = items.reduce((acc, it) => acc + it.totalPrice, 0);
+    rawZone in SHIPPING_ZONES ? (rawZone as ShippingZoneId) : isEn ? "internacional" : "canarias";
+  const subtotal = normalizedItems.items.reduce((acc, it) => acc + it.totalPrice, 0);
+  const shippingCost = computeShippingCost(shippingZone, subtotal);
   const total = subtotal + shippingCost;
 
   return {
@@ -133,12 +178,59 @@ export function normalizeOrder(raw: unknown): OrderValidationResult {
     order: {
       orderId,
       customer,
-      items,
+      items: normalizedItems.items,
       subtotal,
       shippingZone,
       shippingCost,
       total,
       createdAt: new Date().toISOString(),
     },
+  };
+}
+
+/**
+ * Valida una cesta para Express Checkout directo a Stripe (Apple Pay / Google Pay / Link),
+ * donde Stripe recoge la dirección de envío y el email de forma nativa sin formulario intermedio.
+ */
+export function normalizeExpressOrder(
+  raw: unknown,
+  lang: SiteLang = "en"
+): ExpressItemsValidationResult {
+  const isEn = lang === "en";
+  if (!raw || typeof raw !== "object") {
+    return {
+      ok: false,
+      error: isEn ? "Incomplete checkout payload." : "Datos de pago incompletos.",
+    };
+  }
+  const input = raw as Partial<CartOrder>;
+  const normalizedItems = normalizeItemsList(input.items, lang);
+  if (!normalizedItems.ok) return normalizedItems;
+
+  const orderId =
+    typeof input.orderId === "string" && ORDER_ID_RE.test(input.orderId)
+      ? input.orderId
+      : `JE-${new Date().getFullYear()}-${Math.floor(10000 + Math.random() * 90000)}`;
+
+  const rawZone =
+    typeof input.shippingZone === "string"
+      ? input.shippingZone
+      : isEn
+      ? "internacional"
+      : "canarias";
+  const shippingZone: ShippingZoneId =
+    rawZone in SHIPPING_ZONES ? (rawZone as ShippingZoneId) : isEn ? "internacional" : "canarias";
+  const subtotal = normalizedItems.items.reduce((acc, it) => acc + it.totalPrice, 0);
+  const shippingCost = computeShippingCost(shippingZone, subtotal);
+  const total = subtotal + shippingCost;
+
+  return {
+    ok: true,
+    orderId,
+    items: normalizedItems.items,
+    subtotal,
+    shippingZone,
+    shippingCost,
+    total,
   };
 }

@@ -13,7 +13,14 @@ export default function LanguageToggle() {
   return (
     <a
       href={targetHref}
-      onClick={() => setSiteLang(nextLang)}
+      onClick={() => {
+        setSiteLang(nextLang);
+        try {
+          document.cookie = `javier_lang_pref=${nextLang}; path=/; max-age=31536000; samesite=lax`;
+        } catch {
+          // Ignore cookie errors
+        }
+      }}
       hrefLang={nextLang === "en" ? "en-US" : "es-ES"}
       aria-label={lang === "es" ? "Switch website to English" : "Cambiar idioma a Español"}
       title={lang === "es" ? "Switch to English" : "Cambiar a Español"}

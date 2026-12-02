@@ -1,22 +1,37 @@
 import { NextResponse } from "next/server";
-import { RESEND_OWNER_EMAIL, relayWithFormSubmit, sendWithResend } from "@/lib/server/email";
+import { buildWelcomeSubscriberEmailHtml } from "@/lib/email-templates";
+import {
+  DESTINATION_EMAIL,
+  RESEND_OWNER_EMAIL,
+  relayWithFormSubmit,
+  sendWithResend,
+} from "@/lib/server/email";
 import { getClientIp, rateLimit } from "@/lib/server/rate-limit";
 import { notifyOwnerMobile } from "@/lib/server/mobile-push";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(req: Request) {
+  let reqLang: "es" | "en" = "es";
+
   try {
+    const body = await req.json().catch(() => null);
+    reqLang = body?.lang === "en" ? "en" : "es";
+    const isEn = reqLang === "en";
+
     const ip = getClientIp(req);
     const rl = rateLimit(`subscribe:${ip}`, 8, 10 * 60 * 1000);
     if (!rl.ok) {
       return NextResponse.json(
-        { error: "Demasiados intentos seguidos. Inténtalo de nuevo en unos minutos." },
+        {
+          error: isEn
+            ? "Too many attempts in a row. Please try again in a few minutes."
+            : "Demasiados intentos seguidos. Inténtalo de nuevo en unos minutos.",
+        },
         { status: 429, headers: { "Retry-After": String(rl.retryAfter) } }
       );
     }
 
-    const body = await req.json().catch(() => null);
     if (body?._gotcha) {
       return NextResponse.json({ ok: true, provider: "spam-filtered" });
     }
@@ -25,14 +40,22 @@ export async function POST(req: Request) {
 
     if (!rawEmail || rawEmail.length > 160 || !EMAIL_RE.test(rawEmail)) {
       return NextResponse.json(
-        { error: "Dirección de correo electrónico no válida." },
+        {
+          error: isEn
+            ? "Please enter a valid email address."
+            : "Dirección de correo electrónico no válida.",
+        },
         { status: 400 }
       );
     }
 
     if (!consent) {
       return NextResponse.json(
-        { error: "Debes aceptar la política de privacidad y el consentimiento RGPD." },
+        {
+          error: isEn
+            ? "Please accept the privacy policy to join the Collector's Circle."
+            : "Debes aceptar la política de privacidad y el consentimiento RGPD.",
+        },
         { status: 400 }
       );
     }
@@ -41,12 +64,32 @@ export async function POST(req: Request) {
     const apiKey = process.env.RESEND_API_KEY;
     const audienceId = process.env.NEWSLETTER_AUDIENCE_ID;
     const webhookUrl = process.env.NEWSLETTER_WEBHOOK_URL;
+    const promoCode = process.env.NEXT_PUBLIC_WELCOME_PROMO_CODE?.trim() || "";
     const timestamp = new Date().toISOString();
+
+    const sendWelcomeEmail = () =>
+      sendWithResend(
+        {
+          to: [rawEmail],
+          replyTo: DESTINATION_EMAIL,
+          subject: isEn
+            ? "Welcome to the Collector's Circle — Javier Espinosa"
+            : "Bienvenido/a al Círculo de Coleccionistas — Javier Espinosa",
+          html: buildWelcomeSubscriberEmailHtml({
+            lang: reqLang,
+            promoCode: promoCode || undefined,
+          }),
+          text: isEn
+            ? `Welcome to the Javier Espinosa Collector's Circle!${promoCode ? ` Your welcome code for 10% off your first print: ${promoCode}.` : ""}`
+            : `¡Bienvenido/a al Círculo de Coleccionistas de Javier Espinosa!${promoCode ? ` Tu código de bienvenida del 10%: ${promoCode}.` : ""}`,
+        },
+        "subscribe-welcome"
+      ).catch(() => false);
 
     const mobilePushPromise = notifyOwnerMobile({
       kind: "newsletter",
-      title: `Nuevo coleccionista suscrito`,
-      message: `${rawEmail}\nAlta en avisos de nuevas tiradas Fine Art (RGPD aceptado).`,
+      title: `Nuevo coleccionista suscrito${isEn ? " (EN/US)" : ""}`,
+      message: `${rawEmail}\nAlta en avisos de nuevas tiradas Fine Art (Idioma: ${reqLang.toUpperCase()}).`,
       priority: 3,
       tags: ["sparkles", "email"],
       tab: "inbox",
@@ -58,10 +101,10 @@ export async function POST(req: Request) {
         const whRes = await fetch(webhookUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email: rawEmail, consent: true, date: timestamp }),
+          body: JSON.stringify({ email: rawEmail, lang: reqLang, consent: true, date: timestamp }),
         });
         if (whRes.ok) {
-          await mobilePushPromise;
+          await Promise.all([mobilePushPromise, sendWelcomeEmail()]);
           return NextResponse.json({ ok: true, registered: true, provider: "webhook" });
         }
         console.error(`[subscribe] Webhook devolvió ${whRes.status}`);
@@ -86,7 +129,7 @@ export async function POST(req: Request) {
         });
 
         if (res.ok) {
-          await mobilePushPromise;
+          await Promise.all([mobilePushPromise, sendWelcomeEmail()]);
           return NextResponse.json({ ok: true, registered: true, provider: "resend-audience" });
         }
         const errorData = await res.json().catch(() => ({}));
@@ -97,11 +140,12 @@ export async function POST(req: Request) {
     }
 
     // 3. Respaldo por correo al autor (Resend transactional o FormSubmit) para no perder ningún suscriptor
-    const subject = `[NUEVO SUSCRIPTOR TIRADAS FINE ART] ${rawEmail}`;
+    const subject = `[NUEVO SUSCRIPTOR TIRADAS FINE ART${isEn ? " · EN/US" : ""}] ${rawEmail}`;
     const text = [
       `Nueva alta en Avisos de Nuevas Tiradas de Autor (RGPD aceptado)`,
       `---------------------------------------------------------------`,
       `Correo del coleccionista: ${rawEmail}`,
+      `Idioma: ${reqLang.toUpperCase()}`,
       `Consentimiento RGPD: Sí (${timestamp})`,
     ].join("\n");
 
@@ -116,7 +160,7 @@ export async function POST(req: Request) {
     );
 
     if (emailedViaResend) {
-      await mobilePushPromise;
+      await Promise.all([mobilePushPromise, sendWelcomeEmail()]);
       return NextResponse.json({ ok: true, registered: true, provider: "resend-email" });
     }
 
@@ -125,8 +169,9 @@ export async function POST(req: Request) {
         _subject: subject,
         _replyto: rawEmail,
         Suscriptor_Email: rawEmail,
+        Idioma: reqLang.toUpperCase(),
         Consentimiento_RGPD: `Aceptado (${timestamp})`,
-        Lista: "Avisos de Nuevas Tiradas Fine Art",
+        Lista: "Collector's Circle · Fine Art",
       },
       "subscribe-fallback"
     );
@@ -150,15 +195,21 @@ export async function POST(req: Request) {
       {
         ok: false,
         registered: false,
-        error:
-          "El servicio de suscripción automática no está disponible en este momento. Puedes escribirnos desde Contacto para unirte a la lista privada.",
+        error: isEn
+          ? "Automatic signup is temporarily unavailable. You can reach us via Contact to join the Collector's Circle."
+          : "El servicio de suscripción automática no está disponible en este momento. Puedes escribirnos desde Contacto para unirte a la lista privada.",
       },
       { status: 503 }
     );
   } catch (error) {
     console.error("[subscribe] Error inesperado:", error);
     return NextResponse.json(
-      { error: "Error interno del servidor al procesar la suscripción." },
+      {
+        error:
+          reqLang === "en"
+            ? "Server error while processing your signup. Please try again."
+            : "Error interno del servidor al procesar la suscripción.",
+      },
       { status: 500 }
     );
   }

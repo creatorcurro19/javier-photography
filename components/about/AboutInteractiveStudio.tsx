@@ -97,15 +97,21 @@ export default function AboutInteractiveStudio() {
 
             <div className="mt-8 flex flex-wrap items-center gap-3 print:hidden">
               <Link
-                href="/portfolio"
+                href="/prints"
                 className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-[#C5A880] bg-[#C5A880] px-7 py-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#0B0C0E] transition hover:bg-white hover:border-white"
               >
-                <span>{t("Ver todas las fotos", "View all photos")}</span>
+                <span>{t("Comprar láminas firmadas", "Shop limited prints")}</span>
                 <span>→</span>
               </Link>
               <Link
-                href="/contact"
+                href="/portfolio"
                 className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-white/20 bg-[#151618] px-6 py-3 text-xs uppercase tracking-[0.22em] text-[#EBE7DF] transition hover:border-white/40 hover:text-white"
+              >
+                <span>{t("Ver todas las fotos", "View all photos")}</span>
+              </Link>
+              <Link
+                href="/contact"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-white/15 bg-transparent px-5 py-3 text-xs uppercase tracking-[0.22em] text-[#A39E93] transition hover:border-white/40 hover:text-white"
               >
                 <span>{t("Contacto", "Contact")}</span>
               </Link>
@@ -157,6 +163,57 @@ export default function AboutInteractiveStudio() {
               </h2>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* 3. Equipo y Estándar Fine Art */}
+      <section className="border-t border-white/[0.08] pt-12">
+        <p className="font-mono text-xs uppercase tracking-[0.28em] text-[#C5A880]">
+          {t("Equipo y Estándar de Museo", "Field Gear & Museum Print Craft")}
+        </p>
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div className="rounded-lg border border-white/[0.08] bg-[#151618]/70 p-5">
+            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#C5A880]">
+              {t("Cámara y Ópticas", "Camera & Glass")}
+            </p>
+            <p className="mt-2 font-serif text-lg text-[#F7F4EE]">
+              Canon EOS R7 · 32.5 MP
+            </p>
+            <p className="mt-1.5 text-xs font-light leading-relaxed text-[#A39E93]">
+              {t(
+                "Sigma 150–600mm Contemporary para fauna en libertad y distancias de respeto; Canon RF-S 18–150mm para territorio, arquitectura y documental.",
+                "Paired with a Sigma 150–600mm telephoto for respectful wildlife distance and Canon optics for landscapes, architecture, and human stories."
+              )}
+            </p>
+          </div>
+          <div className="rounded-lg border border-white/[0.08] bg-[#151618]/70 p-5">
+            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#C5A880]">
+              {t("Papeles de Conservación", "Archival Papers")}
+            </p>
+            <p className="mt-2 font-serif text-lg text-[#F7F4EE]">
+              Hahnemühle 308g & Baryta 340g
+            </p>
+            <p className="mt-1.5 text-xs font-light leading-relaxed text-[#A39E93]">
+              {t(
+                "Papel 100% algodón libre de ácidos (ISO 9706) y tintas minerales pigmentadas de 12 canales con durabilidad superior a 100 años.",
+                "100% acid-free cotton rag (ISO 9706 museum rating) printed with 12-channel archival pigment inks designed to last 100+ years."
+              )}
+            </p>
+          </div>
+          <div className="rounded-lg border border-white/[0.08] bg-[#151618]/70 p-5">
+            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#C5A880]">
+              {t("Envío Asegurado EE. UU. / Global", "Insured US & Worldwide Delivery")}
+            </p>
+            <p className="mt-2 font-serif text-lg text-[#F7F4EE]">
+              {t("Firmadas y Numeradas (12–30)", "Hand-Signed & Numbered (12–30)")}
+            </p>
+            <p className="mt-1.5 text-xs font-light leading-relaxed text-[#A39E93]">
+              {t(
+                "Cada obra se revisa, firma a lápiz y se envía en tubo rígido de alta densidad con Certificado de Autenticidad y garantía total por tránsito.",
+                "Every sheet is personally proofed, pencil-signed, and dispatched in a crush-proof rigid tube with a Certificate of Authenticity and 100% transit guarantee."
+              )}
+            </p>
+          </div>
         </div>
       </section>
 

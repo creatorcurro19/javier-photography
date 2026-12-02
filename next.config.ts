@@ -13,13 +13,38 @@ const nextConfig: NextConfig = {
     qualities: [75, 85, 90],
   },
   async headers() {
+    const extraScriptHosts: string[] = [];
+    const extraConnectHosts: string[] = [];
+    const extraImgHosts: string[] = [];
+
+    if (process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID) {
+      extraScriptHosts.push("https://www.googletagmanager.com");
+      extraConnectHosts.push("https://www.google-analytics.com", "https://region1.google-analytics.com");
+      extraImgHosts.push("https://www.google-analytics.com");
+    }
+    if (process.env.NEXT_PUBLIC_META_PIXEL_ID) {
+      extraScriptHosts.push("https://connect.facebook.net");
+      extraConnectHosts.push("https://www.facebook.com");
+      extraImgHosts.push("https://www.facebook.com");
+    }
+    if (process.env.NEXT_PUBLIC_PINTEREST_TAG_ID) {
+      extraScriptHosts.push("https://s.pinimg.com");
+      extraConnectHosts.push("https://ct.pinterest.com");
+      extraImgHosts.push("https://ct.pinterest.com");
+    }
+    if (process.env.NEXT_PUBLIC_CLARITY_ID) {
+      extraScriptHosts.push("https://www.clarity.ms", "https://scripts.clarity.ms");
+      extraConnectHosts.push("https://*.clarity.ms");
+      extraImgHosts.push("https://*.clarity.ms");
+    }
+
     const contentSecurityPolicy = [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://va.vercel-scripts.com https://vercel.live",
+      `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://va.vercel-scripts.com https://vercel.live ${extraScriptHosts.join(" ")}`.trim(),
       "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: blob:",
+      `img-src 'self' data: blob: ${extraImgHosts.join(" ")}`.trim(),
       "font-src 'self' data:",
-      "connect-src 'self' https://challenges.cloudflare.com https://va.vercel-scripts.com https://vitals.vercel-insights.com https://formsubmit.co",
+      `connect-src 'self' https://challenges.cloudflare.com https://va.vercel-scripts.com https://vitals.vercel-insights.com https://formsubmit.co ${extraConnectHosts.join(" ")}`.trim(),
       "frame-src https://challenges.cloudflare.com https://checkout.stripe.com",
       "worker-src 'self' blob:",
       "manifest-src 'self'",

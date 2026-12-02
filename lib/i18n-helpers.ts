@@ -63,7 +63,7 @@ export function translateCondiciones(
   condiciones: FaunaCondiciones | undefined,
   lang: SiteLang
 ): string | undefined {
-  if (!condiciones) return undefined;
+  if (!condiciones || condiciones === "sin indicar") return undefined;
   if (lang !== "en") return condiciones;
   return CONDICIONES_EN[condiciones] ?? condiciones;
 }

@@ -21,8 +21,12 @@ import CuadernoPageContent from "@/components/stories/CuadernoPageContent";
 import CuadernoPostContent from "@/components/stories/CuadernoPostContent";
 import StoriesPageContent from "@/components/stories/StoriesPageContent";
 import Hero from "@/components/home/Hero";
+import GalleryTrustStrip from "@/components/home/GalleryTrustStrip";
+import CollectorFavorites from "@/components/home/CollectorFavorites";
 import CollectionsOverview from "@/components/home/CollectionsOverview";
+import CraftAndArtistSection from "@/components/home/CraftAndArtistSection";
 import SelectedFilmstrip from "@/components/home/SelectedFilmstrip";
+import CollectorSignup from "@/components/ui/CollectorSignup";
 import Container from "@/components/ui/Container";
 import { AndalusianPageBackdrop } from "@/components/ui/AndalusianMotif";
 import { getAllCuadernoPosts, getCuadernoPostBySlug } from "@/data/cuaderno";
@@ -88,8 +92,12 @@ export function HomeView({ lang }: { lang: SiteLang }) {
     <>
       <JsonLd data={generateWebSiteSchema(lang)} />
       <Hero />
+      <GalleryTrustStrip />
+      <CollectorFavorites />
       <CollectionsOverview />
+      <CraftAndArtistSection />
       <SelectedFilmstrip />
+      <CollectorSignup />
     </>
   );
 }
@@ -475,38 +483,38 @@ export function PrintsView({ lang }: { lang: SiteLang }) {
     lang === "en"
       ? [
           {
-            q: "How are Fine Art prints packaged and shipped to the US and worldwide?",
-            a: "All photographs are sold exclusively as unframed Fine Art prints. Each print ships wrapped in acid-free tissue paper inside a high-density 3–4 mm protective rigid tube from Tenerife to the US, Europe, and worldwide, eliminating glass breakage risks in transit.",
+            q: "How long does shipping to the United States take, and how much is it?",
+            a: `${plazos.copias} Orders over $240 USD (most Gallery & Grand Collection sizes, or any 2+ prints) include FREE insured rigid tube air shipping to the US; orders under $240 ship for a flat ~$32 USD.`,
           },
           {
-            q: "What sizes and papers are available?",
-            a: "Three standard archival sizes are offered: Studio 30×45 cm (11.8×17.7 in), Gallery 50×70 cm (19.7×27.6 in), and Grand Collection 70×100 cm (27.6×39.4 in) on 100% cotton Hahnemühle Photo Rag 308g / Canson Rag 310g or Canson Baryta 340g.",
+            q: "How are prints packaged, and what if mine arrives damaged?",
+            a: "Every print ships unframed, rolled in acid-free archival tissue inside a crush-proof 3–4 mm protective rigid tube. All shipments are 100% insured—if your tube or print arrives damaged, email a photo within 48 hours for a free replacement.",
           },
           {
-            q: "Does every print come signed and numbered?",
-            a: "Yes. Every work includes a hand-signed and numbered Certificate of Authenticity by Javier Espinosa Martínez specifying title, year, archival paper, and edition number (editions capped at 12 to 30 prints).",
+            q: "How do I frame an unframed print in the US?",
+            a: "Each photograph includes a 3–5 cm (1.2–2 in) archival white border so you can frame it cleanly with or without a mat. Our standard 50×70 cm and 70×100 cm sizes fit off-the-shelf US IKEA Lomviken/Ribba frames, and custom US online framers like Framebridge handle every size effortlessly.",
           },
           {
-            q: "What is the production and shipping timeframe?",
-            a: `Each print is crafted to order in a Fine Art lab with color-proof inspection and hand signature. ${plazos.copias}`,
+            q: "Are editions truly limited, signed, and numbered?",
+            a: "Yes. Every work is strictly capped at 12 to 30 signed prints on 100% cotton Hahnemühle Photo Rag® 308 gsm or Canson Baryta 340 gsm (ISO 9706 museum archival paper) and ships with a hand-signed, sequentially numbered Certificate of Authenticity.",
           },
         ]
       : [
           {
-            q: "¿Cómo se entrega y protege cada copia Fine Art?",
-            a: "Todas las fotografías se comercializan exclusivamente como lámina Fine Art sin enmarcar. Se envían envueltas en papel seda libre de ácido dentro de un tubo rígido de alta densidad (3-4 mm de grosor) desde Tenerife, eliminando cualquier riesgo de rotura de cristal durante el transporte.",
+            q: "¿Cuál es el plazo de producción y coste de envío?",
+            a: `${plazos.copias} Envío en tubo rígido: Gratis en Canarias, 18 € Península, 29 € Europa y EE. UU. — y GRATIS en cualquier pedido a partir de 220 €.`,
+          },
+          {
+            q: "¿Cómo se protege la lámina y qué ocurre si sufre daños en tránsito?",
+            a: "Todas las fotografías se entregan sin marco, envueltas en papel seda libre de ácido dentro de un tubo rígido de alta densidad (3–4 mm). Si sufriera cualquier daño en el transporte, te enviamos un nuevo ejemplar certificado sin coste.",
           },
           {
             q: "¿Por qué cada fotografía tiene un precio y soporte específico?",
-            a: "Cada obra del catálogo se valora individualmente según la complejidad técnica de la captura, la singularidad del momento, el tamaño de su edición limitada (entre 12 y 30 ejemplares máximos) y el soporte asignado: papel 100% algodón mate (Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g) o papel baritado de alto contraste (Baryta 340g).",
+            a: "Cada obra se valora según la complejidad de la captura, la tirada máxima (12 a 30 ejemplares) y el soporte asignado: papel 100% algodón mate (Hahnemühle Photo Rag® 308g / Canson Rag 310g) o papel baritado de alto contraste (Baryta 340g).",
           },
           {
             q: "¿Qué incluye el Certificado de Autenticidad?",
-            a: "Cada obra va acompañada de un documento firmado y numerado de puño y letra por Javier Espinosa Martínez indicando título, fecha, soporte empleado y número de ejemplar dentro de la edición limitada.",
-          },
-          {
-            q: "¿Cuál es el plazo habitual de producción y entrega?",
-            a: `Cada copia se imprime bajo demanda en laboratorio Fine Art con revisión directa de prueba de color y firma manuscrita. ${plazos.copias}`,
+            a: "Cada obra incluye un certificado firmado y numerado de puño y letra por Javier Espinosa Martínez indicando título, fecha, soporte de museo y número de ejemplar dentro de la edición limitada.",
           },
         ];
 
@@ -528,7 +536,7 @@ export function PrintsView({ lang }: { lang: SiteLang }) {
           ),
         ]}
       />
-      <PrintsPageContent printable={printable} priceRanges={priceRanges} />
+      <PrintsPageContent printable={printable} priceRanges={priceRanges} faqs={printFaqs} />
     </>
   );
 }

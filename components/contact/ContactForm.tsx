@@ -61,7 +61,7 @@ export default function ContactForm() {
       nombre: "",
       email: "",
       telefono: "",
-      motivo: "encargo",
+      motivo: lang === "en" ? "print" : "encargo",
       referencia: ref,
       mensaje: "",
     };
@@ -238,6 +238,7 @@ export default function ContactForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...formData,
+          lang,
           _gotcha: honeypot,
           turnstileToken,
         }),
@@ -476,7 +477,7 @@ export default function ContactForm() {
               type="tel"
               value={formData.telefono}
               onChange={(e) => setFormData({ ...formData, telefono: e.target.value })}
-              placeholder="+34 600 000 000"
+              placeholder={t("+34 600 000 000", "+1 (555) 234-5678")}
               className="mt-2 w-full border border-white/[0.1] bg-[#0B0C0E] px-4 py-3 text-sm text-[#EBE7DF] placeholder-[#8E8A80]/40 transition focus:border-white/40 focus:outline-none"
             />
           </div>
@@ -539,8 +540,8 @@ export default function ContactForm() {
             value={formData.referencia}
             onChange={(e) => setFormData({ ...formData, referencia: e.target.value })}
             placeholder={t(
-              "Ej. Descenso en la Roca / Formato Galería 50x70 cm",
-              "e.g. Descent on the Rock / Gallery Format 50x70 cm"
+              "Ej. Mar de Silencio y Arena / Formato Galería 50x70 cm",
+              "e.g. Sea of Silence & Sand / Gallery 20×28 in"
             )}
             className="mt-2 w-full border border-white/[0.1] bg-[#0B0C0E] px-4 py-3 text-sm text-[#EBE7DF] placeholder-[#8E8A80]/40 transition focus:border-white/40 focus:outline-none"
           />
@@ -568,23 +569,12 @@ export default function ContactForm() {
           />
         </div>
 
-        {/* Protección Antispam: Honeypot + Cloudflare Turnstile (activo cuando se configuran las claves) */}
-        <div className="border border-white/[0.06] bg-[#0B0C0E]/70 px-4 py-3 font-mono text-[10px] text-[#A39E93] space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span>
-              {process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
-                ? t(
-                    "Protección Antispam activa (Honeypot + Cloudflare Turnstile)",
-                    "Active spam protection (Honeypot + Cloudflare Turnstile)"
-                  )
-                : t(
-                    "Protección Antispam activa (Honeypot y control de tasa)",
-                    "Active spam protection (Honeypot & rate limiting)"
-                  )}
-            </span>
+        {/* Cloudflare Turnstile solo cuando está configurado (sin mostrar banners técnicos internos) */}
+        {process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && (
+          <div className="pt-1">
+            <TurnstileWidget onToken={setTurnstileToken} lang={lang} />
           </div>
-          <TurnstileWidget onToken={setTurnstileToken} lang={lang} />
-        </div>
+        )}
 
         <div className="flex items-start gap-3 pt-1">
           <input

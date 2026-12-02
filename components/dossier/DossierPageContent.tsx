@@ -228,14 +228,15 @@ export default function DossierPageContent({
                       ? String(range.editionMin)
                       : `${range.editionMin}–${range.editionMax}`;
                   const priceLabel =
-                    range.min === range.max
+                    lang === "en"
+                      ? formatApproxUsdRange(range.min, range.max, usdRate)
+                      : range.min === range.max
                       ? `${range.min} €`
-                      : `${range.min} ${t("a", "to")} ${range.max} €`;
+                      : `${range.min} a ${range.max} €`;
                   return (
                     <li key={id}>
                       {lang === "en" ? spec.shortNameEn : spec.shortName} (
                       {formatPaperDimensions(spec.dimensions, lang)} · Ed. {edLabel}) — {priceLabel}
-                      {lang === "en" ? ` (${formatApproxUsdRange(range.min, range.max, usdRate)})` : ""}
                     </li>
                   );
                 })}
@@ -251,7 +252,7 @@ export default function DossierPageContent({
                   {t("Email", "Email")}: {SITE_CONFIG.contactEmail}
                 </li>
                 <li>Web: {SITE_CONFIG.siteHost}</li>
-                <li>Saatchi Art · Getty Images / iStock · @Javier.espinosa19</li>
+                <li>Instagram: @Javier.espinosa19 · Getty Images / iStock</li>
               </ul>
             </div>
           </section>

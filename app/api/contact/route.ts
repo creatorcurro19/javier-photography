@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
-import { PLAZOS } from "@/data/plazos";
-import { buildContactOwnerEmailHtml, escapeHtml } from "@/lib/email-templates";
+import { getPlazos } from "@/data/plazos";
+import {
+  buildContactCustomerEmailHtml,
+  buildContactOwnerEmailHtml,
+} from "@/lib/email-templates";
 import { isSameOriginRequest } from "@/lib/server/admin-auth";
 import { DESTINATION_EMAIL, RESEND_OWNER_EMAIL, relayWithFormSubmit, sendWithResend } from "@/lib/server/email";
 import { getClientIp, rateLimit } from "@/lib/server/rate-limit";
@@ -9,10 +12,22 @@ import { notifyOwnerMobile } from "@/lib/server/mobile-push";
 import { buildWhatsAppReplyUrl } from "@/lib/phone";
 
 export async function POST(request: Request) {
+  let reqLang: "es" | "en" = "es";
+
   try {
+    const body = await request.json().catch(() => null);
+    reqLang =
+      body && typeof body === "object" && (body as Record<string, unknown>).lang === "en"
+        ? "en"
+        : "es";
+    const isEn = reqLang === "en";
+
     if (!isSameOriginRequest(request)) {
       return NextResponse.json(
-        { ok: false, error: "Origen de solicitud no permitido." },
+        {
+          ok: false,
+          error: isEn ? "Request origin not allowed." : "Origen de solicitud no permitido.",
+        },
         { status: 403 }
       );
     }
@@ -21,15 +36,22 @@ export async function POST(request: Request) {
     const rl = rateLimit(`contact:${ip}`, 10, 10 * 60 * 1000);
     if (!rl.ok) {
       return NextResponse.json(
-        { ok: false, error: "Demasiados intentos seguidos. Espera unos minutos e inténtalo de nuevo." },
+        {
+          ok: false,
+          error: isEn
+            ? "Too many attempts in a row. Please wait a few minutes and try again."
+            : "Demasiados intentos seguidos. Espera unos minutos e inténtalo de nuevo.",
+        },
         { status: 429, headers: { "Retry-After": String(rl.retryAfter) } }
       );
     }
 
-    const body = await request.json().catch(() => null);
     if (!body || typeof body !== "object") {
       return NextResponse.json(
-        { ok: false, error: "Datos de consulta no válidos." },
+        {
+          ok: false,
+          error: isEn ? "Invalid inquiry payload." : "Datos de consulta no válidos.",
+        },
         { status: 400 }
       );
     }
@@ -47,7 +69,12 @@ export async function POST(request: Request) {
       const cleanToken = typeof turnstileToken === "string" ? turnstileToken.trim() : "";
       if (!cleanToken) {
         return NextResponse.json(
-          { ok: false, error: "Completa la verificación antispam antes de enviar la consulta." },
+          {
+            ok: false,
+            error: isEn
+              ? "Please complete the verification check before submitting."
+              : "Completa la verificación antispam antes de enviar la consulta.",
+          },
           { status: 400 }
         );
       }
@@ -68,13 +95,23 @@ export async function POST(request: Request) {
         const verifyJson = (await verifyRes.json().catch(() => null)) as { success?: boolean } | null;
         if (!verifyRes.ok || !verifyJson?.success) {
           return NextResponse.json(
-            { ok: false, error: "Verificación antispam (Turnstile) no superada." },
+            {
+              ok: false,
+              error: isEn
+                ? "Anti-spam verification failed. Please try again."
+                : "Verificación antispam (Turnstile) no superada.",
+            },
             { status: 400 }
           );
         }
       } catch {
         return NextResponse.json(
-          { ok: false, error: "No se pudo validar la verificación antispam. Inténtalo de nuevo." },
+          {
+            ok: false,
+            error: isEn
+              ? "Unable to validate verification check. Please try again."
+              : "No se pudo validar la verificación antispam. Inténtalo de nuevo.",
+          },
           { status: 503 }
         );
       }
@@ -82,7 +119,12 @@ export async function POST(request: Request) {
 
     if (!nombre || !email || !mensaje) {
       return NextResponse.json(
-        { ok: false, error: "Faltan campos obligatorios (nombre, correo o mensaje)." },
+        {
+          ok: false,
+          error: isEn
+            ? "Missing required fields (name, email, or message)."
+            : "Faltan campos obligatorios (nombre, correo o mensaje).",
+        },
         { status: 400 }
       );
     }
@@ -90,7 +132,12 @@ export async function POST(request: Request) {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(String(email))) {
       return NextResponse.json(
-        { ok: false, error: "El formato de correo electrónico no es válido." },
+        {
+          ok: false,
+          error: isEn
+            ? "Please enter a valid email address."
+            : "El formato de correo electrónico no es válido.",
+        },
         { status: 400 }
       );
     }
@@ -98,21 +145,24 @@ export async function POST(request: Request) {
     const cleanNombre = String(nombre).trim().slice(0, 140);
     const cleanEmail = String(email).trim().slice(0, 160);
     const cleanTelefono = telefono ? String(telefono).trim().slice(0, 40) : "";
-    const cleanMotivo = String(motivo || "Consulta").trim().slice(0, 80);
+    const cleanMotivo = String(motivo || (isEn ? "Inquiry" : "Consulta")).trim().slice(0, 80);
     const cleanReferencia = referencia ? String(referencia).trim().slice(0, 200) : "";
     const cleanMensaje = String(mensaje).trim().slice(0, 4000);
+    const plazos = getPlazos(reqLang);
 
-    const subject = `[Web Javier Espinosa · ${cleanMotivo.toUpperCase()}] ${cleanNombre}`;
+    const subject = `[Web Javier Espinosa · ${cleanMotivo.toUpperCase()}${isEn ? " · EN" : ""}] ${cleanNombre}`;
 
     const whatsappUrl = buildWhatsAppReplyUrl(
       cleanTelefono,
-      `Hola ${cleanNombre}, soy Javier Espinosa. Te contacto respecto a tu consulta sobre ${cleanMotivo}.`
+      isEn
+        ? `Hi ${cleanNombre}, this is Javier Espinosa following up on your inquiry regarding ${cleanMotivo}.`
+        : `Hola ${cleanNombre}, soy Javier Espinosa. Te contacto respecto a tu consulta sobre ${cleanMotivo}.`
     );
 
     // Registrar en la bandeja unificada de administración + aviso push al móvil en paralelo
     const mobilePushPromise = notifyOwnerMobile({
       kind: "consulta",
-      title: `Nueva consulta · ${cleanNombre}`,
+      title: `Nueva consulta${isEn ? " (EN/US)" : ""} · ${cleanNombre}`,
       message: [
         `Motivo: ${cleanMotivo}${cleanReferencia ? ` (${cleanReferencia})` : ""}`,
         `Email: ${cleanEmail}`,
@@ -162,7 +212,7 @@ export async function POST(request: Request) {
           mensaje: cleanMensaje,
         }),
         text: [
-          `Nueva consulta desde la web oficial de Javier Espinosa Martínez`,
+          `Nueva consulta desde la web oficial de Javier Espinosa Martínez (${reqLang.toUpperCase()})`,
           `--------------------------------------------------------------`,
           `Nombre / Entidad: ${cleanNombre}`,
           `Correo electrónico: ${cleanEmail}`,
@@ -179,20 +229,25 @@ export async function POST(request: Request) {
 
     if (resendOk) {
       await mobilePushPromise;
-      // Enviar correo de confirmación automática al remitente (requiere dominio propio verificado en Resend)
+      // Enviar correo de confirmación automática al remitente en su idioma
       const confirmationSent = await sendWithResend(
         {
           to: [cleanEmail],
           replyTo: DESTINATION_EMAIL,
-          subject: `Confirmación de consulta recibida — Javier Espinosa Fotografía`,
-          html: `<div style="font-family:sans-serif;background:#0B0C0E;color:#EBE7DF;padding:32px;max-width:560px">
-            <p style="font-size:11px;letter-spacing:0.25em;text-transform:uppercase;color:#C5A880">Javier Espinosa · Fotografía de Autor (Tenerife)</p>
-            <h2 style="font-weight:300;margin-top:12px">Hemos recibido tu consulta, ${escapeHtml(cleanNombre)}</h2>
-            <p style="color:#A39E93;font-size:14px;line-height:1.6">Tu solicitud sobre <strong>${escapeHtml(cleanMotivo)}</strong> (${escapeHtml(cleanReferencia || "Consulta general")}) ha quedado registrada. ${escapeHtml(PLAZOS.respuesta)}</p>
-          </div>`,
-          text: `Hola ${cleanNombre},\n\nHemos recibido tu consulta (${cleanMotivo} · ${cleanReferencia || "General"}).\n${PLAZOS.respuesta}\n\nJavier Espinosa Martínez\nTenerife, Islas Canarias`,
+          subject: isEn
+            ? "Inquiry Received — Javier Espinosa Photography"
+            : "Confirmación de consulta recibida — Javier Espinosa Fotografía",
+          html: buildContactCustomerEmailHtml({
+            nombre: cleanNombre,
+            motivo: cleanMotivo,
+            referencia: cleanReferencia || undefined,
+            lang: reqLang,
+          }),
+          text: isEn
+            ? `Hi ${cleanNombre},\n\nThank you for contacting Javier Espinosa Photography regarding ${cleanMotivo}${cleanReferencia ? ` (${cleanReferencia})` : ""}.\n${plazos.respuesta}\n\nJavier Espinosa Martínez\nTenerife, Canary Islands`
+            : `Hola ${cleanNombre},\n\nHemos recibido tu consulta (${cleanMotivo} · ${cleanReferencia || "General"}).\n${plazos.respuesta}\n\nJavier Espinosa Martínez\nTenerife, Islas Canarias`,
         },
-        "contact"
+        "contact-customer"
       ).catch(() => false);
 
       return NextResponse.json({ ok: true, provider: "resend", confirmationSent });
@@ -203,6 +258,7 @@ export async function POST(request: Request) {
       {
         _subject: subject,
         _replyto: cleanEmail,
+        Idioma: reqLang.toUpperCase(),
         Nombre: cleanNombre,
         Email: cleanEmail,
         Telefono: cleanTelefono || "No indicado",
@@ -228,8 +284,9 @@ export async function POST(request: Request) {
         {
           ok: false,
           needsActivation: true,
-          error:
-            `FormSubmit ha enviado un correo de activación a ${DESTINATION_EMAIL}. Revisa tu bandeja de entrada o correo no deseado y haz clic en 'Activate Form'.`,
+          error: isEn
+            ? `Email relay pending activation for ${DESTINATION_EMAIL}. Please use the direct email option below.`
+            : `FormSubmit ha enviado un correo de activación a ${DESTINATION_EMAIL}. Revisa tu bandeja de entrada o correo no deseado y haz clic en 'Activate Form'.`,
           destinationEmail: DESTINATION_EMAIL,
         },
         { status: 200 }
@@ -240,7 +297,9 @@ export async function POST(request: Request) {
       {
         ok: false,
         missingConfig: true,
-        error: "Pasarela automática no disponible. Por favor, utilice el envío directo por gestor de correo.",
+        error: isEn
+          ? "Automatic form delivery is unavailable right now. Please send directly via email."
+          : "Pasarela automática no disponible. Por favor, utilice el envío directo por gestor de correo.",
         destinationEmail: DESTINATION_EMAIL,
       },
       { status: 503 }
@@ -248,7 +307,13 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error("[contact] Error procesando consulta:", error);
     return NextResponse.json(
-      { ok: false, error: "Error procesando la solicitud." },
+      {
+        ok: false,
+        error:
+          reqLang === "en"
+            ? "Error processing your inquiry. Please try again."
+            : "Error procesando la solicitud.",
+      },
       { status: 500 }
     );
   }

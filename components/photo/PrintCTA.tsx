@@ -6,10 +6,16 @@ import { AndalusianCornerOrnaments } from "@/components/ui/AndalusianMotif";
 import { PAGOS_ACTIVOS } from "@/data/site-config";
 import type { Photo } from "@/types/photo";
 import { getFormatsForPhoto, addToCart } from "@/lib/cart";
-import type { PrintFormat } from "@/types/cart";
+import { FREE_INTL_SHIPPING_THRESHOLD_EUR, type PrintFormat } from "@/types/cart";
 import { useLanguage } from "@/lib/i18n";
 import { getLocalizedPhoto } from "@/lib/i18n-works";
-import { formatApproxUsd, formatApproxUsdShort, useUsdRate } from "@/lib/currency";
+import {
+  eurToUsd,
+  formatUsd,
+  formatUsdShort,
+  useUsdRate,
+} from "@/lib/currency";
+import { startExpressStripeCheckout } from "@/lib/express-checkout";
 import PrintWallPreview from "@/components/photo/PrintWallPreview";
 
 type PrintCTAProps = {
@@ -18,16 +24,20 @@ type PrintCTAProps = {
 
 export default function PrintCTA({ photo: rawPhoto }: PrintCTAProps) {
   const { lang, t } = useLanguage();
-  const usdRate = useUsdRate(lang === "en");
+  const isEn = lang === "en";
+  const usdRate = useUsdRate(isEn);
   const photo = getLocalizedPhoto(rawPhoto, lang);
   const formats = getFormatsForPhoto(rawPhoto, lang);
   const [selectedFormatId, setSelectedFormatId] = useState<PrintFormat["id"]>(() =>
     formats.galeria.disabled ? "estudio" : "galeria"
   );
   const [added, setAdded] = useState(false);
+  const [checkingOut, setCheckingOut] = useState(false);
 
   const currentFormat = formats[selectedFormatId];
   const unitPrice = currentFormat.price;
+  const qualifiesFreeUs = unitPrice >= FREE_INTL_SHIPPING_THRESHOLD_EUR;
+  const editionTotal = rawPhoto.pricing?.editionTotal ?? 25;
 
   const handleAddToCart = () => {
     addToCart({
@@ -47,8 +57,8 @@ export default function PrintCTA({ photo: rawPhoto }: PrintCTAProps) {
     setTimeout(() => setAdded(false), 2000);
   };
 
-  const handleBuyDirectly = () => {
-    addToCart({
+  const handleBuyDirectly = async () => {
+    const cartItem = addToCart({
       photoId: rawPhoto.id,
       slug: rawPhoto.slug,
       title: rawPhoto.title,
@@ -60,6 +70,18 @@ export default function PrintCTA({ photo: rawPhoto }: PrintCTAProps) {
       framed: false,
       quantity: 1,
     });
+
+    if (PAGOS_ACTIVOS && isEn) {
+      setCheckingOut(true);
+      const res = await startExpressStripeCheckout({
+        items: [cartItem],
+        lang: "en",
+        estimatedTotal: eurToUsd(unitPrice, usdRate),
+      });
+      setCheckingOut(false);
+      if (res.redirected) return;
+    }
+
     window.dispatchEvent(new Event("open-checkout-direct"));
   };
 
@@ -81,7 +103,7 @@ export default function PrintCTA({ photo: rawPhoto }: PrintCTAProps) {
           <span className="font-mono text-[10px] uppercase tracking-wider text-[#A39E93] border border-white/15 px-2 py-0.5">
             {isMotorsport
               ? t("Uso Editorial / Equipos", "Editorial / Team Use")
-              : t("Edición no disponible online", "Not available for instant cart")}
+              : t("Edición no disponible online", "Private collector inquiry")}
           </span>
         </div>
 
@@ -101,7 +123,7 @@ export default function PrintCTA({ photo: rawPhoto }: PrintCTAProps) {
               )
             : t(
                 "Esta fotografía forma parte del archivo documental y no cuenta con venta automatizada en cesta. Si deseas adquirir una copia Fine Art firmada o tramitar una cesión particular, contacta directamente con el autor.",
-                "This photograph belongs to the documentary archive and is not listed for automated bag checkout. If you would like to acquire a signed Fine Art print or arrange a private license, contact the author directly."
+                "This photograph belongs to the documentary archive and is not listed for automated bag checkout. If you would like to acquire a signed Fine Art print or arrange a private license, contact the studio directly."
               )}
         </p>
 
@@ -125,7 +147,7 @@ export default function PrintCTA({ photo: rawPhoto }: PrintCTAProps) {
               <span>
                 {isMotorsport
                   ? t("Solicitar como Piloto / Prensa →", "Request as Driver / Press →")
-                  : t("Contactar con Javier →", "Contact Javier →")}
+                  : t("Contactar con Javier →", "Contact Studio →")}
               </span>
             </Link>
             <Link
@@ -147,26 +169,35 @@ export default function PrintCTA({ photo: rawPhoto }: PrintCTAProps) {
       className="relative rounded-xl border border-white/[0.1] bg-[#151618] p-6 sm:p-8 transition-colors scroll-mt-24"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2
-          id="print-heading"
-          className="font-serif text-2xl sm:text-3xl font-light text-[#EBE7DF]"
-        >
-          {PAGOS_ACTIVOS
-            ? t("Comprar esta lámina", "Collect this print")
-            : t("Solicitar esta copia", "Request this print")}
-        </h2>
+        <div>
+          <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#C5A880]">
+            {t(
+              `Edición Limitada de ${editionTotal} · Papel 100% Algodón / Baritado ISO 9706`,
+              `Signed Limited Edition of ${editionTotal} · Museum Archival Paper`
+            )}
+          </p>
+          <h2
+            id="print-heading"
+            className="mt-1 font-serif text-2xl sm:text-3xl font-light text-[#EBE7DF]"
+          >
+            {PAGOS_ACTIVOS
+              ? t("Comprar esta lámina firmada", "Collect this Signed Print")
+              : t("Solicitar esta copia", "Request this Print")}
+          </h2>
+        </div>
         <span className="font-mono text-xs text-[#C5A880]">
-          {t(
-            "Sin enmarcar · Envío en tubo rígido · Gratis en Canarias",
-            "Unframed · Rigid tube shipping · Free in Canary Islands"
-          )}
+          {isEn
+            ? qualifiesFreeUs
+              ? "✓ FREE Insured US Air Shipping Included"
+              : `Insured US Shipping (${formatUsdShort(29, usdRate)}) · Free over ${formatUsdShort(FREE_INTL_SHIPPING_THRESHOLD_EUR, usdRate)}`
+            : "Sin enmarcar · Envío en tubo rígido · Gratis en Canarias y pedidos +220 €"}
         </span>
       </div>
 
-      {/* Selector Interactivo de Formatos con Precios Individuales de esta Obra */}
+      {/* Selector Interactivo de Formatos */}
       <div className="mt-6 space-y-3">
         <label className="block font-mono text-xs uppercase tracking-[0.2em] text-[#A39E93]">
-          {t("Elige el tamaño:", "Choose format:")}
+          {t("Elige el tamaño:", "Choose size:")}
         </label>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -174,17 +205,19 @@ export default function PrintCTA({ photo: rawPhoto }: PrintCTAProps) {
             const fmt = formats[fmtKey];
             const isSelected = selectedFormatId === fmtKey;
             const isDisabled = Boolean(fmt.disabled);
+            const freeUsTag = isEn && !isDisabled && fmt.price >= FREE_INTL_SHIPPING_THRESHOLD_EUR;
+
             return (
               <button
                 key={fmtKey}
                 type="button"
                 disabled={isDisabled}
                 onClick={() => !isDisabled && setSelectedFormatId(fmtKey)}
-                className={`flex flex-col justify-between rounded-lg border p-4 text-left transition ${
+                className={`flex flex-col justify-between rounded-lg border p-4 text-left transition cursor-pointer ${
                   isDisabled
                     ? "cursor-not-allowed border-white/[0.04] bg-[#0B0C0E]/30 opacity-45"
                     : isSelected
-                    ? "border-[#C5A880] bg-[#0B0C0E] text-[#EBE7DF] shadow-md"
+                    ? "border-[#C5A880] bg-[#0B0C0E] text-[#EBE7DF] shadow-md ring-1 ring-[#C5A880]/50"
                     : "border-white/[0.08] bg-[#0B0C0E]/50 text-[#A39E93] hover:border-white/30"
                 }`}
               >
@@ -192,19 +225,28 @@ export default function PrintCTA({ photo: rawPhoto }: PrintCTAProps) {
                   <span className="font-mono text-xs uppercase tracking-wider text-[#A39E93]">
                     {fmt.name}
                   </span>
-                  <span className="font-mono text-xs text-[#C5A880]">
-                    {fmt.dimensions}
-                  </span>
+                  {freeUsTag ? (
+                    <span className="rounded bg-[#C5A880]/15 px-1.5 py-0.5 font-mono text-[9px] uppercase text-[#C5A880]">
+                      Free US Ship
+                    </span>
+                  ) : (
+                    <span className="font-mono text-[11px] text-[#C5A880]">
+                      {fmt.dimensions}
+                    </span>
+                  )}
                 </div>
                 <span className="mt-2 whitespace-nowrap font-serif text-2xl font-light text-[#EBE7DF]">
-                  {fmt.price}&nbsp;€
-                  {lang === "en" && (
-                    <span className="ml-1.5 font-mono text-xs text-[#C5A880]">
-                      ({formatApproxUsdShort(fmt.price, usdRate)})
+                  {isEn ? formatUsdShort(fmt.price, usdRate) : `${fmt.price}\u00A0€`}
+                  {isEn && (
+                    <span className="ml-1.5 font-mono text-xs text-[#8E8A80]">
+                      USD
                     </span>
                   )}
                 </span>
-                <span className="mt-1 font-mono text-[10px] text-[#8E8A80]">
+                <span className="mt-1 font-mono text-[10px] text-[#A39E93]">
+                  {fmt.dimensions}
+                </span>
+                <span className="mt-0.5 font-mono text-[10px] text-[#8E8A80]">
                   {fmt.imageDimensions}
                 </span>
               </button>
@@ -227,26 +269,28 @@ export default function PrintCTA({ photo: rawPhoto }: PrintCTAProps) {
         />
       </div>
 
-      {/* Total & Acciones de Compra Directa / Solicitud */}
+      {/* Total & Acciones de Compra Directa / Express Stripe */}
       <div className="mt-6 pt-5 border-t border-white/[0.08] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
         <div>
           <span className="font-mono text-xs text-[#A39E93] block">
             {t(
               `Total (${currentFormat.dimensions} · sin enmarcar)`,
-              `Total (${currentFormat.dimensions} · unframed)`
+              `Total (${currentFormat.dimensions} · unframed archival print)`
             )}
           </span>
           <span className="whitespace-nowrap font-serif text-3xl font-light text-[#EBE7DF]">
-            {unitPrice}&nbsp;€
-            {lang === "en" && (
-              <span className="ml-2 font-mono text-xs text-[#C5A880]">
-                ({formatApproxUsd(unitPrice, usdRate)})
+            {isEn ? formatUsd(unitPrice, usdRate) : `${unitPrice}\u00A0€`}
+            {isEn && (
+              <span className="ml-2 font-mono text-xs text-[#8E8A80]">
+                (€{unitPrice})
               </span>
             )}
           </span>
-          {lang === "en" && (
-            <span className="mt-0.5 block font-mono text-[10px] text-[#8E8A80]">
-              ECB reference estimate · card checkout settled in EUR
+          {isEn && (
+            <span className="mt-0.5 block font-mono text-[10px] text-[#C5A880]">
+              {qualifiesFreeUs
+                ? "✓ Free Insured US Air Shipping (12–20 business days) · Billed in USD"
+                : `Printed & signed in 7–10 business days · Billed natively in USD`}
             </span>
           )}
         </div>
@@ -256,25 +300,31 @@ export default function PrintCTA({ photo: rawPhoto }: PrintCTAProps) {
             <>
               <button
                 type="button"
+                disabled={checkingOut}
                 onClick={handleBuyDirectly}
-                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg border border-[#C5A880] bg-[#C5A880] px-7 py-3 font-mono text-xs uppercase tracking-[0.2em] text-[#0B0C0E] font-semibold transition hover:bg-white hover:border-white"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-[#C5A880] bg-[#C5A880] px-7 py-3 font-mono text-xs uppercase tracking-[0.18em] text-[#0B0C0E] font-semibold transition hover:bg-white hover:border-white disabled:opacity-60 cursor-pointer"
               >
-                <span>{t("Comprar ahora", "Buy now")}</span>
+                <span>
+                  {checkingOut
+                    ? t("Abriendo Stripe...", "Opening Checkout...")
+                    : t("Comprar ahora", "Buy Now · Card / Apple Pay")}
+                </span>
                 <span>→</span>
               </button>
 
               <button
                 type="button"
                 onClick={handleAddToCart}
-                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg border border-white/20 bg-[#0B0C0E] px-5 py-3 font-mono text-xs uppercase tracking-[0.2em] text-[#EBE7DF] font-medium transition hover:border-white/40 hover:text-white"
+                disabled={checkingOut}
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-white/20 bg-[#0B0C0E] px-5 py-3 font-mono text-xs uppercase tracking-[0.18em] text-[#EBE7DF] font-medium transition hover:border-white/40 hover:text-white cursor-pointer"
               >
-                <span>{added ? t("✓ En la Cesta", "✓ In Bag") : t("+ Añadir a la Cesta", "+ Add to Bag")}</span>
+                <span>{added ? t("✓ En la Cesta", "✓ Added to Bag") : t("+ Añadir a la Cesta", "+ Add to Bag")}</span>
               </button>
             </>
           ) : (
             <Link
-              href={`/contact?motivo=print&obra=${encodeURIComponent(photo.title)}&formato=${encodeURIComponent(`${currentFormat.name} (${currentFormat.dimensions} · ${unitPrice} €)`)}`}
-              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg border border-[#C5A880] bg-[#C5A880] px-7 py-3 font-mono text-xs uppercase tracking-[0.2em] text-[#0B0C0E] font-semibold transition hover:bg-white hover:border-white"
+              href={`/contact?motivo=print&obra=${encodeURIComponent(photo.title)}&formato=${encodeURIComponent(`${currentFormat.name} (${currentFormat.dimensions} · ${isEn ? formatUsd(unitPrice, usdRate) : `${unitPrice} €`})`)}`}
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-[#C5A880] bg-[#C5A880] px-7 py-3 font-mono text-xs uppercase tracking-[0.2em] text-[#0B0C0E] font-semibold transition hover:bg-white hover:border-white"
             >
               <span>{t("Solicitar esta copia", "Request this print")}</span>
               <span>→</span>
@@ -283,14 +333,23 @@ export default function PrintCTA({ photo: rawPhoto }: PrintCTAProps) {
         </div>
       </div>
 
-      {!PAGOS_ACTIVOS && (
-        <p className="mt-4 font-mono text-[11px] text-[#8E8A80]">
-          {t(
-            "1. Elige tamaño · 2. Solicita la copia · 3. Confirmamos edición, envío y pago por email antes de imprimir.",
-            "1. Choose size · 2. Request your print · 3. We confirm edition availability, shipping, and payment by email before printing."
-          )}
+      {/* Collector Guarantees & US Framing Tip */}
+      <div className="mt-5 grid grid-cols-1 gap-2.5 border-t border-white/[0.06] pt-4 sm:grid-cols-3 font-mono text-[10px] text-[#A39E93]">
+        <p>
+          <span className="text-[#C5A880]">✓</span>{" "}
+          {t("Certificado firmado y numerado a mano", "Hand-signed & numbered Certificate of Authenticity")}
         </p>
-      )}
+        <p>
+          <span className="text-[#C5A880]">✓</span>{" "}
+          {t("Reposición 100% gratis por daño en envío", "100% free replacement if damaged in transit")}
+        </p>
+        <p>
+          <span className="text-[#C5A880]">✓</span>{" "}
+          {isEn
+            ? "Easy US framing: 3–5 cm border fits IKEA US / Framebridge"
+            : "Margen blanco 3–5 cm listo para enmarcar sin cristal roto"}
+        </p>
+      </div>
     </section>
   );
 }

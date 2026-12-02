@@ -35,13 +35,13 @@ export default function CondicionesPageContent() {
             <p className="mt-4 font-mono text-xs text-[#A39E93]">
               {t(
                 "Titular: Javier Espinosa Martínez · Domicilio e identificación fiscal en el ",
-                "Owner: Javier Espinosa Martínez · Registered domicile and tax identification in the "
+                "Studio Owner: Javier Espinosa Martínez · Full legal notice and privacy details in "
               )}
               <Link
                 href={href("/legal")}
                 className="text-[#EBE7DF] underline decoration-[#C5A880]/50 underline-offset-4 hover:text-[#C5A880]"
               >
-                {t("Aviso Legal (/legal)", "Legal Notice (/legal)")}
+                {t("Aviso Legal", "Legal Notice & Privacy")}
               </Link>
               .
             </p>
@@ -78,33 +78,26 @@ export default function CondicionesPageContent() {
                   <strong className="text-[#EBE7DF]">
                     {t(
                       "Plazos y tarifas de envío por zona:",
-                      "Lead times & shipping rates by destination:"
+                      "Lead times & insured shipping rates:"
                     )}
                   </strong>{" "}
                   {plazos.copias}{" "}
-                  {t("Coste de envío en tubo rígido:", "Rigid tube shipping cost:")}{" "}
+                  {t("Coste de envío en tubo rígido:", "Insured rigid tube shipping:")}{" "}
                   <strong className="text-[#EBE7DF]">
                     {t("Canarias: 0 € (incluido)", "Canary Islands: €0 (included)")}
                   </strong>{" "}
                   ·{" "}
                   <strong className="text-[#EBE7DF]">
                     {t(
-                      "España Peninsular y Baleares: 18 €",
-                      "Mainland Spain & Balearic Islands: €18"
+                      "España Peninsular y Baleares: 18 € (Gratis desde 220 €)",
+                      "Mainland Spain & Balearics: €18 (FREE over €220)"
                     )}
                   </strong>{" "}
                   ·{" "}
                   <strong className="text-[#EBE7DF]">
                     {t(
-                      "Unión Europea y Europa: 32 €",
-                      "European Union & Europe: €32"
-                    )}
-                  </strong>{" "}
-                  ·{" "}
-                  <strong className="text-[#EBE7DF]">
-                    {t(
-                      "Estados Unidos y Resto del Mundo: 48 €",
-                      "United States & Worldwide: €48"
+                      "Europa y EE. UU. / Internacional: 29 € (Gratis desde 220 €)",
+                      "United States, Europe & Worldwide: ~$32 USD / €29 (FREE on orders over $240 USD / €220)"
                     )}
                   </strong>
                   .
@@ -115,32 +108,32 @@ export default function CondicionesPageContent() {
             {/* 2. Pago e Impuestos */}
             <section id="pago-impuestos" className="space-y-3 border-t border-white/[0.08] pt-10">
               <h2 className="font-mono text-xs uppercase tracking-[0.28em] text-[#C5A880]">
-                {t("02 / Pago, Impuestos y Aduanas", "02 / Payment, Taxes & Customs")}
+                {t("02 / Pago, Divisas y Aduanas", "02 / Secure Payment, Currency & US Customs")}
               </h2>
               <p>
                 {t(
-                  "Los precios orientativos de cada obra se muestran en Euros (€) en su ficha técnica.",
-                  "Indicative prices for each work are displayed in Euros (€) on its respective sheet."
+                  "Los precios de cada obra se muestran en Euros (€) en español y en Dólares estadounidenses (USD) en la tienda internacional (/en).",
+                  "All prints in our English storefront are priced and billed natively in US Dollars (USD) via Stripe with zero foreign transaction fees on US cards."
                 )}
               </p>
               <ul className="list-disc space-y-1.5 pl-5 text-[#A39E93]">
                 <li>
                   {/* PENDIENTE: confirmar con gestor (IGIC / REPEP / IVA) */}
                   <strong className="text-[#EBE7DF]">
-                    {t("Impuestos aplicables y envíos:", "Applicable taxes and shipments:")}
+                    {t("Impuestos aplicables y aduanas:", "Taxes & customs documentation:")}
                   </strong>{" "}
                   {t(
-                    "Los impuestos aplicables se indican al confirmar el pedido. En envíos fuera de Canarias (Península, Baleares, Europa y EE. UU. / Internacional), las entregas se realizan mediante envío certificado y asegurado en tubo rígido con la declaración aduanera correspondiente desde origen.",
-                    "Applicable taxes are indicated upon order confirmation. For deliveries outside the Canary Islands (Mainland Spain, Balearic Islands, Europe, and US / Worldwide), orders ship via insured registered delivery in a rigid tube with origin export customs declaration (HS 4911.91 for Fine Art prints)."
+                    "Los impuestos aplicables se detallan al tramitar el pedido. Los envíos fuera de Canarias (Península, UE y EE. UU.) viajan asegurados y con declaración aduanera de obra Fine Art (código HS 4911.91).",
+                    "Orders shipping to the United States travel tracked and insured from the Canary Islands with complete Fine Art export documentation (HS 4911.91)."
                   )}
                 </li>
                 <li>
                   <strong className="text-[#EBE7DF]">
-                    {t("Medios de pago:", "Payment methods:")}
+                    {t("Medios de pago seguros:", "Accepted payment methods:")}
                   </strong>{" "}
                   {t(
-                    "Reserva directa con confirmación del autor y pago mediante transferencia bancaria o enlace de pago verificado tras confirmar disponibilidad del número de edición.",
-                    "Direct reservation confirmed by the author, with payment via bank transfer or verified payment link once edition availability is confirmed."
+                    "Pago inmediato cifrado mediante Stripe (Visa, Mastercard, American Express, Apple Pay y Google Pay), además de opción de transferencia bancaria / factura proforma para compras directas o galerías en España y UE.",
+                    "Instant 256-bit SSL encrypted checkout via Stripe supporting Visa, Mastercard, American Express, Apple Pay, Google Pay, and Stripe Link (promo codes supported). Trade invoices for interior designers and galleries are available on request."
                   )}
                 </li>
               </ul>
@@ -150,27 +143,27 @@ export default function CondicionesPageContent() {
             <section id="desistimiento" className="space-y-3 border-t border-white/[0.08] pt-10">
               <h2 className="font-mono text-xs uppercase tracking-[0.28em] text-[#C5A880]">
                 {t(
-                  "03 / Derecho de Desistimiento (14 días) y Devoluciones",
-                  "03 / Right of Withdrawal (14 Days) & Returns"
+                  "03 / Garantía de Devolución y Daños en Tránsito",
+                  "03 / 30-Day Collector Returns & 100% Transit Damage Guarantee"
                 )}
               </h2>
               <p>
                 {t(
-                  "De conformidad con el Real Decreto Legislativo 1/2007 (TRLGDCU):",
-                  "In accordance with Spanish Royal Legislative Decree 1/2007 (TRLGDCU):"
+                  "Queremos que colecciones con total tranquilidad. De conformidad con el Real Decreto Legislativo 1/2007 (TRLGDCU) y nuestra garantía de estudio:",
+                  "We want every collector to hang their print with complete confidence:"
                 )}
               </p>
               <ul className="list-disc space-y-1.5 pl-5 text-[#A39E93]">
                 <li>
                   <strong className="text-[#EBE7DF]">
                     {t(
-                      "Plazo de 14 días naturales (formatos estándar de catálogo):",
-                      "14 calendar days (standard catalog formats):"
+                      "Devolución en formatos estándar (14 días legales · 30 días garantía coleccionista EE. UU.):",
+                      "30-Day Collector Return Policy (standard catalog sizes):"
                     )}
                   </strong>{" "}
                   {t(
-                    "El comprador dispone de un plazo de 14 días naturales desde la recepción del tubo rígido para ejercer su derecho de desistimiento sobre copias en formatos estándar del catálogo, siempre que la lámina y el Certificado de Autenticidad se devuelvan en su tubo rígido original sin marcas de manipulación, dobleces ni enmarcado previo.",
-                    "The buyer has 14 calendar days from receipt of the rigid tube to exercise the right of withdrawal on standard catalog print formats, provided the print and Certificate of Authenticity are returned inside the original tube with no handling marks, creases, or prior framing."
+                    "El comprador dispone de derecho de desistimiento sobre copias en formatos estándar del catálogo (14 días naturales legales en España/UE y 30 días en envíos internacionales), siempre que la lámina y el Certificado de Autenticidad se devuelvan en su tubo rígido original sin dobleces ni enmarcado previo.",
+                    "If a standard catalog print isn't the right fit for your space, you have 30 calendar days from delivery to request a return or size exchange, provided the print and signed Certificate of Authenticity are returned undamaged inside the original rigid tube."
                   )}
                 </li>
                 <li>
@@ -273,7 +266,7 @@ export default function CondicionesPageContent() {
               href={href("/legal")}
               className="inline-flex min-h-[44px] items-center border border-white/20 bg-[#151618] px-6 py-3 font-mono text-xs uppercase tracking-[0.22em] text-[#EBE7DF] transition hover:border-white/50"
             >
-              {t("← Ver Aviso Legal y Privacidad (/legal)", "← View Legal Notice & Privacy (/legal)")}
+              {t("← Ver Aviso Legal y Privacidad", "← View Legal Notice & Privacy")}
             </Link>
             <Link
               href={href("/contact")}

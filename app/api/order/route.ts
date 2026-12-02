@@ -13,10 +13,22 @@ import { notifyOwnerMobile } from "@/lib/server/mobile-push";
 import { buildWhatsAppReplyUrl } from "@/lib/phone";
 
 export async function POST(request: Request) {
+  let orderLang: "es" | "en" = "es";
+
   try {
+    const raw = await request.json().catch(() => null);
+    orderLang =
+      raw && typeof raw === "object" && (raw as Record<string, unknown>).lang === "en"
+        ? "en"
+        : "es";
+    const isEn = orderLang === "en";
+
     if (!isSameOriginRequest(request)) {
       return NextResponse.json(
-        { ok: false, error: "Origen de solicitud no permitido." },
+        {
+          ok: false,
+          error: isEn ? "Request origin not allowed." : "Origen de solicitud no permitido.",
+        },
         { status: 403 }
       );
     }
@@ -25,22 +37,27 @@ export async function POST(request: Request) {
     const rl = rateLimit(`order:${ip}`, 6, 10 * 60 * 1000);
     if (!rl.ok) {
       return NextResponse.json(
-        { ok: false, error: "Demasiados intentos seguidos. Espera unos minutos e inténtalo de nuevo." },
+        {
+          ok: false,
+          error: isEn
+            ? "Too many order attempts. Please wait a few minutes and try again."
+            : "Demasiados intentos seguidos. Espera unos minutos e inténtalo de nuevo.",
+        },
         { status: 429, headers: { "Retry-After": String(rl.retryAfter) } }
       );
     }
 
-    const raw = await request.json().catch(() => null);
     if (raw && typeof raw === "object" && (raw as Record<string, unknown>)._gotcha) {
       return NextResponse.json({ ok: true, provider: "spam-filtered" });
     }
-    const result = normalizeOrder(raw);
+    const result = normalizeOrder(raw, orderLang);
     if (!result.ok) {
       return NextResponse.json({ ok: false, error: result.error }, { status: 400 });
     }
     // Importes recalculados en servidor a partir del catálogo.
     const order = result.order;
-    const { customer, items, subtotal, shippingCost = 0, total = subtotal, shippingZone = "canarias", orderId } = order;
+    const { customer, items, subtotal, shippingCost = 0, total = subtotal, shippingZone = isEn ? "internacional" : "canarias", orderId } = order;
+    const statePart = customer.estado ? `, ${customer.estado}` : "";
 
     const itemsSummary = items
       .map(
@@ -69,7 +86,7 @@ export async function POST(request: Request) {
       `Email: ${customer.email}`,
       `Teléfono: ${customer.telefono}`,
       `Dirección: ${customer.direccion}`,
-      `Ciudad y C.P.: ${customer.ciudad}, ${customer.codigoPostal}`,
+      `Ciudad / Estado / C.P.: ${customer.ciudad}${statePart}, ${customer.codigoPostal}`,
       `País: ${customer.pais}`,
       `Notas / Instrucciones: ${customer.notas || "Sin notas adicionales"}`,
       ``,
@@ -123,7 +140,7 @@ export async function POST(request: Request) {
           quantity: it.quantity,
           price: it.totalPrice,
         })),
-        shippingAddress: `${customer.direccion}, ${customer.codigoPostal} ${customer.ciudad} (${customer.pais})`,
+        shippingAddress: `${customer.direccion}, ${customer.ciudad}${statePart} ${customer.codigoPostal} (${customer.pais})`,
         notes: `Zona: ${shippingZone} (Envío: ${shippingCost} €). Total a cobrar: ${total} €`,
       });
     } catch (err) {
@@ -148,9 +165,13 @@ export async function POST(request: Request) {
         {
           to: [customer.email],
           replyTo: DESTINATION_EMAIL,
-          subject: `Confirmación de Reserva Fine Art · Ref. ${orderId} — Javier Espinosa`,
-          text: textBody,
-          html: buildOrderCustomerEmailHtml(order),
+          subject: isEn
+            ? `Fine Art Print Order Confirmation · Ref. ${orderId} — Javier Espinosa`
+            : `Confirmación de Reserva Fine Art · Ref. ${orderId} — Javier Espinosa`,
+          text: isEn
+            ? `Dear ${customer.nombre},\n\nThank you for your Fine Art print order (${orderId}).\nWe have logged your request and will send confirmation and insured tracking details shortly.\n\nJavier Espinosa Photography`
+            : textBody,
+          html: buildOrderCustomerEmailHtml(order, orderLang),
         },
         "order-customer"
       );
@@ -166,7 +187,7 @@ export async function POST(request: Request) {
         Nombre_Cliente: customer.nombre,
         Email: customer.email,
         Telefono: customer.telefono,
-        Direccion_Envio: `${customer.direccion}, ${customer.codigoPostal} ${customer.ciudad} (${customer.pais})`,
+        Direccion_Envio: `${customer.direccion}, ${customer.ciudad}${statePart} ${customer.codigoPostal} (${customer.pais})`,
         Total_Pedido: `${total} € (incl. ${shippingCost} € envío)`,
         Obras: itemsSummary,
         Notas: customer.notas || "Ninguna",
@@ -192,15 +213,22 @@ export async function POST(request: Request) {
         delivered: false,
         orderId,
         destinationEmail: DESTINATION_EMAIL,
-        error:
-          "No hemos podido registrar tu pedido automáticamente. Escríbenos directamente para completarlo.",
+        error: isEn
+          ? "We could not register your order automatically. Please email us directly to complete it."
+          : "No hemos podido registrar tu pedido automáticamente. Escríbenos directamente para completarlo.",
       },
       { status: 503 }
     );
   } catch (error) {
     console.error("[order] Error inesperado:", error);
     return NextResponse.json(
-      { ok: false, error: "Error procesando el pedido." },
+      {
+        ok: false,
+        error:
+          orderLang === "en"
+            ? "Error processing your order. Please try again."
+            : "Error procesando el pedido.",
+      },
       { status: 500 }
     );
   }

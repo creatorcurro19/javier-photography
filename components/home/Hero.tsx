@@ -329,33 +329,53 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Bloque Minimalista: Título claro y 2 botones directos (textos largos ocultos sin eliminar) */}
-      <div className="relative z-20 mx-auto w-full max-w-5xl px-5 pt-6 pb-10 text-center text-[#F7F4EE] sm:px-8 md:pt-0 md:pb-12">
+      {/* Bloque de Propuesta de Valor y Conversión Directa */}
+      <div className="relative z-20 mx-auto w-full max-w-5xl px-5 pt-6 pb-10 text-center text-[#F7F4EE] sm:px-8 md:pt-0 md:pb-10">
         <div className="mx-auto max-w-2xl">
-          <h1 className="font-sans text-2xl sm:text-4xl md:text-5xl font-light tracking-[0.18em] sm:tracking-[0.22em] uppercase text-[#F7F4EE] leading-tight [text-shadow:0_2px_24px_rgba(0,0,0,0.9)]">
-            Javier Espinosa
-            <span className="sr-only"> — </span>
-            <span className="block mt-1.5 font-mono text-[11px] sm:text-xs font-normal tracking-[0.26em] text-[#C5A880] uppercase">
-              {t("Fotografía en Tenerife · Naturaleza, paisaje y motor", "Photography in Tenerife · Wildlife, landscape & motorsport")}
-            </span>
+          <p className="inline-block rounded-full border border-[#C5A880]/30 bg-[#0B0C0E]/60 px-3.5 py-1 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#E5D3B3] backdrop-blur-sm">
+            {t(
+              "Ediciones Limitadas Firmadas · Envío Asegurado desde Tenerife",
+              "Signed Limited Edition Fine Art Prints · Insured US Shipping"
+            )}
+          </p>
+
+          <h1 className="mt-2 font-serif text-3xl sm:text-5xl md:text-6xl font-light tracking-tight text-[#F7F4EE] leading-[1.08] [text-shadow:0_2px_24px_rgba(0,0,0,0.9)]">
+            {t(
+              "Luz real y naturaleza, en papel de museo",
+              "Untamed Light, Crafted for Your Walls"
+            )}
           </h1>
 
-          {/* 2 Botones Grandes y Claros: Ver Fotos / Comprar Láminas */}
+          <p className="mx-auto mt-3 max-w-xl text-xs sm:text-sm font-light leading-relaxed text-[#EBE7DF]/90 [text-shadow:0_1px_12px_rgba(0,0,0,0.9)]">
+            {t(
+              "Fotografía de autor por Javier Espinosa en tiradas de 12–30 ejemplares sobre papel 100% algodón Hahnemühle 308g.",
+              "Hand-signed, numbered editions of 12–30 on archival 100% cotton Hahnemühle paper by Javier Espinosa. Shipped insured from the Canary Islands to the US & worldwide."
+            )}
+          </p>
+
+          {/* 2 Botones Claros: CTA Primario orientado a venta de láminas */}
           <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
-              href="/portfolio"
+              href="/prints"
               className="w-full sm:w-auto group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-[#C5A880] bg-[#C5A880] px-8 py-3.5 text-xs uppercase tracking-[0.2em] text-[#0B0C0E] font-semibold transition-all duration-300 hover:bg-white hover:border-white shadow-lg"
             >
-              <span>{t("Ver todas las fotos", "View all photos")}</span>
+              <span>{t("Comprar láminas firmadas", "Shop limited prints")}</span>
               <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
             </Link>
             <Link
-              href="/prints"
+              href="/portfolio"
               className="w-full sm:w-auto inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-white/25 bg-[#0B0C0E]/80 px-7 py-3.5 text-xs uppercase tracking-[0.2em] text-[#F7F4EE] font-medium backdrop-blur-md transition-all duration-300 hover:border-white hover:bg-white/10"
             >
-              <span>{t("Comprar láminas", "Buy prints")}</span>
+              <span>{t("Explorar colecciones", "Explore collections")}</span>
             </Link>
           </div>
+
+          <p className="mt-4 font-mono text-[10px] tracking-[0.14em] text-[#D4CEC3]/85">
+            {t(
+              "Desde 100 € · Envío gratis en Canarias y pedidos +220 € · Certificado firmado",
+              "From $110 USD · Free Insured US Shipping Over $240 · Signed Certificate of Authenticity"
+            )}
+          </p>
         </div>
 
         {/* Barra de obra activa y selector de portada en escritorio */}

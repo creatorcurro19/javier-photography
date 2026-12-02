@@ -345,30 +345,70 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     expect(printsEs.status()).toBe(200);
     const printsEsHtml = await printsEs.text();
     expect(printsEsHtml).toContain("€");
-    expect(printsEsHtml).not.toContain("~$");
+    expect(printsEsHtml).not.toContain("USD");
 
     const printsEn = await request.get("/en/prints");
     expect(printsEn.status()).toBe(200);
     const printsEnHtml = await printsEn.text();
-    expect(printsEnHtml).toContain("€");
-    expect(printsEnHtml).toContain("~$");
     expect(printsEnHtml).toContain("USD");
-    expect(printsEnHtml).toContain("€48");
+    expect(printsEnHtml).toContain("Free Insured US Shipping");
+    expect(printsEnHtml).toContain("US Shipping, Framing");
+    expect(printsEnHtml).not.toContain("To be confirmed");
 
     const workEs = await request.get("/portfolio/mirada-del-lince-boreal");
     expect(workEs.status()).toBe(200);
-    expect(await workEs.text()).not.toContain("~$");
+    expect(await workEs.text()).not.toContain("USD");
 
     const workEn = await request.get("/en/portfolio/mirada-del-lince-boreal");
     expect(workEn.status()).toBe(200);
     const workEnHtml = await workEn.text();
-    expect(workEnHtml).toContain("~$");
     expect(workEnHtml).toContain("USD");
     expect(workEnHtml).toContain("View to scale on wall");
     expect(workEnHtml).toContain("pinterest.com/pin/create/button/");
-    expect(workEnHtml).toContain('"value":"48.00"');
-    expect(workEnHtml).toContain('"value":"32.00"');
-    expect(workEnHtml).toContain('"value":"18.00"');
+    expect(workEnHtml).toContain('"priceCurrency":"USD"');
+    expect(workEnHtml).toContain('"merchantReturnDays":30');
+
+    // Fauna sin clasificar NO debe mostrar "Conditions: Unspecified"
+    const faunaUnclassified = await request.get("/en/portfolio/vuelvepiedras-en-la-orilla-volcanica");
+    expect(faunaUnclassified.status()).toBe(200);
+    const faunaHtml = await faunaUnclassified.text();
+    expect(faunaHtml).not.toContain("Unspecified");
+
+    // Visitante de EE.UU. (x-vercel-ip-country: US) entrando a "/" redirige 307 a "/en"
+    const usRootRes = await request.get("/", {
+      maxRedirects: 0,
+      headers: {
+        "x-vercel-ip-country": "US",
+        "accept-language": "en-US,en;q=0.9",
+      },
+    });
+    expect(usRootRes.status()).toBe(307);
+    expect(usRootRes.headers()["location"]).toMatch(/\/en$/);
+
+    // Express checkout (sin formulario previo) valida obras en servidor
+    const expressRes = await request.post("/api/checkout", {
+      data: {
+        express: true,
+        lang: "en",
+        items: [
+          {
+            slug: "mirada-del-lince-boreal",
+            photoId: "fn-04",
+            format: { id: "galeria" },
+            quantity: 1,
+          },
+        ],
+      },
+    });
+    expect(expressRes.status()).toBe(200);
+    expect((await expressRes.json()).ok).toBe(true);
+
+    // /api/subscribe responde errores en inglés cuando lang="en"
+    const badSubEn = await request.post("/api/subscribe", {
+      data: { email: "invalid-email", consent: true, lang: "en" },
+    });
+    expect(badSubEn.status()).toBe(400);
+    expect((await badSubEn.json()).error).toContain("valid email");
 
     // Obra con Gran Colección deshabilitado por ISO 6400: Schema debe publicar 2 ofertas y mostrar motivo
     const limitedWorkEn = await request.get("/en/portfolio/cotorra-en-reposo");

@@ -45,8 +45,8 @@ export default function PhotoHero({ photo: rawPhoto, categoryPhotos }: PhotoHero
 
   return (
     <>
-      <figure className="relative w-full bg-[#0B0C0E] py-6 transition-colors duration-500 sm:py-10">
-        <div className="relative mx-auto flex max-h-[85vh] w-full items-center justify-center px-4 sm:px-8 md:px-12">
+      <figure className="relative w-full bg-[#0B0C0E] py-2 transition-colors duration-500">
+        <div className="relative mx-auto flex max-h-[78vh] w-full items-center justify-center">
           <div
             role="button"
             tabIndex={0}
@@ -62,9 +62,9 @@ export default function PhotoHero({ photo: rawPhoto, categoryPhotos }: PhotoHero
                 openFullscreenViewer(false);
               }
             }}
-            className="group relative mx-auto flex max-h-[85vh] w-full cursor-zoom-in items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+            className="group relative mx-auto flex max-h-[78vh] w-full cursor-zoom-in items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
           >
-            <div className="relative max-h-[82vh] w-full flex items-center justify-center">
+            <div className="relative max-h-[76vh] w-full flex items-center justify-center">
               <Image
                 src={photo.image}
                 alt={photo.alt}
@@ -74,9 +74,9 @@ export default function PhotoHero({ photo: rawPhoto, categoryPhotos }: PhotoHero
                 draggable={false}
                 placeholder="blur"
                 blurDataURL={DARK_BLUR_DATA_URL}
-                sizes="(max-width: 640px) 640px, (max-width: 1200px) 1200px, 1600px"
+                sizes="(max-width: 640px) 96vw, (max-width: 1200px) 60vw, 900px"
                 quality={90}
-                className="max-h-[82vh] w-auto max-w-full rounded-sm object-contain shadow-2xl transition duration-500 group-hover:brightness-105 pointer-events-none select-none"
+                className="max-h-[76vh] w-auto max-w-full rounded-sm object-contain shadow-2xl transition duration-500 group-hover:brightness-105 pointer-events-none select-none"
               />
             </div>
           </div>
@@ -85,7 +85,7 @@ export default function PhotoHero({ photo: rawPhoto, categoryPhotos }: PhotoHero
             type="button"
             onClick={() => openFullscreenViewer(true)}
             aria-label={t("Abrir fotografía a pantalla completa", "Open photograph in fullscreen")}
-            className="absolute bottom-4 right-4 sm:bottom-6 sm:right-14 z-10 inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#C5A880]/50 bg-[#0B0C0E]/90 px-4 py-2 text-xs font-mono tracking-wider text-[#EBE7DF] backdrop-blur-md transition hover:border-[#C5A880] hover:bg-[#C5A880] hover:text-[#0B0C0E] shadow-lg cursor-pointer"
+            className="absolute bottom-3 right-3 z-10 inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#C5A880]/50 bg-[#0B0C0E]/90 px-4 py-2 text-xs font-mono tracking-wider text-[#EBE7DF] backdrop-blur-md transition hover:border-[#C5A880] hover:bg-[#C5A880] hover:text-[#0B0C0E] shadow-lg cursor-pointer"
           >
             <span>{t("⛶ Pantalla completa", "⛶ Fullscreen")}</span>
           </button>

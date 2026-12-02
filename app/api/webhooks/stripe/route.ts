@@ -70,14 +70,69 @@ function extractSessionContext(session: Record<string, unknown>) {
       : "";
 
   const customerDetails = session.customer_details as
-    | { email?: string; name?: string; phone?: string }
+    | {
+        email?: string;
+        name?: string;
+        phone?: string;
+        address?: {
+          line1?: string;
+          line2?: string;
+          city?: string;
+          state?: string;
+          postal_code?: string;
+          country?: string;
+        };
+      }
     | undefined;
-  const customerName = metadata.customerName || customerDetails?.name || "No especificado";
+  const collectedInfo = session.collected_information as
+    | {
+        shipping_details?: {
+          name?: string;
+          address?: {
+            line1?: string;
+            line2?: string;
+            city?: string;
+            state?: string;
+            postal_code?: string;
+            country?: string;
+          };
+        };
+      }
+    | undefined;
+  const directShippingDetails = session.shipping_details as
+    | {
+        name?: string;
+        address?: {
+          line1?: string;
+          line2?: string;
+          city?: string;
+          state?: string;
+          postal_code?: string;
+          country?: string;
+        };
+      }
+    | undefined;
+  const stripeShipping = collectedInfo?.shipping_details || directShippingDetails;
+  const addr = stripeShipping?.address || customerDetails?.address;
+  const formattedStripeAddress = addr
+    ? [
+        [addr.line1, addr.line2].filter(Boolean).join(", "),
+        [addr.city, addr.state, addr.postal_code].filter(Boolean).join(" "),
+        addr.country ? `(${addr.country})` : "",
+      ]
+        .filter(Boolean)
+        .join(", ")
+    : "";
+
+  const customerName =
+    metadata.customerName || stripeShipping?.name || customerDetails?.name || "No especificado";
   const customerEmail =
     customerDetails?.email || (session.customer_email as string) || metadata.customerEmail || "";
   const customerPhone = metadata.customerPhone || customerDetails?.phone || "";
-  const shippingAddress = metadata.shippingAddress || "Ver pedido original";
-  const shippingZone = metadata.shippingZone || "No especificada";
+  const shippingAddress =
+    metadata.shippingAddress || formattedStripeAddress || "Ver dirección en Stripe Dashboard";
+  const shippingZone =
+    metadata.shippingZone || (addr?.country ? `Stripe (${addr.country})` : "No especificada");
   const itemsSummary = metadata.itemsSummary || "";
   const lang: "es" | "en" = metadata.lang === "en" ? "en" : "es";
   const paymentIntent =

@@ -4,18 +4,31 @@ import {
   formatPaperDimensions,
   type PrintFormatId,
 } from "@/data/formatos";
-import { getPlazos, PLAZOS } from "@/data/plazos";
 import { translateMaxFormatReason, type SiteLang } from "@/lib/i18n-helpers";
 import type { Photo } from "@/types/photo";
 
 export type ShippingZoneId = "canarias" | "peninsula" | "europa" | "internacional";
 
+/**
+ * Umbral en EUR a partir del cual el envío asegurado a EE. UU. / Internacional es gratuito
+ * (cubre prácticamente todos los formatos Galería y Gran Colección, o 2+ láminas Estudio).
+ */
+export const FREE_INTL_SHIPPING_THRESHOLD_EUR = 220;
+
 export interface ShippingZone {
   id: ShippingZoneId;
   label: string;
   cost: number;
+  freeOverEur?: number;
   taxNote: string;
   deliveryDays: string;
+}
+
+export function computeShippingCost(zone: ShippingZoneId, subtotalEur: number): number {
+  const spec = SHIPPING_ZONES[zone];
+  if (!spec) return 0;
+  if (spec.freeOverEur && subtotalEur >= spec.freeOverEur) return 0;
+  return spec.cost;
 }
 
 // PENDIENTE: confirmar con gestor el encuadre fiscal (IGIC / IVA / REPEP)
@@ -24,63 +37,68 @@ export const SHIPPING_ZONES: Record<ShippingZoneId, ShippingZone> = {
     id: "canarias",
     label: "Tenerife e Islas Canarias",
     cost: 0,
-    taxNote: "Envío en tubo incluido · Los impuestos aplicables se indican al confirmar el pedido",
-    deliveryDays: `Envío en tubo rígido · ${PLAZOS.tabla}`,
+    taxNote: "Envío en tubo rígido incluido · Reposición gratuita ante cualquier daño en tránsito",
+    deliveryDays: "7–10 días producción · 3–6 días entrega en tubo rígido",
   },
   peninsula: {
     id: "peninsula",
     label: "España Peninsular y Baleares",
     cost: 18,
-    taxNote: "+ 18 € envío certificado desde Tenerife · Los impuestos aplicables se indican al confirmar el pedido",
-    deliveryDays: `Correo certificado en tubo rígido · ${PLAZOS.tabla}`,
+    freeOverEur: FREE_INTL_SHIPPING_THRESHOLD_EUR,
+    taxNote: "+ 18 € envío certificado (Gratis desde 220 €) · Seguimiento y reposición gratuita por daño",
+    deliveryDays: "7–10 días producción · 6–10 días entrega certificada",
   },
   europa: {
     id: "europa",
     label: "Unión Europea y Europa",
-    cost: 32,
-    taxNote: "+ 32 € envío europeo certificado desde Tenerife · Los impuestos aplicables se indican al confirmar el pedido",
-    deliveryDays: `Envío europeo en tubo rígido · ${PLAZOS.tabla}`,
+    cost: 29,
+    freeOverEur: FREE_INTL_SHIPPING_THRESHOLD_EUR,
+    taxNote: "+ 29 € envío europeo asegurado (Gratis desde 220 €) · Seguimiento y seguro total",
+    deliveryDays: "7–10 días producción · 10–14 días laborables",
   },
   internacional: {
     id: "internacional",
     label: "Estados Unidos y Resto del Mundo",
-    cost: 48,
-    taxNote: "+ 48 € envío aéreo asegurado desde Tenerife (EE. UU. HTS 4911.91) · Tasas o condiciones en destino confirmadas al tramitar",
-    deliveryDays: `Envío aéreo asegurado en tubo rígido · ${PLAZOS.tabla}`,
+    cost: 29,
+    freeOverEur: FREE_INTL_SHIPPING_THRESHOLD_EUR,
+    taxNote: "+ 29 € envío aéreo asegurado desde Tenerife (Gratis desde 220 €) · Declarado como obra Fine Art (HS 4911.91)",
+    deliveryDays: "7–10 días producción · 12–20 días laborables EE. UU.",
   },
 };
 
 export function getShippingZones(lang: SiteLang): Record<ShippingZoneId, ShippingZone> {
   if (lang !== "en") return SHIPPING_ZONES;
-  const p = getPlazos("en");
   return {
     canarias: {
       id: "canarias",
       label: "Tenerife & Canary Islands",
       cost: 0,
-      taxNote: "Tube shipping included · Applicable taxes are confirmed upon order confirmation",
-      deliveryDays: `Rigid tube shipping · ${p.tabla}`,
+      taxNote: "Insured rigid tube included · 100% free replacement if damaged in transit",
+      deliveryDays: "7–10 business days print · 3–6 business days delivery",
     },
     peninsula: {
       id: "peninsula",
       label: "Mainland Spain & Balearic Islands",
       cost: 18,
-      taxNote: "+ €18 registered tube shipping from Tenerife · Applicable taxes confirmed upon order",
-      deliveryDays: `Registered post in rigid tube · ${p.tabla}`,
+      freeOverEur: FREE_INTL_SHIPPING_THRESHOLD_EUR,
+      taxNote: "€18 registered tube (FREE over €220) · Tracked & fully insured",
+      deliveryDays: "7–10 business days print · 6–10 business days delivery",
     },
     europa: {
       id: "europa",
-      label: "European Union & Europe",
-      cost: 32,
-      taxNote: "+ €32 European registered tube shipping from Tenerife · Applicable taxes confirmed upon order",
-      deliveryDays: `European registered tube shipping · ${p.tabla}`,
+      label: "European Union & UK",
+      cost: 29,
+      freeOverEur: FREE_INTL_SHIPPING_THRESHOLD_EUR,
+      taxNote: "Insured tracked air tube (FREE over $240 USD / €220) · 100% damage guarantee",
+      deliveryDays: "7–10 business days print · 10–14 business days delivery",
     },
     internacional: {
       id: "internacional",
       label: "United States & Worldwide",
-      cost: 48,
-      taxNote: "+ €48 insured air tube shipping from Tenerife (US HTS 4911.91 Fine Art prints) · Destination import terms confirmed upon order",
-      deliveryDays: `Insured air rigid tube shipping · ${p.tabla}`,
+      cost: 29,
+      freeOverEur: FREE_INTL_SHIPPING_THRESHOLD_EUR,
+      taxNote: "Tracked insured air tube from the Canary Islands (FREE on orders $240+ USD) · Declared as original fine art print (HS 4911.91) · 100% free damage replacement",
+      deliveryDays: "7–10 business days print & signature · 12–20 business days to US",
     },
   };
 }
@@ -226,6 +244,7 @@ export interface OrderCustomer {
   telefono: string;
   direccion: string;
   ciudad: string;
+  estado?: string;
   codigoPostal: string;
   pais: string;
   notas?: string;

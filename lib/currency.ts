@@ -4,6 +4,9 @@ import { useEffect, useState } from "react";
 import {
   DEFAULT_EUR_USD_RATE,
   eurToUsd,
+  formatUsd,
+  formatUsdShort,
+  formatUsdRange,
   formatApproxUsd,
   formatApproxUsdRange,
   formatApproxUsdShort,
@@ -12,6 +15,9 @@ import {
 export {
   DEFAULT_EUR_USD_RATE,
   eurToUsd,
+  formatUsd,
+  formatUsdShort,
+  formatUsdRange,
   formatApproxUsd,
   formatApproxUsdRange,
   formatApproxUsdShort,

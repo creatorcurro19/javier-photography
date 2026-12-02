@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/AndalusianMotif";
 import { getPlazos } from "@/data/plazos";
 import { SITE_CONFIG } from "@/data/site-config";
+import { formatUsd, useUsdRate } from "@/lib/currency";
 import { useLanguage } from "@/lib/i18n";
 import { getLocalizedPhoto } from "@/lib/i18n-works";
 import { CATEGORY_METADATA, type Photo } from "@/types/photo";
@@ -24,12 +25,14 @@ export default function LicensingPageContent({
   featuredLicensed,
 }: LicensingPageContentProps) {
   const { lang, t } = useLanguage();
+  const isEn = lang === "en";
+  const usdRate = useUsdRate(isEn);
   const plazos = getPlazos(lang);
 
   const tiers = [
     {
       name: t("Editorial y Prensa", "Editorial & Press"),
-      priceFrom: t("Desde\u00A060\u00A0€", "From\u00A0€60"),
+      priceFrom: isEn ? `From\u00A0${formatUsd(60, usdRate)}` : "Desde\u00A060\u00A0€",
       scope: t("Publicaciones impresas y digitales", "Print and digital publications"),
       uses: t(
         "Artículos de prensa, revistas de naturaleza y motor, monográficos de viaje, libros temáticos y divulgación.",
@@ -46,7 +49,7 @@ export default function LicensingPageContent({
     },
     {
       name: t("Comercial y Publicidad", "Commercial & Advertising"),
-      priceFrom: t("Desde\u00A0150\u00A0€", "From\u00A0€150"),
+      priceFrom: isEn ? `From\u00A0${formatUsd(150, usdRate)}` : "Desde\u00A0150\u00A0€",
       scope: t("Campañas de marca y producto", "Brand and product campaigns"),
       uses: t(
         "Publicidad exterior, catálogos comerciales, comunicación corporativa para automoción, arquitectura o turismo.",
@@ -63,7 +66,7 @@ export default function LicensingPageContent({
     },
     {
       name: t("Digital y Audiovisual", "Digital & Audiovisual"),
-      priceFrom: t("Desde\u00A045\u00A0€", "From\u00A0€45"),
+      priceFrom: isEn ? `From\u00A0${formatUsd(45, usdRate)}` : "Desde\u00A045\u00A0€",
       scope: t("Plataformas web, redes y vídeo", "Web platforms, social media & video"),
       uses: t(
         "Cabeceras web, piezas audiovisuales, documentales y campañas en entornos digitales de alta exigencia.",
@@ -80,7 +83,7 @@ export default function LicensingPageContent({
     },
     {
       name: t("Espacios Corporativos", "Corporate Spaces & Interiors"),
-      priceFrom: t("Desde\u00A0250\u00A0€", "From\u00A0€250"),
+      priceFrom: isEn ? `From\u00A0${formatUsd(250, usdRate)}` : "Desde\u00A0250\u00A0€",
       scope: t("Decoración interior y sedes", "Interior design & headquarters"),
       uses: t(
         "Murales de gran formato para recepciones empresariales, hoteles boutique y estudios de arquitectura.",
@@ -354,7 +357,7 @@ export default function LicensingPageContent({
                       {t("Ver ficha", "View sheet")}
                     </Link>
                     <Link
-                      href={`/contact?motivo=licencia&obra=${encodeURIComponent(raw.title)}`}
+                      href={`/contact?motivo=licencia&obra=${encodeURIComponent(photo.title)}`}
                       className="border border-[#202226] bg-[#202226]/60 px-4 py-2 text-[11px] uppercase tracking-[0.25em] text-[#EBE7DF] transition hover:border-[#8E8A80] hover:text-white"
                     >
                       {t("Solicitar licencia", "Request license")}
