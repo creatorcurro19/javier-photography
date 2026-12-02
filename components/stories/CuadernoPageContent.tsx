@@ -58,7 +58,7 @@ export default function CuadernoPageContent({
 
         {/* Artículos del Cuaderno (/cuaderno/[slug]) */}
         <section aria-label={t("Artículos del Cuaderno", "Journal Articles")} className="mt-14">
-          <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-4">
             <h2 className="font-mono text-xs uppercase tracking-[0.3em] text-[#C5A880]">
               {publishedCount === posts.length
                 ? t(

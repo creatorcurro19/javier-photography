@@ -56,11 +56,11 @@ export default function Navbar() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[#0B0C0E] opacity-[0.86] backdrop-blur-2xl transition-opacity duration-500"
       />
-      <div className="relative mx-auto flex h-16 sm:h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
+      <div className="relative mx-auto flex h-16 sm:h-20 max-w-7xl items-center justify-between gap-2 sm:gap-4 px-3.5 sm:px-6 md:px-8 lg:px-10 xl:px-12">
         {/* Logotipo y Título de Marca JARAL */}
         <Link
           href="/"
-          className="group flex min-h-[44px] shrink-0 items-center gap-2.5 sm:gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C5A880]"
+          className="group flex min-h-[44px] min-w-0 shrink items-center gap-2 sm:gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C5A880]"
         >
           <Image
             src="/icon.svg"
@@ -69,12 +69,15 @@ export default function Navbar() {
             height={34}
             className="h-8 w-8 shrink-0 sm:h-9 sm:w-9 rounded-lg ring-1 ring-[#C5A880]/30 transition-transform duration-300 group-hover:scale-105"
           />
-          <div className="flex shrink-0 flex-col">
-            <span className="whitespace-nowrap font-serif font-medium text-base tracking-[0.3em] text-[#F7F4EE] transition group-hover:text-white sm:text-lg sm:tracking-[0.36em] leading-none">
+          <div className="flex min-w-0 flex-col">
+            <span className="whitespace-nowrap font-serif font-medium text-base tracking-[0.28em] text-[#F7F4EE] transition group-hover:text-white sm:text-lg sm:tracking-[0.36em] leading-none">
               JARAL
             </span>
             <span className="mt-1 whitespace-nowrap font-mono text-[8px] tracking-[0.18em] text-[#C5A880] uppercase transition group-hover:text-[#EBE7DF] sm:text-[9px] sm:tracking-[0.22em]">
-              {t("Fine Art · Javier Espinosa", "Fine Art Editions · Javier Espinosa")}
+              <span className="sm:hidden">FINE ART</span>
+              <span className="hidden sm:inline">
+                {t("Fine Art · Javier Espinosa", "Fine Art Editions · Javier Espinosa")}
+              </span>
             </span>
           </div>
         </Link>
@@ -117,7 +120,7 @@ export default function Navbar() {
         </nav>
 
         {/* Acciones del encabezado */}
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <LanguageToggle />
           <CartButton />
           <MobileNav />

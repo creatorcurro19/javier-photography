@@ -263,7 +263,7 @@ export default function ContactForm() {
               Accept: "application/json",
             },
             body: JSON.stringify({
-              _subject: `[Web Javier Espinosa · ${formData.motivo.toUpperCase()}] ${formData.nombre}`,
+              _subject: `[JARAL · ${formData.motivo.toUpperCase()}] ${formData.nombre}`,
               _replyto: formData.email,
               _captcha: "false",
               _template: "table",
@@ -497,30 +497,30 @@ export default function ContactForm() {
             >
               <option value="encargo" className="bg-[#0B0C0E] text-[#EBE7DF]">
                 {t(
-                  "Encargo Profesional (Rally / Arquitectura / Documental)",
-                  "Professional Commission (Rally / Architecture / Documentary)"
+                  "Encargo Profesional (Rally / Arquitectura)",
+                  "Professional Commission (Rally / Editorial)"
                 )}
               </option>
               <option value="print" className="bg-[#0B0C0E] text-[#EBE7DF]">
                 {t(
-                  "Adquisición de Copia Fine Art (Hahnemühle 308g)",
-                  "Fine Art Print Acquisition (Hahnemühle 308gsm)"
+                  "Compra de Lámina Fine Art",
+                  "Fine Art Print Acquisition"
                 )}
               </option>
               <option value="licencia" className="bg-[#0B0C0E] text-[#EBE7DF]">
                 {t(
-                  "Licencia de Derechos de Imagen (Editorial / Publicidad)",
-                  "Image Rights Licensing (Editorial / Commercial)"
+                  "Licencia Editorial / Comercial",
+                  "Image Licensing (Editorial / Brand)"
                 )}
               </option>
               <option value="exposicion" className="bg-[#0B0C0E] text-[#EBE7DF]">
                 {t(
-                  "Propuesta de Exposición, Galería o Prensa",
-                  "Exhibition, Gallery or Press Proposal"
+                  "Exposición, Galería o Prensa",
+                  "Exhibition, Gallery or Press"
                 )}
               </option>
               <option value="general" className="bg-[#0B0C0E] text-[#EBE7DF]">
-                {t("Consulta General de Autor", "General Studio Inquiry")}
+                {t("Consulta General", "General Studio Inquiry")}
               </option>
             </select>
           </div>

@@ -332,10 +332,10 @@ export default function Hero() {
       {/* Bloque de Propuesta de Valor y Conversión Directa */}
       <div className="relative z-20 mx-auto w-full max-w-5xl px-5 pt-6 pb-10 text-center text-[#F7F4EE] sm:px-8 md:pt-0 md:pb-10">
         <div className="mx-auto max-w-2xl">
-          <p className="inline-block rounded-full border border-[#C5A880]/30 bg-[#0B0C0E]/60 px-3.5 py-1 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#E5D3B3] backdrop-blur-sm">
+          <p className="inline-block rounded-full border border-[#C5A880]/30 bg-[#0B0C0E]/60 px-3.5 py-1 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#E5D3B3] backdrop-blur-sm">
             {t(
-              "JARAL · Ediciones Limitadas de Javier Espinosa",
-              "JARAL · Signed Fine Art Editions by Javier Espinosa"
+              "JARAL · Por Javier Espinosa",
+              "JARAL · By Javier Espinosa"
             )}
           </p>
 

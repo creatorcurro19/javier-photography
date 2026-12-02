@@ -897,7 +897,7 @@ export function getLegalMetadata(lang: SiteLang): Metadata {
         : "Aviso Legal y Privacidad | JARAL",
     description:
       lang === "en"
-        ? "Legal notice, GDPR privacy terms, AI TDM copyright reservation, and trademark/personality disclosures for Javier Espinosa Photography."
+        ? "Legal notice, GDPR privacy terms, AI TDM copyright reservation, and trademark/personality disclosures for JARAL (Javier Espinosa Martínez)."
         : "Información legal, política de privacidad RGPD y protección de derechos de autor sobre el archivo fotográfico de Javier Espinosa Martínez.",
     path: "/legal",
   });

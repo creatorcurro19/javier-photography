@@ -168,7 +168,13 @@ export default function CollectionsOverview() {
                     <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#C5A880]">
                       {count} {t("fotos", "photos")}
                     </p>
-                    <h3 className="mt-1 truncate font-serif text-lg sm:text-2xl font-light text-[#F7F4EE] sm:[text-shadow:0_2px_12px_rgba(0,0,0,0.85)] transition-colors group-hover:text-white">
+                    <h3
+                      className={`mt-1 font-serif font-light leading-snug text-[#F7F4EE] sm:[text-shadow:0_2px_12px_rgba(0,0,0,0.85)] transition-colors group-hover:text-white ${
+                        wing.colSpanClass.includes("col-span-6")
+                          ? "text-lg sm:text-2xl"
+                          : "text-lg sm:text-xl"
+                      }`}
+                    >
                       {title}
                     </h3>
                   </div>

@@ -45,11 +45,14 @@ export async function GET(req: NextRequest) {
             fontFamily: "serif",
           }}
         >
-          {/* Doble marco perimetral dorado */}
+          {/* Doble marco perimetral dorado (top/right/bottom/left explícitos para Satori) */}
           <div
             style={{
               position: "absolute",
-              inset: "22px",
+              top: "22px",
+              right: "22px",
+              bottom: "22px",
+              left: "22px",
               border: "1.5px solid rgba(197, 168, 128, 0.45)",
               display: "flex",
             }}
@@ -57,7 +60,10 @@ export async function GET(req: NextRequest) {
           <div
             style={{
               position: "absolute",
-              inset: "30px",
+              top: "30px",
+              right: "30px",
+              bottom: "30px",
+              left: "30px",
               border: "1px solid rgba(197, 168, 128, 0.2)",
               display: "flex",
             }}

@@ -116,8 +116,8 @@ export default function DossierPageContent({
               </blockquote>
               <p className="text-sm font-light leading-relaxed text-[#D4CEC3] print:text-neutral-700">
                 {t(
-                  "Soy Javier Espinosa, fotógrafo independiente, actualmente residiendo en Tenerife. Me gusta perderme en lugares nuevos, observar lo que normalmente pasa desapercibido y encontrar imágenes en situaciones cotidianas. Mi fotografía se mueve entre la naturaleza, los paisajes, la arquitectura y la cultura, sin demasiadas etiquetas ni límites; más que especializarme en una sola forma de fotografiar, me interesa seguir descubriendo nuevas maneras de mirar.",
-                  "I am Javier Espinosa, an independent photographer currently based in Tenerife. I enjoy wandering into unfamiliar places, noticing what usually passes unnoticed, and finding honest photographs in everyday light. My work moves between wildlife, landscapes, historic rallies, architecture, and cultural documentary without rigid boundaries—focused always on learning to look more closely."
+                  "JARAL es la casa de ediciones Fine Art de Javier Espinosa, fotógrafo independiente nacido en Despeñaperros (Sierra Morena, Jaén) y afincado en Tenerife. Mi fotografía se mueve entre la naturaleza, los paisajes, el rally clásico, la arquitectura y la cultura con luz natural, buscando siempre nuevas maneras de mirar.",
+                  "JARAL is the independent Fine Art print house of Javier Espinosa, born in Despeñaperros (Sierra Morena, Andalusia) and based in Tenerife. Working exclusively with natural light, the archive moves across wildlife, landscapes, historic rallies, architecture, and cultural documentary without rigid boundaries."
                 )}
               </p>
             </div>
@@ -131,7 +131,7 @@ export default function DossierPageContent({
                   <strong className="font-mono uppercase text-[#EBE7DF] print:text-neutral-900">
                     {t("Cuerpo:", "Camera:")}
                   </strong>{" "}
-                  Canon EOS R7 (32,5 MP APS-C)
+                  {t("Canon EOS R7 (32,5 MP APS-C)", "Canon EOS R7 (32.5 MP APS-C)")}
                 </li>
                 <li>
                   <strong className="font-mono uppercase text-[#EBE7DF] print:text-neutral-900">
@@ -156,8 +156,8 @@ export default function DossierPageContent({
                     {t("Tiradas:", "Editions:")}
                   </strong>{" "}
                   {t(
-                    "Ediciones limitadas (10 a 50 ejemplares), numeradas y firmadas a mano",
-                    "Limited editions (10 to 50 copies), hand-numbered and signed"
+                    "Ediciones limitadas (12 a 30 ejemplares), numeradas y firmadas a mano",
+                    "Limited editions (12 to 30 copies), hand-numbered and signed"
                   )}
                 </li>
               </ul>

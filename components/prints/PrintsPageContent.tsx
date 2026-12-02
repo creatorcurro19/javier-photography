@@ -40,7 +40,7 @@ export default function PrintsPageContent({
   const usdRate = useUsdRate(isEn);
   const [guideOpen, setGuideOpen] = useState(false);
 
-  const freeUsThresholdUsd = formatUsdShort(FREE_INTL_SHIPPING_THRESHOLD_EUR, usdRate);
+  const freeUsThresholdUsd = `$${Math.max(240, Math.ceil((FREE_INTL_SHIPPING_THRESHOLD_EUR * usdRate) / 5) * 5)}`;
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-[#0B0C0E] pt-24 sm:pt-28 pb-16 text-[#EBE7DF]">

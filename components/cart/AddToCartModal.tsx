@@ -220,7 +220,7 @@ export default function AddToCartModal({
               {isEn
                 ? qualifiesFreeUsShipping
                   ? "✓ Includes FREE Insured US Air Shipping (12–20 business days)"
-                  : `Insured US Air Shipping (${formatUsdShort(29, usdRate)}) · Free over ${formatUsdShort(FREE_INTL_SHIPPING_THRESHOLD_EUR, usdRate)}`
+                  : `Insured US Air Shipping (${formatUsdShort(29, usdRate)}) · Free over $${Math.max(240, Math.ceil((FREE_INTL_SHIPPING_THRESHOLD_EUR * usdRate) / 5) * 5)}`
                 : "Impresión Fine Art sin enmarcar · Envío en tubo rígido protector"}
             </p>
             <p className="text-[11px] text-[#8E8A80] font-light leading-relaxed">

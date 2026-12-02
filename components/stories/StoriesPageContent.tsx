@@ -33,8 +33,8 @@ export default function StoriesPageContent({
             <AndalusianStarMark className="h-3.5 w-3.5 text-[#C5A880]/75" />
             <p className="font-mono text-xs uppercase tracking-[0.4em] text-[#C5A880]/85">
               {t(
-                "The Art of Seeing · Notas de Campo",
-                "The Art of Seeing · Field Notes"
+                "JARAL · Notas de Campo",
+                "JARAL · Field Notes"
               )}
             </p>
           </div>

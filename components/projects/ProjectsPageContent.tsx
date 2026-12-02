@@ -31,8 +31,8 @@ export default function ProjectsPageContent({
             <span className="h-px w-6 bg-white/30" />
             <p className="font-mono text-xs uppercase tracking-[0.4em] text-[#8E8A80]">
               {t(
-                "The Art of Seeing · Proyectos y Series",
-                "The Art of Seeing · Projects & Series"
+                "JARAL · Proyectos y Series",
+                "JARAL · Projects & Series"
               )}
             </p>
           </div>

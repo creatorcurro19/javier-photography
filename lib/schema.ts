@@ -416,8 +416,8 @@ export function generateCategoryCollectionSchema(
     "@type": ["CollectionPage", "ImageGallery"],
     "@id": catUrl,
     name: isEn
-      ? `${info.titleEn} — Javier Espinosa Photography`
-      : `${info.title} (${info.titleEn}) — Javier Espinosa Fotografía`,
+      ? `${info.titleEn} — JARAL by Javier Espinosa`
+      : `${info.title} (${info.titleEn}) — JARAL por Javier Espinosa`,
     alternateName: isEn ? info.title : info.titleEn,
     headline: isEn ? info.subtitleEn : info.subtitle,
     description: isEn ? info.descriptionEn : info.description,

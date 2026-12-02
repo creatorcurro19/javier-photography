@@ -17,7 +17,7 @@ const primaryLinks = [
         noteEn: `${WORKS.length} works · ${PHOTO_CATEGORIES.length} collections`,
       },
       "/prints": {
-        noteEs: "Ediciones firmadas · Algodón 308g",
+        noteEs: "Algodón 308g · Firmadas",
         noteEn: "Signed editions · Free US $240+",
       },
       "/about": {
@@ -88,7 +88,7 @@ export default function MobileNav() {
             : "Abrir menú de navegación"
         }
         onClick={() => setOpen((value) => !value)}
-        className="flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 border border-white/[0.12] bg-[#151618] px-3 py-2 sm:px-3.5 text-[11px] uppercase tracking-[0.26em] text-[#EBE7DF] transition hover:border-white/30 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C5A880] font-mono cursor-pointer"
+        className="flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 border border-white/[0.12] bg-[#151618] px-2.5 py-2 sm:px-3.5 text-[11px] uppercase tracking-[0.26em] text-[#EBE7DF] transition hover:border-white/30 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C5A880] font-mono cursor-pointer"
       >
         {open ? (
           <svg className="h-4 w-4 sm:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">

@@ -26,11 +26,14 @@ export default function OpenGraphImage() {
           fontFamily: "serif",
         }}
       >
-        {/* Marco exterior dorado doble */}
+        {/* Marco exterior dorado doble (top/right/bottom/left explícitos para Satori) */}
         <div
           style={{
             position: "absolute",
-            inset: "28px",
+            top: "26px",
+            right: "26px",
+            bottom: "26px",
+            left: "26px",
             border: "1.5px solid rgba(197, 168, 128, 0.45)",
             display: "flex",
           }}
@@ -38,7 +41,10 @@ export default function OpenGraphImage() {
         <div
           style={{
             position: "absolute",
-            inset: "40px",
+            top: "38px",
+            right: "38px",
+            bottom: "38px",
+            left: "38px",
             border: "1px solid rgba(197, 168, 128, 0.22)",
             display: "flex",
           }}
@@ -179,15 +185,15 @@ export default function OpenGraphImage() {
             fontFamily: "monospace",
           }}
         >
-          <span>PAISAJES</span>
+          <span>LANDSCAPES</span>
           <span style={{ color: "#C5A880" }}>·</span>
-          <span>FAUNA</span>
+          <span>WILDLIFE</span>
           <span style={{ color: "#C5A880" }}>·</span>
-          <span>MOTOR</span>
+          <span>MOTORSPORT</span>
           <span style={{ color: "#C5A880" }}>·</span>
-          <span>ARQUITECTURA</span>
+          <span>ARCHITECTURE</span>
           <span style={{ color: "#C5A880" }}>·</span>
-          <span>DOCUMENTAL</span>
+          <span>DOCUMENTARY</span>
         </div>
 
         {/* Pie discreto */}
@@ -202,7 +208,7 @@ export default function OpenGraphImage() {
             fontFamily: "monospace",
           }}
         >
-          COPIAS FINE ART · HAHNEMÜHLE 308G · ISO 9706
+          SIGNED FINE ART EDITIONS · HAHNEMÜHLE 308G · ISO 9706
         </div>
       </div>
     ),

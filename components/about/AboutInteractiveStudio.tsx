@@ -96,23 +96,23 @@ export default function AboutInteractiveStudio() {
               </p>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3 print:hidden">
+            <div className="mt-8 flex flex-wrap items-center gap-2.5 print:hidden">
               <Link
                 href="/prints"
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-[#C5A880] bg-[#C5A880] px-7 py-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#0B0C0E] transition hover:bg-white hover:border-white"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-[#C5A880] bg-[#C5A880] px-5 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#0B0C0E] transition hover:bg-white hover:border-white"
               >
                 <span>{t("Comprar láminas firmadas", "Shop limited prints")}</span>
                 <span>→</span>
               </Link>
               <Link
                 href="/portfolio"
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-white/20 bg-[#151618] px-6 py-3 text-xs uppercase tracking-[0.22em] text-[#EBE7DF] transition hover:border-white/40 hover:text-white"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-white/20 bg-[#151618] px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#EBE7DF] transition hover:border-white/40 hover:text-white"
               >
                 <span>{t("Ver todas las fotos", "View all photos")}</span>
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-white/15 bg-transparent px-5 py-3 text-xs uppercase tracking-[0.22em] text-[#A39E93] transition hover:border-white/40 hover:text-white"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-white/15 bg-transparent px-4 py-3 text-xs uppercase tracking-[0.18em] text-[#A39E93] transition hover:border-white/40 hover:text-white"
               >
                 <span>{t("Contacto", "Contact")}</span>
               </Link>

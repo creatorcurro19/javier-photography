@@ -27,7 +27,7 @@ export function buildLanguageAlternates(path: string, lang: SiteLang = "es") {
   };
 }
 
-const BRAND_SUFFIX = " | Javier Espinosa";
+const BRAND_SUFFIX = " | JARAL";
 const MAX_TITLE_LEN = 60;
 const MAX_DESC_LEN = 155;
 
@@ -36,8 +36,8 @@ const MAX_DESC_LEN = 155;
  */
 export function formatSeoTitle(rawTitle: string, lang: SiteLang = "es"): string {
   const cleaned = rawTitle
-    .replace(/\s*\|\s*Javier Espinosa(\s+Fotograf[íi]a|\s+Photography)?/gi, "")
-    .replace(/^Javier Espinosa\s*\|\s*/i, "")
+    .replace(/\s*\|\s*(JARAL|Javier Espinosa(\s+Fotograf[íi]a|\s+Photography)?)/gi, "")
+    .replace(/^(JARAL|Javier Espinosa)\s*\|\s*/i, "")
     .replace(/\s+/g, " ")
     .trim();
 
@@ -113,7 +113,7 @@ export function buildPageMetadata({
   const seoTitle = formatSeoTitle(title, lang);
   const seoDescription = formatSeoDescription(description);
   const fallbackOgCard = `${SITE_URL}/api/og?title=${encodeURIComponent(
-    seoTitle.replace(/\s*\|\s*Javier Espinosa.*$/i, "")
+    seoTitle.replace(/\s*\|\s*(JARAL|Javier Espinosa).*$/i, "")
   )}&subtitle=${encodeURIComponent(formatSeoDescription(seoDescription))}&badge=${
     lang === "en" ? "FINE%20ART%20PRINTS" : "FINE%20ART"
   }&lang=${lang}`;
@@ -125,8 +125,7 @@ export function buildPageMetadata({
       ]
     : [{ url: fallbackOgCard, width: 1200, height: 630, alt: seoTitle }];
 
-  const siteName =
-    lang === "en" ? "Javier Espinosa Photography" : SITE_CONFIG.siteName;
+  const siteName = SITE_CONFIG.brandName;
 
   return {
     title: {
@@ -217,8 +216,7 @@ export function buildPhotoMetadata(
     (lang === "en" ? catMeta?.codeEn : catMeta?.code) || "FINE ART"
   )}&lang=${lang}`;
 
-  const siteName =
-    lang === "en" ? "Javier Espinosa Photography" : SITE_CONFIG.siteName;
+  const siteName = SITE_CONFIG.brandName;
 
   return {
     title: {
