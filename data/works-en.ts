@@ -296,36 +296,48 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     alt: "Classic Volkswagen Golf GTI Mk1 rally car leaning firmly through a tight mountain bend with auxiliary lamps",
     description:
       "Four round lamps lock onto the exit while the chassis settles cleanly onto the asphalt.",
+    story:
+      "From a safe elevated vantage on the El Tanque stage, 150mm at 1/1000s (f/5.6 · ISO 400) locks onto the four lamps and crisp chassis load through the apex.",
   },
   "cr-08": {
     title: "Tension in the Hairpin",
     alt: "Historic rally car #77 under heavy braking compressing front suspension on hairpin entry",
     description:
       "The split second where brakes and scuffed tarmac decide the line through the tightest corner.",
+    story:
+      "Shot with the Sigma 150-600mm at 150mm and 1/1000s (f/5.6 · ISO 400), a fast shutter freezes hard braking right into the painted hairpin.",
   },
   "cr-09": {
     title: "Command Post",
     alt: "Classic rally cockpit seen through the side window showing suede steering wheel and analog gauges",
     description:
       "Through the window appear the dished wheel, dials, and stripped-back cabin where everything comes down to driver feel.",
+    story:
+      "At 24mm and f/8.0 (1/160s · ISO 1000) in the 52nd Rallye Isla Tenerife Histórico service area, the classic cockpit stays crisp from wheel to gauges in natural light.",
   },
   "cr-10": {
     title: "Final Pacenotes",
     alt: "Driver and co-driver reviewing roadbook and pacenotes over the yellow hood of a rally car",
     description:
       "Spread across a warm hood, every upcoming bend is quietly rehearsed before the stage begins.",
+    story:
+      "A quiet moment before the stage: shooting at 44mm (f/8.0 · 1/160s · ISO 160) records pacenotes checked across the hood without intruding on the crew.",
   },
   "cr-11": {
     title: "Colors of Memory",
     alt: "Classic hatchback rally car in historic Martini Racing stripes cornering on a mountain tarmac stage",
     description:
       "Iconic racing stripes sweep across the mountain road like a living echo of another decade.",
+    story:
+      "Smooth panning at 1/160s (50mm · f/8.0 · ISO 125) preserves natural wheel rotation while keeping the historic livery crisp across El Tanque.",
   },
   "cr-12": {
     title: "Pulse of the Junction",
     alt: "Rally car #35 loading exterior suspension through a fast asphalt junction",
     description:
       "Full weight transfers onto the outer tire to carve the fast turn in a fraction of a second.",
+    story:
+      "At 86mm and 1/800s (f/6.3 · ISO 1000) through the El Tanque junction, fast shutter speed freezes weight transfer and suspension load on the tarmac.",
   },
   "cr-13": {
     title: "Smoke & Asphalt",
@@ -372,12 +384,16 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     alt: "Narrow road winding through a mossy laurel forest tunnel shrouded in mist in Anaga, Tenerife",
     description:
       "A corridor draped in moss and cloud mist where ancient laurel trees seem to slow time itself.",
+    story:
+      "Deep inside Tenerife’s misty Anaga massif, wide 18mm at 1/40s (f/3.5 · ISO 640) draws the viewer beneath moss-covered ancient laurel trees.",
   },
   "au-05": {
     title: "Light Through Laurel Mist",
     alt: "Sunken trail carved between mossy rock banks beneath morning rays in the Anaga laurel forest",
     description:
       "Between damp rock walls cut into the mountainside, morning light filters through the green canopy.",
+    story:
+      "Careful metering at 24mm (f/4.0 · 1/40s · ISO 250) let morning light filter down through the canopy while retaining texture along Anaga’s damp trail walls.",
   },
   "au-06": {
     title: "Autumn Behind Iron",
@@ -448,12 +464,16 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     alt: "Great tit perched on a lichen-covered twig in minimalist composition against white morning fog",
     description:
       "On a lichen-coated branch, a tiny silhouette holds the white hush of a foggy morning.",
+    story:
+      "At 562mm on the Sigma 150-600mm (f/5.6 · 1/1250s · ISO 160), morning fog turns into a minimalist white backdrop isolating the wild bird on its lichen-draped branch.",
   },
   "vc-08": {
     title: "Calm in the Meadow",
     alt: "White stork photographed in profile at 600mm against lush blurred green grass in Germany's Black Forest",
     description:
       "Crisp white plumage stands quietly against a soft, deep green carpet of meadow grass.",
+    story:
+      "Observed from afar in a Black Forest meadow at 600mm (f/5.6 · 1/1000s · ISO 1250), telephoto compression softens the wet grass into a seamless green backdrop.",
   },
   "vc-09": {
     title: "Thread of Light",
@@ -468,6 +488,8 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     alt: "Frog peering just above clear mountain stream water and submerged pebbles",
     description:
       "Flush with crystal mountain water, two still eyes break the surface among submerged granite stones.",
+    story:
+      "Low along a Sierra de Gredos mountain stream at 54mm (f/6.3 · 1/250s · ISO 6400) without flash, critical focus locks onto the eyes breaking the clear water surface.",
   },
   "vc-11": {
     title: "Shared Bread",
@@ -482,12 +504,16 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     alt: "Iberian red deer stag with wide antlers standing tall on a dehesa ridge looking straight at camera",
     description:
       "At the crest of the slope, the royal silhouette of antlers rises cleanly against morning mist.",
+    story:
+      "Across Extremadura’s oak pastures, 283mm at 1/1000s (f/5.0 · ISO 320) kept respectful distance from the wild stag while open sky cleanly outlined its antlers.",
   },
   "vc-13": {
     title: "Wild Nobility",
     alt: "Tight 600mm profile portrait of an Iberian red deer stag highlighting antlers in warm afternoon sun",
     description:
       "Warm late light traces the stag's profile and branching antlers against shadowed woodland.",
+    story:
+      "At 600mm on the Sigma 150-600mm (f/5.6 · 1/1000s · ISO 250), warm afternoon light cleanly separates the red stag’s profile against the woodland backdrop.",
   },
   "vc-14": {
     title: "Toward the Setting Sun",
@@ -518,6 +544,8 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     alt: "Macro side profile of a grasshopper perched on granite stone revealing fine exoskeleton texture",
     description:
       "Close to warm stone, light reveals the miniature sculpted armor of a life that usually goes unseen.",
+    story:
+      "Dropping down to stone level at 92mm (f/8.0 · 1/1250s · ISO 400) revealed the bronze sheen of scales under crisp Mediterranean mountain sunlight.",
   },
   "vc-18": {
     title: "Shadow & Whitewash",
@@ -532,84 +560,112 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     alt: "Cobbled country track flanked by mossy dry-stone granite walls in Villanueva de la Vera",
     description:
       "Centuries-old granite walls and trailing ivy border the lane where village gives way to open countryside.",
+    story:
+      "Along the outskirts of Villanueva de la Vera, stopping down to f/8.0 at 35mm (1/1250s · ISO 1000) keeps weathered granite walls and trailing ivy sharp into the distance.",
   },
   "vc-20": {
     title: "Toward the Bell Tower",
     alt: "Cobbled alley framed by timber eaves leading to the sunlit church bell tower in Villanueva de la Vera",
     description:
       "From the cool shade of cobbled walls, overhanging timber eaves guide the eye straight to the sunlit tower.",
+    story:
+      "From the shaded cobbled street of Villanueva de la Vera, 39mm at f/8.0 (1/1250s · ISO 1250) contrasts overhanging eaves against the sunlit bell tower.",
   },
   "vc-21": {
     title: "Granite Threshold",
     alt: "Side light raking across a dressed granite lintel and weathered timber door in Villanueva de la Vera",
     description:
       "Raking light grazes hand-cut stone and timber grain on a door crossed by generations.",
+    story:
+      "At 18mm and f/8.0 (1/1250s · ISO 2000), angled daylight traces carved granite lintels and weathered wood grain on a traditional doorway in La Vera.",
   },
   "vc-22": {
     title: "Clay & Granite",
     alt: "Traditional earthenware clay jugs and potted plants arranged on a sunlit stone wall in Villanueva de la Vera",
     description:
       "Earthenware jars and courtyard blooms soften a granite wall like a small street-side garden.",
+    story:
+      "At wide 18mm (f/8.0 · 1/1250s · ISO 400), clay pitchers, potted blooms, and stone masonry compose a quiet street-level corner of Villanueva de la Vera.",
   },
   "vc-23": {
     title: "Geometry of Time",
     alt: "Traditional half-timbered and adobe houses with cantilevered balconies lining a cobbled street in Villanueva de la Vera",
     description:
       "Timber beams, whitewash, and overhanging balconies lean together over cobblestones keeping local memory intact.",
+    story:
+      "Half-timbered beams, adobe, and stone call for crisp depth of field: at 18mm and f/8.0 (1/1250s · ISO 1250), every overhang and balcony retains its authentic geometry.",
   },
   "vc-24": {
     title: "When Evening Falls",
     alt: "Golden sunset light bathing stone-and-timber homes in Villanueva de la Vera with a local resident walking uphill",
     description:
       "Low sunlight washes timber and stone in warm honey tones as quiet footsteps head up the lane.",
+    story:
+      "As late sun lowers over Villanueva de la Vera, 92mm (f/8.0 · 1/1250s · ISO 2000) compresses the cobbled lane and bathes timber facades in warm golden light.",
   },
   "vc-25": {
     title: "Scents of the Earth",
     alt: "Merchant seated inside his Marrakech souk stall surrounded by woven baskets filled with spices, herbs, and dried rosebuds",
     description:
       "Among woven baskets brimming with dried petals, roots, and ground spice, the market preserves the colors of the south.",
+    story:
+      "Inside Marrakech’s souk, 100mm (f/6.3 · 1/1000s · ISO 2500) isolates woven baskets of spices and petals lit solely by overhead daylight.",
   },
   "vc-26": {
     title: "Pages of Earth & Salt",
     alt: "Layered volcanic strata cliffs beside the sea illuminated by warm afternoon sun in the Canary Islands",
     description:
       "Ancient volcanic ash strata carved by ocean wind, lit gold by low afternoon light.",
+    story:
+      "At 50mm, f/5.6 and 1/800s (ISO 250) along the volcanic Canary coast, low afternoon light carves out every ancient ash layer above the ocean.",
   },
   "vc-27": {
     title: "Sky Between Eaves",
     alt: "Low-angle upward view of overhanging wooden roof eaves nearly meeting over whitewashed facades in Villanueva de la Vera",
     description:
       "Looking straight up, wide timber eaves nearly touch overhead, leaving only a bright ribbon of blue sky.",
+    story:
+      "Tilting upward at 24mm (f/8.0 · 1/800s · ISO 1000) in Villanueva de la Vera, overhanging wooden eaves frame a narrow ribbon of clear blue sky.",
   },
   "vc-28": {
     title: "Beneath the Beams",
     alt: "View from inside a timber-and-granite colonnade looking onto a festive decorated street in Villanueva de la Vera",
     description:
       "From cool timbered shade beneath granite pillars, the street opens bright with banners and daylight.",
+    story:
+      "From beneath the shaded timber arcade at 35mm (f/8.0 · 1/100s · ISO 4000), balancing beam shadows against bright street light preserves the festive mood.",
   },
   "vc-29": {
     title: "Stone & Clay Lacework",
     alt: "Architectural close-up of glazed zellij geometric mosaic and carved plaster arch in a historic Marrakech courtyard",
     description:
       "Thousands of hand-cut tiles and carved stucco come together in a patient geometry of shadow and light.",
+    story:
+      "Shot with the Canon EF-S 10-18mm at 18mm (f/5.6 · 1/320s · ISO 100) in Marrakech, crisp daylight reveals the intricate geometry of hand-cut zellij tile and carved plaster.",
   },
   "vc-30": {
     title: "Festival Day",
     alt: "Calle Real in Villanueva de la Vera lined with timber-framed houses adorned with balconies, flowers, and bunting",
     description:
       "Paper bunting and flower-filled balconies stretch across old timber facades under clear midday light.",
+    story:
+      "At 43mm and f/8.0 (1/800s · ISO 1000) under bright midday sun in Villanueva de la Vera, banners and flower-lined balconies animate the historic facades.",
   },
   "vc-31": {
     title: "Red on Whitewash",
     alt: "Garlands of red drying peppers hanging beside an iron balcony over a whitewashed wall in Villanueva de la Vera",
     description:
       "Beside wrought-iron railings, strings of crimson peppers strike a bright note against quiet whitewash.",
+    story:
+      "The vivid contrast between sun-drying red peppers and whitewashed plaster in La Vera was captured at 39mm (f/8.0 · 1/800s · ISO 125) in pure natural light.",
   },
   "cr-15": {
     title: "Little Giant",
     alt: "Classic Autobianchi A112 Abarth rally car #78 lifting its inside rear wheel mid-corner on tarmac",
     description:
       "One rear tire dangling clear of the road, compact agility turns straight into pure cornering speed.",
+    story:
+      "Captured at 150mm and 1/1000s (f/5.6 · ISO 400) with the Sigma 150-600mm on the El Tanque stage, fast shutter speed freezes the inside rear wheel lifting mid-corner.",
   },
   "vc-33": {
     title: "Heart of the Village",
@@ -624,36 +680,48 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     alt: "Chiaroscuro contrast between shaded cobbled street below and sunlit upper timber stories in Villanueva de la Vera",
     description:
       "While cobblestones keep their evening coolness, the day's last sunlight catches upper balconies.",
+    story:
+      "At dusk in Villanueva de la Vera, 32mm (f/8.0 · 1/800s · ISO 6400) contrasts the shaded stone street below against the final gleam of sun across upper rooftops.",
   },
   "vc-35": {
     title: "Still Hour",
     alt: "Quiet perspective down an empty cobbled lane in historic Villanueva de la Vera at dusk",
     description:
       "Once the heat fades and the lane empties, ancient flagstones seem to exhale in silence.",
+    story:
+      "During the quiet late afternoon in Villanueva de la Vera, 44mm (f/8.0 · 1/800s · ISO 500) conveys the unhurried stillness of empty cobblestones and porches.",
   },
   "vc-36": {
     title: "Scale of Time",
     alt: "Single figure climbing the monumental symmetrical stone staircase of a traditional kasbah in Morocco",
     description:
       "One solitary figure crossing the wide steps gives quiet measure to monumental earth walls.",
+    story:
+      "Waiting for a single figure to pause on the High Atlas kasbah stairs at 47mm (f/8.0 · 1/640s · ISO 125) provided true human scale against the monumental earthen walls.",
   },
   "vc-37": {
     title: "Green Among Granite",
     alt: "Narrow passage between rough granite masonry walls brightened by neighborhood flowerpots in Villanueva de la Vera",
     description:
       "In the tightest stone alley, potted greenery tended by neighbors softens rough-hewn granite.",
+    story:
+      "At 18mm and f/8.0 (1/800s · ISO 3200), the wide view enters a narrow lane of Villanueva de la Vera, balancing tended greenery against rough granite walls.",
   },
   "vc-38": {
     title: "Facing Vastness",
     alt: "Two human silhouettes standing on a shadowed dune ridge against the giant setting sun in the Sahara",
     description:
       "Two small figures pause along the dark sand crest facing an immense sun sinking over the desert.",
+    story:
+      "At 111mm (f/6.3 · 1/1600s · ISO 100) in the Sahara, telephoto reach magnifies the setting sun while turning two figures along the ridge into tiny silhouettes.",
   },
   "vc-39": {
     title: "Waves of Gold",
     alt: "Endless sweep of golden sand dunes at sunset in the Sahara with tiny figures along a distant crest",
     description:
       "Sand ridges roll outward like a motionless ocean under the last golden light of afternoon.",
+    story:
+      "At 70mm and 1/1600s (f/6.3 · ISO 100), low golden sunset light across the Sahara sculpts layered dune crests like frozen ocean swells.",
   },
   "vc-40": {
     title: "Amber Veil",
@@ -668,12 +736,16 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     alt: "Vertical composition emphasizing the towering scale of a Sahara sand dune beneath two hikers on the ridge",
     description:
       "The sheer sweep of the great dune reduces two walking figures to a faint whisper along its crest.",
+    story:
+      "At 150mm (f/6.3 · 1/1600s · ISO 2000), telephoto compression across the towering Sahara dune highlights fragile footprints against vast untouched sand.",
   },
   "vc-42": {
     title: "Last Gleam Over the Erg",
     alt: "Final sunbeam dipping behind distant mountains over shaded wind ripples in the Sahara Desert",
     description:
       "Sun drops behind distant mountains while evening shadow glides smoothly across wind-rippled sand.",
+    story:
+      "Captured at 150mm (f/6.3 · 1/1600s · ISO 320) the exact moment sunlight slips behind the distant range, letting shadow sweep silently across Sahara dunes.",
   },
   "vc-44": {
     title: "Where Sparks Fly",
@@ -688,12 +760,16 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     alt: "Monumental shaded horseshoe arch framing busy sunlit street life in the Medina of Marrakech",
     description:
       "Deep shadow inside the arch opens like a bright window onto golden stone and passing life.",
+    story:
+      "From the dark interior of an arch in Marrakech’s medina, exposing for the sunlit street at 24mm (f/4.0 · 1/500s · ISO 160) turns the doorway into a natural frame.",
   },
   "au-11": {
     title: "Stained-Glass Light",
     alt: "Lone figure walking past courtyard pillars seen through an open carved timber door crowned with stained glass in Marrakech",
     description:
       "Through carved wood and colored glass, jewel tones frame a quiet figure crossing the tiled courtyard.",
+    story:
+      "Inside Marrakech’s Bahia Palace, ultra-wide 10mm (f/4.5 · 1/250s · ISO 800) sweeps from courtyard floor to stained-glass windows without disturbing the quiet space.",
   },
   "vc-45": {
     title: "Dance of Cedar",
@@ -708,30 +784,40 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     alt: "Shafts of sunlight cutting through reed roofing slats onto pedestrians and cobblestones in a Marrakech souk lane",
     description:
       "Sunlight pierces overhead reed slats to paint bright bars of gold and dust over old paving stones.",
+    story:
+      "At 18mm (f/4.5 · 1/320s · ISO 1250) in Marrakech’s souk, highlight metering preserved luminous shafts of sunlight cutting through dust beneath the slatted reed roof.",
   },
   "pd-10": {
     title: "Folds of the Earth",
     alt: "Folded mountain ridges and deep ravines across the High Atlas range carved by late afternoon sun",
     description:
       "Low afternoon sun sculpts folded ridges and deep mineral gorges across the High Atlas mountains.",
+    story:
+      "Late afternoon sidelight across the High Atlas carves out deep mineral ridges and gullies; at 35mm and f/8.0 (1/640s · ISO 400), the entire range stays tack sharp.",
   },
   "pd-11": {
     title: "At the Foot of Snows",
     alt: "Green palm oasis and red-earth adobe village resting before snowcapped High Atlas peaks in Morocco",
     description:
       "From red mud walls and palm canopy, the horizon climbs straight to snowcapped Atlas ridges.",
+    story:
+      "At 50mm and f/8.0 (1/800s · ISO 500), one frame layers southern Morocco’s contrasts: earthen red walls, palm oasis greenery, and snow-capped High Atlas peaks.",
   },
   "pd-12": {
     title: "The Sun's Edge",
     alt: "Sinuous crest line of a giant Sahara dune dividing its sunlit golden slope from cool blue shadow",
     description:
       "A single winding razor edge splits burning afternoon gold from deep cool shadow.",
+    story:
+      "At 62mm (f/5.6 · 1/1000s · ISO 250) in the Sahara, a single sinuous dune crest splits the frame into warm sunlit gold and cool blue shadow.",
   },
   "fn-14": {
     title: "Dance in the Rain",
     alt: "White stork striding across a green meadow through a curtain of falling rain droplets at 600mm in Germany's Black Forest",
     description:
       "Through curtains of suspended raindrops, calm white strides cross the rain-soaked meadow.",
+    story:
+      "Under steady rain in Germany’s Black Forest, 600mm at 1/1250s (f/6.3 · ISO 2000) froze falling rain streaks around the white stork’s calm stride.",
   },
   "fn-15": {
     title: "Warden of the Ridges",
@@ -746,54 +832,72 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     alt: "Canary Islands raven spreading primary flight feathers against mountain wind on a volcanic Anaga crest",
     description:
       "Jet-black primaries fan wide against moist summit wind in a single gesture of strength and lift.",
+    story:
+      "Along Anaga’s mountain ridges, anticipating the Canary raven at 44mm and 1/1250s (f/4.5 · ISO 160) froze its full wingspan against misty summit slopes.",
   },
   "fn-17": {
     title: "Sail of Glass",
     alt: "Macro detail of the translucent blue and violet float of a Portuguese man-of-war resting on wet volcanic rock in the Canary Islands",
     description:
       "A translucent flash of cobalt and violet, cast ashore by Atlantic swell like delicate glass on wet lava.",
+    story:
+      "Found along Tenerife’s northern basalt shore, 86mm (f/5.6 · 1/500s · ISO 800) recorded the translucent blue-violet Portuguese man o’ war untouched on wet volcanic rock.",
   },
   "fn-18": {
     title: "Crimson on Basalt",
     alt: "Close frontal view of a vivid red-and-violet Sally Lightfoot crab on wet intertidal black basalt in Tenerife",
     description:
       "Freshly washed by ocean swell on black lava rock, crimson armor glows against volcanic stone.",
+    story:
+      "On wet black basalt along Tenerife’s shoreline, 150mm (f/5.6 · 1/800s · ISO 800) captured the red rock crab undisturbed against stark volcanic stone.",
   },
   "fn-19": {
     title: "Sunlit Stained Glass",
     alt: "Monarch butterfly wings backlit by natural sunlight among garden foliage in Tenerife",
     description:
       "Sunlight passes straight through open wings, turning them into a delicate stained-glass mosaic.",
+    story:
+      "Using natural backlight in Tenerife at 150mm and 1/1000s (f/7.1 · ISO 800), sunlight shines straight through open wings like tiny stained glass.",
   },
   "fn-20": {
     title: "Stroke on Cobalt",
     alt: "Minimalist profile portrait of a yellow-legged gull set cleanly against deep cobalt Atlantic sky",
     description:
       "Clean white wing and bill suspended in the stillness of an unbroken cobalt sky.",
+    story:
+      "At 150mm and 1/1600s (f/5.6 · ISO 320) along Tenerife’s Atlantic coast, high shutter speed locked onto clean flight lines against an unbroken cobalt sky.",
   },
   "fn-21": {
     title: "Edge of the Atlantic",
     alt: "Ruddy turnstone standing on black coastal lava with silver Atlantic glare blurred behind at 600mm",
     description:
       "Between silver sea spray and dark basalt, a brief pause beside Atlantic surf.",
+    story:
+      "Low along wet volcanic rock in Tenerife, 150mm at 1/1000s (f/5.6 · ISO 400) turned silver Atlantic surf into a clean backdrop behind the ruddy turnstone.",
   },
   "fn-22": {
     title: "Gaze Among Holm Oaks",
     alt: "Young fallow deer pausing between Mediterranean holm oaks to look toward the 600mm telephoto lens",
     description:
       "Its step pauses for a second in woodland shade to trade one clear, curious glance.",
+    story:
+      "Standing quietly beneath Iberian holm oaks at 62mm (f/5.0 · 1/500s · ISO 1600) earned a brief pause and calm curious glance from the wild animal.",
   },
   "cr-16": {
     title: "Amber Stare",
     alt: "Low symmetrical front view of a classic BMW E30 rally car with yellow headlights glowing over damp tarmac at dusk",
     description:
       "Four warm amber lamps cut through damp dusk tarmac, ready for the closing stage.",
+    story:
+      "At 18mm and 1/160s (f/4.5 · ISO 800) in El Tanque’s damp twilight, tight front framing accentuates the glowing amber quad lamps of the classic BMW E30.",
   },
   "vc-47": {
     title: "Faith & Breath",
     alt: "Chiaroscuro portrait of a bearer beneath heavy procession floats during the nighttime Cruces de Mayo in Los Realejos, Tenerife",
     description:
       "Out of festival darkness, one shaft of warm light reveals weight, effort, and quiet devotion.",
+    story:
+      "During Los Realejos’ Cruces de Mayo at night, flash-free 150mm (f/5.6 · 1/250s · ISO 3200) used a single beam of warm light to honor quiet exertion and devotion.",
   },
   "pd-13": {
     title: "Sea of Silence & Sand",
@@ -816,6 +920,8 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     alt: "Warm sunset backlight raking across wind ripples at the foot of Sahara sand dunes — photograph by Javier Espinosa",
     description:
       "Low sun drops behind high crests and grazes fine sand ripples, dressing the desert in antique gold.",
+    story:
+      "At 60mm (f/6.3 · 1/500s · ISO 320) in late Sahara sun, low golden haze washes across the ridges and reveals soft footprints etched in the sand.",
   },
   "pd-16": {
     title: "Halo of the Full Moon",
@@ -830,18 +936,24 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     alt: "Minimalist parakeet portrait against dark neutral shade highlighting vivid green feathers and red bill — photograph by Javier Espinosa",
     description:
       "A bright splash of emerald emerges from quiet shadow in the split second before taking flight.",
+    story:
+      "At 451mm on the Sigma 150-600mm in woodland shade (f/6.3 · 1/1000s · ISO 6400), embracing high ISO without flash preserved emerald plumage emerging from darkness.",
   },
   "fn-24": {
     title: "Golden Stillness",
     alt: "Great white egret standing motionless in profile beside calm golden water reflections at 600mm",
     description:
       "Still along the shoreline, a white silhouette waits quietly above golden water reflections.",
+    story:
+      "With the Canon EOS 750D and Sigma 150-600mm at full 600mm (f/8.0 · 1/500s · ISO 1600), long reach captured the stillness of the egret over golden reflections undisturbed.",
   },
   "fn-25": {
     title: "Watchman in the Palms",
     alt: "Male rose-ringed parakeet facing forward on a dried palm frond showing its black neck ring against soft green blur at 600mm",
     description:
       "Perched atop a weathered palm frond, the parakeet keeps quiet watch against deep green canopy blur.",
+    story:
+      "At full 600mm (f/6.3 · 1/500s · ISO 6400) among Tenerife palms, telephoto compression lifts the perched parakeet cleanly from the dense green canopy behind.",
   },
   "pd-17": {
     title: "Gold on Volcanic Spires",

@@ -17,6 +17,9 @@ export async function POST(req: Request) {
     }
 
     const body = await req.json().catch(() => null);
+    if (body?._gotcha) {
+      return NextResponse.json({ ok: true, provider: "spam-filtered" });
+    }
     const rawEmail = typeof body?.email === "string" ? body.email.trim().toLowerCase() : "";
     const consent = Boolean(body?.consent);
 

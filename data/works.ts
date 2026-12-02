@@ -1423,7 +1423,8 @@ export const WORKS: Photo[] = [
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 400) apto para ampliación hasta Gran Colección (70 × 100 cm).",
     "evento": "52º Rallye Orvecame Isla Tenerife Histórico",
-    "lugar": "Tramo de El Tanque, Tenerife"
+    "lugar": "Tramo de El Tanque, Tenerife",
+    "story": "Desde un punto elevado y seguro en el tramo de El Tanque, 150mm a 1/1000s (f/5.6 · ISO 400) fija la mirada de los cuatro faros y la tensión exacta del apoyo en curva."
   },
   {
     "id": "cr-08",
@@ -1475,7 +1476,8 @@ export const WORKS: Photo[] = [
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 400) apto para ampliación hasta Gran Colección (70 × 100 cm).",
     "evento": "52º Rallye Orvecame Isla Tenerife Histórico",
-    "lugar": "Tramo de El Tanque, Tenerife"
+    "lugar": "Tramo de El Tanque, Tenerife",
+    "story": "Con el Sigma 150-600mm a 150mm y 1/1000s (f/5.6 · ISO 400), la obturación rápida detiene la frenada al límite y el trazado sobre el asfalto marcado de la horquilla."
   },
   {
     "id": "cr-09",
@@ -1524,7 +1526,8 @@ export const WORKS: Photo[] = [
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 1000) apto para ampliación hasta Gran Colección (70 × 100 cm).",
     "evento": "52º Rallye Orvecame Isla Tenerife Histórico",
-    "lugar": "Tenerife"
+    "lugar": "Tenerife",
+    "story": "A 24mm y f/8.0 (1/160s · ISO 1000) en la asistencia del 52º Rallye Isla Tenerife Histórico, el interior clásico aparece nítido desde el volante hasta los relojes sin usar flash."
   },
   {
     "id": "cr-10",
@@ -1574,7 +1577,8 @@ export const WORKS: Photo[] = [
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 160) apto para ampliación hasta Gran Colección (70 × 100 cm).",
     "evento": "52º Rallye Orvecame Isla Tenerife Histórico",
-    "lugar": "Tenerife"
+    "lugar": "Tenerife",
+    "story": "Un instante de calma antes de salir a tramo: disparar a 44mm (f/8.0 · 1/160s · ISO 160) recoge el repaso discreto de las notas sobre el capó sin interrumpir a la tripulación."
   },
   {
     "id": "cr-11",
@@ -1627,7 +1631,8 @@ export const WORKS: Photo[] = [
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 125) apto para ampliación hasta Gran Colección (60 × 90 cm).",
     "evento": "52º Rallye Orvecame Isla Tenerife Histórico",
-    "lugar": "Tramo de El Tanque, Tenerife"
+    "lugar": "Tramo de El Tanque, Tenerife",
+    "story": "Acompañar el paso del clásico con barrido suave a 1/160s (50mm · f/8.0 · ISO 125) conserva el giro real de las ruedas y la nitidez de la librea histórica en El Tanque."
   },
   {
     "id": "cr-12",
@@ -1677,7 +1682,8 @@ export const WORKS: Photo[] = [
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 1000) apto para ampliación hasta Gran Colección (70 × 100 cm).",
     "evento": "52º Rallye Orvecame Isla Tenerife Histórico",
-    "lugar": "Tramo de El Tanque, Tenerife"
+    "lugar": "Tramo de El Tanque, Tenerife",
+    "story": "A 86mm y 1/800s (f/6.3 · ISO 1000) en el cruce del tramo de El Tanque, la velocidad de obturación congela el cambio de apoyo y el trabajo de suspensión sobre el asfalto."
   },
   {
     "id": "cr-13",
@@ -1984,7 +1990,8 @@ export const WORKS: Photo[] = [
     "series": "Entre la Bruma y el Volcán: Paisaje Insular",
     "seriesSlug": "entre-la-bruma-y-el-volcan",
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 640) apto para ampliación hasta Gran Colección (70 × 100 cm)."
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 640) apto para ampliación hasta Gran Colección (70 × 100 cm).",
+    "story": "En el interior húmedo del Macizo de Anaga, el gran angular de 18mm a 1/40s (f/3.5 · ISO 640) envuelve al espectador en la bóveda de musgo, niebla y laurisilva."
   },
   {
     "id": "au-05",
@@ -2033,7 +2040,8 @@ export const WORKS: Photo[] = [
     "series": "Entre la Bruma y el Volcán: Paisaje Insular",
     "seriesSlug": "entre-la-bruma-y-el-volcan",
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 250) apto para ampliación hasta Gran Colección (60 × 90 cm)."
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 250) apto para ampliación hasta Gran Colección (60 × 90 cm).",
+    "story": "Medir la luz con suavidad a 24mm (f/4.0 · 1/40s · ISO 250) dejó entrar la claridad de la mañana entre las copas sin perder textura en las paredes húmedas del sendero en Anaga."
   },
   {
     "id": "au-06",
@@ -2472,7 +2480,8 @@ export const WORKS: Photo[] = [
     "wildlifeCondition": "libre",
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 160) apto para ampliación hasta Gran Colección (60 × 105 cm).",
-    "condiciones": "sin indicar"
+    "condiciones": "sin indicar",
+    "story": "Con 562mm reales en el Sigma 150-600mm (f/5.6 · 1/1250s · ISO 160), la niebla de fondo se convierte en un lienzo blanco minimalista que aísla al ave en libertad sobre la rama."
   },
   {
     "id": "vc-08",
@@ -2522,7 +2531,8 @@ export const WORKS: Photo[] = [
     "wildlifeCondition": "libre",
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 1250) apto para ampliación hasta Gran Colección (60 × 90 cm).",
-    "condiciones": "sin indicar"
+    "condiciones": "sin indicar",
+    "story": "Observada a distancia en una pradera de la Selva Negra con 600mm (f/5.6 · 1/1000s · ISO 1250), la compresión del teleobjetivo funde la hierba húmeda en un fondo verde continuo."
   },
   {
     "id": "vc-09",
@@ -2620,7 +2630,8 @@ export const WORKS: Photo[] = [
     "wildlifeCondition": "libre",
     "maxRecommendedFormat": "galeria",
     "maxFormatReason": "Captura nocturna o en penumbra a ISO 6400: formato máximo recomendado Galería (50 × 70 cm) para preservar la textura orgánica del grano sin sobredimensionarlo en 70 × 100 cm.",
-    "condiciones": "sin indicar"
+    "condiciones": "sin indicar",
+    "story": "A ras de corriente en una garganta de la Sierra de Gredos, trabajar a 54mm (f/6.3 · 1/250s · ISO 6400) sin flash respetó la calma del agua y dejó el foco clavado en los ojos."
   },
   {
     "id": "vc-11",
@@ -2721,7 +2732,8 @@ export const WORKS: Photo[] = [
     "wildlifeCondition": "libre",
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 320) apto para ampliación hasta Gran Colección (60 × 105 cm).",
-    "condiciones": "sin indicar"
+    "condiciones": "sin indicar",
+    "story": "En la dehesa extremeña, 283mm a 1/1000s (f/5.0 · ISO 320) mantuvo distancia de respeto frente al ciervo en libertad mientras la claridad del cielo dibujaba limpia su cuerna."
   },
   {
     "id": "vc-13",
@@ -2773,7 +2785,8 @@ export const WORKS: Photo[] = [
     "wildlifeCondition": "libre",
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 250) apto para ampliación hasta Gran Colección (60 × 105 cm).",
-    "condiciones": "sin indicar"
+    "condiciones": "sin indicar",
+    "story": "A 600mm con el Sigma 150-600mm (f/5.6 · 1/1000s · ISO 250), la luz templada de la tarde separa con naturalidad el perfil del venado frente a la espesura de la dehesa."
   },
   {
     "id": "vc-14",
@@ -2970,7 +2983,8 @@ export const WORKS: Photo[] = [
     "wildlifeCondition": "libre",
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 400) apto para ampliación hasta Gran Colección (70 × 100 cm).",
-    "condiciones": "sin indicar"
+    "condiciones": "sin indicar",
+    "story": "Descender a la altura exacta de la roca a 92mm (f/8.0 · 1/1250s · ISO 400) permitió resaltar el brillo metálico de la escama con la luz limpia del monte mediterráneo."
   },
   {
     "id": "vc-18",
@@ -3065,7 +3079,8 @@ export const WORKS: Photo[] = [
       "score": 75
     },
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 1000) apto para ampliación hasta Gran Colección (60 × 90 cm)."
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 1000) apto para ampliación hasta Gran Colección (60 × 90 cm).",
+    "story": "En las lindes de Villanueva de la Vera, cerrar a f/8.0 con 35mm (1/1250s · ISO 1000) conserva la nitidez completa a lo largo del muro de granito y la hiedra que guía la mirada."
   },
   {
     "id": "vc-20",
@@ -3113,7 +3128,8 @@ export const WORKS: Photo[] = [
     "series": "Villanueva de la Vera: Piedra, Adobe y Madera",
     "seriesSlug": "villanueva-de-la-vera",
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 1250) apto para ampliación hasta Gran Colección (60 × 90 cm)."
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 1250) apto para ampliación hasta Gran Colección (60 × 90 cm).",
+    "story": "Desde la sombra fresca de la calle empedrada en Villanueva de la Vera, 39mm a f/8.0 (1/1250s · ISO 1250) contrapone los aleros oscuros con el campanario bañado por el sol."
   },
   {
     "id": "vc-21",
@@ -3161,7 +3177,8 @@ export const WORKS: Photo[] = [
     "series": "Villanueva de la Vera: Piedra, Adobe y Madera",
     "seriesSlug": "villanueva-de-la-vera",
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 2000) apto para ampliación hasta Gran Colección (60 × 90 cm)."
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 2000) apto para ampliación hasta Gran Colección (60 × 90 cm).",
+    "story": "A 18mm y f/8.0 (1/1250s · ISO 2000), la luz rasante dibuja la talla del granito y las vetas antiguas de la madera en uno de los portales tradicionales de La Vera."
   },
   {
     "id": "vc-22",
@@ -3209,7 +3226,8 @@ export const WORKS: Photo[] = [
     "series": "Villanueva de la Vera: Piedra, Adobe y Madera",
     "seriesSlug": "villanueva-de-la-vera",
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 400) apto para ampliación hasta Gran Colección (60 × 90 cm)."
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 400) apto para ampliación hasta Gran Colección (60 × 90 cm).",
+    "story": "En gran angular de 18mm (f/8.0 · 1/1250s · ISO 400), la composición integra los cántaros de arcilla, las macetas y la fachada de granito en un retrato sereno de Villanueva de la Vera."
   },
   {
     "id": "vc-23",
@@ -3257,7 +3275,8 @@ export const WORKS: Photo[] = [
     "series": "Villanueva de la Vera: Piedra, Adobe y Madera",
     "seriesSlug": "villanueva-de-la-vera",
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 1250) apto para ampliación hasta Gran Colección (60 × 90 cm)."
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 1250) apto para ampliación hasta Gran Colección (60 × 90 cm).",
+    "story": "El entramado de madera, adobe y piedra de Villanueva de la Vera exige profundidad de campo: a 18mm y f/8.0 (1/1250s · ISO 1250), cada viga y balcón mantiene su geometría intacta."
   },
   {
     "id": "vc-24",
@@ -3305,7 +3324,8 @@ export const WORKS: Photo[] = [
     "series": "Villanueva de la Vera: Piedra, Adobe y Madera",
     "seriesSlug": "villanueva-de-la-vera",
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 2000) apto para ampliación hasta Gran Colección (60 × 90 cm)."
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 2000) apto para ampliación hasta Gran Colección (60 × 90 cm).",
+    "story": "Al bajar el sol sobre Villanueva de la Vera, 92mm (f/8.0 · 1/1250s · ISO 2000) comprime la calle empedrada y envuelve las fachadas de madera en una luz cálida de última hora."
   },
   {
     "id": "vc-25",
@@ -3353,7 +3373,8 @@ export const WORKS: Photo[] = [
     "series": "Custodios: Oficios y Costumbres",
     "seriesSlug": "custodios",
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 2500) apto para ampliación hasta Gran Colección (60 × 90 cm)."
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 2500) apto para ampliación hasta Gran Colección (60 × 90 cm).",
+    "story": "En los pasillos del zoco de Marrakech, 100mm (f/6.3 · 1/1000s · ISO 2500) aísla la densidad cromática de las especias y cestos aprovechando solo la luz natural que se cuela desde arriba."
   },
   {
     "id": "vc-26",
@@ -3401,7 +3422,8 @@ export const WORKS: Photo[] = [
     "series": "Entre la Bruma y el Volcán: Paisaje Insular",
     "seriesSlug": "entre-la-bruma-y-el-volcan",
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 250) apto para ampliación hasta Gran Colección (70 × 100 cm)."
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 250) apto para ampliación hasta Gran Colección (70 × 100 cm).",
+    "story": "Con 50mm a f/5.6 y 1/800s (ISO 250) en la costa volcánica de Canarias, la luz oblicua de la tarde destaca cada estrato de ceniza sedimentada frente al movimiento del mar."
   },
   {
     "id": "vc-27",
@@ -3449,7 +3471,8 @@ export const WORKS: Photo[] = [
     "series": "Villanueva de la Vera: Piedra, Adobe y Madera",
     "seriesSlug": "villanueva-de-la-vera",
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 1000) apto para ampliación hasta Gran Colección (60 × 90 cm)."
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 1000) apto para ampliación hasta Gran Colección (60 × 90 cm).",
+    "story": "Mirando en vertical hacia los aleros tradicionales de Villanueva de la Vera a 24mm (f/8.0 · 1/800s · ISO 1000), la madera oscura enmarca una estrecha franja de cielo limpio."
   },
   {
     "id": "vc-28",
@@ -3497,7 +3520,8 @@ export const WORKS: Photo[] = [
     "series": "Villanueva de la Vera: Piedra, Adobe y Madera",
     "seriesSlug": "villanueva-de-la-vera",
     "maxRecommendedFormat": "galeria",
-    "maxFormatReason": "Captura nocturna o en penumbra a ISO 4000: formato máximo recomendado Galería (50 × 70 cm) para preservar la textura orgánica del grano sin sobredimensionarlo en 70 × 100 cm."
+    "maxFormatReason": "Captura nocturna o en penumbra a ISO 4000: formato máximo recomendado Galería (50 × 70 cm) para preservar la textura orgánica del grano sin sobredimensionarlo en 70 × 100 cm.",
+    "story": "Desde la penumbra del soportal a 35mm (f/8.0 · 1/100s · ISO 4000), exponer equilibrando la sombra de las vigas y el sol exterior conserva el ambiente intacto de la calle en fiestas."
   },
   {
     "id": "vc-29",
@@ -3545,7 +3569,8 @@ export const WORKS: Photo[] = [
     "series": "Medina, Atlas y Kasbah",
     "seriesSlug": "medina-y-kasbah",
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 100) apto para ampliación hasta Gran Colección (60 × 90 cm)."
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 100) apto para ampliación hasta Gran Colección (60 × 90 cm).",
+    "story": "Con el Canon EF-S 10-18mm a 18mm (f/5.6 · 1/320s · ISO 100) en Marrakech, la nitidez limpia deja leer la precisión geométrica de la cerámica zellij y el yeso tallado a mano."
   },
   {
     "id": "vc-30",
@@ -3593,7 +3618,8 @@ export const WORKS: Photo[] = [
     "series": "Villanueva de la Vera: Piedra, Adobe y Madera",
     "seriesSlug": "villanueva-de-la-vera",
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 1000) apto para ampliación hasta Gran Colección (60 × 90 cm)."
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 1000) apto para ampliación hasta Gran Colección (60 × 90 cm).",
+    "story": "A 43mm y f/8.0 (1/800s · ISO 1000) bajo el sol del mediodía en Villanueva de la Vera, los banderines y balcones floridos dibujan ritmo y color sobre las fachadas históricas."
   },
   {
     "id": "vc-31",
@@ -3641,7 +3667,8 @@ export const WORKS: Photo[] = [
     "series": "Custodios: Oficios y Costumbres",
     "seriesSlug": "custodios",
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 125) apto para ampliación hasta Gran Colección (60 × 90 cm)."
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 125) apto para ampliación hasta Gran Colección (60 × 90 cm).",
+    "story": "El contraste directo entre el rojo intenso de los pimientos secándose al aire y la cal blanca de La Vera se registró a 39mm (f/8.0 · 1/800s · ISO 125) con luz natural limpia."
   },
   {
     "id": "cr-15",
@@ -3694,7 +3721,8 @@ export const WORKS: Photo[] = [
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 400) apto para ampliación hasta Gran Colección (70 × 100 cm).",
     "evento": "52º Rallye Orvecame Isla Tenerife Histórico",
-    "lugar": "Tramo de El Tanque, Tenerife"
+    "lugar": "Tramo de El Tanque, Tenerife",
+    "story": "Capturada a 150mm y 1/1000s (f/5.6 · ISO 400) con el Sigma 150-600mm en El Tanque, la velocidad congela la rueda trasera en el aire mientras el pequeño clásico ataca el giro."
   },
   {
     "id": "vc-33",
@@ -3789,7 +3817,8 @@ export const WORKS: Photo[] = [
       "score": 79
     },
     "maxRecommendedFormat": "galeria",
-    "maxFormatReason": "Captura nocturna o en penumbra a ISO 6400: formato máximo recomendado Galería (50 × 70 cm) para preservar la textura orgánica del grano sin sobredimensionarlo en 70 × 100 cm."
+    "maxFormatReason": "Captura nocturna o en penumbra a ISO 6400: formato máximo recomendado Galería (50 × 70 cm) para preservar la textura orgánica del grano sin sobredimensionarlo en 70 × 100 cm.",
+    "story": "Al caer la tarde en Villanueva de la Vera, 32mm (f/8.0 · 1/800s · ISO 6400) recoge el contraste entre la calle empedrada ya en sombra y el último toque de sol en los tejados."
   },
   {
     "id": "vc-35",
@@ -3835,7 +3864,8 @@ export const WORKS: Photo[] = [
       "score": 78
     },
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 500) apto para ampliación hasta Gran Colección (60 × 90 cm)."
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 500) apto para ampliación hasta Gran Colección (60 × 90 cm).",
+    "story": "En la hora tranquila de la tarde en Villanueva de la Vera, disparar a 44mm (f/8.0 · 1/800s · ISO 500) transmite la calma pausada de las piedras vacías y los soportales."
   },
   {
     "id": "vc-36",
@@ -3883,7 +3913,8 @@ export const WORKS: Photo[] = [
     "series": "Medina, Atlas y Kasbah",
     "seriesSlug": "medina-y-kasbah",
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 125) apto para ampliación hasta Gran Colección (60 × 90 cm)."
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 125) apto para ampliación hasta Gran Colección (60 × 90 cm).",
+    "story": "Esperar a que una sola figura cruzara los peldaños de la kasbah en el Alto Atlas a 47mm (f/8.0 · 1/640s · ISO 125) dio escala humana real a la monumentalidad del adobe."
   },
   {
     "id": "vc-37",
@@ -3929,7 +3960,8 @@ export const WORKS: Photo[] = [
       "score": 76
     },
     "maxRecommendedFormat": "galeria",
-    "maxFormatReason": "Captura nocturna o en penumbra a ISO 3200: formato máximo recomendado Galería (50 × 70 cm) para preservar la textura orgánica del grano sin sobredimensionarlo en 70 × 100 cm."
+    "maxFormatReason": "Captura nocturna o en penumbra a ISO 3200: formato máximo recomendado Galería (50 × 70 cm) para preservar la textura orgánica del grano sin sobredimensionarlo en 70 × 100 cm.",
+    "story": "A 18mm y f/8.0 (1/800s · ISO 3200), el gran angular entra en la calleja estrecha de Villanueva de la Vera equilibrando el verde de las plantas con la textura mineral del granito."
   },
   {
     "id": "vc-38",
@@ -3977,7 +4009,8 @@ export const WORKS: Photo[] = [
     "series": "El Silencio del Desierto",
     "seriesSlug": "silencio-del-desierto",
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 100) apto para ampliación hasta Gran Colección (70 × 100 cm)."
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 100) apto para ampliación hasta Gran Colección (70 × 100 cm).",
+    "story": "A 111mm (f/6.3 · 1/1600s · ISO 100) en el Sahara, la focal larga agranda el disco solar en el horizonte y reduce las dos figuras sobre la duna a siluetas mínimas frente al desierto."
   },
   {
     "id": "vc-39",
@@ -4025,7 +4058,8 @@ export const WORKS: Photo[] = [
     "series": "El Silencio del Desierto",
     "seriesSlug": "silencio-del-desierto",
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 100) apto para ampliación hasta Gran Colección (70 × 100 cm)."
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 100) apto para ampliación hasta Gran Colección (70 × 100 cm).",
+    "story": "Con 70mm y 1/1600s (f/6.3 · ISO 100), la luz dorada del atardecer en el Sahara dibuja la sucesión de crestas de arena como un oleaje inmóvil hasta el horizonte."
   },
   {
     "id": "vc-40",
@@ -4123,7 +4157,8 @@ export const WORKS: Photo[] = [
     "series": "El Silencio del Desierto",
     "seriesSlug": "silencio-del-desierto",
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 2000) apto para ampliación hasta Gran Colección (60 × 90 cm)."
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 2000) apto para ampliación hasta Gran Colección (60 × 90 cm).",
+    "story": "A 150mm (f/6.3 · 1/1600s · ISO 2000), comprimir la perspectiva de la gran duna del Sahara acentúa el contraste entre el rastro fugaz de los pasos y la inmensidad desnuda de la arena."
   },
   {
     "id": "vc-42",
@@ -4171,7 +4206,8 @@ export const WORKS: Photo[] = [
     "series": "El Silencio del Desierto",
     "seriesSlug": "silencio-del-desierto",
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 320) apto para ampliación hasta Gran Colección (70 × 100 cm)."
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 320) apto para ampliación hasta Gran Colección (70 × 100 cm).",
+    "story": "Capturada a 150mm (f/6.3 · 1/1600s · ISO 320) en el instante exacto en que el sol se oculta tras la cordillera, dejando avanzar la sombra sobre las ondulaciones del Sahara."
   },
   {
     "id": "vc-44",
@@ -4272,7 +4308,8 @@ export const WORKS: Photo[] = [
     "series": "Medina, Atlas y Kasbah",
     "seriesSlug": "medina-y-kasbah",
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 160) apto para ampliación hasta Gran Colección (60 × 90 cm)."
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 160) apto para ampliación hasta Gran Colección (60 × 90 cm).",
+    "story": "Desde la penumbra interior de un arco en la medina de Marrakech, exponer para la calle soleada a 24mm (f/4.0 · 1/500s · ISO 160) convierte el umbral en un marco natural de sombra."
   },
   {
     "id": "au-11",
@@ -4320,7 +4357,8 @@ export const WORKS: Photo[] = [
     "series": "Medina, Atlas y Kasbah",
     "seriesSlug": "medina-y-kasbah",
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 800) apto para ampliación hasta Gran Colección (60 × 90 cm)."
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 800) apto para ampliación hasta Gran Colección (60 × 90 cm).",
+    "story": "En el Palacio de la Bahía en Marrakech, el ultra gran angular de 10mm (f/4.5 · 1/250s · ISO 800) abarca desde el suelo del patio hasta las vidrieras coloreadas sin alterar la calma del espacio."
   },
   {
     "id": "vc-45",
@@ -4417,7 +4455,8 @@ export const WORKS: Photo[] = [
     "series": "Medina, Atlas y Kasbah",
     "seriesSlug": "medina-y-kasbah",
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 1250) apto para ampliación hasta Gran Colección (60 × 90 cm)."
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 1250) apto para ampliación hasta Gran Colección (60 × 90 cm).",
+    "story": "A 18mm (f/4.5 · 1/320s · ISO 1250) en el zoco de Marrakech, medir las altas luces de los haces de sol permitió conservar visibles las columnas de luz y polvo que atraviesan la techumbre."
   },
   {
     "id": "pd-10",
@@ -4466,7 +4505,8 @@ export const WORKS: Photo[] = [
     "series": "Medina, Atlas y Kasbah",
     "seriesSlug": "medina-y-kasbah",
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 400) apto para ampliación hasta Gran Colección (60 × 90 cm)."
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 400) apto para ampliación hasta Gran Colección (60 × 90 cm).",
+    "story": "La luz lateral de la tarde sobre el Alto Atlas saca relieve a cada estrato y barranco mineral; a 35mm y f/8.0 (1/640s · ISO 400), toda la cordillera conserva nitidez de borde a borde."
   },
   {
     "id": "pd-11",
@@ -4514,7 +4554,8 @@ export const WORKS: Photo[] = [
     "series": "Medina, Atlas y Kasbah",
     "seriesSlug": "medina-y-kasbah",
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 500) apto para ampliación hasta Gran Colección (60 × 105 cm)."
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 500) apto para ampliación hasta Gran Colección (60 × 105 cm).",
+    "story": "A 50mm y f/8.0 (1/800s · ISO 500), el encuadre reúne tres planos distintos del sur de Marruecos: el barro rojizo del valle, el oasis verde y las cumbres nevadas del Alto Atlas al fondo."
   },
   {
     "id": "pd-12",
@@ -4563,7 +4604,8 @@ export const WORKS: Photo[] = [
     "series": "Medina, Atlas y Kasbah",
     "seriesSlug": "medina-y-kasbah",
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 250) apto para ampliación hasta Gran Colección (60 × 90 cm)."
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 250) apto para ampliación hasta Gran Colección (60 × 90 cm).",
+    "story": "Con 62mm (f/5.6 · 1/1000s · ISO 250) en el Sahara, la línea sinuosa de la cresta divide el encuadre en dos temperaturas puras: arena cálida al sol frente al azul frío de la sombra."
   },
   {
     "id": "fn-14",
@@ -4614,7 +4656,8 @@ export const WORKS: Photo[] = [
     "wildlifeCondition": "libre",
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP con reducción de ruido AI (ISO 2000) apto para ampliación hasta Gran Colección (70 × 105 cm).",
-    "condiciones": "sin indicar"
+    "condiciones": "sin indicar",
+    "story": "Bajo la lluvia en la Selva Negra, trabajar a 600mm y 1/1250s (f/6.3 · ISO 2000) con el Sigma 150-600mm congeló el trazo de las gotas alrededor del paso sereno de la cigüeña blanca."
   },
   {
     "id": "fn-15",
@@ -4719,7 +4762,8 @@ export const WORKS: Photo[] = [
     "wildlifeCondition": "libre",
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 160) apto para ampliación hasta Gran Colección (70 × 100 cm).",
-    "condiciones": "sin indicar"
+    "condiciones": "sin indicar",
+    "story": "En las crestas de Anaga, anticipar el gesto del cuervo canario a 44mm y 1/1250s (f/4.5 · ISO 160) permitió congelar el despliegue completo de las alas integrando la bruma de cumbre."
   },
   {
     "id": "fn-17",
@@ -4770,7 +4814,8 @@ export const WORKS: Photo[] = [
     "wildlifeCondition": "libre",
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 800) apto para ampliación hasta Gran Colección (60 × 90 cm).",
-    "condiciones": "sin indicar"
+    "condiciones": "sin indicar",
+    "story": "Hallada en la orilla volcánica del norte de Tenerife, 86mm (f/5.6 · 1/500s · ISO 800) capturó la translucidez azul y violeta de la carabela portuguesa sobre la piedra húmeda sin tocarla."
   },
   {
     "id": "fn-18",
@@ -4822,7 +4867,8 @@ export const WORKS: Photo[] = [
     "wildlifeCondition": "libre",
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 800) apto para ampliación hasta Gran Colección (70 × 100 cm).",
-    "condiciones": "sin indicar"
+    "condiciones": "sin indicar",
+    "story": "Sobre el basalto negro mojado de la costa de Tenerife, disparar a 150mm (f/5.6 · 1/800s · ISO 800) sin molestar al cangrejo moro realzó el contraste natural entre su caparazón rojo y la lava."
   },
   {
     "id": "fn-19",
@@ -4873,7 +4919,8 @@ export const WORKS: Photo[] = [
     "wildlifeCondition": "libre",
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 800) apto para ampliación hasta Gran Colección (70 × 100 cm).",
-    "condiciones": "sin indicar"
+    "condiciones": "sin indicar",
+    "story": "Aprovechando el contraluz natural del sol en Tenerife a 150mm y 1/1000s (f/7.1 · ISO 800), la luz atraviesa las alas abiertas convirtiéndolas en un vitral traslúcido."
   },
   {
     "id": "fn-20",
@@ -4924,7 +4971,8 @@ export const WORKS: Photo[] = [
     "wildlifeCondition": "libre",
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 320) apto para ampliación hasta Gran Colección (60 × 90 cm).",
-    "condiciones": "sin indicar"
+    "condiciones": "sin indicar",
+    "story": "A 150mm y 1/1600s (f/5.6 · ISO 320) en el litoral atlántico de Tenerife, la alta velocidad clavó el vuelo limpio del ave contra un cielo cobalto completamente despejado."
   },
   {
     "id": "fn-21",
@@ -4976,7 +5024,8 @@ export const WORKS: Photo[] = [
     "wildlifeCondition": "libre",
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 400) apto para ampliación hasta Gran Colección (70 × 88 cm).",
-    "condiciones": "sin indicar"
+    "condiciones": "sin indicar",
+    "story": "A ras de la roca volcánica mojada en Tenerife, 150mm a 1/1000s (f/5.6 · ISO 400) convirtió los reflejos plateados del Atlántico en un fondo limpio detrás del vuelvepiedras."
   },
   {
     "id": "fn-22",
@@ -5026,7 +5075,8 @@ export const WORKS: Photo[] = [
     "wildlifeCondition": "libre",
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 1600) apto para ampliación hasta Gran Colección (70 × 88 cm).",
-    "condiciones": "sin indicar"
+    "condiciones": "sin indicar",
+    "story": "Entre encinas en libertad, esperar inmóvil con 62mm (f/5.0 · 1/500s · ISO 1600) regaló ese breve segundo en que el animal detiene el paso y sostiene una mirada serena."
   },
   {
     "id": "cr-16",
@@ -5078,7 +5128,8 @@ export const WORKS: Photo[] = [
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 800) apto para ampliación hasta Gran Colección (70 × 88 cm).",
     "evento": "52º Rallye Orvecame Isla Tenerife Histórico",
-    "lugar": "Tramo de El Tanque, Tenerife"
+    "lugar": "Tramo de El Tanque, Tenerife",
+    "story": "Con el 18-150mm a 18mm y 1/160s (f/4.5 · ISO 800) en la penumbra húmeda de El Tanque, el barrido frontal conserva la fuerza de los cuatro faros ámbar del BMW E30 clásico."
   },
   {
     "id": "vc-47",
@@ -5125,7 +5176,8 @@ export const WORKS: Photo[] = [
       "score": 84
     },
     "maxRecommendedFormat": "galeria",
-    "maxFormatReason": "Captura nocturna o en penumbra a ISO 3200: formato máximo recomendado Galería (50 × 70 cm) para preservar la textura orgánica del grano sin sobredimensionarlo en 70 × 100 cm."
+    "maxFormatReason": "Captura nocturna o en penumbra a ISO 3200: formato máximo recomendado Galería (50 × 70 cm) para preservar la textura orgánica del grano sin sobredimensionarlo en 70 × 100 cm.",
+    "story": "Durante la noche de las Cruces de Mayo en Los Realejos, 150mm sin flash (f/5.6 · 1/250s · ISO 3200) aprovechó un único haz de luz cálida para retratar con respeto el esfuerzo y la emoción."
   },
   {
     "id": "pd-13",
@@ -5263,7 +5315,8 @@ export const WORKS: Photo[] = [
       "score": 88
     },
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 320) apto para ampliación hasta Gran Colección (70 × 105 cm)."
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 320) apto para ampliación hasta Gran Colección (70 × 105 cm).",
+    "story": "Con 60mm (f/6.3 · 1/500s · ISO 320) al caer la tarde en el Sahara, la luz baja baña en oro viejo las crestas y deja leer el rastro suave de las pisadas sobre la arena."
   },
   {
     "id": "pd-16",
@@ -5357,7 +5410,8 @@ export const WORKS: Photo[] = [
     },
     "maxRecommendedFormat": "galeria",
     "maxFormatReason": "Captura en sombra densa a ISO 6400: formato máximo recomendado Galería (50 × 75 cm) para preservar la textura fina del plumaje.",
-    "condiciones": "sin indicar"
+    "condiciones": "sin indicar",
+    "story": "A 451mm con el Sigma 150-600mm en penumbra (f/6.3 · 1/1000s · ISO 6400), asumir ISO alto sin flash preservó intacto el contraste del plumaje verde emergiendo de la sombra."
   },
   {
     "id": "fn-24",
@@ -5409,7 +5463,8 @@ export const WORKS: Photo[] = [
     },
     "maxRecommendedFormat": "galeria",
     "maxFormatReason": "Captura con Canon EOS 750D (24,2 MP) a ISO 1600: formato máximo recomendado Galería (50 × 75 cm) para garantizar nitidez de galería.",
-    "condiciones": "sin indicar"
+    "condiciones": "sin indicar",
+    "story": "Con la Canon EOS 750D y el Sigma 150-600mm al límite de 600mm (f/8.0 · 1/500s · ISO 1600), la distancia permitió fotografiar a la garza inmóvil sobre los reflejos dorados sin alterarla."
   },
   {
     "id": "fn-25",
@@ -5461,7 +5516,8 @@ export const WORKS: Photo[] = [
     },
     "maxRecommendedFormat": "galeria",
     "maxFormatReason": "Captura en sombra densa a ISO 6400: formato máximo recomendado Galería (50 × 75 cm) para conservar el detalle natural del plumaje.",
-    "condiciones": "sin indicar"
+    "condiciones": "sin indicar",
+    "story": "A 600mm reales (f/6.3 · 1/500s · ISO 6400) entre palmeras de Tenerife, la compresión óptica despega la silueta serena de la cotorra frente a la densidad verde del follaje."
   },
   {
     "id": "pd-17",

@@ -481,7 +481,10 @@ export default function CheckoutModal({
                     </span>
                   </div>
                   <p className="mt-1 text-[11px] text-[#A39E93] leading-relaxed">
-                    {t("Pago seguro instantáneo con tarjeta. Sin recargos adicionales.", "Instant secure card checkout with zero extra fees.")}
+                    {t(
+                      "Pago seguro instantáneo con tarjeta y códigos promocionales en la pasarela de Stripe. Sin recargos adicionales.",
+                      "Instant secure checkout with promo code support on Stripe. Zero extra fees."
+                    )}
                   </p>
                 </div>
               </label>
