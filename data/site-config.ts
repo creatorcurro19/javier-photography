@@ -44,7 +44,7 @@ export interface SiteSettings {
 export const SITE_SETTINGS: SiteSettings = {
   "authorPortraitUrl": "/images/portfolio/hero/hero.jpg",
   "showAuthorPortrait": false,
-  "showCuaderno": true,
+  "showCuaderno": false,
   "contactEmail": "studio@jaraleditions.com",
   "whatsappNumber": "",
   "instagramUrl": "https://www.instagram.com/Javier.espinosa19/",
@@ -60,7 +60,7 @@ export const PAGOS_ACTIVOS: boolean =
 const DEFAULT_SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    ? "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL
     : "https://www.jaraleditions.com");
 
 const DEFAULT_CONTACT_EMAIL =
@@ -81,7 +81,7 @@ export const SITE_CONFIG = {
     instagram: SITE_SETTINGS.instagramUrl,
     saatchi: "https://www.saatchiart.com/javier-espinosa-photography",
     getty:
-      "https://www.istockphoto.com/en/portfolio/JavierEspinosa?sort=purerecency&assettype=image",
+      "https://www.istockphoto.com/portfolio/JavierEspinosa?sort=purerecency&assettype=image",
   },
   plazos: PLAZOS,
   navigation: [
