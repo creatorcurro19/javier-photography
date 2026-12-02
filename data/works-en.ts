@@ -971,4 +971,76 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     story:
       "Looking up at 115mm stopped down to f/8 isolated all three bronze arms in calm geometry with nothing behind them but open sky.",
   },
+  "fn-26": {
+    title: "King of the Ridge",
+    alt: "Male Iberian ibex standing proud atop a lichen-covered granite crest looking straight toward the lens under cloudy skies in Sierra de Gredos",
+    description:
+      "Standing alone atop weathered granite and moss, the wild Iberian ibex holds an unwavering gaze against the open mountain sky.",
+    story:
+      "Encountered in full freedom along a high ridge in Sierra de Gredos; stopping down to f/8.0 at 100mm and 1/1000s (ISO 500) rendered every contour of horn and stone against overcast skies.",
+  },
+  "fn-27": {
+    title: "Emerald Glance",
+    alt: "Rose-ringed parakeet glancing back over its shoulder from a dry palm frond, bright crimson beak contrasting with soft neutral bokeh at 451mm",
+    description:
+      "Perched on a weathered palm branch, a gentle turn of the head reveals the crimson beak and calm emerald plumage against an uncluttered background.",
+    story:
+      "Captured at 451mm with the Sigma 150-600mm (f/6.3 · 1/500s · ISO 6400) without flash, allowing telephoto reach to dissolve the background into soft neutral tones.",
+  },
+  "pd-18": {
+    title: "Light Over Las Cañadas",
+    alt: "Golden panoramic view of snow-dusted Mount Teide and Roques de García lit by low angled sunlight beneath banded clouds in Tenerife",
+    description:
+      "Low golden light ignites the snow-dusted slopes of Mount Teide and the rocky spires of Roques de García while the volcanic caldera rests in shadow.",
+    story:
+      "From the floor of Las Cañadas del Teide at 18mm (f/6.3 · 1/1000s · ISO 6400), a wide panoramic frame contrasts the dark stillness of the caldera against warm sunlight across snow and volcanic rock.",
+  },
+  "pd-19": {
+    title: "Silver Halo",
+    alt: "Vertical full moon study glowing softly behind drifting nocturnal cloud veils photographed at 600mm from Tenerife",
+    description:
+      "Suspended in vertical night stillness, the full moon shines through drifting high clouds with a soft silver halo.",
+    story:
+      "Shot vertically at 600mm and 1/500s (f/6.3 · ISO 2500) with the Sigma 150-600mm, high shutter speed locked sharp lunar relief while letting nocturnal clouds frame the glow.",
+  },
+  "pd-20": {
+    title: "Architecture of Sand",
+    alt: "Vertical minimalist study of Sahara desert dunes showing deep black shadows and warm ochre crests against a clear blue sky",
+    description:
+      "Warm ochre curves and ink-dark shadows overlap beneath clear Sahara skies like pure architecture sculpted by wind.",
+    story:
+      "Under low Sahara sunlight at 62mm (f/6.3 · 1/1600s · ISO 250), vertical framing stacks successive dune ridges into a clean interplay of shadow, geometry, and blue sky.",
+  },
+  "pd-21": {
+    title: "Track to the Crest",
+    alt: "Vertical Sahara desert dunes where curved tracks across golden sand lead the eye toward razor-sharp crests and deep shadows",
+    description:
+      "A sweeping curve etched across the sand leads the eye upward toward razor-sharp ridges and deep desert shadows.",
+    story:
+      "Captured moments later along the same ridge at 62mm (f/6.3 · 1/1600s · ISO 250), using the foreground track as a leading line draws depth toward the distant dunes.",
+  },
+  "pd-22": {
+    title: "Crossroads in Gold",
+    alt: "Vertical minimalist abstract view at 141mm of sweeping curves intersecting across golden Sahara sand dunes under a clear blue sky",
+    description:
+      "Interweaving lines across golden dunes compose a quiet graphic score before the desert wind erases them again.",
+    story:
+      "At 141mm (f/6.3 · 1/1600s · ISO 500), telephoto compression flattens the Sahara dune planes and turns intersecting tracks into pure light and shadow abstraction.",
+  },
+  "vc-48": {
+    title: "Shelter in the Sunbeam",
+    alt: "Two ginger tabby cats huddled peacefully together with closed eyes inside a sharp triangular beam of golden sunlight in Morocco",
+    description:
+      "Curled together right where a single beam of sun meets the floor, mother and kitten turn a shaded corner into a quiet sanctuary of warmth.",
+    story:
+      "Observed quietly from afar at 150mm (f/8.0 · 1/640s · ISO 500), metering for the sunlit diagonal let the surrounding wall fall naturally into deep shadow.",
+  },
+  "vc-49": {
+    title: "Afternoon Nap in the Medina",
+    alt: "White and ginger kitten curled asleep in sunlight on a woven grey rug beside handcrafted palm baskets and cobblestones in Marrakech medina",
+    description:
+      "Beside handwoven baskets on a flat-weave rug, a small kitten sleeps undisturbed along the sunlit cobblestones of the medina.",
+    story:
+      "Captured at 31mm (f/6.3 · 1/500s · ISO 100) in crisp midday Marrakech sunlight, pairing the diagonal geometry of rug and shadow with the quiet curled silhouette.",
+  },
 };
