@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getLocalizedPhoto } from "@/lib/i18n-works";
 import { SITE_URL } from "@/lib/metadata";
-import { getPhotosByCategory, getPrintablePhotos, PHOTO_CATEGORIES } from "@/lib/photos";
+import { getAllPhotos, getPhotosByCategory, PHOTO_CATEGORIES } from "@/lib/photos";
 import { CATEGORY_METADATA, type PhotoCategory } from "@/types/photo";
 
 function escapeXml(value: string): string {
@@ -52,8 +52,8 @@ export async function GET(
   }
 
   const rawPhotos = isAll
-    ? getPrintablePhotos()
-    : getPhotosByCategory(normalized as PhotoCategory).filter((p) => p.prints);
+    ? getAllPhotos()
+    : getPhotosByCategory(normalized as PhotoCategory);
 
   const feedTitle = isAll
     ? "JARAL — Limited Edition Fine Art Photography Prints"
@@ -73,8 +73,12 @@ export async function GET(
         : "Tenerife, Canary Islands";
       const suffix = PIN_KEYWORDS_BY_CAT[photo.category];
       const editionTotal = photo.pricing?.editionTotal ?? 25;
-      const pinTitle = `${photo.title} — ${suffix}`;
-      const pinDesc = `${photo.description} Photographed in ${loc} (${photo.camera} · ${photo.focalLength}). Signed & numbered limited edition of ${editionTotal} on 100% cotton Hahnemühle Photo Rag 308g archival paper with COA. Insured worldwide & US shipping. Use code COLLECTOR10 for 10% off your first print at JARAL.`;
+      const pinTitle = photo.prints
+        ? `${photo.title} — ${suffix}`
+        : `${photo.title} — ${CATEGORY_METADATA[photo.category].titleEn} Photography | JARAL`;
+      const pinDesc = photo.prints
+        ? `${photo.description} Photographed in ${loc} (${photo.camera} · ${photo.focalLength}). Signed & numbered limited edition of ${editionTotal} on 100% cotton Hahnemühle Photo Rag 308g archival paper with COA. Insured worldwide & US shipping. Use code COLLECTOR10 for 10% off your first print at JARAL.`
+        : `${photo.description} Photographed in ${loc} (${photo.camera} · ${photo.focalLength}). Original motorsport & documentary photography archive by Javier Espinosa (JARAL) — collector print inquiries & editorial licensing available at jaraleditions.com.`;
 
       return `    <item>
       <title>${escapeXml(pinTitle)}</title>
