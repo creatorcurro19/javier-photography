@@ -76,12 +76,12 @@ export function getHomeMetadata(lang: SiteLang): Metadata {
     lang,
     title:
       lang === "en"
-        ? "Fine Art Photographer & Prints | JARAL"
-        : "Fotógrafo en Tenerife | JARAL",
+        ? "Signed Limited Edition Fine Art Prints | JARAL"
+        : "Láminas Fine Art de Edición Limitada | JARAL",
     description:
       lang === "en"
-        ? "Limited edition wildlife, landscape, rally & architecture Fine Art prints on cotton rag paper, shipped worldwide from Tenerife."
-        : "Fotografía de fauna, paisaje, rally histórico, arquitectura y documental desde Tenerife. Copias Fine Art, encargos y licencias.",
+        ? "Signed museum-grade wildlife, volcanic landscape & classic rally prints (ed. of 25) on 100% cotton Hahnemühle 308g. Insured US & worldwide delivery."
+        : "Ediciones limitadas firmadas (ed. 25) sobre papel algodón Hahnemühle 308g. Fauna 600mm, paisajes, rally clásico y arquitectura. Envío asegurado.",
     path: "/",
     image: "/images/portfolio/paisajes-documental/mar-de-dunas-al-ocaso.jpg",
   });
@@ -450,8 +450,8 @@ export function getPrintsMetadata(lang: SiteLang): Metadata {
         : "Comprar Láminas Fine Art | JARAL",
     description:
       lang === "en"
-        ? "Signed limited edition Fine Art photography prints on 100% cotton Hahnemuhle Photo Rag 308g paper. Shipped unframed in rigid tubes to the US & worldwide."
-        : "Copias Fine Art de edición limitada sobre papel 100% algodón Hahnemühle Photo Rag 308g (ISO 9706). Obra numerada y firmada, enviada sin marco.",
+        ? "Signed, numbered limited edition prints (ed. of 25) on 100% cotton Hahnemühle 308g. Insured US delivery (free over $240) + 10% welcome code."
+        : "Láminas Fine Art firmadas y numeradas (ed. 25) en papel 100% algodón Hahnemühle 308g. Envío asegurado gratis desde 220 € · 10% bienvenida.",
     path: "/prints",
     image: "/images/portfolio/fauna-naturaleza/despliegue-de-alas-en-la-cresta.jpg",
   });

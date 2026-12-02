@@ -322,7 +322,7 @@ export const SERVICE_LANDINGS_EN: Record<string, ServiceLandingTranslation> = {
     title: "Fine Art Editions for Collectors & Interiors",
     seoTitle: "Fine Art Prints for Interiors & Homes | JARAL",
     seoDescription:
-      "Signed museum-grade archival prints on 100% cotton Hahnemuhle 308g paper for US and global collectors. Shipped unframed in rigid tubes.",
+      "Signed museum-grade archival prints on 100% cotton Hahnemühle 308g paper for US and global collectors. Shipped unframed in rigid tubes.",
     subtitle:
       "Signed and numbered archival museum-grade prints (ISO 9706) produced for private collectors, interior design studios, and hospitality spaces.",
     intro: [

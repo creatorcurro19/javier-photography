@@ -119,7 +119,7 @@ export const CATEGORY_METADATA: Record<
     seoDescription:
       "Fotografía de fauna, aves y naturaleza a 600mm con luz natural. Lugar y condiciones indicados en cada ficha. Copias Fine Art y licencias.",
     seoDescriptionEn:
-      "Limited edition 600mm wildlife and birdlife Fine Art prints on archival Hahnemuhle cotton paper. Capture conditions listed on every sheet. Worldwide US shipping.",
+      "Limited edition 600mm wildlife & birdlife Fine Art prints on 100% cotton Hahnemühle paper. Signed editions of 25 shipped insured to the US.",
     seoKeywords: [
       "fotografía de fauna salvaje",
       "fotógrafo de naturaleza españa",
@@ -174,7 +174,7 @@ export const CATEGORY_METADATA: Record<
     seoDescription:
       "Fotografía de rally histórico en Tenerife (52º Rallye Orvecame Isla Tenerife Histórico, El Tanque), vehículos clásicos y asistencia.",
     seoDescriptionEn:
-      "Classic rally and vintage motorsport Fine Art prints and editorial licensing. Historic European & Canary Islands rally action shipped worldwide in rigid tubes.",
+      "Classic rally & vintage motorsport Fine Art prints (BMW E30, historic stages). Signed editions of 25 on Hahnemühle cotton, shipped worldwide.",
     seoKeywords: [
       "fotografía de rally",
       "52 rallye orvecame isla tenerife histórico",
