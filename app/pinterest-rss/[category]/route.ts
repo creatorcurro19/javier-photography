@@ -85,7 +85,7 @@ export async function GET(
       <link>${escapeXml(url)}</link>
       <guid isPermaLink="true">${escapeXml(url)}</guid>
       <pubDate>${getPubDate(photo.year, index)}</pubDate>
-      <description>${escapeXml(pinDesc)}</description>
+      <description><![CDATA[<p><img src="${imgUrl}" alt="${escapeXml(pinTitle)}" /></p><p>${escapeXml(pinDesc)}</p>]]></description>
       <enclosure url="${escapeXml(imgUrl)}" type="image/jpeg" length="1500000" />
       <media:content url="${escapeXml(imgUrl)}" type="image/jpeg" medium="image" width="${photo.width}" height="${photo.height}">
         <media:title>${escapeXml(pinTitle)}</media:title>
