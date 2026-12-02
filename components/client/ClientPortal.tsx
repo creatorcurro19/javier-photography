@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import JaralEmblem from "@/components/ui/JaralEmblem";
 import type { UnlockedClientGallery } from "@/types/client-gallery";
 import {
   AndalusianCenefa,
@@ -154,11 +155,8 @@ export default function ClientPortal({ initialCode = "" }: ClientPortalProps) {
           <AndalusianCornerOrnaments className="text-[#C5A880]/60" />
 
           <div className="flex flex-col items-center text-center">
-            <Image
-              src="/icon.svg"
-              alt={t("Sello JE", "JE Monogram")}
-              width={52}
-              height={52}
+            <JaralEmblem
+              label={t("Emblema JARAL", "JARAL Emblem")}
               className="h-12 w-12 rounded-xl ring-1 ring-[#C5A880]/40"
             />
             <div className="mt-5 flex items-center gap-2">

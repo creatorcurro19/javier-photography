@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import JaralEmblem from "@/components/ui/JaralEmblem";
 import Link from "@/components/ui/LocalizedLink";
 import Container from "@/components/ui/Container";
 import PrintDossierButton from "@/components/dossier/PrintDossierButton";
@@ -73,11 +74,8 @@ export default function DossierPageContent({
 
           {/* Portada del Dossier */}
           <header className="flex flex-col items-center text-center border-b border-[#C5A880]/25 pb-10 print:border-neutral-300">
-            <Image
-              src="/icon.svg"
-              alt={t("Emblema JARAL — Javier Espinosa", "JARAL Emblem — Javier Espinosa")}
-              width={64}
-              height={64}
+            <JaralEmblem
+              label={t("Emblema JARAL — Javier Espinosa", "JARAL Emblem — Javier Espinosa")}
               className="h-14 w-14 rounded-xl ring-1 ring-[#C5A880]/40"
             />
             <div className="mt-5 flex items-center gap-2.5">

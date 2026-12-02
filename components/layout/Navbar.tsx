@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Image from "next/image";
 import Link from "@/components/ui/LocalizedLink";
 import { usePathname } from "next/navigation";
+import JaralEmblem from "@/components/ui/JaralEmblem";
 import MobileNav from "@/components/layout/MobileNav";
 import LanguageToggle from "@/components/layout/LanguageToggle";
 import CartButton from "@/components/cart/CartButton";
@@ -62,11 +62,8 @@ export default function Navbar() {
           href="/"
           className="group flex min-h-[44px] min-w-0 shrink items-center gap-2 sm:gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C5A880]"
         >
-          <Image
-            src="/icon.svg"
-            alt={t("Emblema JARAL", "JARAL Emblem")}
-            width={34}
-            height={34}
+          <JaralEmblem
+            label={t("Emblema JARAL", "JARAL Emblem")}
             className="h-8 w-8 shrink-0 sm:h-9 sm:w-9 rounded-lg ring-1 ring-[#C5A880]/30 transition-transform duration-300 group-hover:scale-105"
           />
           <div className="flex min-w-0 flex-col">

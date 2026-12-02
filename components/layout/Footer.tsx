@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import JaralEmblem from "@/components/ui/JaralEmblem";
 import Link from "@/components/ui/LocalizedLink";
 import { SITE_CONFIG, SITE_SETTINGS } from "@/data/site-config";
 import { useLanguage } from "@/lib/i18n";
@@ -18,12 +18,9 @@ export default function Footer() {
               href="/"
               className="group inline-flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
-              <Image
-                src="/icon.svg"
-                alt={t("Emblema JARAL", "JARAL Emblem")}
-                width={36}
-                height={36}
-                className="h-9 w-9 rounded-lg ring-1 ring-[#C5A880]/35"
+              <JaralEmblem
+                label={t("Emblema JARAL", "JARAL Emblem")}
+                className="h-9 w-9 shrink-0 rounded-lg ring-1 ring-[#C5A880]/35"
               />
               <div className="flex flex-col">
                 <span className="font-serif font-medium text-base tracking-[0.34em] text-[#F7F4EE] leading-none">
