@@ -11,7 +11,7 @@ function escapeXml(value: string): string {
     .replace(/'/g, "&apos;");
 }
 
-const FEED_BUILD_DATE = "Wed, 02 Dec 2026 13:20:00 GMT";
+const FEED_BUILD_DATE = "Wed, 02 Dec 2026 21:30:00 GMT";
 
 function getPhotoPubDate(year: number | undefined, index: number): string {
   const safeYear = year && Number.isFinite(year) ? Math.min(Math.max(Math.trunc(year), 2020), 2026) : 2025;

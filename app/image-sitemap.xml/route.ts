@@ -1,5 +1,4 @@
 import { localizeHref } from "@/lib/i18n-helpers";
-import { getLocalizedPhoto, getLocalizedProject } from "@/lib/i18n-works";
 import { SITE_URL } from "@/lib/metadata";
 import {
   getAllPhotos,
@@ -20,94 +19,34 @@ function escapeXml(value: string): string {
 
 /**
  * Sitemap XML bilingüe (ES + EN/US) dedicado a Google Images (/image-sitemap.xml).
- * Cumple la especificación http://www.google.com/schemas/sitemap-image/1.1
+ * Cumple la especificación actual de Google (http://www.google.com/schemas/sitemap-image/1.1)
+ * usando únicamente <image:loc> (sin etiquetas deprecadas title/caption/geo_location).
  */
 export async function GET() {
   const photos = getAllPhotos();
   const projects = getAllProjects();
 
-  const formatGeo = (loc?: string, country?: string) =>
-    loc
-      ? `${loc}${country && !loc.includes(country) ? `, ${country}` : ""}`
-      : undefined;
+  const buildEntries = (lang: "es" | "en") => {
+    const locFor = (path: string) =>
+      lang === "en" ? `${SITE_URL}${localizeHref(path, "en")}` : `${SITE_URL}${path}`;
 
-  const esEntries = [
-    ...PHOTO_CATEGORIES.map((category) => ({
-      loc: `${SITE_URL}/portfolio/${category}`,
-      images: getPhotosByCategory(category).map((p) => ({
-        url: `${SITE_URL}${p.image}`,
-        title: `${p.title} — JARAL · Javier Espinosa`,
-        caption: p.alt || p.description,
-        geo: formatGeo(p.location, p.country),
+    return [
+      ...PHOTO_CATEGORIES.map((category) => ({
+        loc: locFor(`/portfolio/${category}`),
+        images: getPhotosByCategory(category).map((p) => `${SITE_URL}${p.image}`),
       })),
-    })),
-    ...projects.map((project) => ({
-      loc: `${SITE_URL}/projects/${project.slug}`,
-      images: getProjectPhotos(project).map((p) => ({
-        url: `${SITE_URL}${p.image}`,
-        title: `${p.title} — ${project.title}`,
-        caption: p.alt || p.description,
-        geo: p.location || project.location,
+      ...projects.map((project) => ({
+        loc: locFor(`/projects/${project.slug}`),
+        images: getProjectPhotos(project).map((p) => `${SITE_URL}${p.image}`),
       })),
-    })),
-    ...photos.map((photo) => ({
-      loc: `${SITE_URL}/portfolio/${photo.slug}`,
-      images: [
-        {
-          url: `${SITE_URL}${photo.image}`,
-          title: `${photo.title} — JARAL · Javier Espinosa`,
-          caption: `${photo.description} (${photo.alt})`,
-          geo: formatGeo(photo.location, photo.country),
-        },
-      ],
-    })),
-  ];
+      ...photos.map((photo) => ({
+        loc: locFor(`/portfolio/${photo.slug}`),
+        images: [`${SITE_URL}${photo.image}`],
+      })),
+    ];
+  };
 
-  const enEntries = [
-    ...PHOTO_CATEGORIES.map((category) => ({
-      loc: `${SITE_URL}${localizeHref(`/portfolio/${category}`, "en")}`,
-      images: getPhotosByCategory(category).map((raw) => {
-        const p = getLocalizedPhoto(raw, "en");
-        return {
-          url: `${SITE_URL}${p.image}`,
-          title: `${p.title} — JARAL Fine Art Prints`,
-          caption: p.alt || p.description,
-          geo: formatGeo(p.location, p.country),
-        };
-      }),
-    })),
-    ...projects.map((rawProj) => {
-      const project = getLocalizedProject(rawProj, "en");
-      return {
-        loc: `${SITE_URL}${localizeHref(`/projects/${project.slug}`, "en")}`,
-        images: getProjectPhotos(rawProj).map((raw) => {
-          const p = getLocalizedPhoto(raw, "en");
-          return {
-            url: `${SITE_URL}${p.image}`,
-            title: `${p.title} — ${project.title}`,
-            caption: p.alt || p.description,
-            geo: p.location || project.location,
-          };
-        }),
-      };
-    }),
-    ...photos.map((raw) => {
-      const photo = getLocalizedPhoto(raw, "en");
-      return {
-        loc: `${SITE_URL}${localizeHref(`/portfolio/${photo.slug}`, "en")}`,
-        images: [
-          {
-            url: `${SITE_URL}${photo.image}`,
-            title: `${photo.title} — JARAL by Javier Espinosa`,
-            caption: `${photo.description} (${photo.alt})`,
-            geo: formatGeo(photo.location, photo.country),
-          },
-        ],
-      };
-    }),
-  ];
-
-  const entries = [...esEntries, ...enEntries];
+  const entries = [...buildEntries("es"), ...buildEntries("en")];
 
   const urlNodes = entries
     .map(
@@ -115,14 +54,8 @@ export async function GET() {
     <loc>${escapeXml(entry.loc)}</loc>
 ${entry.images
   .map(
-    (img) => `    <image:image>
-      <image:loc>${escapeXml(img.url)}</image:loc>${
-        img.title ? `\n      <image:title>${escapeXml(img.title)}</image:title>` : ""
-      }${
-        img.caption ? `\n      <image:caption>${escapeXml(img.caption)}</image:caption>` : ""
-      }${
-        img.geo ? `\n      <image:geo_location>${escapeXml(img.geo)}</image:geo_location>` : ""
-      }
+    (imgUrl) => `    <image:image>
+      <image:loc>${escapeXml(imgUrl)}</image:loc>
     </image:image>`,
   )
   .join("\n")}

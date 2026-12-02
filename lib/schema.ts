@@ -23,9 +23,23 @@ export function generateWebSiteSchema(lang: SiteLang = "es") {
       ? "JARAL — Fine Art Editions by Javier Espinosa"
       : "JARAL — Ediciones Fine Art de Javier Espinosa",
     url: absoluteUrl(localizeHref("/", lang)),
+    logo: {
+      "@type": "ImageObject",
+      url: absoluteUrl("/icon-512.png"),
+      width: 512,
+      height: 512,
+    },
     image: absoluteUrl("/images/portfolio/paisajes-documental/mar-de-dunas-al-ocaso.jpg"),
+    email: `mailto:${SITE_CONFIG.contactEmail}`,
     inLanguage: isEn ? "en-US" : "es-ES",
     priceRange: "€€–€€€",
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      email: SITE_CONFIG.contactEmail,
+      availableLanguage: ["Spanish", "English"],
+      url: absoluteUrl(localizeHref("/contact", lang)),
+    },
     address: {
       "@type": "PostalAddress",
       addressLocality: "Puerto de la Cruz, Tenerife",
@@ -34,6 +48,7 @@ export function generateWebSiteSchema(lang: SiteLang = "es") {
     },
     sameAs: [
       SITE_CONFIG.social.instagram,
+      SITE_CONFIG.social.saatchi,
       SITE_CONFIG.social.getty,
     ],
     description: isEn
@@ -126,8 +141,15 @@ export function generatePersonSchema(lang: SiteLang = "es") {
         },
       ],
     },
+    brand: {
+      "@type": "Brand",
+      name: "JARAL",
+      url: absoluteUrl("/"),
+      logo: absoluteUrl("/icon-512.png"),
+    },
     sameAs: [
       SITE_CONFIG.social.instagram,
+      SITE_CONFIG.social.saatchi,
       SITE_CONFIG.social.getty,
     ],
   };
@@ -350,10 +372,12 @@ export function generatePhotoSchema(rawPhoto: Photo, lang: SiteLang = "es") {
 
     const merchantReturnPolicy = {
       "@type": "MerchantReturnPolicy",
-      applicableCountry: isEn ? ["US", "ES"] : ["ES", "US"],
+      applicableCountry: isEn ? ["US", "CA", "GB", "ES"] : ["ES", "US", "GB"],
       returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
       merchantReturnDays: isEn ? 30 : 14,
       returnMethod: "https://schema.org/ReturnByMail",
+      returnFees: "https://schema.org/ReturnShippingFees",
+      merchantReturnLink: absoluteUrl(localizeHref("/condiciones", lang)),
     };
 
     const offerUrl = absoluteUrl(`${localizeHref(`/portfolio/${photo.slug}`, lang)}#adquirir-copia`);
@@ -496,30 +520,42 @@ export function generateServiceSchema(lang: SiteLang = "es") {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     name: isEn
-      ? "Javier Espinosa Martínez — Photography Commissions & Fine Art Prints"
-      : "Javier Espinosa Martínez — Servicios Fotográficos y Obra Fine Art",
+      ? "JARAL by Javier Espinosa — Photography Commissions & Fine Art Prints"
+      : "JARAL de Javier Espinosa — Servicios Fotográficos y Obra Fine Art",
     url: absoluteUrl(localizeHref("/servicios", lang)),
+    logo: absoluteUrl("/icon-512.png"),
     image: absoluteUrl("/images/portfolio/coches-rally/cruzada-sobre-el-asfalto.jpg"),
     email: SITE_CONFIG.contactEmail,
-    priceRange: "€€",
+    priceRange: "€€–€€€",
     address: {
       "@type": "PostalAddress",
       addressLocality: "Tenerife",
       addressRegion: isEn ? "Canary Islands" : "Canarias",
       addressCountry: "ES",
     },
+    brand: {
+      "@type": "Brand",
+      name: "JARAL",
+      url: absoluteUrl("/"),
+      logo: absoluteUrl("/icon-512.png"),
+    },
     sameAs: [
       SITE_CONFIG.social.instagram,
+      SITE_CONFIG.social.saatchi,
       SITE_CONFIG.social.getty,
     ],
     areaServed: isEn
       ? [
           { "@type": "Place", name: "Tenerife & Canary Islands" },
           { "@type": "Country", name: "Spain" },
+          { "@type": "Country", name: "United States" },
+          { "@type": "Place", name: "European Union" },
         ]
       : [
           { "@type": "Place", name: "Tenerife y Canarias" },
           { "@type": "Country", name: "España" },
+          { "@type": "Country", name: "Estados Unidos" },
+          { "@type": "Place", name: "Unión Europea" },
         ],
     founder: {
       "@type": "Person",
@@ -686,9 +722,16 @@ export function generateArticleSchema({
       url: absoluteUrl(localizeHref("/about", lang)),
     },
     publisher: {
-      "@type": "Person",
-      "@id": absoluteUrl("/#author"),
-      name: "Javier Espinosa Martínez",
+      "@type": "Organization",
+      "@id": absoluteUrl("/#website"),
+      name: "JARAL",
+      url: absoluteUrl("/"),
+      logo: {
+        "@type": "ImageObject",
+        url: absoluteUrl("/icon-512.png"),
+        width: 512,
+        height: 512,
+      },
     },
   };
 }
