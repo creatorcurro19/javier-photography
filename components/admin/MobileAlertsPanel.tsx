@@ -369,7 +369,7 @@ export default function MobileAlertsPanel({
             </summary>
             <ol className="mt-3 list-decimal list-inside space-y-1.5 text-[#A39E93]">
               <li>
-                Abre <strong className="text-[#EBE7DF]">javier-photography.vercel.app/admin</strong> en{" "}
+                Abre <strong className="text-[#EBE7DF]">www.jaraleditions.com/admin</strong> en{" "}
                 <strong className="text-[#EBE7DF]">Safari</strong> desde el iPhone.
               </li>
               <li>

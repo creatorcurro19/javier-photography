@@ -135,9 +135,15 @@ const nextConfig: NextConfig = {
     const domainRedirects = customDomain
       ? [
           {
-            source: "/:path*",
+            source: "/",
             has: [{ type: "host" as const, value: "javier-photography.vercel.app" }],
-            destination: `https://${customDomain}/:path*`,
+            destination: `https://${customDomain}`,
+            permanent: true,
+          },
+          {
+            source: "/:path((?!api(?:/|$)).+)",
+            has: [{ type: "host" as const, value: "javier-photography.vercel.app" }],
+            destination: `https://${customDomain}/:path`,
             permanent: true,
           },
         ]

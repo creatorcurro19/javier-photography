@@ -45,7 +45,7 @@ export const SITE_SETTINGS: SiteSettings = {
   "authorPortraitUrl": "/images/portfolio/hero/hero.jpg",
   "showAuthorPortrait": false,
   "showCuaderno": true,
-  "contactEmail": "javierespinosa1995@hotmail.com",
+  "contactEmail": "studio@jaraleditions.com",
   "whatsappNumber": "",
   "instagramUrl": "https://www.instagram.com/Javier.espinosa19/",
   "locationLabel": "Puerto de la Cruz · Tenerife (Islas Canarias)",
@@ -61,7 +61,7 @@ const DEFAULT_SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "https://javier-photography.vercel.app");
+    : "https://www.jaraleditions.com");
 
 const DEFAULT_CONTACT_EMAIL =
   process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || SITE_SETTINGS.contactEmail;

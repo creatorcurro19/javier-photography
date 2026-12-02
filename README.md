@@ -1,10 +1,10 @@
-# Javier Espinosa Martínez — Portfolio de Fotografía de Autor & Fine Art
+# JARAL — Fine Art Editions by Javier Espinosa
 
-Sitio web oficial, tienda de copias Fine Art y archivo fotográfico de **Javier Espinosa Martínez**, fotógrafo afincado en **Puerto de la Cruz (Tenerife, Islas Canarias)**.
+Sitio web oficial, tienda de copias Fine Art y archivo fotográfico de **JARAL (Javier Espinosa Martínez)**, fotógrafo afincado en **Puerto de la Cruz (Tenerife, Islas Canarias)**.
 
-🌐 **Web oficial:** https://javier-photography.vercel.app  
-📰 **Feed visual (Media RSS):** https://javier-photography.vercel.app/feed.xml  
-🗺️ **Sitemaps SEO e Imágenes:** https://javier-photography.vercel.app/sitemap.xml · https://javier-photography.vercel.app/image-sitemap.xml
+🌐 **Web oficial:** https://www.jaraleditions.com  
+📰 **Feed visual (Media RSS):** https://www.jaraleditions.com/feed.xml  
+🗺️ **Sitemaps SEO e Imágenes:** https://www.jaraleditions.com/sitemap.xml · https://www.jaraleditions.com/image-sitemap.xml
 
 ---
 

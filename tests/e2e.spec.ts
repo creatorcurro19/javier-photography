@@ -208,8 +208,8 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     const photoRes = await request.get("/portfolio/vuelvepiedras-en-la-orilla-volcanica");
     expect(photoRes.status()).toBe(200);
     const photoHtml = await photoRes.text();
-    expect(photoHtml).toContain(
-      '<meta property="og:image" content="https://javier-photography.vercel.app/images/portfolio/fauna-naturaleza/vuelvepiedras-en-la-orilla-volcanica.jpg"'
+    expect(photoHtml).toMatch(
+      /<meta property="og:image" content="https:\/\/[^"]+\/images\/portfolio\/fauna-naturaleza\/vuelvepiedras-en-la-orilla-volcanica\.jpg"/
     );
     expect(photoHtml).toContain('"sku":"JE-');
     expect(photoHtml).toContain('"ShippingDeliveryTime"');

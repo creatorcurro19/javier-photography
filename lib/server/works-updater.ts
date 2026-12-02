@@ -429,7 +429,7 @@ export async function commitFilesToGithub(
         parents: [latestCommitSha],
         author: {
           name: "Javier Espinosa",
-          email: inMemorySiteSettings.contactEmail || "javierespinosa1995@hotmail.com",
+          email: inMemorySiteSettings.contactEmail || "studio@jaraleditions.com",
         },
       }),
     });
@@ -889,7 +889,7 @@ const DEFAULT_SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL
-    : "https://javier-photography.vercel.app");
+    : "https://www.jaraleditions.com");
 
 const DEFAULT_CONTACT_EMAIL =
   process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || SITE_SETTINGS.contactEmail;

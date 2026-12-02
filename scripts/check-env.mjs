@@ -36,13 +36,13 @@ const checks = [
     key: "NEXT_PUBLIC_SITE_URL",
     required: false,
     label: "URL canónica del sitio",
-    fallback: "Por defecto usa https://javier-photography.vercel.app (o VERCEL_PROJECT_PRODUCTION_URL).",
+    fallback: "Por defecto usa https://www.jaraleditions.com (o VERCEL_PROJECT_PRODUCTION_URL).",
   },
   {
     key: "RESEND_API_KEY",
     required: true,
     label: "API Key de Resend (emails de contacto, pedidos y avisos)",
-    fallback: "Sin RESEND_API_KEY se usa FormSubmit (requiere activación por correo en javierespinosa1995@hotmail.com).",
+    fallback: "Sin RESEND_API_KEY se usa FormSubmit hacia studio@jaraleditions.com.",
   },
   {
     key: "RESEND_FROM_EMAIL",
