@@ -418,7 +418,7 @@ export const WORKS: Photo[] = [
     "focalLength": "232mm",
     "description": "Entre el musgo húmedo y la roca antigua, dos pupilas color ámbar sostienen el silencio del bosque.",
     "year": 2026,
-    "featured": false,
+    "featured": true,
     "featuredOrder": 2,
     "prints": true,
     "licensing": true,
@@ -4588,7 +4588,7 @@ export const WORKS: Photo[] = [
     "focalLength": "600mm",
     "description": "Entre cortinas de agua suspendidas en el aire, un paso blanco y pausado atraviesa la pradera mojada.",
     "year": 2025,
-    "featured": true,
+    "featured": false,
     "prints": true,
     "licensing": true,
     "keywords": [
@@ -4837,7 +4837,7 @@ export const WORKS: Photo[] = [
   {
     "id": "fn-19",
     "slug": "mariposa-monarca-a-contraluz",
-    "title": "Vidriera al Sol",
+    "title": "Monarca al Sol",
     "category": "fauna-naturaleza",
     "image": "/images/portfolio/fauna-naturaleza/mariposa-monarca-a-contraluz.jpg",
     "width": 3200,
