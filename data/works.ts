@@ -202,7 +202,6 @@ export const SERIES: Project[] = [
       "vc-46",
       "pd-10",
       "pd-12",
-      "vc-48",
       "vc-49"
     ]
   },
@@ -5800,57 +5799,6 @@ export const WORKS: Photo[] = [
     },
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 24,1 MP a ISO 500 apto para ampliación hasta Gran Colección (70 × 105 cm)."
-  },
-  {
-    "id": "vc-48",
-    "slug": "refugio-en-la-luz-marrakech",
-    "title": "Refugio en el Haz de Luz",
-    "category": "viajes-cultura",
-    "location": "Sur de Marruecos",
-    "country": "Marruecos",
-    "year": 2025,
-    "camera": "Canon EOS R7",
-    "lens": "Canon RF-S 18-150mm f/3.5-6.3 IS STM",
-    "focalLength": "150mm",
-    "aperture": "f/8.0",
-    "shutter": "1/640s",
-    "iso": 500,
-    "featured": true,
-    "prints": true,
-    "licensing": true,
-    "realLocation": "Sur de Marruecos / Camino del Atlas",
-    "image": "/images/portfolio/viajes-cultura/refugio-en-la-luz-marrakech.jpg",
-    "width": 2133,
-    "height": 3200,
-    "alt": "Dos gatos atigrados naranja acurrucados juntos con los ojos cerrados dentro de un haz triangular de sol dorado en la penumbra de Marruecos",
-    "description": "Acurrucados en silencio justo donde cae el rayo de sol, madre y cría convierten un rincón en sombra en un pequeño refugio de calor.",
-    "story": "Observados desde lejos a 150mm (f/8.0 · 1/640s · ISO 500) sin molestarlos, medir la exposición para la diagonal iluminada dejó caer el fondo en una penumbra cinematográfica limpia.",
-    "keywords": [
-      "gatos",
-      "marruecos",
-      "luz natural",
-      "claroscuro",
-      "documental",
-      "street photography",
-      "sunbeam cats"
-    ],
-    "series": "Medina, Atlas y Kasbah",
-    "seriesSlug": "medina-y-kasbah",
-    "pricing": {
-      "estudio": 145,
-      "galeria": 255,
-      "coleccion": 425,
-      "dimensions": {
-        "estudio": "30 × 45 cm",
-        "galeria": "50 × 75 cm",
-        "coleccion": "70 × 105 cm"
-      },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
-      "editionTotal": 18,
-      "score": 88
-    },
-    "maxRecommendedFormat": "galeria",
-    "maxFormatReason": "Encuadre reencuadrado a 9,7 MP (2540 × 3810 px): formato máximo recomendado Galería (50 × 75 cm) para conservar máxima nitidez."
   },
   {
     "id": "vc-49",
