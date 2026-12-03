@@ -48,6 +48,7 @@ export function generateWebSiteSchema(lang: SiteLang = "es") {
     },
     sameAs: [
       SITE_CONFIG.social.instagram,
+      SITE_CONFIG.social.pinterest,
       SITE_CONFIG.social.saatchi,
       SITE_CONFIG.social.getty,
     ],
@@ -153,6 +154,7 @@ export function generatePersonSchema(lang: SiteLang = "es") {
     },
     sameAs: [
       SITE_CONFIG.social.instagram,
+      SITE_CONFIG.social.pinterest,
       SITE_CONFIG.social.saatchi,
       SITE_CONFIG.social.getty,
     ],
@@ -545,6 +547,7 @@ export function generateServiceSchema(lang: SiteLang = "es") {
     },
     sameAs: [
       SITE_CONFIG.social.instagram,
+      SITE_CONFIG.social.pinterest,
       SITE_CONFIG.social.saatchi,
       SITE_CONFIG.social.getty,
     ],

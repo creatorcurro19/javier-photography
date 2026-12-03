@@ -79,6 +79,7 @@ export const SITE_CONFIG = {
   pagosActivos: PAGOS_ACTIVOS,
   social: {
     instagram: SITE_SETTINGS.instagramUrl,
+    pinterest: "https://www.pinterest.com/JaralEditions/",
     saatchi: "https://www.saatchiart.com/javier-espinosa-photography",
     getty:
       "https://www.istockphoto.com/portfolio/JavierEspinosa?sort=purerecency&assettype=image",

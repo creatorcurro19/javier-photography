@@ -109,6 +109,14 @@ export default function Footer() {
                 >
                   Instagram ↗
                 </a>
+                <a
+                  href={SITE_CONFIG.social.pinterest}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#C5A880] hover:text-white transition"
+                >
+                  Pinterest ↗
+                </a>
               </div>
             </div>
           </div>
