@@ -2648,7 +2648,7 @@ export const WORKS: Photo[] = [
   {
     "id": "vc-11",
     "slug": "almuerzo-en-la-medina",
-    "title": "Pan Compartido",
+    "title": "Trabajo Compartido",
     "category": "viajes-cultura",
     "image": "/images/portfolio/viajes-cultura/almuerzo-en-la-medina.jpg",
     "width": 2400,
@@ -5235,6 +5235,52 @@ export const WORKS: Photo[] = [
     },
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 1000) apto para ampliación hasta Gran Colección (70 × 105 cm)."
+  },
+  {
+    "id": "pd-15",
+    "slug": "luz-rasante-sobre-la-arena",
+    "title": "Memoria del Viento",
+    "category": "paisajes-documental",
+    "location": "Desierto del Sahara",
+    "country": "Marruecos",
+    "year": 2025,
+    "camera": "Canon EOS R7",
+    "lens": "RF-S18-150mm F3.5-6.3 IS STM",
+    "focalLength": "60mm",
+    "aperture": "f/6.3",
+    "shutter": "1/500s",
+    "iso": 320,
+    "featured": false,
+    "prints": true,
+    "image": "/images/portfolio/paisajes-documental/luz-rasante-sobre-la-arena.jpg",
+    "width": 2133,
+    "height": 3200,
+    "alt": "Contraluz cálido de atardecer sobre las ondas y texturas de la arena al pie de las dunas del Sahara — fotografía de Javier Espinosa",
+    "description": "El sol desciende tras las crestas y acaricia las huellas grabadas en la arena, vistiendo el desierto de bruma y oro viejo.",
+    "keywords": [
+      "arena",
+      "contraluz",
+      "sahara",
+      "dunas",
+      "textura",
+      "atardecer"
+    ],
+    "pricing": {
+      "estudio": 135,
+      "galeria": 235,
+      "coleccion": 395,
+      "dimensions": {
+        "estudio": "30 × 45 cm",
+        "galeria": "50 × 75 cm",
+        "coleccion": "70 × 105 cm"
+      },
+      "paper": "Hahnemühle Photo Rag® 308g (100% Algodón Mate)",
+      "editionTotal": 25,
+      "score": 88
+    },
+    "maxRecommendedFormat": "coleccion",
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 320) apto para ampliación hasta Gran Colección (70 × 105 cm).",
+    "story": "Con 60mm (f/6.3 · 1/500s · ISO 320) al caer la tarde en el Sahara, la luz baja baña en oro viejo las crestas y deja leer el rastro suave de las pisadas sobre la arena."
   },
   {
     "id": "pd-16",
