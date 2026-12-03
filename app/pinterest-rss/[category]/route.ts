@@ -30,11 +30,12 @@ const BASELINE_COUNT_BY_CAT: Record<PhotoCategory, number> = {
   "arquitectura-urbana": 17,
   "viajes-cultura": 25,
 };
-const TOTAL_BASELINE_COUNT = 116;
+const TOTAL_BASELINE_COUNT = 100;
+const PRINTS_BASELINE_COUNT = 99;
 
 // Calendario de goteo determinista (desde 3 dic 2026) para publicar bloques diarios
 // dentro de la ventana de 24 h que lee el Auto-Publish RSS de Pinterest.
-const DAY_0_START_UTC = Date.UTC(2026, 11, 3, 15, 50, 0);
+const DAY_0_START_UTC = Date.UTC(2026, 11, 3, 16, 40, 0);
 const NEXT_DAY_BASE_UTC = Date.UTC(2026, 11, 3, 14, 0, 0);
 const ONE_DAY_MS = 86_400_000;
 
@@ -66,15 +67,16 @@ function getScheduledTimestamp(params: {
 
 /**
  * Feeds RSS 2.0 + Media RSS en inglés optimizados para Pinterest Business Auto-Publish:
- * - /pinterest-rss/all.xml
+ * - /pinterest-rss/all.xml (100 obras Fine Art · sin coches-rally)
+ * - /pinterest-rss/prints.xml (99 láminas disponibles para compra directa)
  * - /pinterest-rss/fauna-naturaleza.xml
- * - /pinterest-rss/coches-rally.xml
  * - /pinterest-rss/paisajes-documental.xml
  * - /pinterest-rss/arquitectura-urbana.xml
  * - /pinterest-rss/viajes-cultura.xml
+ * - /pinterest-rss/coches-rally.xml
  *
- * Por defecto libera ~8 obras nuevas por día y categoría dentro de la ventana
- * reciente de 24 h (admite ?all=1 para incluir el archivo completo en la ventana actual).
+ * Por defecto libera ~8 obras nuevas por día y categoría (~16/día en all/prints)
+ * dentro de la ventana de 24 h (admite ?all=1 para incluir todo el bloque al instante).
  */
 export async function GET(
   request: Request,
@@ -85,21 +87,26 @@ export async function GET(
   const forceAll = new URL(request.url).searchParams.get("all") === "1";
 
   const isAll = normalized === "all";
+  const isPrints = normalized === "prints";
   const isValidCategory = (PHOTO_CATEGORIES as readonly string[]).includes(normalized);
 
-  if (!isAll && !isValidCategory) {
+  if (!isAll && !isPrints && !isValidCategory) {
     return NextResponse.json({ error: "Feed category not found." }, { status: 404 });
   }
 
   const rawPhotos = isAll
-    ? getAllPhotos()
-    : getPhotosByCategory(normalized as PhotoCategory);
+    ? getAllPhotos().filter((p) => p.category !== "coches-rally")
+    : isPrints
+      ? getAllPhotos().filter((p) => p.prints)
+      : getPhotosByCategory(normalized as PhotoCategory);
 
   const nowMs = Date.now();
   const baseline = isAll
     ? TOTAL_BASELINE_COUNT
-    : BASELINE_COUNT_BY_CAT[normalized as PhotoCategory];
-  const batchSize = isAll ? 16 : 8;
+    : isPrints
+      ? PRINTS_BASELINE_COUNT
+      : BASELINE_COUNT_BY_CAT[normalized as PhotoCategory];
+  const batchSize = isAll || isPrints ? 16 : 8;
 
   const releasedEntries = rawPhotos
     .map((raw, index) => {
@@ -118,10 +125,13 @@ export async function GET(
 
   const feedTitle = isAll
     ? "JARAL — Limited Edition Fine Art Photography Prints"
-    : `JARAL — ${CATEGORY_METADATA[normalized as PhotoCategory].titleEn} Fine Art Prints`;
-  const feedLink = isAll
-    ? `${SITE_URL}/en/prints`
-    : `${SITE_URL}/en/portfolio/${normalized}`;
+    : isPrints
+      ? "JARAL — Shop Signed Limited Edition Fine Art Prints"
+      : `JARAL — ${CATEGORY_METADATA[normalized as PhotoCategory].titleEn} Fine Art Prints`;
+  const feedLink =
+    isAll || isPrints
+      ? `${SITE_URL}/en/prints`
+      : `${SITE_URL}/en/portfolio/${normalized}`;
   const selfUrl = `${SITE_URL}/pinterest-rss/${normalized}.xml`;
   const lastBuildDate = new Date(
     releasedEntries[0]?.pubTs ?? nowMs
