@@ -6,7 +6,11 @@ import { COLLECTOR_GUIDES, getCollectorGuideBySlug, type CollectorGuide } from "
 import { PHOTO_COLOR_PALETTES } from "@/data/photo-palettes";
 import { buildPageMetadata } from "@/lib/metadata";
 import { getPrintablePhotos } from "@/lib/photos";
-import { generateBreadcrumbSchema, generateFAQSchema } from "@/lib/schema";
+import {
+  generateBreadcrumbSchema,
+  generateFAQSchema,
+  generateGuideArticleSchema,
+} from "@/lib/schema";
 import type { Photo } from "@/types/photo";
 
 function resolveGuidePhotos(guide: CollectorGuide): Photo[] {
@@ -75,9 +79,17 @@ export default async function GuiaDetailPage({
     guide.faqs.map((f) => ({ q: f.qEs, a: f.aEs }))
   );
 
+  const articleSchema = generateGuideArticleSchema({
+    slug: guide.slug,
+    headline: guide.titleEs,
+    description: guide.seoDescriptionEs,
+    image: guide.coverImage,
+    lang: "es",
+  });
+
   return (
     <>
-      <JsonLd data={[breadcrumb, faqSchema]} />
+      <JsonLd data={[articleSchema, breadcrumb, faqSchema]} />
       <GuideDetailContent guide={guide} curatedPhotos={curated} />
     </>
   );

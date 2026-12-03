@@ -98,7 +98,7 @@ export default function SelectedFilmstrip() {
                   <div className="relative overflow-hidden bg-[#0B0C0E]">
                     <Image
                       src={rawPhoto.image}
-                      alt={isClone ? "" : `${photo.title} — ${catLabel}`}
+                      alt={`${photo.title} — ${catLabel} · JARAL`}
                       width={rawPhoto.width}
                       height={rawPhoto.height}
                       loading="eager"

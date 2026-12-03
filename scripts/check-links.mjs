@@ -117,6 +117,11 @@ function isValidInternalPath(rawPath) {
     const slug = cleanPath.slice("/cuaderno/".length);
     return cuadernoSlugs.has(slug);
   }
+  if (cleanPath.startsWith("/guias/")) {
+    const guidesSrc = fs.readFileSync(path.join(ROOT, "data/collector-guides.ts"), "utf8");
+    const slug = cleanPath.slice("/guias/".length);
+    return guidesSrc.includes(`slug: "${slug}"`);
+  }
   return false;
 }
 

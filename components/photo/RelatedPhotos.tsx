@@ -22,6 +22,7 @@ export default function RelatedPhotos({ photo }: RelatedPhotosProps) {
     <section aria-labelledby="related-heading" className="border-t border-[#202226] pt-16">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <SectionHeader
+          headingId="related-heading"
           label={
             photo.prints
               ? t("Díptico & Tríptico · -15 % automático", "Diptych & Triptych · Auto 15% Off")

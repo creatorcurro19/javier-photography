@@ -13,19 +13,30 @@ JARAL produces signed, numbered limited-edition Giclée prints on museum-grade 1
 - Saatchi Art: https://www.saatchiart.com/javier-espinosa-photography
 - Getty Images / iStock: https://www.istockphoto.com/en/portfolio/JavierEspinosa?sort=purerecency&assettype=image
 
-## Collections & Catalog (116 Works)
+## Collections & Catalog (116 Works · 99 Print Editions)
 - Wildlife & Nature (600mm natural light): https://www.jaraleditions.com/en/portfolio/fauna-naturaleza
 - Landscapes & Territory (Teide, Anaga, Sahara, High Atlas): https://www.jaraleditions.com/en/portfolio/paisajes-documental
 - Classic & Historic Rally Motorsport: https://www.jaraleditions.com/en/portfolio/coches-rally
 - Architecture & Urban Space: https://www.jaraleditions.com/en/portfolio/arquitectura-urbana
 - Documentary & Cultural Tradition: https://www.jaraleditions.com/en/portfolio/viajes-cultura
 
-## Print Editions, Pricing & Shipping
+## Print Editions, Pricing, Multi-Currency & Gift Cards
 - Buy Fine Art Prints (EN): https://www.jaraleditions.com/en/prints
 - Comprar Láminas Fine Art (ES): https://www.jaraleditions.com/prints
+- Digital Gift Cards (EN): https://www.jaraleditions.com/en/regalar
+- Tarjetas Regalo Fine Art (ES): https://www.jaraleditions.com/regalar
+- Currencies accepted natively at Stripe Checkout: EUR (€), USD ($), and GBP (£) with live ECB rates
+- Collector Set benefit: Automatic 15% discount when ordering 2 or more prints (Diptych / Triptych)
 - Standard museum editions: Studio (30×40 cm / 12×16 in), Gallery (50×70 cm / 20×28 in), Collector (70×100 cm / 28×40 in)
 - Production: 7–10 business days · US insured delivery: 12–20 business days · Free worldwide shipping on orders over €220 (~$240 USD)
 - 30-day collector return policy on standard catalog sizes + free transit-damage replacement
+
+## Collector Guides (Sizing, Wildlife, Landscapes & Framing)
+- Collector Guides Index: https://www.jaraleditions.com/en/guias
+- Print Sizing Guide Above a Sofa: https://www.jaraleditions.com/en/guias/guia-tamanos-sobre-sofa
+- Wildlife Fine Art Prints (600mm): https://www.jaraleditions.com/en/guias/laminas-fauna-salvaje-salon
+- Minimalist Volcanic & Desert Prints: https://www.jaraleditions.com/en/guias/fotografia-volcanica-minimalista
+- How to Frame an Unframed Cotton Print: https://www.jaraleditions.com/en/guias/como-enmarcar-lamina-fine-art
 
 ## Editorial, Commissions & Licensing
 - Monograph Series & Projects: https://www.jaraleditions.com/en/projects
@@ -38,4 +49,5 @@ JARAL produces signed, numbered limited-edition Giclée prints on museum-grade 1
 ## Feeds & Sitemaps
 - XML Sitemap (ES + EN hreflang): https://www.jaraleditions.com/sitemap.xml
 - Google Image Sitemap: https://www.jaraleditions.com/image-sitemap.xml
+- Google Shopping / Merchant Feed (USD): https://www.jaraleditions.com/catalog-feed.xml
 - Media RSS Feed: https://www.jaraleditions.com/feed.xml

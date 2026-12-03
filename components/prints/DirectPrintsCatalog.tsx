@@ -3,7 +3,6 @@
 import { useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "@/components/ui/LocalizedLink";
-import { useSearchParams } from "next/navigation";
 import type { Photo, PhotoCategory } from "@/types/photo";
 import { CATEGORY_METADATA, PHOTO_CATEGORIES } from "@/types/photo";
 import { BASE_PRINT_FORMATS } from "@/data/formatos";
@@ -16,6 +15,7 @@ import PrintCardAction from "@/components/cart/PrintCardAction";
 import { useLanguage } from "@/lib/i18n";
 import { getLocalizedPhoto } from "@/lib/i18n-works";
 import { useCurrency } from "@/lib/currency";
+import { useClientSearchParam } from "@/lib/url-search";
 
 interface DirectPrintsCatalogProps {
   allPhotos: Photo[];
@@ -32,15 +32,16 @@ export default function DirectPrintsCatalog({
   const { lang, t } = useLanguage();
   const isEn = lang === "en";
   const { currency, formatFull } = useCurrency(lang);
-  const searchParams = useSearchParams();
-  const obraParam = searchParams.get("obra") ?? "";
+  const urlObraParam = useClientSearchParam("obra");
 
   const [activeCategory, setActiveCategory] = useState<PhotoCategory | "all">("all");
   const [orientationFilter, setOrientationFilter] = useState<OrientationFilter>("all");
   const [colorFilter, setColorFilter] = useState<PhotoColorTone | "all">("all");
-  const [searchQuery, setSearchQuery] = useState(obraParam);
+  const [manualQuery, setManualQuery] = useState<string | null>(null);
   const [sortMode, setSortMode] = useState<SortMode>("curated");
   const [visibleCount, setVisibleCount] = useState(INITIAL_BATCH);
+
+  const searchQuery = manualQuery ?? urlObraParam;
 
   // Solo mostrar disciplinas que realmente tienen copias disponibles en tienda (evita callejón sin salida de 0 resultados)
   const printableCategories = useMemo(
@@ -263,7 +264,7 @@ export default function DirectPrintsCatalog({
               type="search"
               value={searchQuery}
               onChange={(e) => {
-                setSearchQuery(e.target.value);
+                setManualQuery(e.target.value);
                 setVisibleCount(INITIAL_BATCH);
               }}
               placeholder={t("Buscar obra o lugar...", "Search prints or places...")}
@@ -274,7 +275,7 @@ export default function DirectPrintsCatalog({
               <button
                 type="button"
                 onClick={() => {
-                  setSearchQuery("");
+                  setManualQuery("");
                   setVisibleCount(INITIAL_BATCH);
                 }}
                 className="absolute right-2.5 top-1/2 -translate-y-1/2 font-mono text-xs text-[#8E8A80] hover:text-white cursor-pointer"
@@ -305,7 +306,7 @@ export default function DirectPrintsCatalog({
               setActiveCategory("all");
               setOrientationFilter("all");
               setColorFilter("all");
-              setSearchQuery("");
+              setManualQuery("");
               setVisibleCount(INITIAL_BATCH);
             }}
             className="mt-5 border border-white/20 bg-[#0B0C0E] px-4 py-2 font-mono text-xs text-[#EBE7DF] hover:border-[#C5A880] transition cursor-pointer"
@@ -449,6 +450,46 @@ export default function DirectPrintsCatalog({
           </Link>
         </div>
       </div>
+
+      {/* Índice SSR completo de todas las láminas en edición limitada (mejora rastreo SEO directo desde /prints) */}
+      <details className="mt-10 rounded-xl border border-white/[0.08] bg-[#141519]/65 p-5 sm:p-6">
+        <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#C5A880]">
+              {t(`Índice Completo de Ediciones (${allPhotos.length})`, `Complete Print Edition Index (${allPhotos.length})`)}
+            </p>
+            <p className="mt-1 text-xs font-light text-[#A39E93]">
+              {t(
+                "Acceso directo por título, colección y precio base a las fichas con vista en pared a escala.",
+                "Direct index by title, collection, and starting price to every signed edition sheet."
+              )}
+            </p>
+          </div>
+          <span className="rounded border border-white/15 bg-[#0B0C0E] px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#EBE7DF]">
+            {t("Ver índice +", "Expand index +")}
+          </span>
+        </summary>
+
+        <ul className="mt-6 grid grid-cols-1 gap-x-6 gap-y-2 border-t border-white/[0.08] pt-6 sm:grid-cols-2 lg:grid-cols-3 text-xs">
+          {allPhotos.map((raw) => {
+            const p = getLocalizedPhoto(raw, lang);
+            const priceEur = raw.pricing?.estudio ?? BASE_PRINT_FORMATS.estudio.defaultPrice;
+            return (
+              <li key={raw.id} className="flex items-baseline justify-between gap-2 border-b border-white/[0.04] pb-1.5">
+                <Link
+                  href={`/portfolio/${raw.slug}`}
+                  className="truncate text-[#D4CEC3] hover:text-[#C5A880] transition"
+                >
+                  {p.title}
+                </Link>
+                <span className="shrink-0 font-mono text-[10px] text-[#8E8A80]">
+                  {formatFull(priceEur)}
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      </details>
     </div>
   );
 }

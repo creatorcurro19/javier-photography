@@ -55,10 +55,12 @@ import {
   PHOTO_CATEGORIES,
 } from "@/lib/photos";
 import {
+  generateAboutPageSchema,
   generateArticleSchema,
   generateBreadcrumbSchema,
   generateCategoryCollectionSchema,
   generateCollectionListSchema,
+  generateContactPageSchema,
   generateFAQSchema,
   generatePhotoSchema,
   generateProjectSchema,
@@ -80,7 +82,7 @@ export function getHomeMetadata(lang: SiteLang): Metadata {
         : "Láminas Fine Art de Edición Limitada | JARAL",
     description:
       lang === "en"
-        ? "Signed museum-grade wildlife, volcanic landscape & classic rally prints (ed. of 25) on 100% cotton Hahnemühle 308g. Insured US & worldwide delivery."
+        ? "Signed museum-grade wildlife, volcanic landscape and rally prints (ed. of 25) on 100% cotton Hahnemühle 308g. Free insured US delivery."
         : "Ediciones limitadas firmadas (ed. 25) sobre papel algodón Hahnemühle 308g. Fauna 600mm, paisajes, rally clásico y arquitectura. Envío asegurado.",
     path: "/",
     image: "/images/portfolio/paisajes-documental/mar-de-dunas-al-ocaso.jpg",
@@ -204,6 +206,7 @@ function PhotoDetailServer({ slug, lang }: { slug: string; lang: SiteLang }) {
   const photo = getPhotoBySlug(slug);
   if (!photo) notFound();
 
+  const localizedPhoto = getLocalizedPhoto(photo, lang);
   const categoryInfo = CATEGORY_METADATA[photo.category];
   const categoryPhotos = getPhotosByCategory(photo.category);
   const { prev, next } = getAdjacentPhotos(photo);
@@ -219,7 +222,7 @@ function PhotoDetailServer({ slug, lang }: { slug: string; lang: SiteLang }) {
           photo.category,
         path: `/portfolio/${photo.category}`,
       },
-      { name: photo.title, path: `/portfolio/${photo.slug}` },
+      { name: localizedPhoto.title, path: `/portfolio/${photo.slug}` },
     ],
     lang
   );
@@ -447,7 +450,7 @@ export function getPrintsMetadata(lang: SiteLang): Metadata {
     title:
       lang === "en"
         ? "Buy Limited Edition Fine Art Prints | JARAL"
-        : "Comprar Láminas Fine Art | JARAL",
+        : "Comprar Láminas Fine Art de Edición Limitada | JARAL",
     description:
       lang === "en"
         ? "Signed, numbered limited edition prints (ed. of 25) on 100% cotton Hahnemühle 308g. Insured US delivery (free over $240) + 10% welcome code."
@@ -745,7 +748,7 @@ export function getAboutMetadata(lang: SiteLang): Metadata {
     title:
       lang === "en"
         ? "About Javier Espinosa | Fine Art Photographer"
-        : "Sobre mí | JARAL",
+        : "Javier Espinosa — Fotógrafo Fine Art en Tenerife",
     description:
       lang === "en"
         ? "Javier Espinosa Martinez is an independent Fine Art and documentary photographer based in Tenerife capturing wildlife, landscapes, historic rallies, and crafts."
@@ -762,16 +765,19 @@ export function AboutView({ lang }: { lang: SiteLang }) {
   return (
     <div className="relative min-h-screen overflow-hidden bg-[#0B0C0E] pt-32 pb-28 text-[#EBE7DF]">
       <JsonLd
-        data={generateBreadcrumbSchema(
-          [
-            { name: lang === "en" ? "Home" : "Inicio", path: "/" },
-            {
-              name: lang === "en" ? "About the Author" : "Sobre el Autor",
-              path: "/about",
-            },
-          ],
-          lang
-        )}
+        data={[
+          generateAboutPageSchema(lang),
+          generateBreadcrumbSchema(
+            [
+              { name: lang === "en" ? "Home" : "Inicio", path: "/" },
+              {
+                name: lang === "en" ? "About the Author" : "Sobre el Autor",
+                path: "/about",
+              },
+            ],
+            lang
+          ),
+        ]}
       />
       <Container className="relative z-10">
         <AboutInteractiveStudio />
@@ -799,13 +805,16 @@ export function ContactView({ lang = "es" }: { lang?: SiteLang }) {
   return (
     <>
       <JsonLd
-        data={generateBreadcrumbSchema(
-          [
-            { name: lang === "en" ? "Home" : "Inicio", path: "/" },
-            { name: lang === "en" ? "Contact" : "Contacto", path: "/contact" },
-          ],
-          lang
-        )}
+        data={[
+          generateContactPageSchema(lang),
+          generateBreadcrumbSchema(
+            [
+              { name: lang === "en" ? "Home" : "Inicio", path: "/" },
+              { name: lang === "en" ? "Contact" : "Contacto", path: "/contact" },
+            ],
+            lang
+          ),
+        ]}
       />
       <ContactPageContent />
     </>

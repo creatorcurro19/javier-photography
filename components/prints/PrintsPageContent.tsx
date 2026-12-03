@@ -113,6 +113,31 @@ export default function PrintsPageContent({
           </span>
         </div>
 
+        {/* Enlaces contextuales a las Guías Fine Art */}
+        <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 font-mono text-[10px] text-[#A39E93]">
+          <span className="uppercase tracking-[0.18em] text-[#C5A880]">
+            {t("Guías útiles:", "Collector guides:")}
+          </span>
+          <Link
+            href="/guias/guia-tamanos-sobre-sofa"
+            className="underline decoration-white/20 underline-offset-4 hover:text-white hover:decoration-[#C5A880]"
+          >
+            {t("Cómo elegir tamaño sobre sofá", "Sofa & wall sizing guide")}
+          </Link>
+          <Link
+            href="/guias/como-enmarcar-lamina-fine-art"
+            className="underline decoration-white/20 underline-offset-4 hover:text-white hover:decoration-[#C5A880]"
+          >
+            {t("Cómo enmarcar sin cristal roto", "Framing an unframed print")}
+          </Link>
+          <Link
+            href="/guias"
+            className="text-[#C5A880] hover:text-white"
+          >
+            {t("Todas las guías →", "All guides →")}
+          </Link>
+        </div>
+
         {/* Guía Desplegable de Formatos (Cards en móvil, tabla en escritorio — sin recortes!) */}
         {guideOpen && (
           <div className="mt-5 rounded-xl border border-[#C5A880]/25 bg-[#141519] p-4 sm:p-6 space-y-4">
@@ -201,10 +226,8 @@ export default function PrintsPageContent({
           </div>
         )}
 
-        {/* Catálogo de Compra Directa inmediatamente visible encima del pliegue */}
-        <Suspense fallback={null}>
-          <DirectPrintsCatalog allPhotos={printable} />
-        </Suspense>
+        {/* Catálogo de Compra Directa 100% presente en SSR HTML (sin bailout Suspense) */}
+        <DirectPrintsCatalog allPhotos={printable} />
 
         {/* Visible Collector FAQ Accordion (Sincronizado 100% con JSON-LD FAQPage) */}
         {faqs.length > 0 && (

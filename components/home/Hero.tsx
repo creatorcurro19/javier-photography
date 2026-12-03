@@ -334,8 +334,8 @@ export default function Hero() {
         <div className="mx-auto max-w-2xl">
           <p className="inline-block rounded-full border border-[#C5A880]/30 bg-[#0B0C0E]/60 px-3.5 py-1 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#E5D3B3] backdrop-blur-sm">
             {t(
-              "JARAL · Por Javier Espinosa",
-              "JARAL · By Javier Espinosa"
+              "JARAL · Fotografía Fine Art",
+              "JARAL · Fine Art Prints"
             )}
           </p>
 

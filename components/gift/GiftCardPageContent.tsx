@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { useSearchParams } from "next/navigation";
 import Container from "@/components/ui/Container";
 import JaralEmblem from "@/components/ui/JaralEmblem";
 import Link from "@/components/ui/LocalizedLink";
+import { getGiftCardFaqs } from "@/data/gift-card";
 import { trackEvent } from "@/lib/analytics";
 import { useCurrency } from "@/lib/currency";
 import { useLanguage } from "@/lib/i18n";
+import { useClientSearchParamsString } from "@/lib/url-search";
 
 const GIFT_TIERS = [
   {
@@ -36,7 +37,9 @@ export default function GiftCardPageContent() {
   const { lang, t } = useLanguage();
   const isEn = lang === "en";
   const { currency, formatFull, formatShort } = useCurrency(lang);
-  const searchParams = useSearchParams();
+  const rawSearch = useClientSearchParamsString();
+  const searchParams = new URLSearchParams(rawSearch);
+  const giftFaqs = getGiftCardFaqs(lang);
 
   const regaloStatus = searchParams.get("regalo");
   const confirmedCode = searchParams.get("code") || "";
@@ -437,6 +440,94 @@ export default function GiftCardPageContent() {
             </button>
           </form>
         </div>
+
+        {/* Cómo funciona (3 pasos claros + autoridad documental para SEO y conversión) */}
+        <section className="mt-16 border-t border-white/[0.08] pt-12">
+          <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#C5A880]">
+            {t("Cómo funciona", "How It Works")}
+          </p>
+          <h2 className="mt-2 font-serif text-2xl sm:text-3xl font-light text-[#F7F4EE]">
+            {t(
+              "Un regalo de galería en tres pasos sencillos",
+              "Gift signed Fine Art photography in three simple steps"
+            )}
+          </h2>
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+            <div className="rounded-xl border border-white/[0.08] bg-[#141519] p-5 space-y-2">
+              <span className="font-mono text-[10px] text-[#C5A880]">01</span>
+              <h3 className="font-serif text-lg text-[#F7F4EE]">
+                {t("Configura importe y dedicatoria", "Choose value & dedication")}
+              </h3>
+              <p className="text-xs font-light leading-relaxed text-[#A39E93]">
+                {t(
+                  "Elige entre 100 €, 200 €, 350 € o 500 € (también en USD o GBP), personaliza el mensaje y decide si quieres enviarla directo a su email o entregar el certificado en mano.",
+                  "Pick 100, 200, 350, or 500 EUR equivalents in EUR, USD, or GBP, add your note, and choose direct recipient email delivery or printable hand delivery."
+                )}
+              </p>
+            </div>
+            <div className="rounded-xl border border-white/[0.08] bg-[#141519] p-5 space-y-2">
+              <span className="font-mono text-[10px] text-[#C5A880]">02</span>
+              <h3 className="font-serif text-lg text-[#F7F4EE]">
+                {t("Activación inmediata en Stripe", "Instant Stripe code & PDF")}
+              </h3>
+              <p className="text-xs font-light leading-relaxed text-[#A39E93]">
+                {t(
+                  "Al confirmarse el pago se genera automáticamente el código único JARAL-GIFT-XXXXXX con validez de 12 meses y el certificado listo para imprimir.",
+                  "Right after payment completes, your unique 12-month JARAL-GIFT-XXXXXX redemption code activates automatically alongside a printable gallery PDF certificate."
+                )}
+              </p>
+            </div>
+            <div className="rounded-xl border border-white/[0.08] bg-[#141519] p-5 space-y-2">
+              <span className="font-mono text-[10px] text-[#C5A880]">03</span>
+              <h3 className="font-serif text-lg text-[#F7F4EE]">
+                {t("Prueba en pared y envío en tubo rígido", "Preview on wall & insured dispatch")}
+              </h3>
+              <p className="text-xs font-light leading-relaxed text-[#A39E93]">
+                {t(
+                  "El destinatario explora las 99 láminas, las prueba en una foto de su propia pared y recibe su obra firmada a lápiz sobre Hahnemühle Photo Rag 308g.",
+                  "Your recipient explores all 99 limited editions, previews artwork on a photo of their own room, and receives their hand-signed cotton rag print in a rigid tube."
+                )}
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Preguntas frecuentes de Tarjeta Regalo (sincronizadas con FAQPage Schema) */}
+        <section className="mt-14 border-t border-white/[0.08] pt-12">
+          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#C5A880]">
+                {t("Dudas Frecuentes", "Gift Card FAQ")}
+              </p>
+              <h2 className="mt-1 font-serif text-2xl font-light text-[#F7F4EE]">
+                {t("Validez, envíos y canje", "Validity, Shipping & Redemption")}
+              </h2>
+            </div>
+            <Link
+              href="/prints"
+              className="font-mono text-xs uppercase tracking-[0.2em] text-[#C5A880] hover:text-white transition"
+            >
+              {t("Ver las 99 láminas firmadas →", "Explore all 99 limited prints →")}
+            </Link>
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+            {giftFaqs.map((faq) => (
+              <details
+                key={faq.q}
+                open
+                className="rounded-xl border border-white/[0.08] bg-[#141519] p-5"
+              >
+                <summary className="cursor-pointer list-none font-serif text-base text-[#F7F4EE]">
+                  {faq.q}
+                </summary>
+                <p className="mt-2.5 text-xs font-light leading-relaxed text-[#A39E93]">
+                  {faq.a}
+                </p>
+              </details>
+            ))}
+          </div>
+        </section>
       </Container>
     </div>
   );

@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import GuidesIndexContent from "@/components/guides/GuidesIndexContent";
 import JsonLd from "@/components/seo/JsonLd";
+import { COLLECTOR_GUIDES } from "@/data/collector-guides";
 import { buildPageMetadata } from "@/lib/metadata";
-import { generateBreadcrumbSchema } from "@/lib/schema";
+import {
+  generateBreadcrumbSchema,
+  generateCollectionListSchema,
+} from "@/lib/schema";
 
 export const metadata: Metadata = buildPageMetadata({
   lang: "es",
@@ -22,9 +26,22 @@ export default function GuiasPage() {
     "es"
   );
 
+  const collection = generateCollectionListSchema({
+    name: "Guías de Coleccionismo Fine Art — JARAL",
+    description:
+      "Guías prácticas sobre proporciones de láminas sobre sofá, enmarcado de museo sin reflejos, fotografía de fauna 600mm y paisajes volcánicos.",
+    path: "/guias",
+    lang: "es",
+    items: COLLECTOR_GUIDES.map((g) => ({
+      name: g.titleEs,
+      path: `/guias/${g.slug}`,
+      image: g.coverImage,
+    })),
+  });
+
   return (
     <>
-      <JsonLd data={breadcrumb} />
+      <JsonLd data={[collection, breadcrumb]} />
       <GuidesIndexContent />
     </>
   );

@@ -3,6 +3,7 @@ import { DEFAULT_EUR_USD_RATE, eurToUsd } from "@/lib/fx-constants";
 import { localizeHref, translatePaper, type SiteLang } from "@/lib/i18n-helpers";
 import { getLocalizedPhoto, getLocalizedProject } from "@/lib/i18n-works";
 import { absoluteUrl } from "@/lib/metadata";
+import { getEditionAvailability } from "@/lib/photos";
 import { FREE_INTL_SHIPPING_THRESHOLD_EUR, getFormatsForPhoto } from "@/types/cart";
 import {
   CATEGORY_METADATA,
@@ -229,6 +230,7 @@ export function generatePhotoSchema(rawPhoto: Photo, lang: SiteLang = "es") {
     },
     dateCreated: `${photo.year}`,
     datePublished: `${photo.year}-01-01`,
+    isFamilyFriendly: true,
     keywords: photo.keywords.join(", "),
     exifData: [
       { "@type": "PropertyValue", name: "Camera", value: photo.camera },
@@ -303,6 +305,11 @@ export function generatePhotoSchema(rawPhoto: Photo, lang: SiteLang = "es") {
 
     schema.sku = `JE-${photo.id.toUpperCase()}`;
     schema.mpn = photo.id;
+    schema.material = pricing?.paper
+      ? translatePaper(pricing.paper, lang)
+      : isEn
+        ? "100% Cotton Hahnemühle Photo Rag 308 gsm"
+        : "100% Algodón Hahnemühle Photo Rag 308 g/m²";
     schema.brand = {
       "@type": "Brand",
       name: "JARAL",
@@ -398,13 +405,21 @@ export function generatePhotoSchema(rawPhoto: Photo, lang: SiteLang = "es") {
     const tubeTag = isEn ? "Rigid tube" : "Tubo rígido";
     const defaultShippingDetails = buildShippingForPrice(minEur);
 
+    // Disponibilidad REAL de la edición limitada (ejemplares vendidos desde /admin)
+    const edition = getEditionAvailability(photo);
+    const availabilityUrl = edition.isSoldOut
+      ? "https://schema.org/SoldOut"
+      : edition.isLowStock
+        ? "https://schema.org/LimitedAvailability"
+        : "https://schema.org/InStock";
+
     schema.offers = {
       "@type": "AggregateOffer",
       priceCurrency: offerCurrency,
       lowPrice,
       highPrice,
       offerCount: String(availableFormats.length),
-      availability: "https://schema.org/InStock",
+      availability: availabilityUrl,
       itemCondition: "https://schema.org/NewCondition",
       url: offerUrl,
       seller: {
@@ -420,7 +435,12 @@ export function generatePhotoSchema(rawPhoto: Photo, lang: SiteLang = "es") {
         price: String(isEn ? eurToUsd(fmt.price, DEFAULT_EUR_USD_RATE) : fmt.price),
         priceCurrency: offerCurrency,
         priceValidUntil: "2027-12-31",
-        availability: "https://schema.org/InStock",
+        availability: availabilityUrl,
+        inventoryLevel: {
+          "@type": "QuantitativeValue",
+          value: edition.remaining,
+          unitText: isEn ? "signed prints remaining in edition" : "ejemplares restantes de la edición",
+        },
         url: offerUrl,
         shippingDetails: buildShippingForPrice(fmt.price),
         hasMerchantReturnPolicy: merchantReturnPolicy,
@@ -429,6 +449,101 @@ export function generatePhotoSchema(rawPhoto: Photo, lang: SiteLang = "es") {
   }
 
   return schema;
+}
+
+/**
+ * Article (Guía) para las páginas curatoriales /guias/[slug]: señales de autoría, frescura y E-E-A-T.
+ */
+export function generateGuideArticleSchema(params: {
+  slug: string;
+  headline: string;
+  description: string;
+  image: string;
+  lang: SiteLang;
+}) {
+  const { slug, headline, description, image, lang } = params;
+  const url = absoluteUrl(localizeHref(`/guias/${slug}`, lang));
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline,
+    description,
+    image: [absoluteUrl(image)],
+    url,
+    mainEntityOfPage: url,
+    inLanguage: lang === "en" ? "en-US" : "es-ES",
+    datePublished: "2026-12-03",
+    dateModified: "2026-12-03",
+    author: {
+      "@type": "Person",
+      "@id": absoluteUrl("/#author"),
+      name: "Javier Espinosa Martínez",
+      url: absoluteUrl(localizeHref("/about", lang)),
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "JARAL",
+      url: absoluteUrl("/"),
+      logo: {
+        "@type": "ImageObject",
+        url: absoluteUrl("/icon-512.png"),
+        width: 512,
+        height: 512,
+      },
+    },
+  };
+}
+
+/**
+ * Producto «Tarjeta Regalo» (importes fijos) para /regalar.
+ */
+export function generateGiftCardProductSchema(lang: SiteLang, tiersEur: number[]) {
+  const isEn = lang === "en";
+  const url = absoluteUrl(localizeHref("/regalar", lang));
+  const currency = isEn ? "USD" : "EUR";
+  const toAmount = (eur: number) => (isEn ? eurToUsd(eur, DEFAULT_EUR_USD_RATE) : eur);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "@id": `${url}#giftcard`,
+    name: isEn ? "JARAL Fine Art Gift Card" : "Tarjeta Regalo Fine Art JARAL",
+    description: isEn
+      ? "Digital gift card redeemable for 12 months on any signed limited-edition Fine Art print on 100% cotton Hahnemühle paper."
+      : "Tarjeta regalo digital canjeable durante 12 meses en cualquier lámina Fine Art firmada y numerada sobre papel algodón Hahnemühle.",
+    image: [absoluteUrl("/icon-512.png")],
+    url,
+    brand: { "@type": "Brand", name: "JARAL" },
+    category: isEn ? "Gift Cards" : "Tarjetas Regalo",
+    offers: {
+      "@type": "AggregateOffer",
+      priceCurrency: currency,
+      lowPrice: String(toAmount(Math.min(...tiersEur))),
+      highPrice: String(toAmount(Math.max(...tiersEur))),
+      offerCount: String(tiersEur.length),
+      availability: "https://schema.org/InStock",
+      url,
+      seller: { "@type": "Organization", name: "JARAL", url: absoluteUrl("/") },
+    },
+  };
+}
+
+/**
+ * AboutPage con la persona como entidad principal (refuerza el Knowledge Graph del autor).
+ */
+export function generateAboutPageSchema(lang: SiteLang) {
+  const url = absoluteUrl(localizeHref("/about", lang));
+  return {
+    "@context": "https://schema.org",
+    "@type": ["AboutPage", "ProfilePage"],
+    "@id": `${url}#aboutpage`,
+    url,
+    name: lang === "en" ? "About Javier Espinosa — JARAL" : "Sobre Javier Espinosa — JARAL",
+    inLanguage: lang === "en" ? "en-US" : "es-ES",
+    mainEntity: { "@id": absoluteUrl("/#author") },
+    about: { "@id": absoluteUrl("/#author") },
+    isPartOf: { "@id": absoluteUrl("/#website") },
+  };
 }
 
 export function generateCategoryCollectionSchema(
@@ -740,5 +855,28 @@ export function generateArticleSchema({
         height: 512,
       },
     },
+  };
+}
+
+/**
+ * ContactPage con enlace directo al estudio y vías de contacto comercial / adquisiciones.
+ */
+export function generateContactPageSchema(lang: SiteLang) {
+  const isEn = lang === "en";
+  const url = absoluteUrl(localizeHref("/contact", lang));
+  return {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "@id": `${url}#contactpage`,
+    url,
+    name: isEn
+      ? "Contact & Print Inquiries — JARAL"
+      : "Contacto y Consultas de Obra — JARAL",
+    description: isEn
+      ? "Direct inquiries for limited edition Fine Art prints, framing advice, international museum shipping, press, and editorial commissions."
+      : "Consultas directas sobre láminas Fine Art de edición limitada, asesoramiento de enmarcado, envíos internacionales, licencias y encargos.",
+    inLanguage: isEn ? "en-US" : "es-ES",
+    mainEntity: { "@id": absoluteUrl("/#author") },
+    isPartOf: { "@id": absoluteUrl("/#website") },
   };
 }

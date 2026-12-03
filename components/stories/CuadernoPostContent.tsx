@@ -196,6 +196,74 @@ export default function CuadernoPostContent({
             </Link>
           </div>
         </footer>
+
+        <aside className="mt-8 border border-white/[0.08] bg-[#151618]/60 p-5 sm:p-6">
+          <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#A39E93]">
+            {t("Guías y Colección Relacionadas", "Related Collector Guides & Prints")}
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2.5">
+            {rawPost.slug === "observacion-fauna-600mm" && (
+              <>
+                <Link
+                  href="/guias/laminas-fauna-salvaje-salon"
+                  className="inline-flex items-center border border-white/15 bg-[#0B0C0E] px-3.5 py-2 text-xs font-mono text-[#EBE7DF] transition hover:border-[#C5A880]/60 hover:text-[#C5A880]"
+                >
+                  {t("Guía de láminas de fauna para el salón", "Wildlife Print Styling Guide")} →
+                </Link>
+                <Link
+                  href="/servicios/licencias-fotografia-fauna-naturaleza"
+                  className="inline-flex items-center border border-white/15 bg-[#0B0C0E] px-3.5 py-2 text-xs font-mono text-[#EBE7DF] transition hover:border-[#C5A880]/60 hover:text-[#C5A880]"
+                >
+                  {t("Licencias de fauna salvaje", "Wildlife Image Licensing")} →
+                </Link>
+              </>
+            )}
+            {rawPost.slug === "luz-y-bruma-en-tenerife" && (
+              <>
+                <Link
+                  href="/guias/fotografia-volcanica-minimalista"
+                  className="inline-flex items-center border border-white/15 bg-[#0B0C0E] px-3.5 py-2 text-xs font-mono text-[#EBE7DF] transition hover:border-[#C5A880]/60 hover:text-[#C5A880]"
+                >
+                  {t("Fotografía volcánica minimalista", "Volcanic Minimalism in Interiors")} →
+                </Link>
+                <Link
+                  href="/guias/guia-tamanos-sobre-sofa"
+                  className="inline-flex items-center border border-white/15 bg-[#0B0C0E] px-3.5 py-2 text-xs font-mono text-[#EBE7DF] transition hover:border-[#C5A880]/60 hover:text-[#C5A880]"
+                >
+                  {t("Guía de tamaños sobre sofá", "Wall Art Sizing Guide")} →
+                </Link>
+              </>
+            )}
+            {rawPost.slug === "tramo-y-asistencia-rally-historico" && (
+              <>
+                <Link
+                  href="/servicios/fotografo-rally-motorsport"
+                  className="inline-flex items-center border border-white/15 bg-[#0B0C0E] px-3.5 py-2 text-xs font-mono text-[#EBE7DF] transition hover:border-[#C5A880]/60 hover:text-[#C5A880]"
+                >
+                  {t("Fotografía editorial de motorsport", "Motorsport & Classic Rally Commissions")} →
+                </Link>
+                <Link
+                  href="/portfolio/coches-rally"
+                  className="inline-flex items-center border border-white/15 bg-[#0B0C0E] px-3.5 py-2 text-xs font-mono text-[#EBE7DF] transition hover:border-[#C5A880]/60 hover:text-[#C5A880]"
+                >
+                  {t("Serie completa de automovilismo", "Complete Classic Rally Series")} →
+                </Link>
+              </>
+            )}
+            <Link
+              href="/prints"
+              className="inline-flex items-center border border-white/15 bg-[#0B0C0E] px-3.5 py-2 text-xs font-mono text-[#C5A880] transition hover:border-[#C5A880]"
+            >
+              {t("Comprar láminas firmadas", "Shop Signed Prints")} →
+            </Link>
+            <Link
+              href="/guias"
+              className="inline-flex items-center border border-white/15 bg-[#0B0C0E] px-3.5 py-2 text-xs font-mono text-[#EBE7DF] transition hover:border-[#C5A880]/60 hover:text-[#C5A880]"
+            >
+              {t("Guías de coleccionismo", "Collector Guides")} →
+            </Link>
+          </div>
+        </aside>
       </Container>
     </article>
   );

@@ -1,7 +1,13 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import GiftCardPageContent from "@/components/gift/GiftCardPageContent";
+import JsonLd from "@/components/seo/JsonLd";
+import { getGiftCardFaqs, GIFT_CARD_TIERS_EUR } from "@/data/gift-card";
 import { buildPageMetadata } from "@/lib/metadata";
+import {
+  generateBreadcrumbSchema,
+  generateFAQSchema,
+  generateGiftCardProductSchema,
+} from "@/lib/schema";
 
 export const metadata: Metadata = buildPageMetadata({
   lang: "en",
@@ -13,9 +19,21 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function GiftCardEnPage() {
+  const faqs = getGiftCardFaqs("en");
+  const productSchema = generateGiftCardProductSchema("en", GIFT_CARD_TIERS_EUR);
+  const faqSchema = generateFAQSchema(faqs);
+  const breadcrumbSchema = generateBreadcrumbSchema(
+    [
+      { name: "Home", path: "/" },
+      { name: "Fine Art Gift Card", path: "/regalar" },
+    ],
+    "en"
+  );
+
   return (
-    <Suspense fallback={null}>
+    <>
+      <JsonLd data={[productSchema, faqSchema, breadcrumbSchema]} />
       <GiftCardPageContent />
-    </Suspense>
+    </>
   );
 }

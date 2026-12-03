@@ -16,7 +16,7 @@ import {
 } from "@/lib/photos";
 
 const BASE = SITE_URL;
-const CATALOG_LAST_MODIFIED = new Date("2026-12-02T21:30:00.000Z");
+const CATALOG_LAST_MODIFIED = new Date("2026-12-03T16:50:00.000Z");
 const LEGAL_LAST_MODIFIED = new Date("2026-11-17T00:00:00.000Z");
 
 function getPhotoLastModified(year?: number): Date {
@@ -128,11 +128,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: CATALOG_LAST_MODIFIED,
       changeFrequency: "weekly",
       priority: 0.85,
-    }),
-    ...buildBilingualEntry("/stories", {
-      lastModified: CATALOG_LAST_MODIFIED,
-      changeFrequency: "weekly",
-      priority: 0.8,
     }),
     ...buildBilingualEntry("/about", {
       lastModified: CATALOG_LAST_MODIFIED,

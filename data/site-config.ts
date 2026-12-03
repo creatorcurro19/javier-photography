@@ -193,7 +193,7 @@ export const CUADERNO_POSTS: CuadernoPost[] = [
       "href": "/servicios/fotografo-rally-motorsport"
     },
     "en": {
-      "title": "Classic rally photography: stage action & paddock",
+      "title": "Classic Rally Photography: Stage & Paddock",
       "subtitle": "Visual notes from the 52nd Rallye Orvecame Isla Tenerife Histórico across service tents and the El Tanque stage.",
       "date": "2026-11-28",
       "categoryLabel": "Cars & Historic Rally",

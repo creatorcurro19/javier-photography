@@ -5,7 +5,12 @@ export default function robots(): MetadataRoute.Robots {
   const disallowed = [
     "/api/admin/",
     "/api/checkout",
+    "/api/gift-card",
     "/api/order",
+    "/api/contact",
+    "/api/subscribe",
+    "/api/client-gallery",
+    "/api/fx",
     "/api/webhooks/",
     "/cliente",
     "/en/cliente",
@@ -16,17 +21,21 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: ["/", "/en/", "/api/og"],
+        allow: ["/", "/en/", "/_opt/", "/images/", "/api/og"],
         disallow: disallowed,
       },
       {
-        userAgent: ["Googlebot-Image", "Googlebot"],
-        allow: ["/", "/images/portfolio/", "/en/"],
+        userAgent: ["Googlebot", "Googlebot-Image", "Pinterestbot", "Bingbot"],
+        allow: ["/", "/en/", "/_opt/", "/images/portfolio/", "/api/og"],
         disallow: disallowed,
       },
       {
         userAgent: ["GPTBot", "CCBot", "Google-Extended"],
-        disallow: "/images/portfolio/",
+        disallow: [
+          "/images/portfolio/",
+          "/_opt/800/images/portfolio/",
+          "/_opt/1920/images/portfolio/",
+        ],
       },
     ],
     sitemap: [

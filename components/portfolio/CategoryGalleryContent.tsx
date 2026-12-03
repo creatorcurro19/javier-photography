@@ -8,6 +8,121 @@ import ExhibitionGallery from "@/components/portfolio/ExhibitionGallery";
 import { useLanguage } from "@/lib/i18n";
 import { CATEGORY_METADATA, type Photo, type PhotoCategory } from "@/types/photo";
 
+const CATEGORY_CROSS_LINKS: Record<
+  PhotoCategory,
+  {
+    eyebrowEs: string;
+    eyebrowEn: string;
+    links: { href: string; labelEs: string; labelEn: string }[];
+  }
+> = {
+  "fauna-naturaleza": {
+    eyebrowEs: "Guía & Colección Recomendada",
+    eyebrowEn: "Recommended Guide & Store",
+    links: [
+      {
+        href: "/guias/laminas-fauna-salvaje-salon",
+        labelEs: "Cómo elegir láminas de fauna salvaje para tu salón",
+        labelEn: "Styling Wildlife Fine Art Prints in Living Spaces",
+      },
+      {
+        href: "/servicios/licencias-fotografia-fauna-naturaleza",
+        labelEs: "Licencias editoriales y de conservación",
+        labelEn: "Editorial & Conservation Image Licensing",
+      },
+      {
+        href: "/prints",
+        labelEs: "Comprar láminas firmadas",
+        labelEn: "Shop Signed Prints",
+      },
+    ],
+  },
+  "paisajes-documental": {
+    eyebrowEs: "Guías de Coleccionismo",
+    eyebrowEn: "Collector Guides",
+    links: [
+      {
+        href: "/guias/fotografia-volcanica-minimalista",
+        labelEs: "Fotografía volcánica minimalista en interiores",
+        labelEn: "Volcanic Minimalism in Modern Interiors",
+      },
+      {
+        href: "/guias/guia-tamanos-sobre-sofa",
+        labelEs: "Guía de tamaños sobre sofá o cabecero",
+        labelEn: "Wall Art Sizing Guide Above Sofa",
+      },
+      {
+        href: "/prints",
+        labelEs: "Explorar ediciones disponibles",
+        labelEn: "Browse Available Editions",
+      },
+    ],
+  },
+  "coches-rally": {
+    eyebrowEs: "Editorial Motorsport & Encargos",
+    eyebrowEn: "Motorsport Journal & Commissions",
+    links: [
+      {
+        href: "/cuaderno/tramo-y-asistencia-rally-historico",
+        labelEs: "Crónica: tramo y asistencia en rally histórico",
+        labelEn: "Field Note: Historic Rally Stage & Paddock",
+      },
+      {
+        href: "/servicios/fotografo-rally-motorsport",
+        labelEs: "Cobertura editorial de motorsport y clásicos",
+        labelEn: "Motorsport & Classic Rally Coverage",
+      },
+      {
+        href: "/prints",
+        labelEs: "Ver láminas de automovilismo",
+        labelEn: "Shop Classic Rally Prints",
+      },
+    ],
+  },
+  "arquitectura-urbana": {
+    eyebrowEs: "Espacio, Marco & Encargos",
+    eyebrowEn: "Framing & Architectural Commissions",
+    links: [
+      {
+        href: "/guias/como-enmarcar-lamina-fine-art",
+        labelEs: "Cómo enmarcar una lámina 100% algodón sin reflejos",
+        labelEn: "Museum Framing Guide for Unframed Prints",
+      },
+      {
+        href: "/servicios/fotografo-arquitectura-espacio-urbano",
+        labelEs: "Fotografía de arquitectura e interiorismo",
+        labelEn: "Architecture & Interior Commissions",
+      },
+      {
+        href: "/prints",
+        labelEs: "Tienda de láminas Fine Art",
+        labelEn: "Shop Fine Art Prints",
+      },
+    ],
+  },
+  "viajes-cultura": {
+    eyebrowEs: "Documental & Curaduría",
+    eyebrowEn: "Documentary & Collector Store",
+    links: [
+      {
+        href: "/servicios/proyectos-documentales-fotografia-editorial",
+        labelEs: "Reportajes documentales y fotografía editorial",
+        labelEn: "Editorial & Documentary Assignments",
+      },
+      {
+        href: "/guias/guia-tamanos-sobre-sofa",
+        labelEs: "Cómo elegir escala y formato en pared",
+        labelEn: "Choosing Print Proportions & Formats",
+      },
+      {
+        href: "/prints",
+        labelEs: "Ediciones limitadas disponibles",
+        labelEn: "Browse Limited Editions",
+      },
+    ],
+  },
+};
+
 interface CategoryGalleryContentProps {
   category: PhotoCategory;
   photos: Photo[];
@@ -24,6 +139,8 @@ export default function CategoryGalleryContent({
 
   const title = lang === "en" ? info.titleEn : info.title;
   const description = lang === "en" ? info.descriptionEn : info.description;
+
+  const crossLinks = CATEGORY_CROSS_LINKS[category];
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-[#0B0C0E] pb-28 text-[#EBE7DF]">
@@ -67,6 +184,23 @@ export default function CategoryGalleryContent({
         <div className="mt-8">
           <ExhibitionGallery photos={photos} />
         </div>
+
+        <aside className="mt-14 border border-white/[0.08] bg-[#151618]/80 p-6 sm:p-8">
+          <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#C5A880]">
+            {t(crossLinks.eyebrowEs, crossLinks.eyebrowEn)}
+          </p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            {crossLinks.links.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="inline-flex min-h-[42px] items-center border border-white/15 bg-[#0B0C0E] px-4 py-2.5 text-xs font-mono text-[#EBE7DF] transition hover:border-[#C5A880]/60 hover:text-[#C5A880]"
+              >
+                {t(item.labelEs, item.labelEn)} →
+              </Link>
+            ))}
+          </div>
+        </aside>
 
         <AndalusianCenefa
           variant={isSebka ? "sebka" : "estrella"}

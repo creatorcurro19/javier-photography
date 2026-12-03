@@ -153,13 +153,65 @@ export function buildPageMetadata({
   };
 }
 
+/**
+ * Descriptor de intención de búsqueda para el <title> de cada ficha de obra.
+ * Añade la palabra clave transaccional («Fine Art Print» / «Lámina Fine Art») que la gente
+ * realmente busca, en lugar de dejar solo el título poético de la obra.
+ */
+export function getPhotoSeoDescriptor(
+  photo: Pick<Photo, "category" | "prints">,
+  lang: SiteLang
+): string {
+  const isEn = lang === "en";
+  if (!photo.prints) {
+    if (photo.category === "coches-rally") {
+      return isEn ? "Classic Rally Photograph" : "Fotografía de Rally Clásico";
+    }
+    return isEn ? "Fine Art Photograph" : "Fotografía Fine Art";
+  }
+  const en: Record<string, string> = {
+    "fauna-naturaleza": "Wildlife Fine Art Print",
+    "paisajes-documental": "Landscape Fine Art Print",
+    "coches-rally": "Classic Rally Art Print",
+    "arquitectura-urbana": "Architecture Fine Art Print",
+    "viajes-cultura": "Documentary Fine Art Print",
+  };
+  const es: Record<string, string> = {
+    "fauna-naturaleza": "Lámina Fine Art de Fauna",
+    "paisajes-documental": "Lámina Fine Art de Paisaje",
+    "coches-rally": "Lámina de Rally Clásico",
+    "arquitectura-urbana": "Lámina Fine Art de Arquitectura",
+    "viajes-cultura": "Lámina Fine Art Documental",
+  };
+  return (isEn ? en : es)[photo.category] ?? (isEn ? "Fine Art Print" : "Lámina Fine Art");
+}
+
 export function buildPhotoMetadata(
   rawPhoto: Photo,
   lang: SiteLang = "es"
 ): Metadata {
   const photo = getLocalizedPhoto(rawPhoto, lang);
   const catMeta = CATEGORY_METADATA[photo.category];
-  const seoTitle = formatSeoTitle(photo.title, lang);
+  const fullDescriptor = getPhotoSeoDescriptor(photo, lang);
+  const shortDescriptor =
+    lang === "en"
+      ? photo.prints
+        ? "Fine Art Print"
+        : "Fine Art Photo"
+      : photo.prints
+        ? "Lámina Fine Art"
+        : "Fotografía Autor";
+  const htmlLen = (s: string) => s.replace(/&/g, "&amp;").length;
+  const candidates = [
+    `${photo.title} — ${fullDescriptor}${BRAND_SUFFIX}`,
+    `${photo.title} — ${fullDescriptor}`,
+    `${photo.title} — ${shortDescriptor}${BRAND_SUFFIX}`,
+    `${photo.title} — ${shortDescriptor}`,
+    `${photo.title}${BRAND_SUFFIX}`,
+  ];
+  const seoTitle =
+    candidates.find((c) => htmlLen(c) < MAX_TITLE_LEN) ??
+    formatSeoTitle(photo.title, lang);
   const locText = photo.location
     ? `${photo.location}${
         photo.country && !photo.location.includes(photo.country)
