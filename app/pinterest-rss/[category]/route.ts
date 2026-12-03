@@ -21,11 +21,47 @@ const PIN_KEYWORDS_BY_CAT: Record<PhotoCategory, string> = {
   "viajes-cultura": "Documentary & Craft Fine Art Photography Print · Wall Art",
 };
 
-function getPubDate(year: number | undefined, index: number): string {
-  const safeYear =
-    year && Number.isFinite(year) ? Math.min(Math.max(Math.trunc(year), 2020), 2026) : 2026;
-  const ts = Date.UTC(safeYear, 11, 2, 20, 0, 0) - index * 3_600_000;
-  return new Date(ts).toUTCString();
+export const dynamic = "force-dynamic";
+
+const BASELINE_COUNT_BY_CAT: Record<PhotoCategory, number> = {
+  "fauna-naturaleza": 30,
+  "paisajes-documental": 28,
+  "coches-rally": 16,
+  "arquitectura-urbana": 17,
+  "viajes-cultura": 25,
+};
+const TOTAL_BASELINE_COUNT = 116;
+
+// Calendario de goteo determinista (desde 3 dic 2026) para publicar bloques diarios
+// dentro de la ventana de 24 h que lee el Auto-Publish RSS de Pinterest.
+const DAY_0_START_UTC = Date.UTC(2026, 11, 3, 15, 50, 0);
+const NEXT_DAY_BASE_UTC = Date.UTC(2026, 11, 3, 14, 0, 0);
+const ONE_DAY_MS = 86_400_000;
+
+function getScheduledTimestamp(params: {
+  fromEnd: number;
+  baseline: number;
+  batchSize: number;
+  nowMs: number;
+  forceAll: boolean;
+}): number {
+  const { fromEnd, baseline, batchSize, nowMs, forceAll } = params;
+  if (forceAll) {
+    return nowMs - 300_000 - fromEnd * 120_000;
+  }
+  if (fromEnd < baseline) {
+    const day = Math.floor(fromEnd / batchSize);
+    const slot = fromEnd % batchSize;
+    const intervalMs = batchSize > 8 ? 300_000 : 600_000;
+    const base = day === 0 ? DAY_0_START_UTC : NEXT_DAY_BASE_UTC + day * ONE_DAY_MS;
+    return base + slot * intervalMs;
+  }
+  const extraIdx = fromEnd - baseline;
+  const d = new Date(nowMs);
+  const utcDayStart = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+  const noonUtc = utcDayStart + 43_200_000;
+  const anchor = nowMs >= noonUtc ? noonUtc : utcDayStart + 3_600_000;
+  return Math.min(anchor - extraIdx * 600_000, nowMs - 60_000);
 }
 
 /**
@@ -36,13 +72,17 @@ function getPubDate(year: number | undefined, index: number): string {
  * - /pinterest-rss/paisajes-documental.xml
  * - /pinterest-rss/arquitectura-urbana.xml
  * - /pinterest-rss/viajes-cultura.xml
+ *
+ * Por defecto libera ~8 obras nuevas por día y categoría dentro de la ventana
+ * reciente de 24 h (admite ?all=1 para incluir el archivo completo en la ventana actual).
  */
 export async function GET(
-  _request: Request,
+  request: Request,
   context: { params: Promise<{ category: string }> }
 ) {
   const { category: rawParam } = await context.params;
   const normalized = rawParam.replace(/\.xml$/i, "").toLowerCase();
+  const forceAll = new URL(request.url).searchParams.get("all") === "1";
 
   const isAll = normalized === "all";
   const isValidCategory = (PHOTO_CATEGORIES as readonly string[]).includes(normalized);
@@ -55,6 +95,27 @@ export async function GET(
     ? getAllPhotos()
     : getPhotosByCategory(normalized as PhotoCategory);
 
+  const nowMs = Date.now();
+  const baseline = isAll
+    ? TOTAL_BASELINE_COUNT
+    : BASELINE_COUNT_BY_CAT[normalized as PhotoCategory];
+  const batchSize = isAll ? 16 : 8;
+
+  const releasedEntries = rawPhotos
+    .map((raw, index) => {
+      const fromEnd = rawPhotos.length - 1 - index;
+      const pubTs = getScheduledTimestamp({
+        fromEnd,
+        baseline,
+        batchSize,
+        nowMs,
+        forceAll,
+      });
+      return { raw, pubTs };
+    })
+    .filter((entry) => entry.pubTs <= nowMs)
+    .sort((a, b) => b.pubTs - a.pubTs);
+
   const feedTitle = isAll
     ? "JARAL — Limited Edition Fine Art Photography Prints"
     : `JARAL — ${CATEGORY_METADATA[normalized as PhotoCategory].titleEn} Fine Art Prints`;
@@ -62,9 +123,12 @@ export async function GET(
     ? `${SITE_URL}/en/prints`
     : `${SITE_URL}/en/portfolio/${normalized}`;
   const selfUrl = `${SITE_URL}/pinterest-rss/${normalized}.xml`;
+  const lastBuildDate = new Date(
+    releasedEntries[0]?.pubTs ?? nowMs
+  ).toUTCString();
 
-  const itemsXml = rawPhotos
-    .map((raw, index) => {
+  const itemsXml = releasedEntries
+    .map(({ raw, pubTs }) => {
       const photo = getLocalizedPhoto(raw, "en");
       const url = `${SITE_URL}/en/portfolio/${photo.slug}`;
       const imgUrl = `${SITE_URL}${photo.image}`;
@@ -84,7 +148,7 @@ export async function GET(
       <title>${escapeXml(pinTitle)}</title>
       <link>${escapeXml(url)}</link>
       <guid isPermaLink="true">${escapeXml(url)}</guid>
-      <pubDate>${getPubDate(photo.year, index)}</pubDate>
+      <pubDate>${new Date(pubTs).toUTCString()}</pubDate>
       <description><![CDATA[<p><img src="${imgUrl}" alt="${escapeXml(pinTitle)}" /></p><p>${escapeXml(pinDesc)}</p>]]></description>
       <enclosure url="${escapeXml(imgUrl)}" type="image/jpeg" length="1500000" />
       <media:content url="${escapeXml(imgUrl)}" type="image/jpeg" medium="image" width="${photo.width}" height="${photo.height}">
@@ -104,7 +168,7 @@ export async function GET(
     <link>${escapeXml(feedLink)}</link>
     <description>Signed limited-edition Fine Art photography prints by Javier Espinosa (JARAL) on 100% cotton Hahnemühle Photo Rag 308g paper, shipped insured to the US &amp; worldwide.</description>
     <language>en-US</language>
-    <lastBuildDate>Wed, 02 Dec 2026 23:30:00 GMT</lastBuildDate>
+    <lastBuildDate>${lastBuildDate}</lastBuildDate>
     <atom:link href="${escapeXml(selfUrl)}" rel="self" type="application/rss+xml" />
 ${itemsXml}
   </channel>
@@ -113,7 +177,7 @@ ${itemsXml}
   return new Response(rss, {
     headers: {
       "Content-Type": "application/xml; charset=utf-8",
-      "Cache-Control": "public, max-age=3600, s-maxage=86400",
+      "Cache-Control": "public, max-age=600, s-maxage=600",
     },
   });
 }
