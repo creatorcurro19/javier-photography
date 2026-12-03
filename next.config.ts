@@ -3,11 +3,11 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
-    formats: ["image/avif", "image/webp"],
-    minimumCacheTTL: 31536000,
+    loader: "custom",
+    loaderFile: "./lib/image-loader.ts",
     // Hasta 3840 px para pantallas retina/4K a pantalla completa.
     // Next optimiza bajo demanda sin superar la resolución de origen (hasta 3200 px / 3840 px hero).
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 2560, 3840],
+    deviceSizes: [640, 828, 1200, 1920],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384, 512],
     // 75 para miniaturas; 85 para galerías y tarjetas; 90 para portada, ficha de obra y visores a pantalla completa.
     qualities: [75, 85, 90],
@@ -128,6 +128,15 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/images/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source: "/_opt/:path*",
         headers: [
           {
             key: "Cache-Control",
