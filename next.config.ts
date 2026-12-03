@@ -16,6 +16,7 @@ const nextConfig: NextConfig = {
     const extraScriptHosts: string[] = [];
     const extraConnectHosts: string[] = [];
     const extraImgHosts: string[] = [];
+    const extraFrameHosts: string[] = [];
 
     if (process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || process.env.NEXT_PUBLIC_GTM_ID) {
       extraScriptHosts.push("https://www.googletagmanager.com");
@@ -35,9 +36,10 @@ const nextConfig: NextConfig = {
       extraImgHosts.push("https://www.facebook.com");
     }
     if (process.env.NEXT_PUBLIC_PINTEREST_TAG_ID) {
-      extraScriptHosts.push("https://s.pinimg.com");
+      extraScriptHosts.push("https://s.pinimg.com", "https://ct.pinterest.com");
       extraConnectHosts.push("https://ct.pinterest.com");
       extraImgHosts.push("https://ct.pinterest.com");
+      extraFrameHosts.push("https://ct.pinterest.com");
     }
     if (process.env.NEXT_PUBLIC_CLARITY_ID) {
       extraScriptHosts.push("https://www.clarity.ms", "https://scripts.clarity.ms");
@@ -52,7 +54,7 @@ const nextConfig: NextConfig = {
       `img-src 'self' data: blob: ${extraImgHosts.join(" ")}`.trim(),
       "font-src 'self' data:",
       `connect-src 'self' https://challenges.cloudflare.com https://va.vercel-scripts.com https://vitals.vercel-insights.com https://formsubmit.co ${extraConnectHosts.join(" ")}`.trim(),
-      "frame-src https://challenges.cloudflare.com https://checkout.stripe.com",
+      `frame-src https://challenges.cloudflare.com https://checkout.stripe.com ${extraFrameHosts.join(" ")}`.trim(),
       "worker-src 'self' blob:",
       "manifest-src 'self'",
       "object-src 'none'",
