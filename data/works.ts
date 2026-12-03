@@ -58,6 +58,7 @@ export const SERIES: Project[] = [
       "pd-04",
       "pd-01",
       "pd-06",
+      "vc-26",
       "pd-18",
       "pd-19"
     ]
@@ -193,6 +194,7 @@ export const SERIES: Project[] = [
       "vc-25",
       "vc-11",
       "vc-05",
+      "vc-16",
       "au-12",
       "au-08",
       "vc-29",
@@ -416,7 +418,7 @@ export const WORKS: Photo[] = [
     "focalLength": "232mm",
     "description": "Entre el musgo húmedo y la roca antigua, dos pupilas color ámbar sostienen el silencio del bosque.",
     "year": 2026,
-    "featured": false,
+    "featured": true,
     "featuredOrder": 2,
     "prints": true,
     "licensing": true,
@@ -451,7 +453,6 @@ export const WORKS: Photo[] = [
     "wildlifeCondition": "centro",
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 2000) apto para ampliación hasta Gran Colección (60 × 105 cm).",
-    "heroOrder": 3,
     "condiciones": "santuario",
     "categoryCover": true
   },
@@ -769,8 +770,7 @@ export const WORKS: Photo[] = [
     "seriesSlug": "entre-la-bruma-y-el-volcan",
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 320) apto para ampliación hasta Gran Colección (60 × 105 cm).",
-    "heroOrder": 2,
-    "categoryCover": true
+    "heroOrder": 2
   },
   {
     "id": "pd-03",
@@ -2646,7 +2646,7 @@ export const WORKS: Photo[] = [
   {
     "id": "vc-11",
     "slug": "almuerzo-en-la-medina",
-    "title": "Trabajo Compartido",
+    "title": "Pan Compartido",
     "category": "viajes-cultura",
     "image": "/images/portfolio/viajes-cultura/almuerzo-en-la-medina.jpg",
     "width": 2400,
@@ -2895,6 +2895,56 @@ export const WORKS: Photo[] = [
     "seriesSlug": "custodios",
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 640) apto para ampliación hasta Gran Colección (70 × 100 cm)."
+  },
+  {
+    "id": "vc-16",
+    "slug": "columnata-de-la-madrasa",
+    "title": "Silencio Tallado",
+    "category": "arquitectura-urbana",
+    "image": "/images/portfolio/arquitectura-urbana/columnata-de-la-madrasa.jpg",
+    "width": 2400,
+    "height": 3200,
+    "alt": "Columnata simétrica con alicatados de zellij, estuco tallado y arcos islámicos en el patio de una madrasa en Marrakech",
+    "camera": "Canon EOS R7",
+    "lens": "Canon EF-S 10-18mm f/4.5-5.6 IS STM",
+    "iso": 4000,
+    "aperture": "f/4.5",
+    "shutter": "1/160s",
+    "focalLength": "10mm",
+    "description": "Mármol, azulejo y cedro labrado se ordenan en una armonía silenciosa donde la luz descansa sobre el patio.",
+    "year": 2026,
+    "featured": false,
+    "prints": true,
+    "licensing": true,
+    "keywords": [
+      "madrasa marrakech",
+      "arquitectura islámica",
+      "zellij",
+      "mocárabes",
+      "marruecos",
+      "islamic architecture",
+      "morocco fine art"
+    ],
+    "location": "Madrasa de Marrakech",
+    "country": "Marruecos",
+    "pricing": {
+      "estudio": 160,
+      "galeria": 285,
+      "coleccion": 470,
+      "dimensions": {
+        "estudio": "30 × 45 cm",
+        "galeria": "50 × 70 cm",
+        "coleccion": "60 × 90 cm"
+      },
+      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "editionTotal": 12,
+      "score": 90
+    },
+    "series": "Medina, Atlas y Kasbah",
+    "seriesSlug": "medina-y-kasbah",
+    "maxRecommendedFormat": "galeria",
+    "maxFormatReason": "Captura nocturna o en penumbra a ISO 4000: formato máximo recomendado Galería (50 × 70 cm) para preservar la textura orgánica del grano sin sobredimensionarlo en 70 × 100 cm.",
+    "story": "El ultra gran angular de 10mm (f/4.5 · 1/160s · ISO 4000) recoge la simetría completa de la columnata, el zellij y el cedro labrado respetando únicamente la luz natural del patio."
   },
   {
     "id": "vc-17",
@@ -3335,6 +3385,55 @@ export const WORKS: Photo[] = [
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 2500) apto para ampliación hasta Gran Colección (60 × 90 cm).",
     "story": "En los pasillos del zoco de Marrakech, 100mm (f/6.3 · 1/1000s · ISO 2500) aísla la densidad cromática de las especias y cestos aprovechando solo la luz natural que se cuela desde arriba."
+  },
+  {
+    "id": "vc-26",
+    "slug": "estratos-volcanicos-junto-al-mar",
+    "title": "Páginas de Tierra y Sal",
+    "category": "paisajes-documental",
+    "image": "/images/portfolio/paisajes-documental/estratos-volcanicos-junto-al-mar.jpg",
+    "width": 3200,
+    "height": 2133,
+    "alt": "Estratos geológicos y pliegues de roca volcánica junto al mar iluminados por el sol cálido de la tarde en Canarias",
+    "camera": "Canon EOS R7",
+    "lens": "Canon RF-S 18-150mm f/3.5-6.3 IS STM",
+    "iso": 250,
+    "aperture": "f/5.6",
+    "shutter": "1/800s",
+    "focalLength": "50mm",
+    "description": "Capas de ceniza antigua esculpidas por el viento y el mar, encendidas por la luz oblicua de la tarde.",
+    "year": 2026,
+    "featured": false,
+    "prints": true,
+    "licensing": true,
+    "keywords": [
+      "estratos volcánicos",
+      "geología canaria",
+      "acantilado costero",
+      "islas canarias",
+      "paisaje mineral",
+      "volcanic geology"
+    ],
+    "location": "Costa Volcánica, Islas Canarias",
+    "country": "España",
+    "pricing": {
+      "estudio": 135,
+      "galeria": 240,
+      "coleccion": 395,
+      "dimensions": {
+        "estudio": "30 × 45 cm",
+        "galeria": "50 × 70 cm",
+        "coleccion": "70 × 100 cm"
+      },
+      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "editionTotal": 25,
+      "score": 83
+    },
+    "series": "Entre la Bruma y el Volcán: Paisaje Insular",
+    "seriesSlug": "entre-la-bruma-y-el-volcan",
+    "maxRecommendedFormat": "coleccion",
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 250) apto para ampliación hasta Gran Colección (70 × 100 cm).",
+    "story": "Con 50mm a f/5.6 y 1/800s (ISO 250) en la costa volcánica de Canarias, la luz oblicua de la tarde destaca cada estrato de ceniza sedimentada frente al movimiento del mar."
   },
   {
     "id": "vc-27",
@@ -3940,7 +4039,7 @@ export const WORKS: Photo[] = [
     "focalLength": "70mm",
     "description": "Crestas de arena que se suceden como un mar inmóvil bajo la última claridad dorada del día.",
     "year": 2025,
-    "featured": false,
+    "featured": true,
     "prints": true,
     "licensing": true,
     "keywords": [
@@ -3970,7 +4069,8 @@ export const WORKS: Photo[] = [
     "seriesSlug": "silencio-del-desierto",
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 100) apto para ampliación hasta Gran Colección (70 × 100 cm).",
-    "story": "Con 70mm y 1/1600s (f/6.3 · ISO 100), la luz dorada del atardecer en el Sahara dibuja la sucesión de crestas de arena como un oleaje inmóvil hasta el horizonte."
+    "story": "Con 70mm y 1/1600s (f/6.3 · ISO 100), la luz dorada del atardecer en el Sahara dibuja la sucesión de crestas de arena como un oleaje inmóvil hasta el horizonte.",
+    "categoryCover": true
   },
   {
     "id": "vc-40",
@@ -4487,7 +4587,7 @@ export const WORKS: Photo[] = [
     "focalLength": "600mm",
     "description": "Entre cortinas de agua suspendidas en el aire, un paso blanco y pausado atraviesa la pradera mojada.",
     "year": 2025,
-    "featured": true,
+    "featured": false,
     "prints": true,
     "licensing": true,
     "keywords": [
@@ -4520,7 +4620,8 @@ export const WORKS: Photo[] = [
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP con reducción de ruido AI (ISO 2000) apto para ampliación hasta Gran Colección (70 × 105 cm).",
     "condiciones": "sin indicar",
-    "story": "Bajo la lluvia en la Selva Negra, trabajar a 600mm y 1/1250s (f/6.3 · ISO 2000) con el Sigma 150-600mm congeló el trazo de las gotas alrededor del paso sereno de la cigüeña blanca."
+    "story": "Bajo la lluvia en la Selva Negra, trabajar a 600mm y 1/1250s (f/6.3 · ISO 2000) con el Sigma 150-600mm congeló el trazo de las gotas alrededor del paso sereno de la cigüeña blanca.",
+    "heroOrder": 3
   },
   {
     "id": "fn-15",
@@ -4736,7 +4837,7 @@ export const WORKS: Photo[] = [
   {
     "id": "fn-19",
     "slug": "mariposa-monarca-a-contraluz",
-    "title": "Vidriera al Sol",
+    "title": "Monarca al Sol",
     "category": "fauna-naturaleza",
     "image": "/images/portfolio/fauna-naturaleza/mariposa-monarca-a-contraluz.jpg",
     "width": 3200,
@@ -4889,57 +4990,6 @@ export const WORKS: Photo[] = [
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 400) apto para ampliación hasta Gran Colección (70 × 88 cm).",
     "condiciones": "sin indicar",
     "story": "A ras de la roca volcánica mojada en Tenerife, 150mm a 1/1000s (f/5.6 · ISO 400) convirtió los reflejos plateados del Atlántico en un fondo limpio detrás del vuelvepiedras."
-  },
-  {
-    "id": "fn-22",
-    "slug": "gamo-en-el-encinar",
-    "title": "Mirada entre Encinas",
-    "category": "fauna-naturaleza",
-    "image": "/images/portfolio/fauna-naturaleza/gamo-en-el-encinar.jpg",
-    "width": 3200,
-    "height": 2560,
-    "alt": "Gamo joven detenido entre las encinas del bosque mediterráneo dirigiendo su mirada hacia el teleobjetivo a 600mm",
-    "camera": "Canon EOS R7",
-    "lens": "Canon RF-S 18-150mm f/3.5-6.3 IS STM",
-    "iso": 1600,
-    "aperture": "f/5.0",
-    "shutter": "1/500s",
-    "focalLength": "62mm",
-    "description": "La marcha se detiene un segundo entre la sombra de los árboles para cruzar una mirada curiosa y limpia.",
-    "year": 2026,
-    "featured": false,
-    "prints": true,
-    "licensing": true,
-    "keywords": [
-      "gamo",
-      "fallow deer",
-      "encinar ibérico",
-      "fauna silvestre",
-      "600mm",
-      "bosque mediterráneo",
-      "deer wildlife spain"
-    ],
-    "location": "Encinar Ibérico",
-    "country": "España",
-    "pricing": {
-      "estudio": 130,
-      "galeria": 225,
-      "coleccion": 375,
-      "dimensions": {
-        "estudio": "32 × 40 cm",
-        "galeria": "50 × 62 cm",
-        "coleccion": "70 × 88 cm"
-      },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
-      "editionTotal": 25,
-      "score": 81
-    },
-    "realLocation": "Encinar y dehesa ibérica",
-    "wildlifeCondition": "libre",
-    "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 1600) apto para ampliación hasta Gran Colección (70 × 88 cm).",
-    "condiciones": "sin indicar",
-    "story": "Entre encinas en libertad, esperar inmóvil con 62mm (f/5.0 · 1/500s · ISO 1600) regaló ese breve segundo en que el animal detiene el paso y sostiene una mirada serena."
   },
   {
     "id": "cr-16",
@@ -5275,59 +5325,6 @@ export const WORKS: Photo[] = [
     "maxFormatReason": "Captura en sombra densa a ISO 6400: formato máximo recomendado Galería (50 × 75 cm) para preservar la textura fina del plumaje.",
     "condiciones": "sin indicar",
     "story": "A 451mm con el Sigma 150-600mm en penumbra (f/6.3 · 1/1000s · ISO 6400), asumir ISO alto sin flash preservó intacto el contraste del plumaje verde emergiendo de la sombra."
-  },
-  {
-    "id": "fn-24",
-    "slug": "garza-blanca-en-la-orilla",
-    "title": "Calma Dorada",
-    "category": "fauna-naturaleza",
-    "location": "Humedal Ibérico",
-    "country": "España",
-    "year": 2025,
-    "camera": "Canon EOS 750D",
-    "lens": "Sigma 150-600mm f/5-6.3 DG OS HSM Contemporary",
-    "focalLength": "600mm",
-    "aperture": "f/8.0",
-    "shutter": "1/500s",
-    "iso": 1600,
-    "featured": false,
-    "prints": true,
-    "licensing": true,
-    "wildlifeCondition": "libre",
-    "realLocation": "Humedal acuático en medio natural",
-    "image": "/images/portfolio/fauna-naturaleza/garza-blanca-en-la-orilla.jpg",
-    "width": 3200,
-    "height": 2133,
-    "alt": "Garza blanca de perfil inmóvil en la orilla sobre aguas tranquilas y reflejos dorados capturada a 600mm",
-    "description": "Inmóvil junto a la orilla, la silueta blanca de la garza espera en silencio sobre los reflejos dorados del agua.",
-    "keywords": [
-      "garza blanca",
-      "great egret",
-      "aves acuáticas",
-      "fauna salvaje",
-      "600mm",
-      "fine art wildlife",
-      "reflejos en el agua"
-    ],
-    "series": "Miradas de Fauna: Observación a 600mm",
-    "seriesSlug": "miradas-en-libertad",
-    "pricing": {
-      "estudio": 125,
-      "galeria": 225,
-      "coleccion": 370,
-      "dimensions": {
-        "estudio": "30 × 45 cm",
-        "galeria": "50 × 75 cm",
-        "coleccion": "60 × 90 cm"
-      },
-      "paper": "Canson Infinity Baryta Prestige II 340g / Hahnemühle Photo Rag Baryta 315g (Baritado)",
-      "editionTotal": 20,
-      "score": 84
-    },
-    "maxRecommendedFormat": "galeria",
-    "maxFormatReason": "Captura con Canon EOS 750D (24,2 MP) a ISO 1600: formato máximo recomendado Galería (50 × 75 cm) para garantizar nitidez de galería.",
-    "condiciones": "sin indicar",
-    "story": "Con la Canon EOS 750D y el Sigma 150-600mm al límite de 600mm (f/8.0 · 1/500s · ISO 1600), la distancia permitió fotografiar a la garza inmóvil sobre los reflejos dorados sin alterarla."
   },
   {
     "id": "fn-25",
