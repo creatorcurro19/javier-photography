@@ -1,0 +1,84 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import GuideDetailContent from "@/components/guides/GuideDetailContent";
+import JsonLd from "@/components/seo/JsonLd";
+import { COLLECTOR_GUIDES, getCollectorGuideBySlug, type CollectorGuide } from "@/data/collector-guides";
+import { PHOTO_COLOR_PALETTES } from "@/data/photo-palettes";
+import { buildPageMetadata } from "@/lib/metadata";
+import { getPrintablePhotos } from "@/lib/photos";
+import { generateBreadcrumbSchema, generateFAQSchema } from "@/lib/schema";
+import type { Photo } from "@/types/photo";
+
+function resolveGuidePhotos(guide: CollectorGuide): Photo[] {
+  const printable = getPrintablePhotos();
+  const preferred: Photo[] = [];
+  if (guide.filter.preferredSlugs) {
+    for (const slug of guide.filter.preferredSlugs) {
+      const hit = printable.find((p) => p.slug === slug);
+      if (hit) preferred.push(hit);
+    }
+  }
+  const rest = printable.filter((p) => {
+    if (preferred.some((pref) => pref.id === p.id)) return false;
+    if (guide.filter.category && p.category !== guide.filter.category) return false;
+    if (guide.filter.orientation === "landscape" && p.width < p.height) return false;
+    if (guide.filter.orientation === "portrait" && p.height <= p.width) return false;
+    if (guide.filter.colorTone) {
+      const tones = PHOTO_COLOR_PALETTES[p.slug] ?? [];
+      if (!tones.includes(guide.filter.colorTone)) return false;
+    }
+    return true;
+  });
+  return [...preferred, ...rest].slice(0, 9);
+}
+
+export function generateStaticParams() {
+  return COLLECTOR_GUIDES.map((g) => ({ slug: g.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const guide = getCollectorGuideBySlug(slug);
+  if (!guide) return {};
+  return buildPageMetadata({
+    lang: "es",
+    title: guide.seoTitleEs,
+    description: guide.seoDescriptionEs,
+    path: `/guias/${guide.slug}`,
+    image: guide.coverImage,
+  });
+}
+
+export default async function GuiaDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const guide = getCollectorGuideBySlug(slug);
+  if (!guide) notFound();
+
+  const curated = resolveGuidePhotos(guide);
+  const breadcrumb = generateBreadcrumbSchema(
+    [
+      { name: "Inicio", path: "/" },
+      { name: "Guías Fine Art", path: "/guias" },
+      { name: guide.titleEs, path: `/guias/${guide.slug}` },
+    ],
+    "es"
+  );
+  const faqSchema = generateFAQSchema(
+    guide.faqs.map((f) => ({ q: f.qEs, a: f.aEs }))
+  );
+
+  return (
+    <>
+      <JsonLd data={[breadcrumb, faqSchema]} />
+      <GuideDetailContent guide={guide} curatedPhotos={curated} />
+    </>
+  );
+}

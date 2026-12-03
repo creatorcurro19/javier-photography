@@ -9,12 +9,8 @@ import { getFormatsForPhoto, addToCart } from "@/lib/cart";
 import { FREE_INTL_SHIPPING_THRESHOLD_EUR, type PrintFormat } from "@/types/cart";
 import { useLanguage } from "@/lib/i18n";
 import { getLocalizedPhoto } from "@/lib/i18n-works";
-import {
-  eurToUsd,
-  formatUsd,
-  formatUsdShort,
-  useUsdRate,
-} from "@/lib/currency";
+import { useCurrency } from "@/lib/currency";
+import { getEditionAvailability } from "@/lib/photos";
 import { startExpressStripeCheckout } from "@/lib/express-checkout";
 import PrintWallPreview from "@/components/photo/PrintWallPreview";
 
@@ -31,7 +27,7 @@ export default function PrintCTA({
 }: PrintCTAProps) {
   const { lang, t } = useLanguage();
   const isEn = lang === "en";
-  const usdRate = useUsdRate(isEn);
+  const { currency, formatFull, formatShort, convert } = useCurrency(lang);
   const photo = getLocalizedPhoto(rawPhoto, lang);
   const formats = getFormatsForPhoto(rawPhoto, lang);
   const [internalFormatId, setInternalFormatId] = useState<PrintFormat["id"]>(() =>
@@ -48,7 +44,7 @@ export default function PrintCTA({
   const currentFormat = formats[selectedFormatId];
   const unitPrice = currentFormat.price;
   const qualifiesFreeUs = unitPrice >= FREE_INTL_SHIPPING_THRESHOLD_EUR;
-  const editionTotal = rawPhoto.pricing?.editionTotal ?? 25;
+  const edition = getEditionAvailability(rawPhoto);
 
   const handleAddToCart = () => {
     addToCart({
@@ -87,7 +83,8 @@ export default function PrintCTA({
       const res = await startExpressStripeCheckout({
         items: [cartItem],
         lang,
-        estimatedTotal: isEn ? eurToUsd(unitPrice, usdRate) : unitPrice,
+        currency,
+        estimatedTotal: convert(unitPrice),
       });
       setCheckingOut(false);
       if (res.redirected) return;
@@ -182,10 +179,15 @@ export default function PrintCTA({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#C5A880]">
-            {t(
-              `Edición Limitada de ${editionTotal} · Papel 100% Algodón / Baritado ISO 9706`,
-              `Signed Limited Edition of ${editionTotal} · Museum Archival Paper`
-            )}
+            {edition.isSoldOut
+              ? t(
+                  `Edición Agotada (${edition.total}/${edition.total})`,
+                  `Sold Out Edition (${edition.total}/${edition.total})`
+                )
+              : t(
+                  `Edición Limitada · Quedan ${edition.remaining} de ${edition.total} · Papel Algodón ISO 9706`,
+                  `Signed Limited Edition · ${edition.remaining} of ${edition.total} remaining · Archival Cotton`
+                )}
           </p>
           <h2
             id="print-heading"
@@ -199,9 +201,9 @@ export default function PrintCTA({
         <span className="font-mono text-xs text-[#C5A880]">
           {isEn
             ? qualifiesFreeUs
-              ? "✓ FREE Insured US Air Shipping Included"
-              : `Insured US Shipping (${formatUsdShort(29, usdRate)}) · Free over ${formatUsdShort(FREE_INTL_SHIPPING_THRESHOLD_EUR, usdRate)}`
-            : "Sin enmarcar · Envío en tubo rígido · Gratis en Canarias y pedidos +220 €"}
+              ? "✓ FREE Insured Air Shipping Included"
+              : `Insured Shipping (${formatShort(29)}) · Free over ${formatShort(FREE_INTL_SHIPPING_THRESHOLD_EUR)}`
+            : `Sin enmarcar · Envío en tubo rígido · Gratis en Canarias y +${formatShort(FREE_INTL_SHIPPING_THRESHOLD_EUR)}`}
         </span>
       </div>
 
@@ -247,10 +249,10 @@ export default function PrintCTA({
                   )}
                 </div>
                 <span className="mt-2 whitespace-nowrap font-serif text-2xl font-light text-[#EBE7DF]">
-                  {isEn ? formatUsdShort(fmt.price, usdRate) : `${fmt.price}\u00A0€`}
-                  {isEn && (
+                  {formatShort(fmt.price)}
+                  {currency !== "eur" && (
                     <span className="ml-1.5 font-mono text-xs text-[#8E8A80]">
-                      USD
+                      {currency.toUpperCase()}
                     </span>
                   )}
                 </span>
@@ -290,24 +292,31 @@ export default function PrintCTA({
             )}
           </span>
           <span className="whitespace-nowrap font-serif text-3xl font-light text-[#EBE7DF]">
-            {isEn ? formatUsd(unitPrice, usdRate) : `${unitPrice}\u00A0€`}
-            {isEn && (
+            {formatFull(unitPrice)}
+            {currency !== "eur" && (
               <span className="ml-2 font-mono text-xs text-[#8E8A80]">
                 (€{unitPrice})
               </span>
             )}
           </span>
-          {isEn && (
-            <span className="mt-0.5 block font-mono text-[10px] text-[#C5A880]">
-              {qualifiesFreeUs
-                ? "✓ Free Insured US Air Shipping (12–20 business days) · Billed in USD"
-                : `Printed & signed in 7–10 business days · Billed natively in USD`}
-            </span>
-          )}
+          <span className="mt-0.5 block font-mono text-[10px] text-[#C5A880]">
+            {isEn
+              ? qualifiesFreeUs
+                ? `✓ Free Insured Air Shipping · Billed natively in ${currency.toUpperCase()} · 15% off 2+ prints`
+                : `Printed & signed in 7–10 business days · Billed in ${currency.toUpperCase()} · 15% off 2+ prints`
+              : `Cobro seguro en ${currency.toUpperCase()} · Ahorra 15 % automático al añadir 2+ láminas`}
+          </span>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          {PAGOS_ACTIVOS ? (
+          {edition.isSoldOut ? (
+            <Link
+              href={`/contact?motivo=print&obra=${encodeURIComponent(photo.title)}`}
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-white/25 bg-[#0B0C0E] px-7 py-3 font-mono text-xs uppercase tracking-[0.18em] text-[#EBE7DF] transition hover:border-[#C5A880] hover:text-white"
+            >
+              <span>{t("Edición agotada · Consultar prueba de artista →", "Sold Out · Inquire Artist Proof →")}</span>
+            </Link>
+          ) : PAGOS_ACTIVOS ? (
             <>
               <button
                 type="button"
@@ -334,7 +343,7 @@ export default function PrintCTA({
             </>
           ) : (
             <Link
-              href={`/contact?motivo=print&obra=${encodeURIComponent(photo.title)}&formato=${encodeURIComponent(`${currentFormat.name} (${currentFormat.dimensions} · ${isEn ? formatUsd(unitPrice, usdRate) : `${unitPrice} €`})`)}`}
+              href={`/contact?motivo=print&obra=${encodeURIComponent(photo.title)}&formato=${encodeURIComponent(`${currentFormat.name} (${currentFormat.dimensions} · ${formatFull(unitPrice)})`)}`}
               className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-[#C5A880] bg-[#C5A880] px-7 py-3 font-mono text-xs uppercase tracking-[0.2em] text-[#0B0C0E] font-semibold transition hover:bg-white hover:border-white"
             >
               <span>{t("Solicitar esta copia", "Request this print")}</span>

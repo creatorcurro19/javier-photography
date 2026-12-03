@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useState } from "react";
+import Link from "@/components/ui/LocalizedLink";
 import Container from "@/components/ui/Container";
 import CollectorSignup from "@/components/ui/CollectorSignup";
 import DirectPrintsCatalog from "@/components/prints/DirectPrintsCatalog";
@@ -15,11 +16,7 @@ import {
 } from "@/data/formatos";
 import { PAGOS_ACTIVOS } from "@/data/site-config";
 import { useLanguage } from "@/lib/i18n";
-import {
-  formatUsdRange,
-  formatUsdShort,
-  useUsdRate,
-} from "@/lib/currency";
+import { useCurrency } from "@/lib/currency";
 import { FREE_INTL_SHIPPING_THRESHOLD_EUR } from "@/types/cart";
 import type { Photo } from "@/types/photo";
 
@@ -37,10 +34,10 @@ export default function PrintsPageContent({
   const { lang, t } = useLanguage();
   const isEn = lang === "en";
   const plazos = getPlazos(lang);
-  const usdRate = useUsdRate(isEn);
+  const { formatShort, formatRange } = useCurrency(lang);
   const [guideOpen, setGuideOpen] = useState(false);
 
-  const freeUsThresholdUsd = `$${Math.max(240, Math.ceil((FREE_INTL_SHIPPING_THRESHOLD_EUR * usdRate) / 5) * 5)}`;
+  const freeThresholdLabel = formatShort(FREE_INTL_SHIPPING_THRESHOLD_EUR);
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-[#0B0C0E] pt-24 sm:pt-28 pb-16 text-[#EBE7DF]">
@@ -55,12 +52,12 @@ export default function PrintsPageContent({
             <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#C5A880]">
               {PAGOS_ACTIVOS
                 ? t(
-                    `Tienda Fine Art · Envío gratis en Canarias y pedidos +${FREE_INTL_SHIPPING_THRESHOLD_EUR} €`,
-                    `Signed Limited Editions · Free Insured US Shipping Over ${freeUsThresholdUsd}`
+                    `Tienda Fine Art · -15 % en 2+ obras · Envío gratis Canarias y +${freeThresholdLabel}`,
+                    `Signed Limited Editions · 15% Off 2+ Prints · Free Shipping Over ${freeThresholdLabel}`
                   )
                 : t(
                     "Copias Fine Art por encargo · Envío gratis en Canarias",
-                    `Limited Fine Art Prints · Free US Shipping Over ${freeUsThresholdUsd}`
+                    `Limited Fine Art Prints · Free Shipping Over ${freeThresholdLabel}`
                   )}
             </p>
             <h1 className="mt-2 font-serif text-3xl sm:text-5xl font-light tracking-tight text-[#EBE7DF]">
@@ -73,30 +70,38 @@ export default function PrintsPageContent({
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setGuideOpen((prev) => !prev)}
-            aria-expanded={guideOpen}
-            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 self-start lg:self-end rounded-lg border border-[#C5A880]/40 bg-[#151618] px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#EBE7DF] transition hover:border-[#C5A880] hover:text-white cursor-pointer"
-          >
-            <span>
-              {t("Guía de tamaños, papel y envío", "Size, Paper & US Framing Guide")}
-            </span>
-            <span className="text-[#C5A880]">{guideOpen ? "▴" : "▾"}</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2 self-start lg:self-end">
+            <Link
+              href="/regalar"
+              className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[#C5A880]/40 bg-[#C5A880]/10 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#E5D3B3] transition hover:border-[#C5A880] hover:bg-[#C5A880] hover:text-[#0B0C0E]"
+            >
+              <span>✦ {t("Tarjeta Regalo", "Gift Card")}</span>
+            </Link>
+            <button
+              type="button"
+              onClick={() => setGuideOpen((prev) => !prev)}
+              aria-expanded={guideOpen}
+              className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-lg border border-white/15 bg-[#151618] px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#EBE7DF] transition hover:border-[#C5A880] hover:text-white cursor-pointer"
+            >
+              <span>
+                {t("Guía de tamaños y envío", "Size & Framing Guide")}
+              </span>
+              <span className="text-[#C5A880]">{guideOpen ? "▴" : "▾"}</span>
+            </button>
+          </div>
         </div>
 
         {/* Barra Compacta de Garantías (No empuja el catálogo fuera del viewport móvil) */}
         <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-white/[0.08] py-3 font-mono text-[10px] sm:text-[11px] text-[#D4CEC3]">
-          <span>
-            <span className="text-[#C5A880]">✓</span>{" "}
-            {isEn
-              ? `Free Insured US Shipping over ${freeUsThresholdUsd} (${formatUsdShort(29, usdRate)} under)`
-              : `Envío asegurado gratis desde ${FREE_INTL_SHIPPING_THRESHOLD_EUR} € (Canarias 0 €)`}
+          <span className="text-[#E5D3B3]">
+            <span className="text-[#C5A880]">✦</span>{" "}
+            {t("Díptico / Tríptico: -15 % automático (2+ obras)", "Collector Set: Auto 15% off 2+ prints")}
           </span>
           <span>
             <span className="text-[#C5A880]">✓</span>{" "}
-            {isEn ? "7–10d print · 12–20d tracked US delivery" : plazos.tabla}
+            {isEn
+              ? `Free Insured US Shipping over ${freeThresholdLabel} (${formatShort(29)} under)`
+              : `Envío asegurado gratis desde ${freeThresholdLabel} (Canarias 0 €)`}
           </span>
           <span>
             <span className="text-[#C5A880]">✓</span>{" "}
@@ -127,11 +132,7 @@ export default function PrintsPageContent({
                         {isEn ? spec.nameEn : spec.name}
                       </span>
                       <span className="text-[#C5A880] font-semibold">
-                        {isEn
-                          ? formatUsdRange(range.min, range.max, usdRate)
-                          : range.min === range.max
-                          ? `${range.min} €`
-                          : `${range.min}–${range.max} €`}
+                        {formatRange(range.min, range.max)}
                       </span>
                     </div>
                     <p className="text-[11px] text-[#D4CEC3]">
@@ -169,11 +170,7 @@ export default function PrintsPageContent({
                         <td className="px-4 py-2.5">{formatPaperDimensions(spec.dimensions, lang)}</td>
                         <td className="px-4 py-2.5">{mancha.label}</td>
                         <td className="px-4 py-2.5 text-[#C5A880] whitespace-nowrap">
-                          {isEn
-                            ? formatUsdRange(range.min, range.max, usdRate)
-                            : range.min === range.max
-                            ? `${range.min} €`
-                            : `${range.min}–${range.max} €`}
+                          {formatRange(range.min, range.max)}
                         </td>
                         <td className="px-4 py-2.5 text-[#A39E93]">{plazos.tabla}</td>
                       </tr>
@@ -189,8 +186,8 @@ export default function PrintsPageContent({
                   {t("Envíos asegurados:", "US & Worldwide Shipping:")}
                 </strong>{" "}
                 {isEn
-                  ? `FREE Insured US Air Shipping on orders over ${freeUsThresholdUsd} (Gallery & Grand Collection qualify automatically). Flat ${formatUsdShort(29, usdRate)} under ${freeUsThresholdUsd}. Billed natively in USD via Stripe.`
-                  : `Canarias 0 € · Península 18 € · Europa y EE. UU. 29 € · Envío asegurado GRATIS en pedidos desde ${FREE_INTL_SHIPPING_THRESHOLD_EUR} €.`}
+                  ? `FREE Insured Air Shipping on orders over ${freeThresholdLabel} (Gallery & Grand Collection qualify automatically). Flat ${formatShort(29)} under ${freeThresholdLabel}. Billed natively via Stripe.`
+                  : `Canarias 0 € · Península 18 € · Europa y EE. UU. 29 € · Envío asegurado GRATIS en pedidos desde ${freeThresholdLabel}.`}
               </p>
               <p>
                 <strong className="text-[#EBE7DF] font-medium">

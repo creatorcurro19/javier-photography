@@ -53,6 +53,17 @@ const FEATURED_LINKS = [
     highlight: false,
   },
   {
+    href: "/regalar",
+    image: "/images/portfolio/paisajes-documental/cumbre-nevada-al-alba.jpg",
+    badgeEs: "Regalo Inmediato · PDF Imprimible",
+    badgeEn: "Instant Gift · Printable Certificate",
+    titleEs: "Tarjeta Regalo Fine Art JARAL",
+    titleEn: "JARAL Fine Art Gift Card",
+    subtitleEs: "De 100 € a 500 € · Válida 12 meses en toda la tienda",
+    subtitleEn: "From $110 to $550 · Valid 12 months worldwide",
+    highlight: false,
+  },
+  {
     href: "/dossier",
     image: "/images/portfolio/arquitectura-urbana/columnata-de-la-madrasa.jpg",
     badgeEs: "Coleccionistas · Prensa · Encargos",

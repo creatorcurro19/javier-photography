@@ -790,6 +790,21 @@ const nextConfig: NextConfig = {
         "source": "/en/cuaderno/borrador-03-tramo-y-asistencia-rally-historico",
         "destination": "/en/cuaderno/tramo-y-asistencia-rally-historico",
         "permanent": true
+    },
+    {
+        "source": "/en/gift",
+        "destination": "/en/regalar",
+        "permanent": true
+    },
+    {
+        "source": "/en/guides",
+        "destination": "/en/guias",
+        "permanent": true
+    },
+    {
+        "source": "/en/guides/:slug",
+        "destination": "/en/guias/:slug",
+        "permanent": true
     }
 ];
   },

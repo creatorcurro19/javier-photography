@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "@/components/ui/LocalizedLink";
 import {
+  computeBundleSummary,
   computeShippingCost,
   FREE_INTL_SHIPPING_THRESHOLD_EUR,
   getShippingZones,
@@ -19,12 +20,7 @@ import { BASE_PRINT_FORMATS, formatPaperDimensions } from "@/data/formatos";
 import { WORKS_EN } from "@/data/works-en";
 import { trackEvent } from "@/lib/analytics";
 import { useLanguage } from "@/lib/i18n";
-import {
-  eurToUsd,
-  formatUsd,
-  formatUsdShort,
-  useUsdRate,
-} from "@/lib/currency";
+import { useCurrency } from "@/lib/currency";
 import { startExpressStripeCheckout } from "@/lib/express-checkout";
 
 interface CheckoutModalProps {
@@ -49,7 +45,7 @@ export default function CheckoutModal({
 }: CheckoutModalProps) {
   const { lang, t } = useLanguage();
   const isEn = lang === "en";
-  const usdRate = useUsdRate(isEn);
+  const { currency, format, convert } = useCurrency(lang);
   const [customer, setCustomer] = useState<OrderCustomer>({
     nombre: "",
     email: "",
@@ -75,17 +71,13 @@ export default function CheckoutModal({
 
   const localizedZones = getShippingZones(lang);
   const currentZone = localizedZones[shippingZone] ?? SHIPPING_ZONES[shippingZone];
+  const bundle = computeBundleSummary(items);
   const shippingCost = computeShippingCost(shippingZone, subtotal);
-  const totalAmount = subtotal + shippingCost;
+  const totalAmount = bundle.netSubtotal + shippingCost;
   const remainingForFreeEur = Math.max(0, FREE_INTL_SHIPPING_THRESHOLD_EUR - subtotal);
   const isUsOrCa = /united states|usa|\bus\b|canada/i.test(customer.pais);
 
-  const fmtMoney = (eur: number, withCode = false) =>
-    isEn
-      ? withCode
-        ? formatUsd(eur, usdRate)
-        : formatUsdShort(eur, usdRate)
-      : `${eur} €`;
+  const fmtMoney = (eur: number, withCode = false) => format(eur, withCode);
 
   const handleExpressStripe = async () => {
     setError("");
@@ -93,7 +85,8 @@ export default function CheckoutModal({
     const res = await startExpressStripeCheckout({
       items,
       lang,
-      estimatedTotal: isEn ? eurToUsd(totalAmount, usdRate) : totalAmount,
+      currency,
+      estimatedTotal: convert(totalAmount),
     });
     setExpressLoading(false);
     if (res.error) setError(res.error);
@@ -161,7 +154,7 @@ export default function CheckoutModal({
         const checkoutRes = await fetch("/api/checkout", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ...orderPayload, lang }),
+          body: JSON.stringify({ ...orderPayload, lang, currency }),
         }).catch(() => null);
 
         const checkoutData = checkoutRes
@@ -179,8 +172,8 @@ export default function CheckoutModal({
         if (checkoutData?.mode === "stripe" && checkoutData?.url) {
           trackEvent("checkout_iniciado", {
             modo: "stripe",
-            importe: isEn ? eurToUsd(totalAmount, usdRate) : totalAmount,
-            divisa: isEn ? "USD" : "EUR",
+            importe: convert(totalAmount),
+            divisa: currency.toUpperCase(),
           });
           window.location.assign(checkoutData.url);
           return;
@@ -215,8 +208,8 @@ export default function CheckoutModal({
 
       trackEvent("checkout_iniciado", {
         modo: "reserva",
-        importe: isEn ? eurToUsd(totalAmount, usdRate) : totalAmount,
-        divisa: isEn ? "USD" : "EUR",
+        importe: convert(totalAmount),
+        divisa: currency.toUpperCase(),
       });
       clearCart();
       onSuccess(orderId);
@@ -381,8 +374,8 @@ export default function CheckoutModal({
             {remainingForFreeEur > 0 && shippingZone !== "canarias" && (
               <p className="mt-1 font-mono text-[10px] text-[#C5A880]">
                 {t(
-                  `Consejo: pedidos desde ${FREE_INTL_SHIPPING_THRESHOLD_EUR} € tienen envío asegurado GRATIS.`,
-                  `Tip: Orders over ${formatUsdShort(FREE_INTL_SHIPPING_THRESHOLD_EUR, usdRate)} USD unlock FREE Insured US Air Shipping.`
+                  `Consejo: pedidos desde ${fmtMoney(FREE_INTL_SHIPPING_THRESHOLD_EUR)} tienen envío asegurado GRATIS.`,
+                  `Tip: Orders over ${fmtMoney(FREE_INTL_SHIPPING_THRESHOLD_EUR, true)} unlock FREE Insured Worldwide Shipping.`
                 )}
               </p>
             )}
@@ -393,6 +386,12 @@ export default function CheckoutModal({
               <span>{t("Subtotal copias Fine Art:", "Fine Art prints subtotal:")}</span>
               <span>{fmtMoney(subtotal)}</span>
             </div>
+            {bundle.hasBundleDiscount && (
+              <div className="flex items-center justify-between text-emerald-300">
+                <span>{t("Pack Coleccionista (-15 %):", "Collector Set (-15%):")}</span>
+                <span>−{fmtMoney(bundle.discountEur)}</span>
+              </div>
+            )}
             <div className="flex items-center justify-between text-[#A39E93]">
               <span>{t(`Envío asegurado (${currentZone.label}):`, `Insured shipping (${currentZone.label}):`)}</span>
               <span className={shippingCost === 0 ? "text-[#C5A880]" : ""}>
@@ -690,12 +689,12 @@ export default function CheckoutModal({
                 ? t("Procesando...", "Processing...")
                 : paymentMethod === "stripe"
                 ? t(
-                    `Pagar ${totalAmount} € →`,
-                    `Pay ${formatUsd(totalAmount, usdRate)} →`
+                    `Pagar ${fmtMoney(totalAmount, true)} →`,
+                    `Pay ${fmtMoney(totalAmount, true)} →`
                   )
                 : t(
-                    `Confirmar Reserva (${totalAmount} €) →`,
-                    `Confirm Order (${formatUsd(totalAmount, usdRate)}) →`
+                    `Confirmar Reserva (${fmtMoney(totalAmount, true)}) →`,
+                    `Confirm Order (${fmtMoney(totalAmount, true)}) →`
                   )}
             </button>
           </div>

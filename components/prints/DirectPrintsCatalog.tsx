@@ -7,10 +7,15 @@ import { useSearchParams } from "next/navigation";
 import type { Photo, PhotoCategory } from "@/types/photo";
 import { CATEGORY_METADATA, PHOTO_CATEGORIES } from "@/types/photo";
 import { BASE_PRINT_FORMATS } from "@/data/formatos";
+import {
+  COLOR_TONE_OPTIONS,
+  PHOTO_COLOR_PALETTES,
+  type PhotoColorTone,
+} from "@/data/photo-palettes";
 import PrintCardAction from "@/components/cart/PrintCardAction";
 import { useLanguage } from "@/lib/i18n";
 import { getLocalizedPhoto } from "@/lib/i18n-works";
-import { formatUsd, useUsdRate } from "@/lib/currency";
+import { useCurrency } from "@/lib/currency";
 
 interface DirectPrintsCatalogProps {
   allPhotos: Photo[];
@@ -26,12 +31,13 @@ export default function DirectPrintsCatalog({
 }: DirectPrintsCatalogProps) {
   const { lang, t } = useLanguage();
   const isEn = lang === "en";
-  const usdRate = useUsdRate(isEn);
+  const { currency, formatFull } = useCurrency(lang);
   const searchParams = useSearchParams();
   const obraParam = searchParams.get("obra") ?? "";
 
   const [activeCategory, setActiveCategory] = useState<PhotoCategory | "all">("all");
   const [orientationFilter, setOrientationFilter] = useState<OrientationFilter>("all");
+  const [colorFilter, setColorFilter] = useState<PhotoColorTone | "all">("all");
   const [searchQuery, setSearchQuery] = useState(obraParam);
   const [sortMode, setSortMode] = useState<SortMode>("curated");
   const [visibleCount, setVisibleCount] = useState(INITIAL_BATCH);
@@ -61,6 +67,10 @@ export default function DirectPrintsCatalog({
       if (activeCategory !== "all" && p.category !== activeCategory) return false;
       if (orientationFilter === "landscape" && p.width < p.height) return false;
       if (orientationFilter === "portrait" && p.height <= p.width) return false;
+      if (colorFilter !== "all") {
+        const tones = PHOTO_COLOR_PALETTES[p.slug] ?? [];
+        if (!tones.includes(colorFilter)) return false;
+      }
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();
         const pEn = getLocalizedPhoto(p, "en");
@@ -85,7 +95,7 @@ export default function DirectPrintsCatalog({
       );
     }
     return base;
-  }, [allPhotos, activeCategory, orientationFilter, searchQuery, sortMode]);
+  }, [allPhotos, activeCategory, orientationFilter, colorFilter, searchQuery, sortMode]);
 
   const visiblePhotos = useMemo(
     () => filteredPhotos.slice(0, visibleCount),
@@ -171,6 +181,60 @@ export default function DirectPrintsCatalog({
               ))}
             </div>
 
+            {/* Filtro por Paleta de Color Dominante */}
+            <div
+              role="group"
+              aria-label={t("Filtrar por paleta de color", "Filter by color palette")}
+              className="flex flex-wrap items-center gap-1.5"
+            >
+              <span className="font-mono text-[10px] uppercase tracking-wider text-[#8E8A80]">
+                {t("Paleta:", "Color:")}
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setColorFilter("all");
+                  setVisibleCount(INITIAL_BATCH);
+                }}
+                className={`rounded-full px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider transition cursor-pointer ${
+                  colorFilter === "all"
+                    ? "bg-[#EBE7DF] text-[#0B0C0E] font-medium"
+                    : "border border-white/15 text-[#A39E93] hover:text-white"
+                }`}
+              >
+                {t("Todos", "All")}
+              </button>
+              {COLOR_TONE_OPTIONS.map((tone) => {
+                const isSelected = colorFilter === tone.id;
+                const label = isEn ? tone.labelEn : tone.labelEs;
+                return (
+                  <button
+                    key={tone.id}
+                    type="button"
+                    title={label}
+                    aria-label={label}
+                    aria-pressed={isSelected}
+                    onClick={() => {
+                      setColorFilter(isSelected ? "all" : tone.id);
+                      setVisibleCount(INITIAL_BATCH);
+                    }}
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 font-mono text-[10px] transition cursor-pointer ${
+                      isSelected
+                        ? "border-[#C5A880] bg-[#C5A880]/15 text-[#F7F4EE]"
+                        : "border-white/10 bg-[#0B0C0E] text-[#A39E93] hover:border-white/30 hover:text-white"
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      style={{ backgroundColor: tone.swatch }}
+                      className="h-3 w-3 rounded-full ring-1 ring-white/25"
+                    />
+                    <span className="hidden xl:inline">{label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
             <div className="flex items-center gap-2">
               <label htmlFor="prints-sort" className="font-mono text-[10px] uppercase tracking-wider text-[#8E8A80]">
                 {t("Ordenar:", "Sort:")}
@@ -240,6 +304,7 @@ export default function DirectPrintsCatalog({
             onClick={() => {
               setActiveCategory("all");
               setOrientationFilter("all");
+              setColorFilter("all");
               setSearchQuery("");
               setVisibleCount(INITIAL_BATCH);
             }}
@@ -297,11 +362,9 @@ export default function DirectPrintsCatalog({
                       </h3>
                       <div className="shrink-0 text-right">
                         <span className="block whitespace-nowrap font-serif text-base text-[#C5A880]">
-                          {isEn
-                            ? `From ${formatUsd(baseEur, usdRate)}`
-                            : `Desde ${baseEur}\u00A0€`}
+                          {t("Desde", "From")} {formatFull(baseEur)}
                         </span>
-                        {isEn && (
+                        {currency !== "eur" && (
                           <span className="block whitespace-nowrap font-mono text-[10px] text-[#8E8A80]">
                             (€{baseEur})
                           </span>

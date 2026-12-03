@@ -1,6 +1,9 @@
 import { createHmac, timingSafeEqual } from "crypto";
 import { NextResponse } from "next/server";
-import { buildStripePaymentCustomerEmailHtml } from "@/lib/email-templates";
+import {
+  buildGiftCardEmailHtml,
+  buildStripePaymentCustomerEmailHtml,
+} from "@/lib/email-templates";
 import { buildWhatsAppReplyUrl } from "@/lib/phone";
 import { addInboxItem, updateInboxItem } from "@/lib/server/inbox-store";
 import { DESTINATION_EMAIL, RESEND_OWNER_EMAIL, sendWithResend } from "@/lib/server/email";
@@ -159,8 +162,181 @@ function extractSessionContext(session: Record<string, unknown>) {
   };
 }
 
+async function createStripeGiftPromoCode(params: {
+  giftCode: string;
+  amountCents: number;
+  currency: string;
+  recipientName: string;
+}): Promise<boolean> {
+  const stripeKey = process.env.STRIPE_SECRET_KEY;
+  if (!stripeKey || params.amountCents <= 0) return false;
+
+  try {
+    const expiresAt = Math.floor(Date.now() / 1000) + 365 * 24 * 60 * 60;
+    const couponBody = new URLSearchParams({
+      amount_off: String(params.amountCents),
+      currency: params.currency.toLowerCase(),
+      duration: "once",
+      max_redemptions: "1",
+      redeem_by: String(expiresAt),
+      name: `JARAL Gift Card · ${params.recipientName.slice(0, 22)}`,
+    });
+
+    const couponRes = await fetch("https://api.stripe.com/v1/coupons", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${stripeKey}`,
+        "Content-Type": "application/x-www-form-urlencoded",
+        "Idempotency-Key": `gift-coupon-${params.giftCode}`,
+      },
+      body: couponBody.toString(),
+    });
+    const coupon = await couponRes.json().catch(() => null);
+    if (!couponRes.ok || !coupon?.id) {
+      console.error("[stripe-webhook] No se pudo crear cupón de tarjeta regalo:", coupon);
+      return false;
+    }
+
+    const promoBody = new URLSearchParams({
+      "promotion[type]": "coupon",
+      "promotion[coupon]": String(coupon.id),
+      code: params.giftCode,
+      max_redemptions: "1",
+      expires_at: String(expiresAt),
+      active: "true",
+    });
+
+    const promoRes = await fetch("https://api.stripe.com/v1/promotion_codes", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${stripeKey}`,
+        "Content-Type": "application/x-www-form-urlencoded",
+        "Idempotency-Key": `gift-promo-${params.giftCode}`,
+      },
+      body: promoBody.toString(),
+    });
+    if (!promoRes.ok) {
+      // Compatibilidad con API Stripe previa que usa campo top-level `coupon`
+      const legacyPromoBody = new URLSearchParams({
+        coupon: String(coupon.id),
+        code: params.giftCode,
+        max_redemptions: "1",
+        expires_at: String(expiresAt),
+        active: "true",
+      });
+      const retry = await fetch("https://api.stripe.com/v1/promotion_codes", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${stripeKey}`,
+          "Content-Type": "application/x-www-form-urlencoded",
+          "Idempotency-Key": `gift-promo-legacy-${params.giftCode}`,
+        },
+        body: legacyPromoBody.toString(),
+      });
+      return retry.ok;
+    }
+    return true;
+  } catch (err) {
+    console.error("[stripe-webhook] Error creando código promocional regalo:", err);
+    return false;
+  }
+}
+
 async function handlePaidSession(session: Record<string, unknown>) {
   const ctx = extractSessionContext(session);
+  const metadata = (session.metadata as Record<string, string>) || {};
+
+  // Flujo dedicado: Tarjeta Regalo Digital JARAL (activa cupón 1 uso en Stripe + email certificado)
+  if (metadata.type === "gift_card" && metadata.giftCode) {
+    const giftCode = metadata.giftCode;
+    const recipientName = metadata.recipientName || ctx.customerName;
+    const senderName = metadata.senderName || ctx.customerName;
+    const recipientEmail = metadata.recipientEmail || "";
+    const giftMessage = metadata.giftMessage || "";
+    const amountCents = typeof session.amount_total === "number" ? session.amount_total : 0;
+
+    let promoActivated = false;
+    if (!ctx.isMockEvent && amountCents > 0) {
+      promoActivated = await createStripeGiftPromoCode({
+        giftCode,
+        amountCents,
+        currency: ctx.currency,
+        recipientName,
+      });
+    }
+
+    if (!ctx.isMockEvent) {
+      await addInboxItem({
+        id: giftCode,
+        type: "pedido",
+        customerName: senderName,
+        customerEmail: ctx.customerEmail,
+        subject: `Tarjeta Regalo JARAL (${giftCode}) — ${ctx.amountLabel}`,
+        message: `Para: ${recipientName}${recipientEmail ? ` (${recipientEmail})` : ""}${giftMessage ? `\nDedicatoria: ${giftMessage}` : ""}`,
+        status: "pagado",
+        orderTotal: ctx.amountTotal,
+        notes: `Tarjeta Regalo pagada vía Stripe (${ctx.amountLabel}). Código Stripe ${promoActivated ? "ACTIVADO automáticamente" : "revisar en Dashboard"}: ${giftCode}.`,
+      }).catch(() => null);
+    }
+
+    await notifyOwnerMobile({
+      kind: "pago",
+      title: `Tarjeta Regalo vendida · ${ctx.amountLabel}`,
+      message: `Código: ${giftCode} (${promoActivated ? "activado en Stripe" : "revisar"})\nDe: ${senderName} → Para: ${recipientName}`,
+      priority: 5,
+      tags: ["gift", "white_check_mark"],
+      tab: "inbox",
+    }).catch(() => null);
+
+    await sendWithResend(
+      {
+        to: [RESEND_OWNER_EMAIL],
+        replyTo: ctx.customerEmail || undefined,
+        subject: `[TARJETA REGALO VENDIDA] ${giftCode} — ${ctx.amountLabel}`,
+        text: [
+          `TARJETA REGALO FINE ART CONFIRMADA`,
+          `Código: ${giftCode} (Estado cupón Stripe: ${promoActivated ? "ACTIVO 1 uso · 12 meses" : "Verificar manualmente"})`,
+          `Importe: ${ctx.amountLabel}`,
+          `De: ${senderName} (${ctx.customerEmail || "Sin email"})`,
+          `Para: ${recipientName}${recipientEmail ? ` (${recipientEmail})` : ""}`,
+          giftMessage ? `Dedicatoria: ${giftMessage}` : "",
+        ]
+          .filter(Boolean)
+          .join("\n"),
+      },
+      "stripe-gift-owner"
+    ).catch(() => null);
+
+    const recipients = Array.from(
+      new Set([ctx.customerEmail, recipientEmail].filter((e) => Boolean(e)))
+    );
+    if (recipients.length > 0 && !ctx.isMockEvent) {
+      await sendWithResend(
+        {
+          to: recipients,
+          replyTo: DESTINATION_EMAIL,
+          subject:
+            ctx.lang === "en"
+              ? `Your JARAL Fine Art Gift Card (${ctx.amountLabel}) · ${giftCode}`
+              : `Tu Tarjeta Regalo Fine Art JARAL (${ctx.amountLabel}) · ${giftCode}`,
+          html: buildGiftCardEmailHtml({
+            lang: ctx.lang,
+            giftCode,
+            amountLabel: ctx.amountLabel,
+            recipientName,
+            senderName,
+            message: giftMessage || undefined,
+          }),
+          text:
+            ctx.lang === "en"
+              ? `JARAL Fine Art Gift Card (${ctx.amountLabel}) for ${recipientName} from ${senderName}. Code: ${giftCode}. Redeem at https://www.jaraleditions.com/en/prints`
+              : `Tarjeta Regalo Fine Art JARAL (${ctx.amountLabel}) para ${recipientName} de ${senderName}. Código: ${giftCode}. Canjéalo en https://www.jaraleditions.com/prints`,
+        },
+        "stripe-gift-customer"
+      ).catch(() => null);
+    }
+    return;
+  }
   const whatsappUrl = buildWhatsAppReplyUrl(
     ctx.customerPhone,
     ctx.lang === "en"

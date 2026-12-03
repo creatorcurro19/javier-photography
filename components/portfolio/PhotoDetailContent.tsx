@@ -12,10 +12,11 @@ import PrintCTA from "@/components/photo/PrintCTA";
 import RelatedPhotos from "@/components/photo/RelatedPhotos";
 import { PAGOS_ACTIVOS } from "@/data/site-config";
 import { addToCart, getFormatsForPhoto } from "@/lib/cart";
-import { eurToUsd, formatUsd, formatUsdShort, useUsdRate } from "@/lib/currency";
+import { useCurrency } from "@/lib/currency";
 import { startExpressStripeCheckout } from "@/lib/express-checkout";
 import { useLanguage } from "@/lib/i18n";
 import { getLocalizedPhoto } from "@/lib/i18n-works";
+import { getEditionAvailability } from "@/lib/photos";
 import { FREE_INTL_SHIPPING_THRESHOLD_EUR, type PrintFormat } from "@/types/cart";
 import { CATEGORY_METADATA, type Photo } from "@/types/photo";
 
@@ -36,7 +37,7 @@ export default function PhotoDetailContent({
 }: PhotoDetailContentProps) {
   const { lang, t } = useLanguage();
   const isEn = lang === "en";
-  const usdRate = useUsdRate(isEn);
+  const { currency, formatFull, formatShort, convert } = useCurrency(lang);
   const photo = getLocalizedPhoto(rawPhoto, lang);
   const prevLoc = prev ? getLocalizedPhoto(prev, lang) : undefined;
   const nextLoc = next ? getLocalizedPhoto(next, lang) : undefined;
@@ -56,9 +57,10 @@ export default function PhotoDetailContent({
   const selectedFormat = formats[selectedFormatId];
   const selectedPriceEur = selectedFormat.price;
   const qualifiesFreeIntl = selectedPriceEur >= FREE_INTL_SHIPPING_THRESHOLD_EUR;
-  const editionTotal = rawPhoto.pricing?.editionTotal ?? 25;
+  const edition = getEditionAvailability(rawPhoto);
 
   const handleQuickAddToBag = () => {
+    if (edition.isSoldOut) return;
     addToCart({
       photoId: rawPhoto.id,
       slug: rawPhoto.slug,
@@ -76,6 +78,7 @@ export default function PhotoDetailContent({
   };
 
   const handleQuickBuyNow = async () => {
+    if (edition.isSoldOut) return;
     const cartItem = addToCart({
       photoId: rawPhoto.id,
       slug: rawPhoto.slug,
@@ -94,7 +97,8 @@ export default function PhotoDetailContent({
       const res = await startExpressStripeCheckout({
         items: [cartItem],
         lang,
-        estimatedTotal: isEn ? eurToUsd(selectedPriceEur, usdRate) : selectedPriceEur,
+        currency,
+        estimatedTotal: convert(selectedPriceEur),
       });
       setQuickCheckingOut(false);
       if (res.redirected) return;
@@ -149,12 +153,27 @@ export default function PhotoDetailContent({
               <div className="rounded-xl border border-[#C5A880]/30 bg-[#151618] p-5 space-y-4">
                 <div className="flex items-baseline justify-between gap-3">
                   <div>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#C5A880]">
-                      {t(`Edición Limitada de ${editionTotal}`, `Signed Edition of ${editionTotal}`)}
-                    </p>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#C5A880]">
+                        {edition.isSoldOut
+                          ? t(
+                              `Edición Agotada (${edition.total}/${edition.total})`,
+                              `Edition Sold Out (${edition.total}/${edition.total})`
+                            )
+                          : t(
+                              `Edición Limitada · Quedan ${edition.remaining} de ${edition.total}`,
+                              `Signed Edition · ${edition.remaining} of ${edition.total} left`
+                            )}
+                      </p>
+                      {edition.isLowStock && (
+                        <span className="rounded border border-amber-400/40 bg-amber-400/10 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-amber-200">
+                          {t("Últimas copias", "Final prints")}
+                        </span>
+                      )}
+                    </div>
                     <p className="mt-1 font-serif text-2xl font-light text-[#F7F4EE]">
-                      {isEn ? formatUsd(selectedPriceEur, usdRate) : `${selectedPriceEur}\u00A0€`}
-                      {isEn && (
+                      {formatFull(selectedPriceEur)}
+                      {currency !== "eur" && (
                         <span className="ml-1.5 font-mono text-[11px] text-[#8E8A80]">
                           (€{selectedPriceEur})
                         </span>
@@ -171,7 +190,7 @@ export default function PhotoDetailContent({
                   {(Object.keys(formats) as Array<PrintFormat["id"]>).map((fmtKey) => {
                     const fmt = formats[fmtKey];
                     const isSelected = selectedFormatId === fmtKey;
-                    const isDisabled = Boolean(fmt.disabled);
+                    const isDisabled = Boolean(fmt.disabled) || edition.isSoldOut;
                     const shortLabel = fmt.name
                       .replace("Formato ", "")
                       .replace(" Format", "");
@@ -194,7 +213,7 @@ export default function PhotoDetailContent({
                           {shortLabel}
                         </span>
                         <span className="mt-0.5 font-serif text-base font-light text-[#F7F4EE] whitespace-nowrap">
-                          {isEn ? formatUsdShort(fmt.price, usdRate) : `${fmt.price}\u00A0€`}
+                          {formatShort(fmt.price)}
                         </span>
                         <span className="font-mono text-[9px] text-[#8E8A80] truncate">
                           {fmt.dimensions}
@@ -211,7 +230,14 @@ export default function PhotoDetailContent({
                 )}
 
                 <div className="flex flex-wrap items-center gap-2.5">
-                  {PAGOS_ACTIVOS ? (
+                  {edition.isSoldOut ? (
+                    <Link
+                      href={`/contact?motivo=print&obra=${encodeURIComponent(photo.title)}`}
+                      className="w-full inline-flex min-h-[44px] items-center justify-center rounded-lg border border-white/20 bg-[#0B0C0E] px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#EBE7DF] transition hover:border-[#C5A880] hover:text-white"
+                    >
+                      {t("Edición agotada · Consultar prueba de artista →", "Edition sold out · Inquire Artist Proof →")}
+                    </Link>
+                  ) : PAGOS_ACTIVOS ? (
                     <>
                       <button
                         type="button"
@@ -244,22 +270,27 @@ export default function PhotoDetailContent({
                   )}
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] pt-3 font-mono text-[10px] text-[#A39E93]">
-                  <span>
-                    {isEn
-                      ? qualifiesFreeIntl
-                        ? "✓ FREE insured US shipping included"
-                        : "✓ Free US shipping over $240 · 12–20d delivery"
-                      : qualifiesFreeIntl
-                      ? "✓ Envío asegurado GRATIS incluido · Tubo rígido"
-                      : "✓ Gratis en Canarias y +220 € · Tubo rígido"}
-                  </span>
-                  <a
-                    href="#adquirir-copia"
-                    className="text-[#C5A880] underline underline-offset-4 hover:text-white"
-                  >
-                    {t("Ver en pared con marco ↓", "Preview framed on wall ↓")}
-                  </a>
+                <div className="space-y-1.5 border-t border-white/[0.08] pt-3 font-mono text-[10px] text-[#A39E93]">
+                  <p className="text-[#E5D3B3]">
+                    ✦ {t("Díptico / Tríptico: -15 % automático al llevar 2 o más láminas", "Collector Set: automatic 15% off when ordering 2+ prints")}
+                  </p>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span>
+                      {isEn
+                        ? qualifiesFreeIntl
+                          ? "✓ FREE insured worldwide shipping included"
+                          : `✓ Free shipping over ${formatShort(FREE_INTL_SHIPPING_THRESHOLD_EUR)}`
+                        : qualifiesFreeIntl
+                        ? "✓ Envío asegurado GRATIS incluido · Tubo rígido"
+                        : `✓ Gratis en Canarias y +${formatShort(FREE_INTL_SHIPPING_THRESHOLD_EUR)}`}
+                    </span>
+                    <a
+                      href="#adquirir-copia"
+                      className="text-[#C5A880] underline underline-offset-4 hover:text-white"
+                    >
+                      {t("Probar en tu pared ↓", "Preview on your wall ↓")}
+                    </a>
+                  </div>
                 </div>
               </div>
             ) : (

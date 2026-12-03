@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "@/components/ui/LocalizedLink";
 import Container from "@/components/ui/Container";
 import { trackEvent } from "@/lib/analytics";
@@ -9,6 +10,39 @@ import { useLanguage } from "@/lib/i18n";
 interface CollectorSignupProps {
   compact?: boolean;
 }
+
+const FREE_WALLPAPERS = [
+  {
+    id: "lynx",
+    thumb: "/images/portfolio/fauna-naturaleza/mirada-del-lince-boreal.jpg",
+    href: "/downloads/wallpapers/jaral-ojos-de-ambar-4k.jpg",
+    fileName: "JARAL-Ojos-de-Ambar-4K.jpg",
+    titleEs: "Ojos de Ámbar",
+    titleEn: "Amber Eyes",
+    formatEs: "4K Escritorio",
+    formatEn: "4K Desktop",
+  },
+  {
+    id: "teide",
+    thumb: "/images/portfolio/paisajes-documental/cumbre-nevada-al-alba.jpg",
+    href: "/downloads/wallpapers/jaral-alba-sobre-el-volcan-4k.jpg",
+    fileName: "JARAL-Alba-sobre-el-Volcan-4K.jpg",
+    titleEs: "Alba sobre el Volcán",
+    titleEn: "Dawn over Teide",
+    formatEs: "4K Escritorio",
+    formatEn: "4K Desktop",
+  },
+  {
+    id: "dunes",
+    thumb: "/images/portfolio/paisajes-documental/dunas-en-el-crepusculo.jpg",
+    href: "/downloads/wallpapers/jaral-dunas-crepusculo-mobile.jpg",
+    fileName: "JARAL-Dunas-Crepusculo-Mobile.jpg",
+    titleEs: "Dunas en el Crepúsculo",
+    titleEn: "Dunes at Dusk",
+    formatEs: "Retina Móvil",
+    formatEn: "Mobile Retina",
+  },
+] as const;
 
 export default function CollectorSignup({ compact = false }: CollectorSignupProps) {
   const { lang, t } = useLanguage();
@@ -101,37 +135,80 @@ export default function CollectorSignup({ compact = false }: CollectorSignupProp
               </p>
               <h2 className="mt-2 font-serif text-2xl sm:text-3xl font-light text-[#F7F4EE] tracking-tight">
                 {t(
-                  "10% en tu primera obra y aviso de nuevas tiradas",
-                  "Get 10% off your first limited-edition print"
+                  "Descarga gratis 3 fondos 4K firmados + 10 % en tu primera obra",
+                  "Get 3 free 4K JARAL wallpapers + 10% off your first print"
                 )}
               </h2>
               <p className="mt-2.5 text-sm font-light leading-relaxed text-[#A39E93]">
                 {isEn
-                  ? "Not ready to pick a piece today? Join the studio list for early access to newly released signed editions (12–25 prints), framing tips, and an instant 10% collector welcome code."
-                  : "Recibe acceso prioritario antes de abrir nuevas ediciones limitadas firmadas (12–25 ejemplares), notas de campo y un 10% de bienvenida en tu primera lámina."}
+                  ? "Join the private studio list to instantly unlock 3 signed 4K wallpapers (desktop & mobile) from Tenerife and wildlife expeditions, plus early access to limited editions and a 10% collector welcome code."
+                  : "Únete a la lista privada del estudio y desbloquea al instante 3 fondos 4K firmados (escritorio y móvil) de Tenerife y fauna, acceso anticipado a nuevas tiradas y un 10 % en tu primera lámina."}
               </p>
+
+              {/* Mini previsualización visual de los 3 fondos 4K incluidos */}
+              <div className="mt-4 flex items-center gap-2.5">
+                {FREE_WALLPAPERS.map((wp) => (
+                  <div
+                    key={wp.id}
+                    className="relative h-12 w-16 overflow-hidden rounded border border-white/15 bg-[#0B0C0E]"
+                    title={isEn ? `${wp.titleEn} (${wp.formatEn})` : `${wp.titleEs} (${wp.formatEs})`}
+                  >
+                    <Image
+                      src={wp.thumb}
+                      alt={isEn ? wp.titleEn : wp.titleEs}
+                      fill
+                      sizes="64px"
+                      className="object-cover"
+                    />
+                  </div>
+                ))}
+                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#C5A880]">
+                  {t("3 fondos 4K · Descarga directa", "3 × 4K Wallpapers · Instant download")}
+                </span>
+              </div>
             </div>
 
             <div className="lg:col-span-6">
               {status === "success" ? (
-                <div className="rounded-lg border border-[#C5A880]/40 bg-[#0B0C0E] p-6 text-center">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#C5A880]">
-                    {t("✓ Bienvenido al Círculo", "✓ Welcome to the Collector's Circle")}
-                  </p>
-                  <p className="mt-2 font-serif text-xl text-[#F7F4EE]">
-                    {t(
-                      "Ya formas parte de la lista privada de estudio.",
-                      "You're on the private studio list."
-                    )}
-                  </p>
-                  {promoCode && (
-                    <p className="mt-3 font-mono text-xs text-[#D4CEC3]">
-                      {t("Código de bienvenida (10% DTO):", "Use at Stripe checkout for 10% off:")}{" "}
-                      <span className="ml-1 inline-block rounded border border-[#C5A880]/40 bg-[#C5A880]/15 px-2.5 py-1 font-semibold tracking-[0.2em] text-[#C5A880]">
-                        {promoCode}
-                      </span>
+                <div className="rounded-lg border border-[#C5A880]/40 bg-[#0B0C0E] p-6 space-y-4">
+                  <div className="text-center">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#C5A880]">
+                      {t("✓ Bienvenido al Círculo", "✓ Welcome to the Collector's Circle")}
                     </p>
-                  )}
+                    <p className="mt-1.5 font-serif text-xl text-[#F7F4EE]">
+                      {t(
+                        "Aquí tienes tu regalo de estudio y tu 10 %",
+                        "Your free 4K wallpapers & 10% code are ready"
+                      )}
+                    </p>
+                    {promoCode && (
+                      <p className="mt-2.5 font-mono text-xs text-[#D4CEC3]">
+                        {t("Código 10 % DTO:", "10% Off Code:")}{" "}
+                        <span className="ml-1 inline-block rounded border border-[#C5A880]/40 bg-[#C5A880]/15 px-2.5 py-0.5 font-semibold tracking-[0.2em] text-[#C5A880]">
+                          {promoCode}
+                        </span>
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Descarga directa de los 3 fondos 4K firmados */}
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 pt-2 border-t border-white/[0.08]">
+                    {FREE_WALLPAPERS.map((wp) => (
+                      <a
+                        key={wp.id}
+                        href={wp.href}
+                        download={wp.fileName}
+                        className="flex flex-col items-center gap-1 rounded border border-white/15 bg-[#151618] px-3 py-2.5 text-center transition hover:border-[#C5A880] hover:bg-[#C5A880]/10"
+                      >
+                        <span className="font-serif text-xs text-[#F7F4EE]">
+                          {isEn ? wp.titleEn : wp.titleEs}
+                        </span>
+                        <span className="font-mono text-[9px] uppercase tracking-wider text-[#C5A880]">
+                          ↓ {isEn ? wp.formatEn : wp.formatEs}
+                        </span>
+                      </a>
+                    ))}
+                  </div>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-3" noValidate>
@@ -166,8 +243,8 @@ export default function CollectorSignup({ compact = false }: CollectorSignupProp
                       className="min-h-[48px] shrink-0 rounded-lg border border-[#C5A880] bg-[#C5A880] px-6 py-3 font-mono text-xs uppercase tracking-[0.2em] font-semibold text-[#0B0C0E] transition hover:bg-white hover:border-white disabled:opacity-60 cursor-pointer"
                     >
                       {status === "loading"
-                        ? t("Enviando...", "Joining...")
-                        : t("Unirme · 10% DTO →", "Unlock 10% Off →")}
+                        ? t("Enviando...", "Unlocking...")
+                        : t("Descargar 4K + 10 % →", "Unlock 4K + 10% →")}
                     </button>
                   </div>
 

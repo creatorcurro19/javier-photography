@@ -11,12 +11,8 @@ import { FREE_INTL_SHIPPING_THRESHOLD_EUR, type PrintFormat } from "@/types/cart
 import { useLanguage } from "@/lib/i18n";
 import { getLocalizedPhoto } from "@/lib/i18n-works";
 import { AndalusianStarMark } from "@/components/ui/AndalusianMotif";
-import {
-  eurToUsd,
-  formatUsd,
-  formatUsdShort,
-  useUsdRate,
-} from "@/lib/currency";
+import { useCurrency } from "@/lib/currency";
+import { getEditionAvailability } from "@/lib/photos";
 import { startExpressStripeCheckout } from "@/lib/express-checkout";
 
 interface AddToCartModalProps {
@@ -31,7 +27,7 @@ export default function AddToCartModal({
   onClose,
 }: AddToCartModalProps) {
   const { lang, t } = useLanguage();
-  const usdRate = useUsdRate(lang === "en");
+  const { currency, formatFull, formatShort, convert } = useCurrency(lang);
   const photo = getLocalizedPhoto(rawPhoto, lang);
   const formats = getFormatsForPhoto(rawPhoto, lang);
   const [selectedFormatId, setSelectedFormatId] = useState<PrintFormat["id"]>(() =>
@@ -49,12 +45,13 @@ export default function AddToCartModal({
   const unitPrice = currentFormat.price;
   const totalPrice = unitPrice * quantity;
   const qualifiesFreeUsShipping = totalPrice >= FREE_INTL_SHIPPING_THRESHOLD_EUR;
-  const editionTotal = photo.pricing?.editionTotal ?? 25;
+  const edition = getEditionAvailability(rawPhoto);
   const shortPaper = rawPhoto.pricing?.paper.includes("Baritado")
     ? t("Papel Baritado 340g · ISO 9706", "Baryta Satin Paper 340g · ISO 9706")
     : t("Papel 100% Algodón 308g · ISO 9706", "100% Cotton Hahnemühle 308g · ISO 9706");
 
   const handleAdd = () => {
+    if (edition.isSoldOut) return;
     addToCart({
       photoId: rawPhoto.id,
       slug: rawPhoto.slug,
@@ -76,6 +73,7 @@ export default function AddToCartModal({
   };
 
   const handleBuyNow = async () => {
+    if (edition.isSoldOut) return;
     const cartItem = addToCart({
       photoId: rawPhoto.id,
       slug: rawPhoto.slug,
@@ -94,7 +92,8 @@ export default function AddToCartModal({
       const result = await startExpressStripeCheckout({
         items: [cartItem],
         lang,
-        estimatedTotal: isEn ? eurToUsd(totalPrice, usdRate) : totalPrice,
+        currency,
+        estimatedTotal: convert(totalPrice),
       });
       setCheckingOut(false);
       if (result.redirected) return;
@@ -142,8 +141,8 @@ export default function AddToCartModal({
                 <AndalusianStarMark className="h-2.5 w-2.5 shrink-0 text-[#C5A880]" />
                 <span className="truncate">
                   {t(
-                    `Ed. Limitada (${editionTotal} ej.)`,
-                    `Limited Ed. of ${editionTotal}`
+                    `Ed. Limitada (${edition.remaining}/${edition.total} disp.)`,
+                    `Limited Ed. (${edition.remaining}/${edition.total} left)`
                   )}
                 </span>
               </div>
@@ -195,7 +194,7 @@ export default function AddToCartModal({
                       )}
                     </div>
                     <span className="mt-1 whitespace-nowrap font-serif text-lg font-light text-[#EBE7DF]">
-                      {isEn ? formatUsdShort(fmt.price, usdRate) : `${fmt.price}\u00A0€`}
+                      {formatShort(fmt.price)}
                     </span>
                     <span className="mt-0.5 font-mono text-[9px] text-[#A39E93]">
                       {fmt.dimensions}
@@ -219,9 +218,9 @@ export default function AddToCartModal({
             <p className="font-medium text-[#EBE7DF]">
               {isEn
                 ? qualifiesFreeUsShipping
-                  ? "✓ Includes FREE Insured US Air Shipping (12–20 business days)"
-                  : `Insured US Air Shipping (${formatUsdShort(29, usdRate)}) · Free over $${Math.max(240, Math.ceil((FREE_INTL_SHIPPING_THRESHOLD_EUR * usdRate) / 5) * 5)}`
-                : "Impresión Fine Art sin enmarcar · Envío en tubo rígido protector"}
+                  ? "✓ Includes FREE Insured Air Shipping (12–20 business days)"
+                  : `Insured Air Shipping (${formatShort(29)}) · Free over ${formatShort(FREE_INTL_SHIPPING_THRESHOLD_EUR)}`
+                : `Impresión Fine Art sin enmarcar · Envío gratis Canarias y +${formatShort(FREE_INTL_SHIPPING_THRESHOLD_EUR)}`}
             </p>
             <p className="text-[11px] text-[#8E8A80] font-light leading-relaxed">
               {t(
@@ -265,7 +264,7 @@ export default function AddToCartModal({
                 {t("Total Selección", "Total")}
               </span>
               <span className="whitespace-nowrap font-serif text-2xl font-light text-[#EBE7DF]">
-                {isEn ? formatUsd(totalPrice, usdRate) : `${totalPrice}\u00A0€`}
+                {formatFull(totalPrice)}
               </span>
             </div>
           </div>
@@ -308,7 +307,7 @@ export default function AddToCartModal({
               </>
             ) : (
               <Link
-                href={`/contact?motivo=print&obra=${encodeURIComponent(photo.title)}&formato=${encodeURIComponent(`${currentFormat.name} (${currentFormat.dimensions} · ${isEn ? formatUsd(unitPrice, usdRate) : `${unitPrice} €`})`)}`}
+                href={`/contact?motivo=print&obra=${encodeURIComponent(photo.title)}&formato=${encodeURIComponent(`${currentFormat.name} (${currentFormat.dimensions} · ${formatFull(unitPrice)})`)}`}
                 onClick={onClose}
                 className="w-full rounded-lg border border-[#C5A880] bg-[#C5A880] py-3 text-center font-mono text-xs uppercase tracking-[0.2em] text-[#0B0C0E] font-semibold transition hover:bg-white hover:border-white"
               >

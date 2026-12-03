@@ -21,19 +21,17 @@ import { BASE_PRINT_FORMATS, formatPaperDimensions } from "@/data/formatos";
 import { PAGOS_ACTIVOS } from "@/data/site-config";
 import { WORKS_EN } from "@/data/works-en";
 import { useLanguage } from "@/lib/i18n";
-import {
-  eurToUsd,
-  formatUsd,
-  formatUsdShort,
-  useUsdRate,
-} from "@/lib/currency";
+import { useCurrency } from "@/lib/currency";
 import { startExpressStripeCheckout } from "@/lib/express-checkout";
-import { FREE_INTL_SHIPPING_THRESHOLD_EUR } from "@/types/cart";
+import {
+  computeBundleSummary,
+  FREE_INTL_SHIPPING_THRESHOLD_EUR,
+} from "@/types/cart";
 
 export default function CartDrawer() {
   const { lang, t } = useLanguage();
   const isEn = lang === "en";
-  const usdRate = useUsdRate(isEn);
+  const { currency, formatFull, formatShort, convert } = useCurrency(lang);
   const items = useSyncExternalStore(subscribeCart, getCartSnapshot, getCartServerSnapshot);
   const [isOpen, setIsOpen] = useState(false);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
@@ -66,6 +64,7 @@ export default function CartDrawer() {
   }, [isOpen, checkoutOpen]);
 
   const { subtotal, totalItems } = useMemo(() => getCartSummary(items), [items]);
+  const bundle = useMemo(() => computeBundleSummary(items), [items]);
   const qualifiesFreeUs = subtotal >= FREE_INTL_SHIPPING_THRESHOLD_EUR;
   const remainingForFreeEur = Math.max(0, FREE_INTL_SHIPPING_THRESHOLD_EUR - subtotal);
 
@@ -80,7 +79,8 @@ export default function CartDrawer() {
       const res = await startExpressStripeCheckout({
         items,
         lang,
-        estimatedTotal: isEn ? eurToUsd(subtotal, usdRate) : subtotal,
+        currency,
+        estimatedTotal: convert(bundle.netSubtotal),
       });
       setExpressLoading(false);
       if (res.redirected) return;
@@ -201,20 +201,37 @@ export default function CartDrawer() {
         ) : (
           /* Item List */
           <>
-            {/* Free Insured Shipping Progress Bar */}
-            <div className="border-b border-white/[0.08] bg-[#151618]/80 px-6 py-3 sm:px-8 font-mono text-[10px]">
+            {/* Free Insured Shipping + Collector Set (-15%) Progress Bar */}
+            <div className="border-b border-white/[0.08] bg-[#151618]/80 px-6 py-3 sm:px-8 font-mono text-[10px] space-y-1.5">
+              {bundle.hasBundleDiscount ? (
+                <p className="text-emerald-300">
+                  ✦{" "}
+                  {t(
+                    `Pack Coleccionista activo: ahorras ${formatShort(bundle.discountEur)} (-15 % automático en 2+ obras)`,
+                    `Collector Set unlocked: saving ${formatShort(bundle.discountEur)} (15% off 2+ prints)`
+                  )}
+                </p>
+              ) : (
+                <p className="text-[#E5D3B3]">
+                  ✦{" "}
+                  {t(
+                    "Añade 1 obra más (Díptico / Tríptico) y ahorra un 15 % automático",
+                    "Add 1 more print (Diptych / Triptych) to unlock 15% off automatically"
+                  )}
+                </p>
+              )}
               {qualifiesFreeUs ? (
                 <p className="text-[#C5A880]">
                   {t(
                     "✓ Tu pedido incluye envío asegurado GRATIS en tubo rígido",
-                    "✓ Unlocked: FREE Insured US & Worldwide Air Shipping"
+                    "✓ Unlocked: FREE Insured Worldwide Air Shipping"
                   )}
                 </p>
               ) : (
                 <p className="text-[#A39E93]">
                   {t(
-                    `Añade ${remainingForFreeEur} € más para envío asegurado GRATIS (Península, UE y EE. UU.)`,
-                    `Add ${formatUsdShort(remainingForFreeEur, usdRate)} more for FREE Insured US Air Shipping`
+                    `Añade ${formatShort(remainingForFreeEur)} más para envío asegurado GRATIS (Península, UE y EE. UU.)`,
+                    `Add ${formatShort(remainingForFreeEur)} more for FREE Insured Worldwide Shipping`
                   )}
                 </p>
               )}
@@ -317,7 +334,7 @@ export default function CartDrawer() {
 
                         <div className="text-right font-mono text-xs">
                           <span className="block font-semibold text-[#EBE7DF]">
-                            {isEn ? formatUsdShort(item.totalPrice, usdRate) : `${item.totalPrice} €`}
+                            {formatShort(item.totalPrice)}
                           </span>
                         </div>
                       </div>
@@ -357,21 +374,25 @@ export default function CartDrawer() {
               <div className="space-y-1.5 text-xs font-mono">
                 <div className="flex items-center justify-between text-[#8E8A80]">
                   <span>{t("Subtotal de obra:", "Prints subtotal:")}</span>
-                  <span>
-                    {isEn ? formatUsd(subtotal, usdRate) : `${subtotal} €`}
-                  </span>
+                  <span>{formatFull(subtotal)}</span>
                 </div>
+                {bundle.hasBundleDiscount && (
+                  <div className="flex items-center justify-between text-emerald-300">
+                    <span>{t("Pack Coleccionista (-15 %):", "Collector Set (-15%):")}</span>
+                    <span>−{formatShort(bundle.discountEur)}</span>
+                  </div>
+                )}
                 <div className="flex items-center justify-between text-[#8E8A80]">
                   <span>{t("Certificado y tubo rígido:", "Signed COA & rigid tube:")}</span>
                   <span className="text-[#EBE7DF]">{t("Incluido", "Included")}</span>
                 </div>
                 <div className="flex items-center justify-between text-[#8E8A80]">
-                  <span>{t("Envío asegurado:", "Insured US shipping:")}</span>
+                  <span>{t("Envío asegurado:", "Insured shipping:")}</span>
                   <span className={qualifiesFreeUs ? "text-[#C5A880] font-semibold" : "text-white/70"}>
                     {qualifiesFreeUs
                       ? t("GRATIS", "FREE")
                       : isEn
-                      ? formatUsdShort(29, usdRate)
+                      ? formatShort(29)
                       : t("Según destino", "Calculated at checkout")}
                   </span>
                 </div>
@@ -379,14 +400,20 @@ export default function CartDrawer() {
                   <span className="text-[#EBE7DF] uppercase tracking-wider font-serif">{t("Total estimado:", "Estimated total:")}</span>
                   <div className="text-right">
                     <span className="text-base font-semibold text-[#EBE7DF]">
-                      {isEn
-                        ? formatUsd(subtotal + (qualifiesFreeUs ? 0 : 29), usdRate)
-                        : `${subtotal} €`}
+                      {formatFull(
+                        bundle.netSubtotal + (isEn && !qualifiesFreeUs ? 29 : 0)
+                      )}
                     </span>
                     <span className="block font-mono text-[10px] text-[#C5A880]">
-                      {isEn
-                        ? "Billed natively in USD · Promo codes supported"
-                        : "Pago seguro EUR · Acepta códigos promocionales"}
+                      {bundle.hasBundleDiscount
+                        ? t(
+                            `Cobro seguro en ${currency.toUpperCase()} · -15 % Pack aplicado`,
+                            `Billed in ${currency.toUpperCase()} · 15% Set discount applied`
+                          )
+                        : t(
+                            `Pago seguro ${currency.toUpperCase()} · Acepta códigos promocionales`,
+                            `Billed natively in ${currency.toUpperCase()} · Promo codes supported`
+                          )}
                     </span>
                   </div>
                 </div>

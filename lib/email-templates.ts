@@ -1,5 +1,6 @@
 import { formatPaperDimensions, BASE_PRINT_FORMATS } from "@/data/formatos";
 import { getPlazos } from "@/data/plazos";
+import { SITE_CONFIG } from "@/data/site-config";
 import { WORKS_EN } from "@/data/works-en";
 import { formatUsd } from "@/lib/fx-constants";
 import type { SiteLang } from "@/lib/i18n-helpers";
@@ -318,6 +319,7 @@ export function buildWelcomeSubscriberEmailHtml(params: {
   promoCode?: string;
 }): string {
   const isEn = params.lang === "en";
+  const siteBase = SITE_CONFIG.siteUrl.replace(/\/$/, "");
   const promoBlock = params.promoCode
     ? `<div style="margin:20px 0;padding:16px 20px;border:1px solid rgba(197,168,128,0.45);background-color:#0E0F11;text-align:center;">
         <div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#C5A880;">
@@ -329,6 +331,23 @@ export function buildWelcomeSubscriberEmailHtml(params: {
       </div>`
     : "";
 
+  const wallpaperBlock = `
+    <div style="margin:20px 0;padding:16px 20px;border:1px solid rgba(255,255,255,0.08);background-color:#0E0F11;">
+      <div style="font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:#C5A880;margin-bottom:10px;">
+        ${isEn ? "Your 3 Free Signed 4K Wallpapers" : "Tus 3 Fondos de Pantalla 4K Firmados (Gratis)"}
+      </div>
+      <p style="margin:6px 0;font-size:13px;">
+        • <a href="${siteBase}/downloads/wallpapers/jaral-ojos-de-ambar-4k.jpg" style="color:#E5D3B3;text-decoration:underline;">${isEn ? "Amber Eyes — Lynx (4K Desktop)" : "Ojos de Ámbar — Lince (4K Escritorio)"}</a>
+      </p>
+      <p style="margin:6px 0;font-size:13px;">
+        • <a href="${siteBase}/downloads/wallpapers/jaral-alba-sobre-el-volcan-4k.jpg" style="color:#E5D3B3;text-decoration:underline;">${isEn ? "Dawn over Teide — Tenerife (4K Desktop)" : "Alba sobre el Volcán — Teide (4K Escritorio)"}</a>
+      </p>
+      <p style="margin:6px 0;font-size:13px;">
+        • <a href="${siteBase}/downloads/wallpapers/jaral-dunas-crepusculo-mobile.jpg" style="color:#E5D3B3;text-decoration:underline;">${isEn ? "Dunes at Dusk — Sahara (Retina Mobile)" : "Dunas en el Crepúsculo — Sahara (Retina Móvil)"}</a>
+      </p>
+    </div>
+  `;
+
   const body = isEn
     ? `
     <p style="margin:0 0 16px 0;">
@@ -338,8 +357,9 @@ export function buildWelcomeSubscriberEmailHtml(params: {
       You now have priority access to newly released limited editions (strictly capped at 12–25 signed prints on 100% cotton Hahnemühle Photo Rag 308 gsm paper), studio field notes, and private collector releases.
     </p>
     ${promoBlock}
+    ${wallpaperBlock}
     <p style="margin:16px 0 0 0;font-size:13px;color:#8E8A80;">
-      Orders over $240 USD include Free Insured Tracked Air Shipping to the United States and our 100% Free Transit-Damage Replacement Guarantee.
+      Orders over €220 (~$240 USD) include Free Insured Tracked Air Shipping worldwide and our 100% Free Transit-Damage Replacement Guarantee. Ordering 2+ prints unlocks an automatic 15% Collector Set discount.
     </p>
   `
     : `
@@ -350,13 +370,73 @@ export function buildWelcomeSubscriberEmailHtml(params: {
       Recibirás acceso anticipado a nuevas ediciones limitadas (numeradas y firmadas sobre papel 100% algodón Hahnemühle Photo Rag 308 g/m²) y crónicas de campo antes de su publicación general.
     </p>
     ${promoBlock}
+    ${wallpaperBlock}
     <p style="margin:16px 0 0 0;font-size:13px;color:#8E8A80;">
-      Envío gratuito en Canarias y envío internacional asegurado gratis a partir de 220 €.
+      Envío gratuito en Canarias y envío asegurado gratis desde 220 €. Además, al llevar 2 o más láminas disfrutas de un 15 % automático de Pack Coleccionista.
     </p>
   `;
 
   return wrapEmailShell(
-    isEn ? "Welcome to the Collector's Circle" : "Bienvenido/a al Círculo de Coleccionistas",
+    isEn ? "Your 4K Wallpapers & Welcome Code" : "Tus Fondos 4K y Código de Bienvenida",
+    isEn ? "JARAL · Fine Art Editions" : "JARAL · Ediciones Fine Art",
+    body,
+    params.lang
+  );
+}
+
+export function buildGiftCardEmailHtml(params: {
+  lang: SiteLang;
+  giftCode: string;
+  amountLabel: string;
+  recipientName: string;
+  senderName: string;
+  message?: string;
+}): string {
+  const isEn = params.lang === "en";
+  const siteBase = SITE_CONFIG.siteUrl.replace(/\/$/, "");
+  const printsUrl = isEn ? `${siteBase}/en/prints` : `${siteBase}/prints`;
+  const noteBlock = params.message
+    ? `<div style="margin:18px 0;padding:14px 18px;border-left:2px solid #C5A880;background-color:#0E0F11;font-style:italic;color:#EBE7DF;">
+        «${escapeHtml(params.message)}»
+      </div>`
+    : "";
+
+  const body = `
+    <p style="margin:0 0 14px 0;">
+      ${isEn ? "Dear" : "Para"} <strong style="color:#F7F4EE;">${escapeHtml(params.recipientName)}</strong>,
+    </p>
+    <p style="margin:0 0 16px 0;">
+      ${
+        isEn
+          ? `<strong style="color:#F7F4EE;">${escapeHtml(params.senderName)}</strong> has gifted you a <strong style="color:#C5A880;">JARAL Fine Art Gift Card</strong> valid toward any signed limited-edition print on 100% cotton Hahnemühle paper.`
+          : `<strong style="color:#F7F4EE;">${escapeHtml(params.senderName)}</strong> te ha regalado una <strong style="color:#C5A880;">Tarjeta Regalo Fine Art de JARAL</strong> canjeable por cualquier lámina de edición limitada firmada sobre papel algodón Hahnemühle.`
+      }
+    </p>
+    ${noteBlock}
+    <div style="margin:22px 0;padding:22px 20px;border:1px solid rgba(197,168,128,0.5);background-color:#0E0F11;text-align:center;">
+      <div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#C5A880;">
+        ${isEn ? "Fine Art Gift Certificate" : "Tarjeta Regalo Fine Art"} · ${escapeHtml(params.amountLabel)}
+      </div>
+      <div style="margin-top:10px;font-family:monospace;font-size:22px;letter-spacing:4px;color:#F7F4EE;font-weight:bold;">
+        ${escapeHtml(params.giftCode)}
+      </div>
+      <div style="margin-top:10px;font-size:12px;color:#A39E93;">
+        ${
+          isEn
+            ? "Enter this code in the Promotion Code field at Stripe Checkout · Valid for 12 months"
+            : "Introduce este código en el campo de código promocional en Stripe Checkout · Válido 12 meses"
+        }
+      </div>
+    </div>
+    <p style="margin:16px 0 0 0;text-align:center;">
+      <a href="${printsUrl}" style="display:inline-block;padding:12px 24px;background-color:#C5A880;color:#0B0C0E;font-family:monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;font-weight:bold;">
+        ${isEn ? "Explore Limited Editions →" : "Elegir tu Lámina Fine Art →"}
+      </a>
+    </p>
+  `;
+
+  return wrapEmailShell(
+    isEn ? `JARAL Fine Art Gift Card · ${params.amountLabel}` : `Tarjeta Regalo JARAL · ${params.amountLabel}`,
     isEn ? "JARAL · Fine Art Editions" : "JARAL · Ediciones Fine Art",
     body,
     params.lang

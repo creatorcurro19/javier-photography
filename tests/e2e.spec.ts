@@ -433,6 +433,46 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     expect(aboutRes.status()).toBe(200);
     expect(await aboutRes.text()).toContain("javier-espinosa");
 
+    // Multi-divisa EUR/USD/GBP en /api/fx y checkout expreso GBP + Pack Coleccionista (-15% 2+ obras)
+    const fxMultiRes = await request.get("/api/fx");
+    expect(fxMultiRes.status()).toBe(200);
+    const fxMulti = await fxMultiRes.json();
+    expect(fxMulti.rates.GBP).toBeGreaterThan(0.5);
+    expect(fxMulti.rates.USD).toBeGreaterThan(0.5);
+
+    const bundleGbpRes = await request.post("/api/checkout", {
+      data: {
+        express: true,
+        lang: "en",
+        currency: "gbp",
+        items: [
+          { slug: "mirada-del-lince-boreal", photoId: "fn-02", format: { id: "estudio" }, quantity: 1 },
+          { slug: "mar-de-dunas-al-ocaso", photoId: "pd-01", format: { id: "estudio" }, quantity: 1 },
+        ],
+      },
+    });
+    expect(bundleGbpRes.status()).toBe(200);
+    expect((await bundleGbpRes.json()).ok).toBe(true);
+
+    // Tarjeta regalo (/regalar, /en/regalar y validación /api/gift-card)
+    const giftPageRes = await request.get("/regalar");
+    expect(giftPageRes.status()).toBe(200);
+    const giftEnRes = await request.get("/en/regalar");
+    expect(giftEnRes.status()).toBe(200);
+    const badGiftRes = await request.post("/api/gift-card", {
+      data: { amountEur: 999, recipientName: "Test", senderName: "Test" },
+    });
+    expect(badGiftRes.status()).toBe(400);
+
+    // Guías SEO curatoriales ES/EN
+    const guiasRes = await request.get("/guias");
+    expect(guiasRes.status()).toBe(200);
+    const guiaDetailEn = await request.get("/en/guias/guia-tamanos-sobre-sofa");
+    expect(guiaDetailEn.status()).toBe(200);
+    const guiaHtml = await guiaDetailEn.text();
+    expect(guiaHtml).toContain('"@type":"FAQPage"');
+    expect(guiaHtml).toContain("Print Sizing Guide");
+
     // /api/subscribe responde errores en inglés cuando lang="en"
     const badSubEn = await request.post("/api/subscribe", {
       data: { email: "invalid-email", consent: true, lang: "en" },

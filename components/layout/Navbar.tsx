@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import JaralEmblem from "@/components/ui/JaralEmblem";
 import MobileNav from "@/components/layout/MobileNav";
 import LanguageToggle from "@/components/layout/LanguageToggle";
+import CurrencyToggle from "@/components/layout/CurrencyToggle";
 import CartButton from "@/components/cart/CartButton";
 import { SITE_CONFIG, SITE_SETTINGS } from "@/data/site-config";
 import { useLanguage } from "@/lib/i18n";
@@ -118,6 +119,7 @@ export default function Navbar() {
 
         {/* Acciones del encabezado */}
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <CurrencyToggle variant="compact" />
           <LanguageToggle />
           <CartButton />
           <MobileNav />

@@ -21,6 +21,7 @@ export interface PhotoPricing {
   };
   paper: string;
   editionTotal: number;
+  editionSold?: number;
   score: number;
 }
 

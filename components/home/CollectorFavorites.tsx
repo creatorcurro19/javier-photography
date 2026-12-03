@@ -5,7 +5,7 @@ import Link from "@/components/ui/LocalizedLink";
 import Container from "@/components/ui/Container";
 import PrintCardAction from "@/components/cart/PrintCardAction";
 import { BASE_PRINT_FORMATS } from "@/data/formatos";
-import { formatUsd, useUsdRate } from "@/lib/currency";
+import { useCurrency } from "@/lib/currency";
 import { useLanguage } from "@/lib/i18n";
 import { getLocalizedPhoto } from "@/lib/i18n-works";
 import { getCollectorFavoritePrints, getPrintablePhotos } from "@/lib/photos";
@@ -17,7 +17,7 @@ const FAVORITES = getCollectorFavoritePrints(6);
 export default function CollectorFavorites() {
   const { lang, t } = useLanguage();
   const isEn = lang === "en";
-  const usdRate = useUsdRate(isEn);
+  const { formatFull } = useCurrency(lang);
 
   if (FAVORITES.length === 0) return null;
 
@@ -100,8 +100,7 @@ export default function CollectorFavorites() {
                         </Link>
                       </h3>
                       <span className="shrink-0 whitespace-nowrap font-mono text-xs text-[#C5A880]">
-                        {t("Desde", "From")}{" "}
-                        {isEn ? formatUsd(basePrice, usdRate) : `${basePrice} €`}
+                        {t("Desde", "From")} {formatFull(basePrice)}
                       </span>
                     </div>
                     {photo.location && (

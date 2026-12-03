@@ -195,7 +195,7 @@ export default function WorkEditorModal({
   };
 
   const handlePricingChange = (
-    key: "estudio" | "galeria" | "coleccion" | "paper" | "editionTotal",
+    key: "estudio" | "galeria" | "coleccion" | "paper" | "editionTotal" | "editionSold",
     value: string | number
   ) => {
     setFormData((prev) => {
@@ -757,7 +757,7 @@ export default function WorkEditorModal({
                 })}
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                   <label className={labelClass}>Tamaño máximo recomendado</label>
                   <select
@@ -778,6 +778,23 @@ export default function WorkEditorModal({
                     min={1}
                     value={formData.pricing?.editionTotal ?? ""}
                     onChange={(e) => handlePricingChange("editionTotal", parseInt(e.target.value, 10) || 0)}
+                    className={`${inputClass} font-mono`}
+                  />
+                </div>
+                <div>
+                  <label className={labelClass}>Ejemplares vendidos</label>
+                  <input
+                    type="number"
+                    inputMode="numeric"
+                    min={0}
+                    max={formData.pricing?.editionTotal ?? 99}
+                    value={formData.pricing?.editionSold ?? 0}
+                    onChange={(e) =>
+                      handlePricingChange(
+                        "editionSold",
+                        Math.max(0, parseInt(e.target.value, 10) || 0)
+                      )
+                    }
                     className={`${inputClass} font-mono`}
                   />
                 </div>

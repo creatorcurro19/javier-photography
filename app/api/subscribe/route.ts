@@ -73,15 +73,15 @@ export async function POST(req: Request) {
           to: [rawEmail],
           replyTo: DESTINATION_EMAIL,
           subject: isEn
-            ? "Welcome to the Collector's Circle — JARAL"
-            : "Bienvenido/a al Círculo de Coleccionistas — JARAL",
+            ? "Your 3 Free 4K Wallpapers + 10% Welcome Code — JARAL"
+            : "Tus 3 Fondos 4K Gratis + 10% de Bienvenida — JARAL",
           html: buildWelcomeSubscriberEmailHtml({
             lang: reqLang,
             promoCode: promoCode || undefined,
           }),
           text: isEn
-            ? `Welcome to the JARAL Collector's Circle (by Javier Espinosa)!${promoCode ? ` Your welcome code for 10% off your first print: ${promoCode}.` : ""}`
-            : `¡Bienvenido/a al Círculo de Coleccionistas de JARAL (Javier Espinosa)!${promoCode ? ` Tu código de bienvenida del 10%: ${promoCode}.` : ""}`,
+            ? `Welcome to the JARAL Collector's Circle (by Javier Espinosa)!${promoCode ? ` Your welcome code for 10% off your first print: ${promoCode}.` : ""} Free 4K Wallpapers: https://www.jaraleditions.com/downloads/wallpapers/jaral-ojos-de-ambar-4k.jpg | https://www.jaraleditions.com/downloads/wallpapers/jaral-alba-sobre-el-volcan-4k.jpg | https://www.jaraleditions.com/downloads/wallpapers/jaral-dunas-crepusculo-mobile.jpg`
+            : `¡Bienvenido/a al Círculo de Coleccionistas de JARAL (Javier Espinosa)!${promoCode ? ` Tu código de bienvenida del 10%: ${promoCode}.` : ""} Fondos 4K gratis: https://www.jaraleditions.com/downloads/wallpapers/jaral-ojos-de-ambar-4k.jpg | https://www.jaraleditions.com/downloads/wallpapers/jaral-alba-sobre-el-volcan-4k.jpg | https://www.jaraleditions.com/downloads/wallpapers/jaral-dunas-crepusculo-mobile.jpg`,
         },
         "subscribe-welcome"
       ).catch(() => false);

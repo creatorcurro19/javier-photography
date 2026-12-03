@@ -60,6 +60,12 @@ export default function Footer() {
                     {t("Cuaderno", "Journal")}
                   </Link>
                 )}
+                <Link href="/regalar" className="text-[#E5D3B3] hover:text-[#C5A880] transition">
+                  {t("Tarjeta Regalo Fine Art", "Fine Art Gift Card")}
+                </Link>
+                <Link href="/guias" className="hover:text-[#C5A880] transition">
+                  {t("Guías de Compra y Enmarcado", "Sizing & Framing Guides")}
+                </Link>
               </nav>
             </div>
 

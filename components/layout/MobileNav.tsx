@@ -3,6 +3,7 @@
 import Link from "@/components/ui/LocalizedLink";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
+import CurrencyToggle from "@/components/layout/CurrencyToggle";
 import { useLanguage } from "@/lib/i18n";
 import { normalizeRoutePath } from "@/lib/i18n-helpers";
 import { SITE_CONFIG, SITE_SETTINGS } from "@/data/site-config";
@@ -139,8 +140,30 @@ export default function MobileNav() {
               })}
             </ul>
 
+            {/* Selector de divisa EUR / USD / GBP en móvil */}
+            <div className="flex items-center justify-between gap-3 rounded-lg border border-white/[0.08] bg-[#151618]/50 px-4 py-3">
+              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#A39E93]">
+                {t("Divisa de precios", "Display currency")}
+              </span>
+              <CurrencyToggle variant="pills" />
+            </div>
+
             {/* Enlaces secundarios de alto valor */}
             <div className="grid grid-cols-2 gap-2 font-mono text-[11px] uppercase tracking-wider text-[#A39E93]">
+              <Link
+                href="/regalar"
+                onClick={() => setOpen(false)}
+                className="rounded border border-[#C5A880]/30 bg-[#C5A880]/10 px-3.5 py-2.5 text-[#E5D3B3] hover:border-[#C5A880] hover:text-white transition"
+              >
+                {t("Tarjeta Regalo", "Gift Card")} →
+              </Link>
+              <Link
+                href="/guias"
+                onClick={() => setOpen(false)}
+                className="rounded border border-white/[0.08] bg-[#151618]/40 px-3.5 py-2.5 hover:border-[#C5A880]/50 hover:text-white transition"
+              >
+                {t("Guías Fine Art", "Collector Guides")} →
+              </Link>
               <Link
                 href="/projects"
                 onClick={() => setOpen(false)}

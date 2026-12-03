@@ -3,8 +3,12 @@ import { NextResponse } from "next/server";
 import { BASE_PRINT_FORMATS, formatPaperDimensions } from "@/data/formatos";
 import { WORKS_EN } from "@/data/works-en";
 import {
-  DEFAULT_EUR_USD_RATE,
-  eurToUsd,
+  DEFAULT_FX_RATES,
+  FALLBACK_ECB_EUR_GBP_RATE,
+  convertEurAmount,
+  isSiteCurrency,
+  type FxRates,
+  type SiteCurrency,
 } from "@/lib/fx-constants";
 import { localizeHref, type SiteLang } from "@/lib/i18n-helpers";
 import { SITE_URL } from "@/lib/metadata";
@@ -12,6 +16,8 @@ import { isSameOriginRequest } from "@/lib/server/admin-auth";
 import { normalizeExpressOrder, normalizeOrder } from "@/lib/server/order";
 import { getClientIp, rateLimit } from "@/lib/server/rate-limit";
 import {
+  BUNDLE_DISCOUNT_RATE,
+  computeBundleSummary,
   computeShippingCost,
   FREE_INTL_SHIPPING_THRESHOLD_EUR,
   getShippingZones,
@@ -45,41 +51,50 @@ const EXPRESS_ALLOWED_COUNTRIES = [
   "MX",
 ];
 
-let cachedFxRate: { rate: number; fetchedAt: number } | null = null;
+let cachedFxRates: { rates: FxRates; fetchedAt: number } | null = null;
 
-async function getServerEurUsdRate(): Promise<number> {
+async function getServerFxRates(): Promise<FxRates> {
   const override = Number(process.env.NEXT_PUBLIC_EUR_USD_RATE);
-  if (Number.isFinite(override) && override > 0) return override;
+  if (Number.isFinite(override) && override > 0) {
+    return { eur: 1, usd: override, gbp: FALLBACK_ECB_EUR_GBP_RATE };
+  }
 
-  if (cachedFxRate && Date.now() - cachedFxRate.fetchedAt < 6 * 60 * 60 * 1000) {
-    return cachedFxRate.rate;
+  if (cachedFxRates && Date.now() - cachedFxRates.fetchedAt < 6 * 60 * 60 * 1000) {
+    return cachedFxRates.rates;
   }
 
   try {
-    const res = await fetch("https://api.frankfurter.dev/v1/latest?from=EUR&to=USD", {
+    const res = await fetch("https://api.frankfurter.dev/v1/latest?from=EUR&to=USD,GBP", {
       signal: AbortSignal.timeout(2500),
     });
     if (res.ok) {
-      const data = (await res.json()) as { rates?: { USD?: number } };
-      const live = Number(data?.rates?.USD);
-      if (Number.isFinite(live) && live > 0) {
-        cachedFxRate = { rate: live, fetchedAt: Date.now() };
-        return live;
+      const data = (await res.json()) as { rates?: { USD?: number; GBP?: number } };
+      const usd = Number(data?.rates?.USD);
+      const gbp = Number(data?.rates?.GBP);
+      if (Number.isFinite(usd) && usd > 0) {
+        const rates: FxRates = {
+          eur: 1,
+          usd,
+          gbp: Number.isFinite(gbp) && gbp > 0 ? gbp : FALLBACK_ECB_EUR_GBP_RATE,
+        };
+        cachedFxRates = { rates, fetchedAt: Date.now() };
+        return rates;
       }
     }
   } catch {
     // Fallback a última referencia verificada
   }
 
-  return DEFAULT_EUR_USD_RATE;
+  return DEFAULT_FX_RATES;
 }
 
 function appendLineItems(
   params: URLSearchParams,
   items: CartItem[],
   checkoutLang: SiteLang,
-  currency: "usd" | "eur",
-  fxRate: number,
+  currency: SiteCurrency,
+  fxRates: FxRates,
+  hasBundleDiscount: boolean,
   automaticTaxEnabled: boolean,
   productTaxCode: string
 ) {
@@ -97,15 +112,22 @@ function appendLineItems(
       checkoutLang === "en"
         ? "Unframed archival Hahnemühle Photo Rag 308g print · Signed & Numbered COA"
         : "Lámina Fine Art Hahnemühle Photo Rag 308g · Certificado firmado y numerado";
-    const description = `${formatLabel} (${dimsLabel}) · ${finishLabel}`;
-    const unitAmountMajor =
-      currency === "usd" ? eurToUsd(item.unitPrice, fxRate) : item.unitPrice;
+    const bundleNote = hasBundleDiscount
+      ? checkoutLang === "en"
+        ? " · Collector Set -15% Applied"
+        : " · Pack Coleccionista -15% aplicado"
+      : "";
+    const description = `${formatLabel} (${dimsLabel}) · ${finishLabel}${bundleNote}`;
+    const baseMajor = convertEurAmount(item.unitPrice, currency, fxRates);
+    const discountedCents = hasBundleDiscount
+      ? Math.round(baseMajor * (1 - BUNDLE_DISCOUNT_RATE) * 100)
+      : Math.round(baseMajor * 100);
 
     params.append(`line_items[${index}][quantity]`, String(item.quantity));
     params.append(`line_items[${index}][price_data][currency]`, currency);
     params.append(
       `line_items[${index}][price_data][unit_amount]`,
-      String(Math.round(unitAmountMajor * 100))
+      String(discountedCents)
     );
     if (automaticTaxEnabled) {
       params.append(`line_items[${index}][price_data][tax_behavior]`, "inclusive");
@@ -203,8 +225,14 @@ export async function POST(request: Request) {
     const automaticTaxEnabled = process.env.STRIPE_AUTOMATIC_TAX === "true";
     const adaptivePricingEnabled = process.env.STRIPE_ADAPTIVE_PRICING !== "false";
     const productTaxCode = process.env.STRIPE_PRODUCT_TAX_CODE?.trim() || "";
-    const currency: "usd" | "eur" = isEn ? "usd" : "eur";
-    const fxRate = currency === "usd" ? await getServerEurUsdRate() : 1;
+    const requestedCurrency =
+      raw && typeof raw === "object" ? (raw as Record<string, unknown>).currency : undefined;
+    const currency: SiteCurrency = isSiteCurrency(requestedCurrency)
+      ? requestedCurrency
+      : isEn
+      ? "usd"
+      : "eur";
+    const fxRates = currency === "eur" ? DEFAULT_FX_RATES : await getServerFxRates();
 
     // -------------------------------------------------------------------------
     // MODO A: EXPRESS CHECKOUT (Apple Pay / Google Pay / Link directo en Stripe)
@@ -237,7 +265,9 @@ export async function POST(request: Request) {
       params.append("origin_context", "web");
       params.append("submit_type", "pay");
       params.append("customer_creation", "if_required");
-      params.append("allow_promotion_codes", "true");
+      if (!expressRes.hasBundleDiscount) {
+        params.append("allow_promotion_codes", "true");
+      }
       params.append("locale", checkoutLang);
       params.append("client_reference_id", expressRes.orderId);
       params.append("phone_number_collection[enabled]", "true");
@@ -268,10 +298,7 @@ export async function POST(request: Request) {
         params.append("billing_address_collection", "required");
       }
 
-      const expressSubtotalMajor =
-        currency === "usd"
-          ? eurToUsd(expressRes.subtotal, fxRate)
-          : expressRes.subtotal;
+      const expressSubtotalMajor = convertEurAmount(expressRes.netSubtotal, currency, fxRates);
 
       params.append(
         "success_url",
@@ -288,7 +315,10 @@ export async function POST(request: Request) {
       params.append("metadata[orderId]", expressRes.orderId);
       params.append("metadata[lang]", checkoutLang);
       params.append("metadata[checkoutFlow]", "express");
-      params.append("metadata[subtotalEur]", String(expressRes.subtotal));
+      params.append("metadata[subtotalEur]", String(expressRes.netSubtotal));
+      if (expressRes.hasBundleDiscount) {
+        params.append("metadata[bundleDiscountEur]", String(expressRes.bundleDiscountEur));
+      }
       params.append("metadata[itemsSummary]", itemsSummary);
 
       appendLineItems(
@@ -296,7 +326,8 @@ export async function POST(request: Request) {
         expressRes.items,
         checkoutLang,
         currency,
-        fxRate,
+        fxRates,
+        expressRes.hasBundleDiscount,
         automaticTaxEnabled,
         productTaxCode
       );
@@ -304,9 +335,7 @@ export async function POST(request: Request) {
       // Opciones nativas de envío en Stripe Checkout (incluye Free Insured Shipping si alcanza umbral)
       const isFreeIntl = expressRes.subtotal >= FREE_INTL_SHIPPING_THRESHOLD_EUR;
       const toCents = (eurCost: number) =>
-        eurCost === 0
-          ? 0
-          : Math.round((currency === "usd" ? eurToUsd(eurCost, fxRate) : eurCost) * 100);
+        eurCost === 0 ? 0 : Math.round(convertEurAmount(eurCost, currency, fxRates) * 100);
 
       const appendShippingOption = (
         index: number,
@@ -500,13 +529,16 @@ export async function POST(request: Request) {
         500
       );
 
+    const orderBundle = computeBundleSummary(order.items);
     const params = new URLSearchParams();
     params.append("mode", "payment");
     params.append("ui_mode", "hosted_page");
     params.append("origin_context", "web");
     params.append("submit_type", "pay");
     params.append("customer_creation", "if_required");
-    params.append("allow_promotion_codes", "true");
+    if (!orderBundle.hasBundleDiscount) {
+      params.append("allow_promotion_codes", "true");
+    }
     params.append("locale", checkoutLang);
     params.append("customer_email", order.customer.email);
     params.append("client_reference_id", order.orderId);
@@ -520,8 +552,7 @@ export async function POST(request: Request) {
       params.append("billing_address_collection", "required");
     }
     const orderTotalEur = order.total ?? order.subtotal;
-    const orderTotalMajor =
-      currency === "usd" ? eurToUsd(orderTotalEur, fxRate) : orderTotalEur;
+    const orderTotalMajor = convertEurAmount(orderTotalEur, currency, fxRates);
     params.append(
       "success_url",
       `${SITE_URL}${printsPath}?pago=confirmado&ref=${encodeURIComponent(order.orderId)}&amt=${encodeURIComponent(String(orderTotalMajor))}&cur=${currency.toUpperCase()}&session_id={CHECKOUT_SESSION_ID}`
@@ -547,6 +578,9 @@ export async function POST(request: Request) {
     params.append("metadata[shippingZone]", order.shippingZone || (isEn ? "internacional" : "canarias"));
     params.append("metadata[shippingCostEur]", String(order.shippingCost ?? 0));
     params.append("metadata[subtotalEur]", String(order.subtotal));
+    if (orderBundle.hasBundleDiscount) {
+      params.append("metadata[bundleDiscountEur]", String(orderBundle.discountEur));
+    }
     params.append("metadata[expectedTotalEur]", String(order.total ?? order.subtotal));
     params.append("metadata[itemsSummary]", itemsSummary);
 
@@ -555,7 +589,8 @@ export async function POST(request: Request) {
       order.items,
       checkoutLang,
       currency,
-      fxRate,
+      fxRates,
+      orderBundle.hasBundleDiscount,
       automaticTaxEnabled,
       productTaxCode
     );
@@ -565,8 +600,7 @@ export async function POST(request: Request) {
       const shippingIdx = order.items.length;
       const localizedZones = getShippingZones(checkoutLang);
       const zoneInfo = order.shippingZone ? localizedZones[order.shippingZone] : null;
-      const shippingMajor =
-        currency === "usd" ? eurToUsd(order.shippingCost, fxRate) : order.shippingCost;
+      const shippingMajor = convertEurAmount(order.shippingCost, currency, fxRates);
 
       params.append(`line_items[${shippingIdx}][quantity]`, "1");
       params.append(`line_items[${shippingIdx}][price_data][currency]`, currency);

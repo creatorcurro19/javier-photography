@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { BASE_PRINT_FORMATS, type PrintFormatId } from "@/data/formatos";
 import type { SiteLang } from "@/lib/i18n-helpers";
@@ -44,6 +44,50 @@ export default function PrintWallPreview({
   const [wallTone, setWallTone] = useState<"light" | "dark">("light");
   const [frameStyle, setFrameStyle] = useState<FramePreviewStyle>("unframed");
 
+  // Modo «Pruébala en TU propia pared» (100 % local en el navegador, sin subir datos al servidor)
+  const [customWallUrl, setCustomWallUrl] = useState<string | null>(null);
+  const [customPos, setCustomPos] = useState<{ x: number; y: number }>({ x: 50, y: 42 });
+  const [customScale, setCustomScale] = useState<number>(34);
+  const [dragging, setDragging] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (customWallUrl) URL.revokeObjectURL(customWallUrl);
+    };
+  }, [customWallUrl]);
+
+  const handleWallUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !file.type.startsWith("image/")) return;
+    const nextUrl = URL.createObjectURL(file);
+    setCustomWallUrl((prev) => {
+      if (prev) URL.revokeObjectURL(prev);
+      return nextUrl;
+    });
+    setCustomPos({ x: 50, y: 42 });
+    setCustomScale(34);
+    e.target.value = "";
+  };
+
+  const handleClearCustomWall = () => {
+    setCustomWallUrl((prev) => {
+      if (prev) URL.revokeObjectURL(prev);
+      return null;
+    });
+  };
+
+  const updateDragPosition = (clientX: number, clientY: number) => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const rect = stage.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    const xPct = Math.min(Math.max(10, ((clientX - rect.left) / rect.width) * 100), 90);
+    const yPct = Math.min(Math.max(12, ((clientY - rect.top) / rect.height) * 100), 86);
+    setCustomPos({ x: xPct, y: yPct });
+  };
+
   const t = (es: string, en: string) => (lang === "en" ? en : es);
   const currentFormat = formats[selectedFormatId];
   const spec = BASE_PRINT_FORMATS[selectedFormatId];
@@ -73,6 +117,15 @@ export default function PrintWallPreview({
 
   return (
     <div className="mt-5 rounded-xl border border-white/[0.08] bg-[#0E0F12]/90 overflow-hidden">
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept="image/*"
+        onChange={handleWallUpload}
+        className="hidden"
+        aria-label={t("Subir foto de tu propia pared", "Upload a photo of your own wall")}
+      />
+
       <div className="flex flex-wrap items-center justify-between gap-2.5 px-4 py-3 border-b border-white/[0.06]">
         <button
           type="button"
@@ -105,13 +158,16 @@ export default function PrintWallPreview({
               ))}
             </div>
 
-            {/* Selector de tono de pared */}
-            <div className="flex items-center gap-1">
+            {/* Selector de pared o foto propia */}
+            <div className="flex flex-wrap items-center gap-1">
               <button
                 type="button"
-                onClick={() => setWallTone("light")}
+                onClick={() => {
+                  handleClearCustomWall();
+                  setWallTone("light");
+                }}
                 className={`rounded-md px-2.5 py-1 transition cursor-pointer ${
-                  wallTone === "light"
+                  !customWallUrl && wallTone === "light"
                     ? "bg-[#EAE5DC] text-[#0B0C0E] font-semibold"
                     : "border border-white/10 text-[#A39E93] hover:text-white"
                 }`}
@@ -120,14 +176,30 @@ export default function PrintWallPreview({
               </button>
               <button
                 type="button"
-                onClick={() => setWallTone("dark")}
+                onClick={() => {
+                  handleClearCustomWall();
+                  setWallTone("dark");
+                }}
                 className={`rounded-md px-2.5 py-1 transition cursor-pointer ${
-                  wallTone === "dark"
+                  !customWallUrl && wallTone === "dark"
                     ? "bg-[#C5A880] text-[#0B0C0E] font-semibold"
                     : "border border-white/10 text-[#A39E93] hover:text-white"
                 }`}
               >
                 {t("Estudio oscuro", "Studio dark")}
+              </button>
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className={`rounded-md px-2.5 py-1 transition cursor-pointer ${
+                  customWallUrl
+                    ? "border border-[#C5A880] bg-[#C5A880]/20 text-[#F7F4EE] font-semibold"
+                    : "border border-[#C5A880]/45 bg-[#15161B] text-[#E5D3B3] hover:bg-[#C5A880] hover:text-[#0B0C0E]"
+                }`}
+              >
+                {customWallUrl
+                  ? t("Cambiar foto", "Change photo")
+                  : t("+ Tu propia pared", "+ Upload your wall")}
               </button>
             </div>
           </div>
@@ -136,93 +208,190 @@ export default function PrintWallPreview({
 
       {open && (
         <div className="p-3 sm:p-5 space-y-3">
-          {/* Escena de pared a proporción física real (260 × 173 cm) */}
+          {/* Escena de pared a proporción física real o foto real del salón del cliente */}
           <div
+            ref={stageRef}
             className={`relative mx-auto w-full aspect-[3/2] overflow-hidden rounded-lg border transition-colors duration-300 ${
-              wallTone === "light"
+              customWallUrl
+                ? "border-[#C5A880]/40 bg-[#0B0C0E]"
+                : wallTone === "light"
                 ? "border-[#D6CFC3] bg-gradient-to-b from-[#F1EDE5] via-[#E7E2D7] to-[#D7D0C3]"
                 : "border-white/10 bg-gradient-to-b from-[#1C1E24] via-[#15161B] to-[#0E0F12]"
             }`}
           >
-            {/* Iluminación cenital sutil de galería */}
-            <div
-              className="pointer-events-none absolute inset-0"
-              style={{
-                background:
-                  wallTone === "light"
-                    ? "radial-gradient(ellipse 70% 55% at 50% 24%, rgba(255,255,255,0.65) 0%, rgba(0,0,0,0.08) 100%)"
-                    : "radial-gradient(ellipse 70% 55% at 50% 24%, rgba(197,168,128,0.16) 0%, rgba(0,0,0,0.48) 100%)",
-              }}
-            />
+            {customWallUrl ? (
+              <>
+                {/* Foto local subida por el usuario (solo en su navegador) */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={customWallUrl}
+                  alt={t("Tu pared personalizada", "Your uploaded room photo")}
+                  className="h-full w-full object-cover select-none pointer-events-none"
+                />
 
-            {/* Etiqueta discreta si hay marco orientativo activo */}
-            {frameStyle !== "unframed" && (
-              <div className="pointer-events-none absolute right-3 top-3 z-10 rounded border border-black/10 bg-[#0B0C0E]/80 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-[#E5D3B3] backdrop-blur-sm">
-                {t("Marco orientativo · Entrega sin marco", "Frame preview · Ships unframed")}
-              </div>
-            )}
+                {/* Aviso discreto de privacidad + botón de arrastre */}
+                <div className="pointer-events-none absolute left-3 top-3 z-10 rounded border border-white/15 bg-[#0B0C0E]/80 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.15em] text-[#EBE7DF] backdrop-blur-sm">
+                  {t("Arrastra la obra sobre tu pared · Foto 100% privada", "Drag print onto your wall · Private local preview")}
+                </div>
 
-            {/* Lámina Fine Art a escala real centrada sobre el aparador/sofá */}
-            <div className="absolute inset-x-0 bottom-[30%] top-[6%] flex items-center justify-center">
-              <div
-                style={{
-                  width: `${printWidthPct}%`,
-                  aspectRatio: `${paperWidthCm} / ${paperHeightCm}`,
-                }}
-                className={`relative transition-all duration-300 ease-out ${frameWrapperClass}`}
-              >
+                {frameStyle !== "unframed" && (
+                  <div className="pointer-events-none absolute right-3 top-3 z-10 rounded border border-black/10 bg-[#0B0C0E]/80 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-[#E5D3B3] backdrop-blur-sm">
+                    {t("Marco orientativo · Entrega sin marco", "Frame preview · Ships unframed")}
+                  </div>
+                )}
+
+                {/* Lámina arrastrable y escalable sobre la habitación real */}
                 <div
-                  style={{
-                    padding: `${matPaddingPct}%`,
+                  role="application"
+                  aria-label={t("Arrastra la fotografía para colocarla en tu pared", "Drag the print to position it on your wall")}
+                  onPointerDown={(e) => {
+                    e.currentTarget.setPointerCapture?.(e.pointerId);
+                    setDragging(true);
+                    updateDragPosition(e.clientX, e.clientY);
                   }}
-                  className="relative h-full w-full bg-[#F6F3EC] shadow-[inset_0_0_0_1px_rgba(0,0,0,0.08)]"
+                  onPointerMove={(e) => {
+                    if (!dragging) return;
+                    updateDragPosition(e.clientX, e.clientY);
+                  }}
+                  onPointerUp={() => setDragging(false)}
+                  onPointerCancel={() => setDragging(false)}
+                  style={{
+                    left: `${customPos.x}%`,
+                    top: `${customPos.y}%`,
+                    width: `${customScale}%`,
+                    aspectRatio: `${paperWidthCm} / ${paperHeightCm}`,
+                    transform: "translate(-50%, -50%)",
+                  }}
+                  className={`absolute z-10 touch-none select-none ${
+                    dragging ? "cursor-grabbing" : "cursor-grab"
+                  } ${frameWrapperClass}`}
                 >
-                  <div className="relative h-full w-full overflow-hidden bg-[#111215] ring-1 ring-black/10">
-                    <Image
-                      src={photo.image}
-                      alt={photo.alt}
-                      fill
-                      sizes="(max-width: 640px) 220px, 340px"
-                      className="object-cover pointer-events-none select-none"
-                    />
+                  <div
+                    style={{ padding: `${Math.max(4, matPaddingPct * 2.2)}%` }}
+                    className="relative h-full w-full bg-[#F6F3EC] shadow-[inset_0_0_0_1px_rgba(0,0,0,0.08)]"
+                  >
+                    <div className="relative h-full w-full overflow-hidden bg-[#111215] ring-1 ring-black/10">
+                      <Image
+                        src={photo.image}
+                        alt={photo.alt}
+                        fill
+                        sizes="(max-width: 640px) 240px, 380px"
+                        className="object-cover pointer-events-none select-none"
+                      />
+                    </div>
                   </div>
                 </div>
-              </div>
-            </div>
-
-            {/* Zócalo / Aparador minimalista de referencia de 180 cm */}
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center">
-              <div
-                style={{ width: `${consoleWidthPct}%` }}
-                className="flex flex-col items-center"
-              >
+              </>
+            ) : (
+              <>
+                {/* Iluminación cenital sutil de galería */}
                 <div
-                  className={`relative h-9 sm:h-12 w-full rounded-t-[3px] border-t border-x transition-colors ${
-                    wallTone === "light"
-                      ? "border-[#7E7466]/45 bg-gradient-to-b from-[#45413C] to-[#34312D] shadow-[0_-6px_22px_rgba(0,0,0,0.12)]"
-                      : "border-white/12 bg-gradient-to-b from-[#252830] to-[#1A1C22] shadow-[0_-6px_24px_rgba(0,0,0,0.42)]"
-                  }`}
-                >
-                  <div className="flex h-full items-center justify-center">
-                    <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-white/60">
-                      {t("Referencia: aparador 180 cm", "Reference: 180 cm / 70.9 in console")}
-                    </span>
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      wallTone === "light"
+                        ? "radial-gradient(ellipse 70% 55% at 50% 24%, rgba(255,255,255,0.65) 0%, rgba(0,0,0,0.08) 100%)"
+                        : "radial-gradient(ellipse 70% 55% at 50% 24%, rgba(197,168,128,0.16) 0%, rgba(0,0,0,0.48) 100%)",
+                  }}
+                />
+
+                {/* Etiqueta discreta si hay marco orientativo activo */}
+                {frameStyle !== "unframed" && (
+                  <div className="pointer-events-none absolute right-3 top-3 z-10 rounded border border-black/10 bg-[#0B0C0E]/80 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-[#E5D3B3] backdrop-blur-sm">
+                    {t("Marco orientativo · Entrega sin marco", "Frame preview · Ships unframed")}
+                  </div>
+                )}
+
+                {/* Lámina Fine Art a escala real centrada sobre el aparador/sofá */}
+                <div className="absolute inset-x-0 bottom-[30%] top-[6%] flex items-center justify-center">
+                  <div
+                    style={{
+                      width: `${printWidthPct}%`,
+                      aspectRatio: `${paperWidthCm} / ${paperHeightCm}`,
+                    }}
+                    className={`relative transition-all duration-300 ease-out ${frameWrapperClass}`}
+                  >
+                    <div
+                      style={{
+                        padding: `${matPaddingPct}%`,
+                      }}
+                      className="relative h-full w-full bg-[#F6F3EC] shadow-[inset_0_0_0_1px_rgba(0,0,0,0.08)]"
+                    >
+                      <div className="relative h-full w-full overflow-hidden bg-[#111215] ring-1 ring-black/10">
+                        <Image
+                          src={photo.image}
+                          alt={photo.alt}
+                          fill
+                          sizes="(max-width: 640px) 220px, 340px"
+                          className="object-cover pointer-events-none select-none"
+                        />
+                      </div>
+                    </div>
                   </div>
                 </div>
-                <div className="flex w-[88%] justify-between">
-                  <span className={`h-2.5 w-1.5 ${wallTone === "light" ? "bg-[#2C2A27]" : "bg-[#121318]"}`} />
-                  <span className={`h-2.5 w-1.5 ${wallTone === "light" ? "bg-[#2C2A27]" : "bg-[#121318]"}`} />
+
+                {/* Zócalo / Aparador minimalista de referencia de 180 cm */}
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center">
+                  <div
+                    style={{ width: `${consoleWidthPct}%` }}
+                    className="flex flex-col items-center"
+                  >
+                    <div
+                      className={`relative h-9 sm:h-12 w-full rounded-t-[3px] border-t border-x transition-colors ${
+                        wallTone === "light"
+                          ? "border-[#7E7466]/45 bg-gradient-to-b from-[#45413C] to-[#34312D] shadow-[0_-6px_22px_rgba(0,0,0,0.12)]"
+                          : "border-white/12 bg-gradient-to-b from-[#252830] to-[#1A1C22] shadow-[0_-6px_24px_rgba(0,0,0,0.42)]"
+                      }`}
+                    >
+                      <div className="flex h-full items-center justify-center">
+                        <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-white/60">
+                          {t("Referencia: aparador 180 cm", "Reference: 180 cm / 70.9 in console")}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="flex w-[88%] justify-between">
+                      <span className={`h-2.5 w-1.5 ${wallTone === "light" ? "bg-[#2C2A27]" : "bg-[#121318]"}`} />
+                      <span className={`h-2.5 w-1.5 ${wallTone === "light" ? "bg-[#2C2A27]" : "bg-[#121318]"}`} />
+                    </div>
+                  </div>
+                  <div
+                    className={`h-3 sm:h-4 w-full border-t ${
+                      wallTone === "light"
+                        ? "border-[#BFB5A5] bg-gradient-to-b from-[#CFC6B8] to-[#C1B7A7]"
+                        : "border-white/[0.06] bg-[#090A0C]"
+                    }`}
+                  />
                 </div>
-              </div>
-              <div
-                className={`h-3 sm:h-4 w-full border-t ${
-                  wallTone === "light"
-                    ? "border-[#BFB5A5] bg-gradient-to-b from-[#CFC6B8] to-[#C1B7A7]"
-                    : "border-white/[0.06] bg-[#090A0C]"
-                }`}
-              />
-            </div>
+              </>
+            )}
           </div>
+
+          {/* Control de escala cuando el usuario subió su propia habitación */}
+          {customWallUrl && (
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#C5A880]/25 bg-[#141519] px-3.5 py-2.5 font-mono text-[10px]">
+              <label className="flex flex-1 min-w-[200px] items-center gap-3 text-[#D4CEC3]">
+                <span className="uppercase tracking-wider text-[#C5A880] shrink-0">
+                  {t("Tamaño en tu foto:", "Scale on photo:")}
+                </span>
+                <input
+                  type="range"
+                  min={14}
+                  max={68}
+                  value={customScale}
+                  onChange={(e) => setCustomScale(Number(e.target.value))}
+                  className="flex-1 accent-[#C5A880] cursor-pointer"
+                />
+                <span className="w-8 text-right text-[#A39E93]">{customScale}%</span>
+              </label>
+              <button
+                type="button"
+                onClick={handleClearCustomWall}
+                className="rounded border border-white/15 px-2.5 py-1 uppercase tracking-wider text-[#A39E93] hover:border-red-400/50 hover:text-red-300 transition cursor-pointer"
+              >
+                {t("Quitar mi foto", "Remove photo")}
+              </button>
+            </div>
+          )}
 
           {/* Barra inferior interactiva de comparación rápida entre tamaños */}
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">

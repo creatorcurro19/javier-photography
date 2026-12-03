@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { COLLECTOR_GUIDES } from "@/data/collector-guides";
 import { CUADERNO_POSTS } from "@/data/cuaderno";
 import { SERVICE_LANDINGS } from "@/data/service-landings";
 import { localizeHref } from "@/lib/i18n-helpers";
@@ -118,6 +119,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.8,
     }),
+    ...buildBilingualEntry("/regalar", {
+      lastModified: CATALOG_LAST_MODIFIED,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    }),
+    ...buildBilingualEntry("/guias", {
+      lastModified: CATALOG_LAST_MODIFIED,
+      changeFrequency: "weekly",
+      priority: 0.85,
+    }),
     ...buildBilingualEntry("/stories", {
       lastModified: CATALOG_LAST_MODIFIED,
       changeFrequency: "weekly",
@@ -205,8 +216,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   );
 
+  const guideRoutes: MetadataRoute.Sitemap = COLLECTOR_GUIDES.flatMap((guide) =>
+    buildBilingualEntry(`/guias/${guide.slug}`, {
+      lastModified: CATALOG_LAST_MODIFIED,
+      changeFrequency: "monthly",
+      priority: 0.85,
+      images: [`${BASE}${guide.coverImage}`],
+    })
+  );
+
   return [
     ...staticRoutes,
+    ...guideRoutes,
     ...cuadernoRoutes,
     ...serviceRoutes,
     ...categoryRoutes,

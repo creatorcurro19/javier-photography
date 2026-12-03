@@ -15,6 +15,40 @@ export type ShippingZoneId = "canarias" | "peninsula" | "europa" | "internaciona
  */
 export const FREE_INTL_SHIPPING_THRESHOLD_EUR = 220;
 
+/**
+ * Descuento automático de Pack Coleccionista (Díptico / Tríptico):
+ * al llevar 2 o más láminas en el mismo pedido se aplica 15 % de descuento automático en el pago.
+ */
+export const BUNDLE_MIN_ITEMS = 2;
+export const BUNDLE_DISCOUNT_RATE = 0.15;
+
+export interface BundleSummary {
+  totalItems: number;
+  subtotal: number;
+  discountEur: number;
+  netSubtotal: number;
+  hasBundleDiscount: boolean;
+  itemsNeededForBundle: number;
+}
+
+export function computeBundleSummary(
+  items: Array<{ quantity: number; totalPrice: number }>
+): BundleSummary {
+  const totalItems = items.reduce((acc, item) => acc + item.quantity, 0);
+  const subtotal = items.reduce((acc, item) => acc + item.totalPrice, 0);
+  const hasBundleDiscount = totalItems >= BUNDLE_MIN_ITEMS;
+  const discountEur = hasBundleDiscount ? Math.round(subtotal * BUNDLE_DISCOUNT_RATE) : 0;
+  const netSubtotal = Math.max(0, subtotal - discountEur);
+  return {
+    totalItems,
+    subtotal,
+    discountEur,
+    netSubtotal,
+    hasBundleDiscount,
+    itemsNeededForBundle: Math.max(0, BUNDLE_MIN_ITEMS - totalItems),
+  };
+}
+
 export interface ShippingZone {
   id: ShippingZoneId;
   label: string;

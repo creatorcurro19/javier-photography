@@ -1,6 +1,7 @@
 import "server-only";
 
 import {
+  computeBundleSummary,
   computeShippingCost,
   getFormatsForPhoto,
   SHIPPING_ZONES,
@@ -11,7 +12,7 @@ import {
   type ShippingZoneId,
 } from "@/types/cart";
 import type { SiteLang } from "@/lib/i18n-helpers";
-import { getAllPhotos } from "@/lib/photos";
+import { getAllPhotos, getEditionAvailability } from "@/lib/photos";
 import type { Photo } from "@/types/photo";
 
 /**
@@ -36,6 +37,9 @@ export type ExpressItemsValidationResult =
       orderId: string;
       items: CartItem[];
       subtotal: number;
+      bundleDiscountEur: number;
+      netSubtotal: number;
+      hasBundleDiscount: boolean;
       shippingZone: ShippingZoneId;
       shippingCost: number;
       total: number;
@@ -90,6 +94,16 @@ function normalizeItemsList(
         error: isEn
           ? "One of the selected works or print sizes is not available for direct checkout."
           : "Una de las obras o formatos seleccionados no está disponible para pedido directo.",
+      };
+    }
+
+    const availability = getEditionAvailability(photo);
+    if (availability.isSoldOut || quantity > availability.remaining) {
+      return {
+        ok: false,
+        error: isEn
+          ? `"${photo.title}" has only ${availability.remaining} remaining copy(ies) in this limited edition.`
+          : `«${photo.title}» solo dispone de ${availability.remaining} ejemplar(es) en esta edición limitada.`,
       };
     }
 
@@ -169,9 +183,9 @@ export function normalizeOrder(raw: unknown, lang: SiteLang = "es"): OrderValida
       : "canarias";
   const shippingZone: ShippingZoneId =
     rawZone in SHIPPING_ZONES ? (rawZone as ShippingZoneId) : isEn ? "internacional" : "canarias";
-  const subtotal = normalizedItems.items.reduce((acc, it) => acc + it.totalPrice, 0);
-  const shippingCost = computeShippingCost(shippingZone, subtotal);
-  const total = subtotal + shippingCost;
+  const bundle = computeBundleSummary(normalizedItems.items);
+  const shippingCost = computeShippingCost(shippingZone, bundle.subtotal);
+  const total = bundle.netSubtotal + shippingCost;
 
   return {
     ok: true,
@@ -179,7 +193,7 @@ export function normalizeOrder(raw: unknown, lang: SiteLang = "es"): OrderValida
       orderId,
       customer,
       items: normalizedItems.items,
-      subtotal,
+      subtotal: bundle.netSubtotal,
       shippingZone,
       shippingCost,
       total,
@@ -220,15 +234,18 @@ export function normalizeExpressOrder(
       : "canarias";
   const shippingZone: ShippingZoneId =
     rawZone in SHIPPING_ZONES ? (rawZone as ShippingZoneId) : isEn ? "internacional" : "canarias";
-  const subtotal = normalizedItems.items.reduce((acc, it) => acc + it.totalPrice, 0);
-  const shippingCost = computeShippingCost(shippingZone, subtotal);
-  const total = subtotal + shippingCost;
+  const bundle = computeBundleSummary(normalizedItems.items);
+  const shippingCost = computeShippingCost(shippingZone, bundle.subtotal);
+  const total = bundle.netSubtotal + shippingCost;
 
   return {
     ok: true,
     orderId,
     items: normalizedItems.items,
-    subtotal,
+    subtotal: bundle.subtotal,
+    bundleDiscountEur: bundle.discountEur,
+    netSubtotal: bundle.netSubtotal,
+    hasBundleDiscount: bundle.hasBundleDiscount,
     shippingZone,
     shippingCost,
     total,
