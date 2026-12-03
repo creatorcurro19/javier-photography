@@ -257,9 +257,10 @@ export default function LegalPageContent() {
                       "(protección antispam Turnstile en formularios) y —únicamente si aceptas cookies de analítica— ",
                       "(Turnstile anti-spam verification on forms), and —strictly upon your analytics cookie consent— "
                     )}
-                    <strong className="text-white">Google Ireland Ltd. (Google Analytics 4 / Tag Manager)</strong>{" "}
+                    <strong className="text-white">Google Ireland Ltd. (Google Analytics 4 / Tag Manager)</strong>,{" "}
+                    <strong className="text-white">Microsoft Corporation (Microsoft Clarity)</strong>{" "}
                     {t("y ", "and ")}
-                    <strong className="text-white">Microsoft Corporation (Microsoft Clarity)</strong>.
+                    <strong className="text-white">Pinterest Europe Ltd. (Pinterest Tag)</strong>.
                   </p>
                 </div>
               </div>
