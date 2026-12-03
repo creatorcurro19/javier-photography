@@ -303,72 +303,133 @@ export async function POST(request: Request) {
 
       // Opciones nativas de envío en Stripe Checkout (incluye Free Insured Shipping si alcanza umbral)
       const isFreeIntl = expressRes.subtotal >= FREE_INTL_SHIPPING_THRESHOLD_EUR;
-      const intlCostEur = computeShippingCost("internacional", expressRes.subtotal);
-      const intlAmountCents =
-        intlCostEur === 0
+      const toCents = (eurCost: number) =>
+        eurCost === 0
           ? 0
-          : Math.round((currency === "usd" ? eurToUsd(intlCostEur, fxRate) : intlCostEur) * 100);
+          : Math.round((currency === "usd" ? eurToUsd(eurCost, fxRate) : eurCost) * 100);
 
-      params.append("shipping_options[0][shipping_rate_data][type]", "fixed_amount");
-      params.append("shipping_options[0][shipping_rate_data][fixed_amount][currency]", currency);
-      params.append(
-        "shipping_options[0][shipping_rate_data][fixed_amount][amount]",
-        String(intlAmountCents)
-      );
-      params.append(
-        "shipping_options[0][shipping_rate_data][display_name]",
-        isFreeIntl
-          ? isEn
+      const appendShippingOption = (
+        index: number,
+        amountCents: number,
+        displayName: string,
+        minDays: number,
+        maxDays: number
+      ) => {
+        params.append(`shipping_options[${index}][shipping_rate_data][type]`, "fixed_amount");
+        params.append(
+          `shipping_options[${index}][shipping_rate_data][fixed_amount][currency]`,
+          currency
+        );
+        params.append(
+          `shipping_options[${index}][shipping_rate_data][fixed_amount][amount]`,
+          String(amountCents)
+        );
+        params.append(
+          `shipping_options[${index}][shipping_rate_data][display_name]`,
+          displayName
+        );
+        params.append(
+          `shipping_options[${index}][shipping_rate_data][delivery_estimate][minimum][unit]`,
+          "business_day"
+        );
+        params.append(
+          `shipping_options[${index}][shipping_rate_data][delivery_estimate][minimum][value]`,
+          String(minDays)
+        );
+        params.append(
+          `shipping_options[${index}][shipping_rate_data][delivery_estimate][maximum][unit]`,
+          "business_day"
+        );
+        params.append(
+          `shipping_options[${index}][shipping_rate_data][delivery_estimate][maximum][value]`,
+          String(maxDays)
+        );
+        if (automaticTaxEnabled) {
+          params.append(
+            `shipping_options[${index}][shipping_rate_data][tax_behavior]`,
+            "inclusive"
+          );
+          params.append(
+            `shipping_options[${index}][shipping_rate_data][tax_code]`,
+            STRIPE_SHIPPING_TAX_CODE
+          );
+        }
+      };
+
+      if (isFreeIntl) {
+        appendShippingOption(
+          0,
+          0,
+          isEn
             ? "FREE Insured Air Shipping · US & Worldwide (Rigid Tube)"
-            : "Envío Aéreo Asegurado GRATIS · EE. UU. / Internacional"
-          : isEn
-          ? "Insured Tracked Air Shipping · US & Worldwide (Rigid Tube)"
-          : "Envío Aéreo Asegurado · EE. UU. y Resto del Mundo"
-      );
-      params.append("shipping_options[0][shipping_rate_data][delivery_estimate][minimum][unit]", "business_day");
-      params.append("shipping_options[0][shipping_rate_data][delivery_estimate][minimum][value]", "19");
-      params.append("shipping_options[0][shipping_rate_data][delivery_estimate][maximum][unit]", "business_day");
-      params.append("shipping_options[0][shipping_rate_data][delivery_estimate][maximum][value]", "30");
-      if (automaticTaxEnabled) {
-        params.append("shipping_options[0][shipping_rate_data][tax_behavior]", "inclusive");
-        params.append("shipping_options[0][shipping_rate_data][tax_code]", STRIPE_SHIPPING_TAX_CODE);
-      }
+            : "Envío Asegurado GRATIS · Canarias, Península, Europa y EE. UU.",
+          isEn ? 19 : 10,
+          isEn ? 30 : 24
+        );
+      } else {
+        const intlCents = toCents(computeShippingCost("internacional", expressRes.subtotal));
+        const euCents = toCents(computeShippingCost("europa", expressRes.subtotal));
+        const spainCents = toCents(computeShippingCost("peninsula", expressRes.subtotal));
 
-      if (!isFreeIntl) {
-        const spainCostEur = computeShippingCost("peninsula", expressRes.subtotal);
-        const spainAmountCents = Math.round(
-          (currency === "usd" ? eurToUsd(spainCostEur, fxRate) : spainCostEur) * 100
-        );
-        params.append("shipping_options[1][shipping_rate_data][type]", "fixed_amount");
-        params.append("shipping_options[1][shipping_rate_data][fixed_amount][currency]", currency);
-        params.append(
-          "shipping_options[1][shipping_rate_data][fixed_amount][amount]",
-          String(spainAmountCents)
-        );
-        params.append(
-          "shipping_options[1][shipping_rate_data][display_name]",
-          isEn
-            ? "Mainland Spain & Balearic Islands (Registered Tube)"
-            : "España Peninsular y Baleares (Tubo Rígido)"
-        );
-        params.append("shipping_options[1][shipping_rate_data][delivery_estimate][minimum][unit]", "business_day");
-        params.append("shipping_options[1][shipping_rate_data][delivery_estimate][minimum][value]", "13");
-        params.append("shipping_options[1][shipping_rate_data][delivery_estimate][maximum][unit]", "business_day");
-        params.append("shipping_options[1][shipping_rate_data][delivery_estimate][maximum][value]", "20");
-
-        params.append("shipping_options[2][shipping_rate_data][type]", "fixed_amount");
-        params.append("shipping_options[2][shipping_rate_data][fixed_amount][currency]", currency);
-        params.append("shipping_options[2][shipping_rate_data][fixed_amount][amount]", "0");
-        params.append(
-          "shipping_options[2][shipping_rate_data][display_name]",
-          isEn
-            ? "Canary Islands (Free Rigid Tube Delivery)"
-            : "Tenerife e Islas Canarias (Envío Gratis)"
-        );
-        params.append("shipping_options[2][shipping_rate_data][delivery_estimate][minimum][unit]", "business_day");
-        params.append("shipping_options[2][shipping_rate_data][delivery_estimate][minimum][value]", "10");
-        params.append("shipping_options[2][shipping_rate_data][delivery_estimate][maximum][unit]", "business_day");
-        params.append("shipping_options[2][shipping_rate_data][delivery_estimate][maximum][value]", "16");
+        if (isEn) {
+          appendShippingOption(
+            0,
+            intlCents,
+            "Insured Tracked Air Shipping · US & Worldwide (Rigid Tube)",
+            19,
+            30
+          );
+          appendShippingOption(
+            1,
+            euCents,
+            "Europe (EU) · Insured Rigid Tube",
+            17,
+            24
+          );
+          appendShippingOption(
+            2,
+            spainCents,
+            "Mainland Spain & Balearic Islands (Registered Tube)",
+            13,
+            20
+          );
+          appendShippingOption(
+            3,
+            0,
+            "Canary Islands (Free Rigid Tube Delivery)",
+            10,
+            16
+          );
+        } else {
+          appendShippingOption(
+            0,
+            0,
+            "Tenerife e Islas Canarias (Envío Gratis Asegurado)",
+            10,
+            16
+          );
+          appendShippingOption(
+            1,
+            spainCents,
+            "España Peninsular y Baleares (Tubo Rígido Asegurado)",
+            13,
+            20
+          );
+          appendShippingOption(
+            2,
+            euCents,
+            "Europa UE (Tubo Rígido Asegurado)",
+            17,
+            24
+          );
+          appendShippingOption(
+            3,
+            intlCents,
+            "EE. UU. y Resto del Mundo (Envío Aéreo Asegurado)",
+            19,
+            30
+          );
+        }
       }
 
       const bodyString = params.toString();

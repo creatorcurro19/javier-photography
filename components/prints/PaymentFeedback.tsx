@@ -139,7 +139,14 @@ export default function PaymentFeedback() {
             </div>
           </div>
 
-          <div className="mt-8 flex justify-center">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 print:hidden">
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="border border-white/25 bg-transparent px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] text-[#EBE7DF] transition hover:border-[#C5A880] hover:text-white cursor-pointer"
+            >
+              {t("Guardar Resguardo (PDF)", "Save Receipt (PDF)")}
+            </button>
             <button
               type="button"
               onClick={handleDismiss}

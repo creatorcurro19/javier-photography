@@ -760,6 +760,36 @@ const nextConfig: NextConfig = {
         "source": "/portfolio/el-esfuerzo-del-portador-vc-47",
         "destination": "/portfolio/el-esfuerzo-del-portador",
         "permanent": true
+    },
+    {
+        "source": "/cuaderno/borrador-01-observacion-fauna-600mm",
+        "destination": "/cuaderno/observacion-fauna-600mm",
+        "permanent": true
+    },
+    {
+        "source": "/en/cuaderno/borrador-01-observacion-fauna-600mm",
+        "destination": "/en/cuaderno/observacion-fauna-600mm",
+        "permanent": true
+    },
+    {
+        "source": "/cuaderno/borrador-02-luz-y-bruma-en-tenerife",
+        "destination": "/cuaderno/luz-y-bruma-en-tenerife",
+        "permanent": true
+    },
+    {
+        "source": "/en/cuaderno/borrador-02-luz-y-bruma-en-tenerife",
+        "destination": "/en/cuaderno/luz-y-bruma-en-tenerife",
+        "permanent": true
+    },
+    {
+        "source": "/cuaderno/borrador-03-tramo-y-asistencia-rally-historico",
+        "destination": "/cuaderno/tramo-y-asistencia-rally-historico",
+        "permanent": true
+    },
+    {
+        "source": "/en/cuaderno/borrador-03-tramo-y-asistencia-rally-historico",
+        "destination": "/en/cuaderno/tramo-y-asistencia-rally-historico",
+        "permanent": true
     }
 ];
   },

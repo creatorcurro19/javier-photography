@@ -20,17 +20,28 @@ import PrintWallPreview from "@/components/photo/PrintWallPreview";
 
 type PrintCTAProps = {
   photo: Photo;
+  selectedFormatId?: PrintFormat["id"];
+  onSelectFormat?: (id: PrintFormat["id"]) => void;
 };
 
-export default function PrintCTA({ photo: rawPhoto }: PrintCTAProps) {
+export default function PrintCTA({
+  photo: rawPhoto,
+  selectedFormatId: controlledFormatId,
+  onSelectFormat,
+}: PrintCTAProps) {
   const { lang, t } = useLanguage();
   const isEn = lang === "en";
   const usdRate = useUsdRate(isEn);
   const photo = getLocalizedPhoto(rawPhoto, lang);
   const formats = getFormatsForPhoto(rawPhoto, lang);
-  const [selectedFormatId, setSelectedFormatId] = useState<PrintFormat["id"]>(() =>
+  const [internalFormatId, setInternalFormatId] = useState<PrintFormat["id"]>(() =>
     formats.galeria.disabled ? "estudio" : "galeria"
   );
+  const selectedFormatId = controlledFormatId ?? internalFormatId;
+  const setSelectedFormatId = (id: PrintFormat["id"]) => {
+    setInternalFormatId(id);
+    onSelectFormat?.(id);
+  };
   const [added, setAdded] = useState(false);
   const [checkingOut, setCheckingOut] = useState(false);
 
@@ -71,12 +82,12 @@ export default function PrintCTA({ photo: rawPhoto }: PrintCTAProps) {
       quantity: 1,
     });
 
-    if (PAGOS_ACTIVOS && isEn) {
+    if (PAGOS_ACTIVOS) {
       setCheckingOut(true);
       const res = await startExpressStripeCheckout({
         items: [cartItem],
-        lang: "en",
-        estimatedTotal: eurToUsd(unitPrice, usdRate),
+        lang,
+        estimatedTotal: isEn ? eurToUsd(unitPrice, usdRate) : unitPrice,
       });
       setCheckingOut(false);
       if (res.redirected) return;

@@ -181,9 +181,9 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     expect(xml).toContain("/servicios/fotografo-rally-motorsport");
     expect(xml).toContain("/servicios/copias-fine-art-coleccionismo");
     expect(xml).toContain("/dossier");
-    expect(xml).toContain("/cuaderno/borrador-01-observacion-fauna-600mm");
-    expect(xml).toContain("/cuaderno/borrador-02-luz-y-bruma-en-tenerife");
-    expect(xml).toContain("/cuaderno/borrador-03-tramo-y-asistencia-rally-historico");
+    expect(xml).toContain("/cuaderno/observacion-fauna-600mm");
+    expect(xml).toContain("/cuaderno/luz-y-bruma-en-tenerife");
+    expect(xml).toContain("/cuaderno/tramo-y-asistencia-rally-historico");
 
     const imageSitemapRes = await request.get("/image-sitemap.xml");
     expect(imageSitemapRes.status()).toBe(200);
@@ -214,14 +214,21 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     expect(photoHtml).toContain('"sku":"JE-');
     expect(photoHtml).toContain('"ShippingDeliveryTime"');
 
-    const cuadernoEsRes = await request.get("/cuaderno/borrador-01-observacion-fauna-600mm");
+    const cuadernoEsRes = await request.get("/cuaderno/observacion-fauna-600mm");
     expect(cuadernoEsRes.status()).toBe(200);
     const cuadernoEsHtml = await cuadernoEsRes.text();
     expect(cuadernoEsHtml).toContain('<meta name="robots" content="index, follow"');
     expect(cuadernoEsHtml).toContain('"@type":"BlogPosting"');
     expect(cuadernoEsHtml).toContain('"datePublished":"2026-11-28"');
 
-    const cuadernoEnRes = await request.get("/en/cuaderno/borrador-01-observacion-fauna-600mm");
+    // Redirección permanente de slug legacy borrador-01 -> slug limpio
+    const legacyCuadernoRes = await request.get("/cuaderno/borrador-01-observacion-fauna-600mm", {
+      maxRedirects: 0,
+    });
+    expect(legacyCuadernoRes.status()).toBe(308);
+    expect(legacyCuadernoRes.headers()["location"]).toContain("/cuaderno/observacion-fauna-600mm");
+
+    const cuadernoEnRes = await request.get("/en/cuaderno/observacion-fauna-600mm");
     expect(cuadernoEnRes.status()).toBe(200);
     const cuadernoEnHtml = await cuadernoEnRes.text();
     expect(cuadernoEnHtml).toContain('<meta name="robots" content="index, follow"');
@@ -402,6 +409,29 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     });
     expect(expressRes.status()).toBe(200);
     expect((await expressRes.json()).ok).toBe(true);
+
+    // Express checkout también funciona en español (EUR)
+    const expressEsRes = await request.post("/api/checkout", {
+      data: {
+        express: true,
+        lang: "es",
+        items: [
+          {
+            slug: "mirada-del-lince-boreal",
+            photoId: "fn-04",
+            format: { id: "galeria" },
+            quantity: 1,
+          },
+        ],
+      },
+    });
+    expect(expressEsRes.status()).toBe(200);
+    expect((await expressEsRes.json()).ok).toBe(true);
+
+    // Retrato real del autor presente en /about y Schema Person
+    const aboutRes = await request.get("/about");
+    expect(aboutRes.status()).toBe(200);
+    expect(await aboutRes.text()).toContain("javier-espinosa");
 
     // /api/subscribe responde errores en inglés cuando lang="en"
     const badSubEn = await request.post("/api/subscribe", {

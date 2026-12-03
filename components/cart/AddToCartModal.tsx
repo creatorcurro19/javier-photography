@@ -89,12 +89,12 @@ export default function AddToCartModal({
       quantity,
     });
 
-    if (PAGOS_ACTIVOS && isEn) {
+    if (PAGOS_ACTIVOS) {
       setCheckingOut(true);
       const result = await startExpressStripeCheckout({
         items: [cartItem],
-        lang: "en",
-        estimatedTotal: eurToUsd(totalPrice, usdRate),
+        lang,
+        estimatedTotal: isEn ? eurToUsd(totalPrice, usdRate) : totalPrice,
       });
       setCheckingOut(false);
       if (result.redirected) return;

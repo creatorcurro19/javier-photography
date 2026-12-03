@@ -1,4 +1,4 @@
-import { SITE_CONFIG } from "@/data/site-config";
+import { SITE_CONFIG, SITE_SETTINGS } from "@/data/site-config";
 import { DEFAULT_EUR_USD_RATE, eurToUsd } from "@/lib/fx-constants";
 import { localizeHref, translatePaper, type SiteLang } from "@/lib/i18n-helpers";
 import { getLocalizedPhoto, getLocalizedProject } from "@/lib/i18n-works";
@@ -85,7 +85,11 @@ export function generatePersonSchema(lang: SiteLang = "es") {
       "Javier Espinosa Photography",
     ],
     url: absoluteUrl(localizeHref("/", lang)),
-    image: absoluteUrl("/images/portfolio/hero/hero.jpg"),
+    image: absoluteUrl(
+      SITE_SETTINGS.showAuthorPortrait && SITE_SETTINGS.authorPortraitUrl
+        ? SITE_SETTINGS.authorPortraitUrl
+        : "/images/portfolio/hero/hero.jpg"
+    ),
     email: `mailto:${SITE_CONFIG.contactEmail}`,
     jobTitle: isEn
       ? "Independent Fine Art & Documentary Photographer — Wildlife, Landscape, Motorsport & Architecture"

@@ -42,8 +42,8 @@ export interface SiteSettings {
 }
 
 export const SITE_SETTINGS: SiteSettings = {
-  "authorPortraitUrl": "/images/portfolio/hero/hero.jpg",
-  "showAuthorPortrait": false,
+  "authorPortraitUrl": "/images/author/javier-espinosa.jpg",
+  "showAuthorPortrait": true,
   "showCuaderno": true,
   "contactEmail": "studio@jaraleditions.com",
   "whatsappNumber": "",
@@ -94,7 +94,7 @@ export const SITE_CONFIG = {
 
 export const CUADERNO_POSTS: CuadernoPost[] = [
   {
-    "slug": "borrador-01-observacion-fauna-600mm",
+    "slug": "observacion-fauna-600mm",
     "number": "01",
     "title": "Fotografía de fauna a 600mm: distancia y luz natural",
     "subtitle": "Guía de campo con Canon EOS R7 y Sigma 150-600mm sobre silencio, luz natural y comportamiento animal en libertad.",
@@ -132,7 +132,7 @@ export const CUADERNO_POSTS: CuadernoPost[] = [
     }
   },
   {
-    "slug": "borrador-02-luz-y-bruma-en-tenerife",
+    "slug": "luz-y-bruma-en-tenerife",
     "number": "02",
     "title": "Luz de alba y bruma entre el Teide y Anaga",
     "subtitle": "Del frío mineral antes del amanecer en el Teide al bosque húmedo de laurisilva en Anaga y la costa atlántica.",
@@ -170,7 +170,7 @@ export const CUADERNO_POSTS: CuadernoPost[] = [
     }
   },
   {
-    "slug": "borrador-03-tramo-y-asistencia-rally-historico",
+    "slug": "tramo-y-asistencia-rally-historico",
     "number": "03",
     "title": "Fotografía de rally clásico: tramo y asistencia",
     "subtitle": "Crónica visual en el 52º Rallye Orvecame Isla Tenerife Histórico entre el parque de trabajo y el tramo de El Tanque.",

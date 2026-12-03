@@ -75,12 +75,12 @@ export default function CartDrawer() {
   };
 
   const handleProceedCheckout = async () => {
-    if (PAGOS_ACTIVOS && isEn) {
+    if (PAGOS_ACTIVOS) {
       setExpressLoading(true);
       const res = await startExpressStripeCheckout({
         items,
-        lang: "en",
-        estimatedTotal: eurToUsd(subtotal, usdRate),
+        lang,
+        estimatedTotal: isEn ? eurToUsd(subtotal, usdRate) : subtotal,
       });
       setExpressLoading(false);
       if (res.redirected) return;
@@ -383,11 +383,11 @@ export default function CartDrawer() {
                         ? formatUsd(subtotal + (qualifiesFreeUs ? 0 : 29), usdRate)
                         : `${subtotal} €`}
                     </span>
-                    {isEn && (
-                      <span className="block font-mono text-[10px] text-[#C5A880]">
-                        Billed natively in USD · Promo codes supported
-                      </span>
-                    )}
+                    <span className="block font-mono text-[10px] text-[#C5A880]">
+                      {isEn
+                        ? "Billed natively in USD · Promo codes supported"
+                        : "Pago seguro EUR · Acepta códigos promocionales"}
+                    </span>
                   </div>
                 </div>
               </div>
@@ -402,9 +402,19 @@ export default function CartDrawer() {
                   {expressLoading
                     ? t("Abriendo Stripe...", "Opening Secure Checkout...")
                     : PAGOS_ACTIVOS
-                    ? t("Tramitar Pedido Seguro →", "Secure Checkout · Card / Apple Pay →")
+                    ? t("Pagar · Tarjeta / Apple Pay →", "Secure Checkout · Card / Apple Pay →")
                     : t("Tramitar Reserva →", "Request Print Order →")}
                 </button>
+
+                {PAGOS_ACTIVOS && !isEn && (
+                  <button
+                    type="button"
+                    onClick={() => setCheckoutOpen(true)}
+                    className="w-full py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#A39E93] underline underline-offset-4 hover:text-[#EBE7DF] transition cursor-pointer"
+                  >
+                    ¿Prefieres transferencia bancaria o factura?
+                  </button>
+                )}
 
                 <div className="flex items-center justify-between pt-1">
                   <button

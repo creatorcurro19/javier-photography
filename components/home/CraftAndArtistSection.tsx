@@ -1,7 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import Link from "@/components/ui/LocalizedLink";
 import Container from "@/components/ui/Container";
+import { SITE_SETTINGS } from "@/data/site-config";
 import { useLanguage } from "@/lib/i18n";
 
 export default function CraftAndArtistSection() {
@@ -85,6 +87,28 @@ export default function CraftAndArtistSection() {
                 ? "Born in Despeñaperros, the wild mountain pass of Sierra Morena (Jaén, Andalusia), and based in Tenerife, I founded JARAL to publish natural-light Fine Art editions—never AI, never staged. Every print is inspected, numbered, and signed by Javier Espinosa before it reaches your wall."
                 : "Nacido en Despeñaperros (Sierra Morena, Jaén) y afincado en Tenerife, fundé JARAL para publicar fotografía real con luz natural y respeto documental. Cada edición limitada pasa por mis manos antes de numerarse y firmarse."}
             </p>
+
+            {SITE_SETTINGS.showAuthorPortrait && SITE_SETTINGS.authorPortraitUrl && (
+              <div className="mt-5 flex items-center gap-3.5 rounded-lg border border-white/[0.08] bg-[#151618]/85 p-3">
+                <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full ring-1 ring-[#C5A880]/45">
+                  <Image
+                    src={SITE_SETTINGS.authorPortraitUrl}
+                    alt={t("Javier Espinosa — Fundador de JARAL", "Javier Espinosa — Founder of JARAL")}
+                    fill
+                    sizes="56px"
+                    className="object-cover object-[center_42%]"
+                  />
+                </div>
+                <div className="min-w-0">
+                  <p className="font-serif text-base font-light text-[#F7F4EE]">
+                    Javier Espinosa
+                  </p>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#C5A880]">
+                    {t("Fotógrafo y Editor · Tenerife", "Photographer & Printmaker · Tenerife")}
+                  </p>
+                </div>
+              </div>
+            )}
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link

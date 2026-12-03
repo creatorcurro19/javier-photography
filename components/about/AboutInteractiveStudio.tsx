@@ -128,17 +128,25 @@ export default function AboutInteractiveStudio() {
               }}
               className="relative transition-transform duration-200 ease-out"
             >
-              <div className="relative w-full overflow-hidden rounded-lg border border-white/[0.08] bg-[#151618] shadow-2xl">
+              <figure className="relative w-full overflow-hidden rounded-lg border border-white/[0.08] bg-[#151618] shadow-2xl">
                 <Image
                   src={PORTRAIT_IMAGE}
                   alt={t("Javier Espinosa — Fotógrafo en Tenerife", "Javier Espinosa — Photographer in Tenerife")}
-                  width={1467}
-                  height={2200}
+                  width={682}
+                  height={1024}
                   priority
                   sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="block h-auto w-full transition-all duration-700"
+                  className="block h-auto w-full object-cover transition-all duration-700"
                 />
-              </div>
+                {SITE_SETTINGS.showAuthorPortrait && (
+                  <figcaption className="flex items-center justify-between gap-2 border-t border-white/[0.08] bg-[#111215]/95 px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#A39E93]">
+                    <span className="text-[#EBE7DF]">Javier Espinosa</span>
+                    <span className="text-[#C5A880]">
+                      {t("Sierra Morena · Tenerife", "Andalusia · Tenerife")}
+                    </span>
+                  </figcaption>
+                )}
+              </figure>
             </div>
           </div>
         </div>

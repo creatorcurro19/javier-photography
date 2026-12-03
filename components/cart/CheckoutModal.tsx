@@ -71,7 +71,7 @@ export default function CheckoutModal({
   const [loading, setLoading] = useState(false);
   const [expressLoading, setExpressLoading] = useState(false);
   const [error, setError] = useState("");
-  const [privacyAccepted, setPrivacyAccepted] = useState(true);
+  const [privacyAccepted, setPrivacyAccepted] = useState(false);
 
   const localizedZones = getShippingZones(lang);
   const currentZone = localizedZones[shippingZone] ?? SHIPPING_ZONES[shippingZone];

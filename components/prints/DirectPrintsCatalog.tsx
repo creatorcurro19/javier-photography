@@ -17,6 +17,7 @@ interface DirectPrintsCatalogProps {
 }
 
 type SortMode = "curated" | "price-asc" | "price-desc";
+type OrientationFilter = "all" | "landscape" | "portrait";
 
 const INITIAL_BATCH = 24;
 
@@ -27,11 +28,10 @@ export default function DirectPrintsCatalog({
   const isEn = lang === "en";
   const usdRate = useUsdRate(isEn);
   const searchParams = useSearchParams();
-  const paymentStatus = searchParams.get("pago");
-  const paymentRef = searchParams.get("ref");
   const obraParam = searchParams.get("obra") ?? "";
 
   const [activeCategory, setActiveCategory] = useState<PhotoCategory | "all">("all");
+  const [orientationFilter, setOrientationFilter] = useState<OrientationFilter>("all");
   const [searchQuery, setSearchQuery] = useState(obraParam);
   const [sortMode, setSortMode] = useState<SortMode>("curated");
   const [visibleCount, setVisibleCount] = useState(INITIAL_BATCH);
@@ -42,9 +42,25 @@ export default function DirectPrintsCatalog({
     [allPhotos]
   );
 
+  const orientationCounts = useMemo(() => {
+    const inCategory =
+      activeCategory === "all"
+        ? allPhotos
+        : allPhotos.filter((p) => p.category === activeCategory);
+    let landscape = 0;
+    let portrait = 0;
+    for (const p of inCategory) {
+      if (p.width >= p.height) landscape += 1;
+      else portrait += 1;
+    }
+    return { landscape, portrait };
+  }, [allPhotos, activeCategory]);
+
   const filteredPhotos = useMemo(() => {
     const base = allPhotos.filter((p) => {
       if (activeCategory !== "all" && p.category !== activeCategory) return false;
+      if (orientationFilter === "landscape" && p.width < p.height) return false;
+      if (orientationFilter === "portrait" && p.height <= p.width) return false;
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();
         const pEn = getLocalizedPhoto(p, "en");
@@ -69,7 +85,7 @@ export default function DirectPrintsCatalog({
       );
     }
     return base;
-  }, [allPhotos, activeCategory, searchQuery, sortMode]);
+  }, [allPhotos, activeCategory, orientationFilter, searchQuery, sortMode]);
 
   const visiblePhotos = useMemo(
     () => filteredPhotos.slice(0, visibleCount),
@@ -78,47 +94,15 @@ export default function DirectPrintsCatalog({
 
   return (
     <div id="catalogo-fine-art" className="mt-6 scroll-mt-24">
-      {/* Banner de Pago Confirmado si vuelve de Stripe */}
-      {paymentStatus === "confirmado" && (
-        <div className="mb-8 border border-[#C5A880] bg-[#151618] p-6 sm:p-8 shadow-2xl">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-            <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.35em] text-[#C5A880]">
-                {t(
-                  "✓ Adquisición Confirmada · Venta Directa de Estudio",
-                  "✓ Order Confirmed · Direct Studio Edition"
-                )}
-              </p>
-              <h3 className="mt-1.5 font-serif text-2xl font-light text-[#F7F4EE]">
-                {t(
-                  `Gracias por tu compra directa${paymentRef ? ` (${paymentRef})` : ""}`,
-                  `Thank you for collecting${paymentRef ? ` (${paymentRef})` : ""}`
-                )}
-              </h3>
-              <p className="mt-2 text-xs font-light leading-relaxed text-[#A39E93]">
-                {t(
-                  "Hemos registrado tu pedido en firme. Javier Espinosa supervisará personalmente la prueba de color e impresión sobre papel Hahnemühle Photo Rag® 308g y te enviará el seguimiento del envío asegurado junto al Certificado de Autenticidad numerado.",
-                  "Your order is confirmed. Javier Espinosa will personally oversee color proofing and printing on Hahnemühle Photo Rag® 308g cotton paper and email your tracked insured US shipping details within 7–10 business days."
-                )}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => window.print()}
-              className="shrink-0 border border-[#EBE7DF] bg-[#EBE7DF] px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.24em] font-medium text-[#0B0C0E] transition hover:bg-transparent hover:text-white cursor-pointer"
-            >
-              {t("Guardar Resguardo (PDF)", "Save Receipt (PDF)")}
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* Barra de Filtro (con wrap limpio sin recortes) + Orden + Buscador */}
+      {/* Barra de Filtro (categoría + orientación + orden + buscador) */}
       <div className="flex flex-col gap-3 rounded-lg border border-white/[0.08] bg-[#151618]/80 p-4">
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
-            onClick={() => setActiveCategory("all")}
+            onClick={() => {
+              setActiveCategory("all");
+              setVisibleCount(INITIAL_BATCH);
+            }}
             className={`rounded-full px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-wider transition cursor-pointer ${
               activeCategory === "all"
                 ? "bg-[#EBE7DF] text-[#0B0C0E] font-medium"
@@ -131,7 +115,10 @@ export default function DirectPrintsCatalog({
             <button
               key={cat}
               type="button"
-              onClick={() => setActiveCategory(cat)}
+              onClick={() => {
+                setActiveCategory(cat);
+                setVisibleCount(INITIAL_BATCH);
+              }}
               className={`rounded-full px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-wider transition cursor-pointer ${
                 activeCategory === cat
                   ? "bg-[#EBE7DF] text-[#0B0C0E] font-medium"
@@ -143,34 +130,78 @@ export default function DirectPrintsCatalog({
           ))}
         </div>
 
-        <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between border-t border-white/[0.06] pt-3">
-          <div className="flex items-center gap-2">
-            <label htmlFor="prints-sort" className="font-mono text-[10px] uppercase tracking-wider text-[#8E8A80]">
-              {t("Ordenar:", "Sort:")}
-            </label>
-            <select
-              id="prints-sort"
-              value={sortMode}
-              onChange={(e) => setSortMode(e.target.value as SortMode)}
-              className="border border-white/15 bg-[#0B0C0E] px-3 py-1.5 font-mono text-[11px] text-[#EBE7DF] focus:border-[#C5A880] focus:outline-none"
+        <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between border-t border-white/[0.06] pt-3">
+          <div className="flex flex-wrap items-center gap-3">
+            {/* Filtro de Orientación (Horizontal / Vertical) */}
+            <div
+              role="group"
+              aria-label={t("Filtrar por orientación", "Filter by orientation")}
+              className="flex items-center gap-1 rounded-md border border-white/10 bg-[#0B0C0E] p-0.5 font-mono text-[10px]"
             >
-              <option value="curated" className="bg-[#0B0C0E]">
-                {t("Selección Coleccionista", "Collector Favorites")}
-              </option>
-              <option value="price-asc" className="bg-[#0B0C0E]">
-                {t("Precio: menor a mayor", "Price: Low to High")}
-              </option>
-              <option value="price-desc" className="bg-[#0B0C0E]">
-                {t("Precio: mayor a menor", "Price: High to Low")}
-              </option>
-            </select>
+              {(
+                [
+                  { id: "all", labelEs: "Todas", labelEn: "All" },
+                  {
+                    id: "landscape",
+                    labelEs: `Horizontal (${orientationCounts.landscape})`,
+                    labelEn: `Landscape (${orientationCounts.landscape})`,
+                  },
+                  {
+                    id: "portrait",
+                    labelEs: `Vertical (${orientationCounts.portrait})`,
+                    labelEn: `Portrait (${orientationCounts.portrait})`,
+                  },
+                ] as const
+              ).map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => {
+                    setOrientationFilter(opt.id);
+                    setVisibleCount(INITIAL_BATCH);
+                  }}
+                  className={`rounded px-2.5 py-1 uppercase tracking-wider transition cursor-pointer ${
+                    orientationFilter === opt.id
+                      ? "bg-[#C5A880] text-[#0B0C0E] font-semibold"
+                      : "text-[#A39E93] hover:text-white"
+                  }`}
+                >
+                  {t(opt.labelEs, opt.labelEn)}
+                </button>
+              ))}
+            </div>
+
+            <div className="flex items-center gap-2">
+              <label htmlFor="prints-sort" className="font-mono text-[10px] uppercase tracking-wider text-[#8E8A80]">
+                {t("Ordenar:", "Sort:")}
+              </label>
+              <select
+                id="prints-sort"
+                value={sortMode}
+                onChange={(e) => setSortMode(e.target.value as SortMode)}
+                className="border border-white/15 bg-[#0B0C0E] px-3 py-1.5 font-mono text-[11px] text-[#EBE7DF] focus:border-[#C5A880] focus:outline-none"
+              >
+                <option value="curated" className="bg-[#0B0C0E]">
+                  {t("Selección Coleccionista", "Collector Favorites")}
+                </option>
+                <option value="price-asc" className="bg-[#0B0C0E]">
+                  {t("Precio: menor a mayor", "Price: Low to High")}
+                </option>
+                <option value="price-desc" className="bg-[#0B0C0E]">
+                  {t("Precio: mayor a menor", "Price: High to Low")}
+                </option>
+              </select>
+            </div>
           </div>
 
-          <div className="relative w-full sm:w-80">
+          <div className="relative w-full lg:w-80">
             <input
               type="search"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setVisibleCount(INITIAL_BATCH);
+              }}
               placeholder={t("Buscar obra, lugar o tema...", "Search prints, places, wildlife...")}
               aria-label={t("Buscar obra para comprar copia Fine Art", "Search artwork to order Fine Art print")}
               className="w-full border border-white/15 bg-[#0B0C0E] px-3.5 py-2 font-mono text-xs text-[#EBE7DF] placeholder-[#8E8A80]/60 focus:border-[#C5A880] focus:outline-none"
@@ -178,7 +209,10 @@ export default function DirectPrintsCatalog({
             {searchQuery && (
               <button
                 type="button"
-                onClick={() => setSearchQuery("")}
+                onClick={() => {
+                  setSearchQuery("");
+                  setVisibleCount(INITIAL_BATCH);
+                }}
                 className="absolute right-2.5 top-1/2 -translate-y-1/2 font-mono text-xs text-[#8E8A80] hover:text-white cursor-pointer"
                 aria-label={t("Limpiar búsqueda", "Clear search")}
               >
@@ -205,7 +239,9 @@ export default function DirectPrintsCatalog({
             type="button"
             onClick={() => {
               setActiveCategory("all");
+              setOrientationFilter("all");
               setSearchQuery("");
+              setVisibleCount(INITIAL_BATCH);
             }}
             className="mt-5 border border-white/20 bg-[#0B0C0E] px-4 py-2 font-mono text-xs text-[#EBE7DF] hover:border-[#C5A880] transition cursor-pointer"
           >

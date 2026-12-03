@@ -37,6 +37,7 @@ yarn-error.log*
 # photo import inbox & e2e artifacts
 /photos-inbox/
 /public/_opt/
+/jaral-pinterest-pins.csv
 /playwright-report/
 /test-results/
 
