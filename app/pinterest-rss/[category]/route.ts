@@ -142,20 +142,36 @@ export async function GET(
       ? Math.min(Math.trunc(rateRaw), 50)
       : defaultBatch;
 
-  const releasedEntries = rawPhotos
-    .map((raw, index) => {
-      const fromEnd = rawPhotos.length - 1 - index;
-      const pubTs = getScheduledTimestamp({
-        fromEnd,
-        baseline,
-        batchSize,
-        nowMs,
-        forceAll,
-        day0Start: startWindow?.day0Start ?? DAY_0_START_UTC,
-        nextDayBase: startWindow?.nextDayBase ?? NEXT_DAY_BASE_UTC,
-      });
-      return { raw, pubTs };
-    })
+  const legacyPhotos = rawPhotos.filter((raw) => {
+    if (!raw.createdAt) return true;
+    return !Number.isFinite(Date.parse(raw.createdAt));
+  });
+  const createdEntries = rawPhotos
+    .filter((raw) => Boolean(raw.createdAt && Number.isFinite(Date.parse(raw.createdAt))))
+    .map((raw, idx) => ({
+      raw,
+      pubTs: forceAll
+        ? nowMs - 300_000 - idx * 120_000
+        : Date.parse(raw.createdAt as string),
+    }));
+
+  const legacyEntries = legacyPhotos.map((raw, index) => {
+    const fromEnd = legacyPhotos.length - 1 - index;
+    const pubTs = forceAll
+      ? nowMs - 300_000 - (createdEntries.length + fromEnd) * 120_000
+      : getScheduledTimestamp({
+          fromEnd,
+          baseline,
+          batchSize,
+          nowMs,
+          forceAll: false,
+          day0Start: startWindow?.day0Start ?? DAY_0_START_UTC,
+          nextDayBase: startWindow?.nextDayBase ?? NEXT_DAY_BASE_UTC,
+        });
+    return { raw, pubTs };
+  });
+
+  const releasedEntries = [...createdEntries, ...legacyEntries]
     .filter((entry) => entry.pubTs <= nowMs)
     .sort((a, b) => b.pubTs - a.pubTs);
 

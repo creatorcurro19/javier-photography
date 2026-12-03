@@ -13,10 +13,17 @@ function escapeXml(value: string): string {
 
 const FEED_BUILD_DATE = "Thu, 03 Dec 2026 16:50:00 GMT";
 
-function getPhotoPubDate(year: number | undefined, index: number): string {
+function getPhotoPubTs(
+  createdAt: string | undefined,
+  year: number | undefined,
+  index: number
+): number {
+  if (createdAt) {
+    const parsed = Date.parse(createdAt);
+    if (Number.isFinite(parsed)) return parsed;
+  }
   const safeYear = year && Number.isFinite(year) ? Math.min(Math.max(Math.trunc(year), 2020), 2026) : 2025;
-  const ts = Date.UTC(safeYear, 10, 27) - index * 3_600_000;
-  return new Date(ts).toUTCString();
+  return Date.UTC(safeYear, 10, 27) - index * 3_600_000;
 }
 
 /**
@@ -24,17 +31,22 @@ function getPhotoPubDate(year: number | undefined, index: number): string {
  * Permite la sindicación y descubrimiento automático en agregadores visuales, lectores RSS y buscadores.
  */
 export async function GET() {
-  const photos = getAllPhotos();
+  const entries = getAllPhotos()
+    .map((photo, index) => ({
+      photo,
+      pubTs: getPhotoPubTs(photo.createdAt, photo.year, index),
+    }))
+    .sort((a, b) => b.pubTs - a.pubTs);
 
-  const itemsXml = photos
-    .map((photo, index) => {
+  const itemsXml = entries
+    .map(({ photo, pubTs }) => {
       const url = `${SITE_URL}/portfolio/${photo.slug}`;
       const imgUrl = `${SITE_URL}${photo.image}`;
       const catTitle = CATEGORY_METADATA[photo.category]?.title ?? photo.category;
       const loc = photo.location
         ? `${photo.location}${photo.country && !photo.location.includes(photo.country) ? `, ${photo.country}` : ""}`
         : "Tenerife, España";
-      const pubDate = getPhotoPubDate(photo.year, index);
+      const pubDate = new Date(pubTs).toUTCString();
 
       return `    <item>
       <title>${escapeXml(`${photo.title} — ${loc}`)}</title>
@@ -53,6 +65,10 @@ export async function GET() {
     })
     .join("\n");
 
+  const latestBuildDate = new Date(
+    Math.max(Date.parse(FEED_BUILD_DATE), entries[0]?.pubTs ?? 0)
+  ).toUTCString();
+
   const rss = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"
      xmlns:atom="http://www.w3.org/2005/Atom"
@@ -62,7 +78,7 @@ export async function GET() {
     <link>${escapeXml(SITE_URL)}</link>
     <description>JARAL de Javier Espinosa Martínez: fauna salvaje, paisajes, rally histórico, arquitectura y documental. Láminas Fine Art en papel 100% algodón.</description>
     <language>es-ES</language>
-    <lastBuildDate>${FEED_BUILD_DATE}</lastBuildDate>
+    <lastBuildDate>${latestBuildDate}</lastBuildDate>
     <atom:link href="${escapeXml(`${SITE_URL}/feed.xml`)}" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
 ${itemsXml}

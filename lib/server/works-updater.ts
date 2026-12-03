@@ -229,7 +229,7 @@ export function sanitizePhotoForCategory(photo: Photo): Photo {
   if (!clean.categoryCover) {
     delete clean.categoryCover;
   }
-  (["story", "location", "country", "maxFormatReason", "exifWarning"] as const).forEach((key) => {
+  (["story", "location", "country", "maxFormatReason", "exifWarning", "createdAt"] as const).forEach((key) => {
     if (typeof clean[key] === "string" && (clean[key] as string).trim() === "") {
       delete clean[key];
     }
@@ -511,8 +511,14 @@ export async function saveWork(
   const index = inMemoryWorks.findIndex((w) => w.id === updatedPhoto.id);
   const isNew = index === -1;
   if (isNew) {
+    if (!updatedPhoto.createdAt) {
+      updatedPhoto.createdAt = new Date().toISOString();
+    }
     inMemoryWorks.unshift(updatedPhoto);
   } else {
+    if (!updatedPhoto.createdAt && inMemoryWorks[index].createdAt) {
+      updatedPhoto.createdAt = inMemoryWorks[index].createdAt;
+    }
     inMemoryWorks[index] = updatedPhoto;
   }
   ensureValidSeriesCovers();
@@ -592,11 +598,17 @@ export async function batchCreateWorks(
 }> {
   const createdPhotos: Photo[] = [];
   const filesToCommit: GithubFileEntry[] = [];
+  const batchNowMs = Date.now();
 
   for (const item of items) {
     let cleanPhoto = sanitizePhotoForCategory(item.photo);
     const asset = prepareUploadedPhotoAsset(cleanPhoto, item.imageBase64);
     cleanPhoto = applySeriesMembership(asset.photo, seriesSlugs);
+    if (!cleanPhoto.createdAt) {
+      cleanPhoto.createdAt = new Date(
+        batchNowMs - createdPhotos.length * 120_000
+      ).toISOString();
+    }
     const cleanBase64 = asset.cleanBase64;
     inMemoryWorks.unshift(cleanPhoto);
     createdPhotos.push(cleanPhoto);

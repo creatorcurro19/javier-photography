@@ -62,6 +62,7 @@ export interface Photo {
   description: string;
   story?: string;
   year: number;
+  createdAt?: string;
   featured: boolean;
   featuredOrder?: number;
   /** Posición (1 a 5) en el carrusel principal (Hero) de la portada */
