@@ -4992,57 +4992,6 @@ export const WORKS: Photo[] = [
     "story": "A ras de la roca volcánica mojada en Tenerife, 150mm a 1/1000s (f/5.6 · ISO 400) convirtió los reflejos plateados del Atlántico en un fondo limpio detrás del vuelvepiedras."
   },
   {
-    "id": "fn-22",
-    "slug": "gamo-en-el-encinar",
-    "title": "Mirada entre Encinas",
-    "category": "fauna-naturaleza",
-    "image": "/images/portfolio/fauna-naturaleza/gamo-en-el-encinar.jpg",
-    "width": 3200,
-    "height": 2560,
-    "alt": "Gamo joven detenido entre las encinas del bosque mediterráneo dirigiendo su mirada hacia el teleobjetivo a 600mm",
-    "camera": "Canon EOS R7",
-    "lens": "Canon RF-S 18-150mm f/3.5-6.3 IS STM",
-    "iso": 1600,
-    "aperture": "f/5.0",
-    "shutter": "1/500s",
-    "focalLength": "62mm",
-    "description": "La marcha se detiene un segundo entre la sombra de los árboles para cruzar una mirada curiosa y limpia.",
-    "year": 2026,
-    "featured": false,
-    "prints": true,
-    "licensing": true,
-    "keywords": [
-      "gamo",
-      "fallow deer",
-      "encinar ibérico",
-      "fauna silvestre",
-      "600mm",
-      "bosque mediterráneo",
-      "deer wildlife spain"
-    ],
-    "location": "Encinar Ibérico",
-    "country": "España",
-    "pricing": {
-      "estudio": 130,
-      "galeria": 225,
-      "coleccion": 375,
-      "dimensions": {
-        "estudio": "32 × 40 cm",
-        "galeria": "50 × 62 cm",
-        "coleccion": "70 × 88 cm"
-      },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
-      "editionTotal": 25,
-      "score": 81
-    },
-    "realLocation": "Encinar y dehesa ibérica",
-    "wildlifeCondition": "libre",
-    "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 1600) apto para ampliación hasta Gran Colección (70 × 88 cm).",
-    "condiciones": "sin indicar",
-    "story": "Entre encinas en libertad, esperar inmóvil con 62mm (f/5.0 · 1/500s · ISO 1600) regaló ese breve segundo en que el animal detiene el paso y sostiene una mirada serena."
-  },
-  {
     "id": "cr-16",
     "slug": "frontal-clasico-bmw-e30",
     "title": "Mirada Ámbar",
