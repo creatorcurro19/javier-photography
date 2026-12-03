@@ -195,7 +195,6 @@ export const SERIES: Project[] = [
       "vc-11",
       "vc-05",
       "vc-16",
-      "au-11",
       "au-12",
       "au-08",
       "vc-29",
@@ -455,7 +454,8 @@ export const WORKS: Photo[] = [
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 2000) apto para ampliación hasta Gran Colección (60 × 105 cm).",
     "heroOrder": 3,
-    "condiciones": "santuario"
+    "condiciones": "santuario",
+    "categoryCover": true
   },
   {
     "id": "fn-05",
@@ -771,7 +771,8 @@ export const WORKS: Photo[] = [
     "seriesSlug": "entre-la-bruma-y-el-volcan",
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 320) apto para ampliación hasta Gran Colección (60 × 105 cm).",
-    "heroOrder": 2
+    "heroOrder": 2,
+    "categoryCover": true
   },
   {
     "id": "pd-03",
@@ -1748,7 +1749,8 @@ export const WORKS: Photo[] = [
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 400) apto para ampliación hasta Gran Colección (70 × 100 cm).",
     "evento": "52º Rallye Orvecame Isla Tenerife Histórico",
-    "lugar": "Tramo de El Tanque, Tenerife"
+    "lugar": "Tramo de El Tanque, Tenerife",
+    "categoryCover": true
   },
   {
     "id": "cr-14",
@@ -1949,7 +1951,8 @@ export const WORKS: Photo[] = [
       "score": 88
     },
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 200) apto para ampliación hasta Gran Colección (70 × 88 cm)."
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 200) apto para ampliación hasta Gran Colección (70 × 88 cm).",
+    "categoryCover": true
   },
   {
     "id": "au-04",
@@ -4269,7 +4272,8 @@ export const WORKS: Photo[] = [
     "seriesSlug": "custodios",
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 800) apto para ampliación hasta Gran Colección (70 × 100 cm).",
-    "heroOrder": 5
+    "heroOrder": 5,
+    "categoryCover": true
   },
   {
     "id": "au-08",
@@ -4319,55 +4323,6 @@ export const WORKS: Photo[] = [
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 160) apto para ampliación hasta Gran Colección (60 × 90 cm).",
     "story": "Desde la penumbra interior de un arco en la medina de Marrakech, exponer para la calle soleada a 24mm (f/4.0 · 1/500s · ISO 160) convierte el umbral en un marco natural de sombra."
-  },
-  {
-    "id": "au-11",
-    "slug": "vidriera-y-silueta-en-el-patio",
-    "title": "Luz de Vidriera",
-    "category": "arquitectura-urbana",
-    "image": "/images/portfolio/arquitectura-urbana/vidriera-y-silueta-en-el-patio.jpg",
-    "width": 2400,
-    "height": 3200,
-    "alt": "Silueta solitaria entre columnas vista a través de una puerta de madera coronada por vidrieras policromadas en Marrakech",
-    "camera": "Canon EOS R7",
-    "lens": "Canon EF-S 10-18mm f/4.5-5.6 IS STM",
-    "iso": 800,
-    "aperture": "f/4.5",
-    "shutter": "1/250s",
-    "focalLength": "10mm",
-    "description": "Entre las columnas del patio en calma, el color de los cristales altos corona el paso silencioso de una silueta.",
-    "location": "Palacio de la Bahía, Marrakech",
-    "country": "Marruecos",
-    "year": 2026,
-    "featured": false,
-    "prints": false,
-    "licensing": true,
-    "keywords": [
-      "vidrieras policromadas",
-      "patio de columnas",
-      "marrakech",
-      "arquitectura palaciega",
-      "marruecos",
-      "bahia palace marrakech"
-    ],
-    "pricing": {
-      "estudio": 150,
-      "galeria": 265,
-      "coleccion": 440,
-      "dimensions": {
-        "estudio": "30 × 45 cm",
-        "galeria": "50 × 70 cm",
-        "coleccion": "60 × 90 cm"
-      },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
-      "editionTotal": 18,
-      "score": 87
-    },
-    "series": "Medina, Atlas y Kasbah",
-    "seriesSlug": "medina-y-kasbah",
-    "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 800) apto para ampliación hasta Gran Colección (60 × 90 cm).",
-    "story": "En el Palacio de la Bahía en Marrakech, el ultra gran angular de 10mm (f/4.5 · 1/250s · ISO 800) abarca desde el suelo del patio hasta las vidrieras coloreadas sin alterar la calma del espacio."
   },
   {
     "id": "vc-45",
