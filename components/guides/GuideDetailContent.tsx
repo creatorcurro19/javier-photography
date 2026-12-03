@@ -7,6 +7,7 @@ import Container from "@/components/ui/Container";
 import Link from "@/components/ui/LocalizedLink";
 import type { CollectorGuide } from "@/data/collector-guides";
 import { BASE_PRINT_FORMATS } from "@/data/formatos";
+import { PRINT_EDITIONS_COUNT } from "@/data/gift-card";
 import { useCurrency } from "@/lib/currency";
 import { useLanguage } from "@/lib/i18n";
 import { getLocalizedPhoto } from "@/lib/i18n-works";
@@ -61,7 +62,7 @@ export default function GuideDetailContent({
                 href="/prints"
                 className="inline-flex min-h-[44px] items-center rounded-lg border border-[#C5A880] bg-[#C5A880] px-5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] font-semibold text-[#0B0C0E] transition hover:bg-white hover:border-white"
               >
-                {t("Ver tienda completa →", "Shop all 99 prints →")}
+                {t("Ver tienda completa →", `Shop all ${PRINT_EDITIONS_COUNT} prints →`)}
               </Link>
               <Link
                 href="/regalar"

@@ -1,6 +1,8 @@
+import { WORKS } from "@/data/works";
 import type { SiteLang } from "@/lib/i18n-helpers";
 
 export const GIFT_CARD_TIERS_EUR = [100, 200, 350, 500];
+export const PRINT_EDITIONS_COUNT = WORKS.filter((w) => w.prints).length;
 
 export function getGiftCardFaqs(lang: SiteLang): { q: string; a: string }[] {
   if (lang === "en") {
@@ -11,7 +13,7 @@ export function getGiftCardFaqs(lang: SiteLang): { q: string; a: string }[] {
       },
       {
         q: "Which photographs and print sizes does it cover?",
-        a: "The gift card can be redeemed on any of our 99 limited-edition prints across Wildlife (600mm), Landscapes (Teide, Anaga, Sahara), Architecture, and Documentary series—in Studio (30×40 cm), Gallery (50×70 cm), or Grand Collection (70×100 cm) sizes on 100% cotton Hahnemühle Photo Rag 308g.",
+        a: `The gift card can be redeemed on any of our ${PRINT_EDITIONS_COUNT} limited-edition prints across Wildlife (600mm), Landscapes (Teide, Anaga, Sahara), Architecture, and Documentary series—in Studio (30×40 cm), Gallery (50×70 cm), or Grand Collection (70×100 cm) sizes on 100% cotton Hahnemühle Photo Rag 308g.`,
       },
       {
         q: "How long is the gift code valid, and what about US or EU shipping?",
@@ -27,7 +29,7 @@ export function getGiftCardFaqs(lang: SiteLang): { q: string; a: string }[] {
     },
     {
       q: "¿En qué obras y tamaños se puede canjear?",
-      a: "Es válida en cualquiera de las 99 láminas de edición limitada firmadas y numeradas sobre papel 100% algodón Hahnemühle Photo Rag 308g (Fauna 600mm, Teide, Anaga, Sahara, Arquitectura y Documental), tanto en Formato Estudio como Galería o Gran Colección.",
+      a: `Es válida en cualquiera de las ${PRINT_EDITIONS_COUNT} láminas de edición limitada firmadas y numeradas sobre papel 100% algodón Hahnemühle Photo Rag 308g (Fauna 600mm, Teide, Anaga, Sahara, Arquitectura y Documental), tanto en Formato Estudio como Galería o Gran Colección.`,
     },
     {
       q: "¿Qué caducidad tiene y cómo funciona el envío de la lámina elegida?",

@@ -24,14 +24,14 @@ const PIN_KEYWORDS_BY_CAT: Record<PhotoCategory, string> = {
 export const dynamic = "force-dynamic";
 
 const BASELINE_COUNT_BY_CAT: Record<PhotoCategory, number> = {
-  "fauna-naturaleza": 30,
+  "fauna-naturaleza": 28,
   "paisajes-documental": 28,
   "coches-rally": 16,
-  "arquitectura-urbana": 17,
-  "viajes-cultura": 25,
+  "arquitectura-urbana": 16,
+  "viajes-cultura": 23,
 };
-const TOTAL_BASELINE_COUNT = 100;
-const PRINTS_BASELINE_COUNT = 99;
+const TOTAL_BASELINE_COUNT = 95;
+const PRINTS_BASELINE_COUNT = 95;
 
 // Calendario de goteo determinista (desde 3 dic 2026) para publicar bloques diarios
 // dentro de la ventana de 24 h que lee el Auto-Publish RSS de Pinterest.
@@ -67,8 +67,8 @@ function getScheduledTimestamp(params: {
 
 /**
  * Feeds RSS 2.0 + Media RSS en inglés optimizados para Pinterest Business Auto-Publish:
- * - /pinterest-rss/all.xml (100 obras Fine Art · sin coches-rally)
- * - /pinterest-rss/prints.xml (99 láminas disponibles para compra directa)
+ * - /pinterest-rss/all.xml (95 obras Fine Art · sin coches-rally)
+ * - /pinterest-rss/prints.xml (95 láminas disponibles para compra directa)
  * - /pinterest-rss/fauna-naturaleza.xml
  * - /pinterest-rss/paisajes-documental.xml
  * - /pinterest-rss/arquitectura-urbana.xml

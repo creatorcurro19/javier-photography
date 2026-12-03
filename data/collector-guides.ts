@@ -184,7 +184,7 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
         "dunas-en-el-crepusculo",
         "luz-en-la-laurisilva",
         "el-aliento-del-monte",
-        "paginas-de-tierra-y-sal",
+        "roques-de-garcia-al-ocaso",
       ],
     },
     tips: [

@@ -242,7 +242,7 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     // Verifica que obras del final del archivo (más allá de las primeras 24) tengan enlace real en el HTML SSR
     expect(portfolioHtml).toContain("/portfolio/cuervo-canario-ante-las-cumbres");
     expect(portfolioHtml).toContain("/portfolio/frontal-clasico-bmw-e30");
-    expect(portfolioHtml).toContain("/portfolio/el-esfuerzo-del-portador");
+    expect(portfolioHtml).toContain("/portfolio/siesta-en-la-medina");
   });
 
   test("Generador dinámico OpenGraph /api/og y Webhook de Stripe responden con éxito", async ({

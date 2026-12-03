@@ -4,7 +4,7 @@ import { useState } from "react";
 import Container from "@/components/ui/Container";
 import JaralEmblem from "@/components/ui/JaralEmblem";
 import Link from "@/components/ui/LocalizedLink";
-import { getGiftCardFaqs } from "@/data/gift-card";
+import { getGiftCardFaqs, PRINT_EDITIONS_COUNT } from "@/data/gift-card";
 import { trackEvent } from "@/lib/analytics";
 import { useCurrency } from "@/lib/currency";
 import { useLanguage } from "@/lib/i18n";
@@ -300,8 +300,8 @@ export default function GiftCardPageContent() {
               <p>
                 <span className="text-[#C5A880]">✓</span>{" "}
                 {t(
-                  "Válida para las 99 láminas firmadas y envío mundial",
-                  "Valid across all 99 signed prints with worldwide shipping"
+                  `Válida para las ${PRINT_EDITIONS_COUNT} láminas firmadas y envío mundial`,
+                  `Valid across all ${PRINT_EDITIONS_COUNT} signed prints with worldwide shipping`
                 )}
               </p>
             </div>
@@ -484,8 +484,8 @@ export default function GiftCardPageContent() {
               </h3>
               <p className="text-xs font-light leading-relaxed text-[#A39E93]">
                 {t(
-                  "El destinatario explora las 99 láminas, las prueba en una foto de su propia pared y recibe su obra firmada a lápiz sobre Hahnemühle Photo Rag 308g.",
-                  "Your recipient explores all 99 limited editions, previews artwork on a photo of their own room, and receives their hand-signed cotton rag print in a rigid tube."
+                  `El destinatario explora las ${PRINT_EDITIONS_COUNT} láminas, las prueba en una foto de su propia pared y recibe su obra firmada a lápiz sobre Hahnemühle Photo Rag 308g.`,
+                  `Your recipient explores all ${PRINT_EDITIONS_COUNT} limited editions, previews artwork on a photo of their own room, and receives their hand-signed cotton rag print in a rigid tube.`
                 )}
               </p>
             </div>
@@ -507,7 +507,10 @@ export default function GiftCardPageContent() {
               href="/prints"
               className="font-mono text-xs uppercase tracking-[0.2em] text-[#C5A880] hover:text-white transition"
             >
-              {t("Ver las 99 láminas firmadas →", "Explore all 99 limited prints →")}
+              {t(
+                `Ver las ${PRINT_EDITIONS_COUNT} láminas firmadas →`,
+                `Explore all ${PRINT_EDITIONS_COUNT} limited prints →`
+              )}
             </Link>
           </div>
 
