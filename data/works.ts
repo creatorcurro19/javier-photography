@@ -418,7 +418,7 @@ export const WORKS: Photo[] = [
     "focalLength": "232mm",
     "description": "Entre el musgo húmedo y la roca antigua, dos pupilas color ámbar sostienen el silencio del bosque.",
     "year": 2026,
-    "featured": true,
+    "featured": false,
     "featuredOrder": 2,
     "prints": true,
     "licensing": true,
@@ -453,6 +453,7 @@ export const WORKS: Photo[] = [
     "wildlifeCondition": "centro",
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 2000) apto para ampliación hasta Gran Colección (60 × 105 cm).",
+    "heroOrder": 3,
     "condiciones": "santuario",
     "categoryCover": true
   },
@@ -4587,7 +4588,7 @@ export const WORKS: Photo[] = [
     "focalLength": "600mm",
     "description": "Entre cortinas de agua suspendidas en el aire, un paso blanco y pausado atraviesa la pradera mojada.",
     "year": 2025,
-    "featured": false,
+    "featured": true,
     "prints": true,
     "licensing": true,
     "keywords": [
@@ -4620,8 +4621,7 @@ export const WORKS: Photo[] = [
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP con reducción de ruido AI (ISO 2000) apto para ampliación hasta Gran Colección (70 × 105 cm).",
     "condiciones": "sin indicar",
-    "story": "Bajo la lluvia en la Selva Negra, trabajar a 600mm y 1/1250s (f/6.3 · ISO 2000) con el Sigma 150-600mm congeló el trazo de las gotas alrededor del paso sereno de la cigüeña blanca.",
-    "heroOrder": 3
+    "story": "Bajo la lluvia en la Selva Negra, trabajar a 600mm y 1/1250s (f/6.3 · ISO 2000) con el Sigma 150-600mm congeló el trazo de las gotas alrededor del paso sereno de la cigüeña blanca."
   },
   {
     "id": "fn-15",
@@ -4837,7 +4837,7 @@ export const WORKS: Photo[] = [
   {
     "id": "fn-19",
     "slug": "mariposa-monarca-a-contraluz",
-    "title": "Monarca al Sol",
+    "title": "Vidriera al Sol",
     "category": "fauna-naturaleza",
     "image": "/images/portfolio/fauna-naturaleza/mariposa-monarca-a-contraluz.jpg",
     "width": 3200,
@@ -4990,6 +4990,57 @@ export const WORKS: Photo[] = [
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 400) apto para ampliación hasta Gran Colección (70 × 88 cm).",
     "condiciones": "sin indicar",
     "story": "A ras de la roca volcánica mojada en Tenerife, 150mm a 1/1000s (f/5.6 · ISO 400) convirtió los reflejos plateados del Atlántico en un fondo limpio detrás del vuelvepiedras."
+  },
+  {
+    "id": "fn-22",
+    "slug": "gamo-en-el-encinar",
+    "title": "Mirada entre Encinas",
+    "category": "fauna-naturaleza",
+    "image": "/images/portfolio/fauna-naturaleza/gamo-en-el-encinar.jpg",
+    "width": 3200,
+    "height": 2560,
+    "alt": "Gamo joven detenido entre las encinas del bosque mediterráneo dirigiendo su mirada hacia el teleobjetivo a 600mm",
+    "camera": "Canon EOS R7",
+    "lens": "Canon RF-S 18-150mm f/3.5-6.3 IS STM",
+    "iso": 1600,
+    "aperture": "f/5.0",
+    "shutter": "1/500s",
+    "focalLength": "62mm",
+    "description": "La marcha se detiene un segundo entre la sombra de los árboles para cruzar una mirada curiosa y limpia.",
+    "year": 2026,
+    "featured": false,
+    "prints": true,
+    "licensing": true,
+    "keywords": [
+      "gamo",
+      "fallow deer",
+      "encinar ibérico",
+      "fauna silvestre",
+      "600mm",
+      "bosque mediterráneo",
+      "deer wildlife spain"
+    ],
+    "location": "Encinar Ibérico",
+    "country": "España",
+    "pricing": {
+      "estudio": 130,
+      "galeria": 225,
+      "coleccion": 375,
+      "dimensions": {
+        "estudio": "32 × 40 cm",
+        "galeria": "50 × 62 cm",
+        "coleccion": "70 × 88 cm"
+      },
+      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "editionTotal": 25,
+      "score": 81
+    },
+    "realLocation": "Encinar y dehesa ibérica",
+    "wildlifeCondition": "libre",
+    "maxRecommendedFormat": "coleccion",
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 1600) apto para ampliación hasta Gran Colección (70 × 88 cm).",
+    "condiciones": "sin indicar",
+    "story": "Entre encinas en libertad, esperar inmóvil con 62mm (f/5.0 · 1/500s · ISO 1600) regaló ese breve segundo en que el animal detiene el paso y sostiene una mirada serena."
   },
   {
     "id": "cr-16",
@@ -5186,52 +5237,6 @@ export const WORKS: Photo[] = [
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 1000) apto para ampliación hasta Gran Colección (70 × 105 cm)."
   },
   {
-    "id": "pd-15",
-    "slug": "luz-rasante-sobre-la-arena",
-    "title": "Memoria del Viento",
-    "category": "paisajes-documental",
-    "location": "Desierto del Sahara",
-    "country": "Marruecos",
-    "year": 2025,
-    "camera": "Canon EOS R7",
-    "lens": "RF-S18-150mm F3.5-6.3 IS STM",
-    "focalLength": "60mm",
-    "aperture": "f/6.3",
-    "shutter": "1/500s",
-    "iso": 320,
-    "featured": false,
-    "prints": true,
-    "image": "/images/portfolio/paisajes-documental/luz-rasante-sobre-la-arena.jpg",
-    "width": 2133,
-    "height": 3200,
-    "alt": "Contraluz cálido de atardecer sobre las ondas y texturas de la arena al pie de las dunas del Sahara — fotografía de Javier Espinosa",
-    "description": "El sol desciende tras las crestas y acaricia las huellas grabadas en la arena, vistiendo el desierto de bruma y oro viejo.",
-    "keywords": [
-      "arena",
-      "contraluz",
-      "sahara",
-      "dunas",
-      "textura",
-      "atardecer"
-    ],
-    "pricing": {
-      "estudio": 135,
-      "galeria": 235,
-      "coleccion": 395,
-      "dimensions": {
-        "estudio": "30 × 45 cm",
-        "galeria": "50 × 75 cm",
-        "coleccion": "70 × 105 cm"
-      },
-      "paper": "Hahnemühle Photo Rag® 308g (100% Algodón Mate)",
-      "editionTotal": 25,
-      "score": 88
-    },
-    "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 320) apto para ampliación hasta Gran Colección (70 × 105 cm).",
-    "story": "Con 60mm (f/6.3 · 1/500s · ISO 320) al caer la tarde en el Sahara, la luz baja baña en oro viejo las crestas y deja leer el rastro suave de las pisadas sobre la arena."
-  },
-  {
     "id": "pd-16",
     "slug": "plenilunio-entre-la-bruma",
     "title": "Corona de Plenilunio",
@@ -5325,6 +5330,59 @@ export const WORKS: Photo[] = [
     "maxFormatReason": "Captura en sombra densa a ISO 6400: formato máximo recomendado Galería (50 × 75 cm) para preservar la textura fina del plumaje.",
     "condiciones": "sin indicar",
     "story": "A 451mm con el Sigma 150-600mm en penumbra (f/6.3 · 1/1000s · ISO 6400), asumir ISO alto sin flash preservó intacto el contraste del plumaje verde emergiendo de la sombra."
+  },
+  {
+    "id": "fn-24",
+    "slug": "garza-blanca-en-la-orilla",
+    "title": "Calma Dorada",
+    "category": "fauna-naturaleza",
+    "location": "Humedal Ibérico",
+    "country": "España",
+    "year": 2025,
+    "camera": "Canon EOS 750D",
+    "lens": "Sigma 150-600mm f/5-6.3 DG OS HSM Contemporary",
+    "focalLength": "600mm",
+    "aperture": "f/8.0",
+    "shutter": "1/500s",
+    "iso": 1600,
+    "featured": false,
+    "prints": true,
+    "licensing": true,
+    "wildlifeCondition": "libre",
+    "realLocation": "Humedal acuático en medio natural",
+    "image": "/images/portfolio/fauna-naturaleza/garza-blanca-en-la-orilla.jpg",
+    "width": 3200,
+    "height": 2133,
+    "alt": "Garza blanca de perfil inmóvil en la orilla sobre aguas tranquilas y reflejos dorados capturada a 600mm",
+    "description": "Inmóvil junto a la orilla, la silueta blanca de la garza espera en silencio sobre los reflejos dorados del agua.",
+    "keywords": [
+      "garza blanca",
+      "great egret",
+      "aves acuáticas",
+      "fauna salvaje",
+      "600mm",
+      "fine art wildlife",
+      "reflejos en el agua"
+    ],
+    "series": "Miradas de Fauna: Observación a 600mm",
+    "seriesSlug": "miradas-en-libertad",
+    "pricing": {
+      "estudio": 125,
+      "galeria": 225,
+      "coleccion": 370,
+      "dimensions": {
+        "estudio": "30 × 45 cm",
+        "galeria": "50 × 75 cm",
+        "coleccion": "60 × 90 cm"
+      },
+      "paper": "Canson Infinity Baryta Prestige II 340g / Hahnemühle Photo Rag Baryta 315g (Baritado)",
+      "editionTotal": 20,
+      "score": 84
+    },
+    "maxRecommendedFormat": "galeria",
+    "maxFormatReason": "Captura con Canon EOS 750D (24,2 MP) a ISO 1600: formato máximo recomendado Galería (50 × 75 cm) para garantizar nitidez de galería.",
+    "condiciones": "sin indicar",
+    "story": "Con la Canon EOS 750D y el Sigma 150-600mm al límite de 600mm (f/8.0 · 1/500s · ISO 1600), la distancia permitió fotografiar a la garza inmóvil sobre los reflejos dorados sin alterarla."
   },
   {
     "id": "fn-25",
