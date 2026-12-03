@@ -258,7 +258,7 @@ export default function DirectPrintsCatalog({
             </div>
           </div>
 
-          <div className="relative w-full lg:w-80">
+          <div className="relative w-full shrink-0 lg:w-72">
             <input
               type="search"
               value={searchQuery}
@@ -266,7 +266,7 @@ export default function DirectPrintsCatalog({
                 setSearchQuery(e.target.value);
                 setVisibleCount(INITIAL_BATCH);
               }}
-              placeholder={t("Buscar obra, lugar o tema...", "Search prints, places, wildlife...")}
+              placeholder={t("Buscar obra o lugar...", "Search prints or places...")}
               aria-label={t("Buscar obra para comprar copia Fine Art", "Search artwork to order Fine Art print")}
               className="w-full border border-white/15 bg-[#0B0C0E] px-3.5 py-2 font-mono text-xs text-[#EBE7DF] placeholder-[#8E8A80]/60 focus:border-[#C5A880] focus:outline-none"
             />
