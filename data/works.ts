@@ -4588,7 +4588,7 @@ export const WORKS: Photo[] = [
     "focalLength": "600mm",
     "description": "Entre cortinas de agua suspendidas en el aire, un paso blanco y pausado atraviesa la pradera mojada.",
     "year": 2025,
-    "featured": false,
+    "featured": true,
     "prints": true,
     "licensing": true,
     "keywords": [
