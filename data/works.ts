@@ -5045,54 +5045,6 @@ export const WORKS: Photo[] = [
     "story": "Con el 18-150mm a 18mm y 1/160s (f/4.5 · ISO 800) en la penumbra húmeda de El Tanque, el barrido frontal conserva la fuerza de los cuatro faros ámbar del BMW E30 clásico."
   },
   {
-    "id": "vc-47",
-    "slug": "el-esfuerzo-del-portador",
-    "title": "Fe y Aliento",
-    "category": "viajes-cultura",
-    "image": "/images/portfolio/viajes-cultura/el-esfuerzo-del-portador.jpg",
-    "width": 3200,
-    "height": 2560,
-    "alt": "Retrato en claroscuro del rostro de un cargador bajo las andas durante la procesión nocturna de las Cruces de Mayo en Los Realejos, Tenerife",
-    "camera": "Canon EOS R7",
-    "lens": "Canon RF-S 18-150mm f/3.5-6.3 IS STM",
-    "iso": 3200,
-    "aperture": "f/5.6",
-    "shutter": "1/250s",
-    "focalLength": "150mm",
-    "description": "En la oscuridad de la noche, un rayo de luz cálida revela en el rostro el peso, el cansancio y la promesa.",
-    "year": 2026,
-    "featured": false,
-    "prints": true,
-    "licensing": true,
-    "keywords": [
-      "cruces de mayo",
-      "los realejos",
-      "tenerife",
-      "portador",
-      "claroscuro documental",
-      "retrato nocturno",
-      "tradición canaria"
-    ],
-    "location": "Cruces de Mayo · Los Realejos, Tenerife",
-    "country": "España",
-    "pricing": {
-      "estudio": 145,
-      "galeria": 255,
-      "coleccion": 425,
-      "dimensions": {
-        "estudio": "32 × 40 cm",
-        "galeria": "50 × 62 cm",
-        "coleccion": "70 × 88 cm"
-      },
-      "paper": "Canson Infinity Baryta Prestige II 340g / Hahnemühle Photo Rag Baryta 315g (Baritado)",
-      "editionTotal": 20,
-      "score": 84
-    },
-    "maxRecommendedFormat": "galeria",
-    "maxFormatReason": "Captura nocturna o en penumbra a ISO 3200: formato máximo recomendado Galería (50 × 70 cm) para preservar la textura orgánica del grano sin sobredimensionarlo en 70 × 100 cm.",
-    "story": "Durante la noche de las Cruces de Mayo en Los Realejos, 150mm sin flash (f/5.6 · 1/250s · ISO 3200) aprovechó un único haz de luz cálida para retratar con respeto el esfuerzo y la emoción."
-  },
-  {
     "id": "pd-13",
     "slug": "mar-de-dunas-al-ocaso",
     "title": "Mar de Silencio y Arena",
