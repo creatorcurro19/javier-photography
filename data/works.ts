@@ -418,7 +418,7 @@ export const WORKS: Photo[] = [
     "focalLength": "232mm",
     "description": "Entre el musgo húmedo y la roca antigua, dos pupilas color ámbar sostienen el silencio del bosque.",
     "year": 2026,
-    "featured": true,
+    "featured": false,
     "featuredOrder": 2,
     "prints": true,
     "licensing": true,
