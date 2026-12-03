@@ -453,7 +453,6 @@ export const WORKS: Photo[] = [
     "wildlifeCondition": "centro",
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 2000) apto para ampliación hasta Gran Colección (60 × 105 cm).",
-    "heroOrder": 3,
     "condiciones": "santuario",
     "categoryCover": true
   },
@@ -4621,7 +4620,8 @@ export const WORKS: Photo[] = [
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP con reducción de ruido AI (ISO 2000) apto para ampliación hasta Gran Colección (70 × 105 cm).",
     "condiciones": "sin indicar",
-    "story": "Bajo la lluvia en la Selva Negra, trabajar a 600mm y 1/1250s (f/6.3 · ISO 2000) con el Sigma 150-600mm congeló el trazo de las gotas alrededor del paso sereno de la cigüeña blanca."
+    "story": "Bajo la lluvia en la Selva Negra, trabajar a 600mm y 1/1250s (f/6.3 · ISO 2000) con el Sigma 150-600mm congeló el trazo de las gotas alrededor del paso sereno de la cigüeña blanca.",
+    "heroOrder": 3
   },
   {
     "id": "fn-15",
