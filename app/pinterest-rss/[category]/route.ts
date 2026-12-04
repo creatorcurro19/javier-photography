@@ -35,8 +35,9 @@ const PRINTS_BASELINE_COUNT = 95;
 
 // Calendario de goteo determinista (desde 3 dic 2026) para publicar bloques diarios
 // suaves (~4 obras/día por categoría) dentro de la ventana de 24 h de Pinterest RSS.
+// Los lotes diarios desde día 1 salen a las 21:00 UTC para cubrir todo el día siguiente.
 const DAY_0_START_UTC = Date.UTC(2026, 11, 3, 16, 40, 0);
-const NEXT_DAY_BASE_UTC = Date.UTC(2026, 11, 3, 6, 0, 0);
+const NEXT_DAY_BASE_UTC = Date.UTC(2026, 11, 3, 21, 0, 0);
 const ONE_DAY_MS = 86_400_000;
 
 function parseStartDayUtc(
@@ -56,7 +57,7 @@ function parseStartDayUtc(
   }
   return {
     day0Start: ts,
-    nextDayBase: Date.UTC(y, m - 1, d, 6, 0, 0),
+    nextDayBase: Date.UTC(y, m - 1, d, 21, 0, 0),
   };
 }
 
@@ -230,6 +231,7 @@ export async function GET(
     <link>${escapeXml(feedLink)}</link>
     <description>Signed limited-edition Fine Art photography prints by Javier Espinosa (JARAL) on 100% cotton Hahnemühle Photo Rag 308g paper, shipped insured to the US &amp; worldwide.</description>
     <language>en-US</language>
+    <ttl>60</ttl>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
     <atom:link href="${escapeXml(selfUrl)}" rel="self" type="application/rss+xml" />
 ${itemsXml}
@@ -239,6 +241,7 @@ ${itemsXml}
   return new Response(rss, {
     headers: {
       "Content-Type": "application/xml; charset=utf-8",
+      "Last-Modified": lastBuildDate,
       "Cache-Control": "public, max-age=600, s-maxage=600",
     },
   });

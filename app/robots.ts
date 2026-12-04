@@ -26,7 +26,7 @@ export default function robots(): MetadataRoute.Robots {
       },
       {
         userAgent: ["Googlebot", "Googlebot-Image", "Pinterestbot", "Bingbot"],
-        allow: ["/", "/en/", "/_opt/", "/images/portfolio/", "/api/og"],
+        allow: ["/", "/en/", "/_opt/", "/images/portfolio/", "/api/og", "/pinterest-rss/"],
         disallow: disallowed,
       },
       {
