@@ -166,7 +166,10 @@ if (LIVE_URL) {
   const liveFailures = [];
   for (const route of concrete) {
     try {
-      const res = await fetch(`${LIVE_URL}${route}`, { redirect: "follow" });
+      const res = await fetch(`${LIVE_URL}${route}`, {
+        redirect: "follow",
+        signal: AbortSignal.timeout(10000),
+      });
       if (res.status >= 400) {
         liveFailures.push(`${res.status} ${route}`);
       }

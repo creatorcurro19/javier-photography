@@ -21,12 +21,12 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: ["/", "/en/", "/_opt/", "/images/", "/api/og"],
+        allow: ["/", "/en/", "/_opt/", "/images/", "/api/og", "/api/pin-image/"],
         disallow: disallowed,
       },
       {
         userAgent: ["Googlebot", "Googlebot-Image", "Pinterestbot", "Bingbot"],
-        allow: ["/", "/en/", "/_opt/", "/images/portfolio/", "/api/og", "/pinterest-rss/"],
+        allow: ["/", "/en/", "/_opt/", "/images/portfolio/", "/api/og", "/api/pin-image/", "/pinterest-rss/"],
         disallow: disallowed,
       },
       {

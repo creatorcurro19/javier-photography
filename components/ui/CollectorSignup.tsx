@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Link from "@/components/ui/LocalizedLink";
 import Container from "@/components/ui/Container";
 import { trackEvent } from "@/lib/analytics";
@@ -119,53 +118,28 @@ export default function CollectorSignup({ compact = false }: CollectorSignupProp
       aria-label={t("Círculo de Coleccionistas", "Collector's Circle")}
       className={
         compact
-          ? "border-t border-white/[0.08] bg-[#101114] py-12"
-          : "border-t border-white/[0.08] bg-[#0B0C0E] py-14 sm:py-20"
+          ? "border-t border-white/[0.06] bg-[#0B0C0E] py-12"
+          : "border-t border-white/[0.06] bg-[#0B0C0E] py-16 sm:py-20"
       }
     >
       <Container>
-        <div className="relative overflow-hidden rounded-xl border border-[#C5A880]/25 bg-[#141519] px-6 py-9 sm:px-10 sm:py-12">
+        <div className="border-y border-white/[0.08] py-10 sm:py-12">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6">
-              <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#C5A880]">
-                {t(
-                  "JARAL · Círculo de Coleccionistas",
-                  "JARAL · Collector's Circle"
-                )}
+              <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#C5A880]">
+                {t("Lista Privada", "Private Studio List")}
               </p>
               <h2 className="mt-2 font-serif text-2xl sm:text-3xl font-light text-[#F7F4EE] tracking-tight">
                 {t(
-                  "Descarga gratis 3 fondos 4K firmados + 10 % en tu primera obra",
-                  "Get 3 free 4K JARAL wallpapers + 10% off your first print"
+                  "Nuevas ediciones, 3 fondos 4K y 10 % de bienvenida",
+                  "New editions, 3 free 4K wallpapers & 10% off"
                 )}
               </h2>
-              <p className="mt-2.5 text-sm font-light leading-relaxed text-[#A39E93]">
+              <p className="mt-2 max-w-md text-xs sm:text-sm font-light leading-relaxed text-[#A39E93]">
                 {isEn
-                  ? "Join the private studio list to instantly unlock 3 signed 4K wallpapers (desktop & mobile) from Tenerife and wildlife expeditions, plus early access to limited editions and a 10% collector welcome code."
-                  : "Únete a la lista privada del estudio y desbloquea al instante 3 fondos 4K firmados (escritorio y móvil) de Tenerife y fauna, acceso anticipado a nuevas tiradas y un 10 % en tu primera lámina."}
+                  ? "Receive early access to numbered drops, an instant 10% welcome code, and 3 signed 4K wallpapers."
+                  : "Acceso anticipado a tiradas numeradas, 10 % en tu primera lámina y descarga inmediata de 3 fondos 4K."}
               </p>
-
-              {/* Mini previsualización visual de los 3 fondos 4K incluidos */}
-              <div className="mt-4 flex items-center gap-2.5">
-                {FREE_WALLPAPERS.map((wp) => (
-                  <div
-                    key={wp.id}
-                    className="relative h-12 w-16 overflow-hidden rounded border border-white/15 bg-[#0B0C0E]"
-                    title={isEn ? `${wp.titleEn} (${wp.formatEn})` : `${wp.titleEs} (${wp.formatEs})`}
-                  >
-                    <Image
-                      src={wp.thumb}
-                      alt={isEn ? wp.titleEn : wp.titleEs}
-                      fill
-                      sizes="64px"
-                      className="object-cover"
-                    />
-                  </div>
-                ))}
-                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#C5A880]">
-                  {t("3 fondos 4K · Descarga directa", "3 × 4K Wallpapers · Instant download")}
-                </span>
-              </div>
             </div>
 
             <div className="lg:col-span-6">

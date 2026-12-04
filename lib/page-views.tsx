@@ -25,7 +25,6 @@ import GalleryTrustStrip from "@/components/home/GalleryTrustStrip";
 import CollectorFavorites from "@/components/home/CollectorFavorites";
 import CollectionsOverview from "@/components/home/CollectionsOverview";
 import CraftAndArtistSection from "@/components/home/CraftAndArtistSection";
-import SelectedFilmstrip from "@/components/home/SelectedFilmstrip";
 import CollectorSignup from "@/components/ui/CollectorSignup";
 import Container from "@/components/ui/Container";
 import { AndalusianPageBackdrop } from "@/components/ui/AndalusianMotif";
@@ -98,7 +97,6 @@ export function HomeView({ lang }: { lang: SiteLang }) {
       <CollectorFavorites />
       <CollectionsOverview />
       <CraftAndArtistSection />
-      <SelectedFilmstrip />
       <CollectorSignup />
     </>
   );

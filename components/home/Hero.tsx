@@ -330,52 +330,42 @@ export default function Hero() {
       </div>
 
       {/* Bloque de Propuesta de Valor y Conversión Directa */}
-      <div className="relative z-20 mx-auto w-full max-w-5xl px-5 pt-6 pb-10 text-center text-[#F7F4EE] sm:px-8 md:pt-0 md:pb-10">
+      <div className="relative z-20 mx-auto w-full max-w-4xl px-5 pt-6 pb-10 text-center text-[#F7F4EE] sm:px-8 md:pt-0 md:pb-10">
         <div className="mx-auto max-w-2xl">
-          <p className="inline-block rounded-full border border-[#C5A880]/30 bg-[#0B0C0E]/60 px-3.5 py-1 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#E5D3B3] backdrop-blur-sm">
-            {t(
-              "JARAL · Fotografía Fine Art",
-              "JARAL · Fine Art Prints"
-            )}
+          <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.34em] text-[#C5A880]">
+            {t("JARAL · Fine Art", "JARAL · Fine Art Prints")}
           </p>
 
-          <h1 className="mt-2 font-serif text-3xl sm:text-5xl md:text-6xl font-light tracking-tight text-[#F7F4EE] leading-[1.08] [text-shadow:0_2px_24px_rgba(0,0,0,0.9)]">
+          <h1 className="mt-2.5 font-serif text-3xl sm:text-5xl md:text-[54px] font-light tracking-tight text-[#F7F4EE] leading-[1.08] [text-shadow:0_2px_24px_rgba(0,0,0,0.85)]">
             {t(
               "Luz real y naturaleza, en papel de museo",
               "Untamed Light, Crafted for Your Walls"
             )}
           </h1>
 
-          <p className="mx-auto mt-3 max-w-xl text-xs sm:text-sm font-light leading-relaxed text-[#EBE7DF]/90 [text-shadow:0_1px_12px_rgba(0,0,0,0.9)]">
+          <p className="mx-auto mt-3 max-w-lg text-xs sm:text-sm font-light leading-relaxed text-[#EBE7DF]/85 [text-shadow:0_1px_12px_rgba(0,0,0,0.9)]">
             {t(
-              "Fotografía de autor por Javier Espinosa en tiradas de 12–30 ejemplares sobre papel 100% algodón Hahnemühle 308g.",
-              "Hand-signed, numbered editions of 12–30 on archival 100% cotton Hahnemühle paper by Javier Espinosa. Shipped insured from the Canary Islands to the US & worldwide."
+              "Ediciones limitadas y firmadas por Javier Espinosa en papel 100 % algodón 308g.",
+              "Signed, numbered archival cotton prints by Javier Espinosa. Insured global delivery."
             )}
           </p>
 
-          {/* 2 Botones Claros: CTA Primario orientado a venta de láminas */}
-          <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
             <Link
               href="/prints"
-              className="w-full sm:w-auto group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-[#C5A880] bg-[#C5A880] px-8 py-3.5 text-xs uppercase tracking-[0.2em] text-[#0B0C0E] font-semibold transition-all duration-300 hover:bg-white hover:border-white shadow-lg"
+              className="w-full sm:w-auto group inline-flex min-h-[46px] items-center justify-center gap-2 border border-[#C5A880] bg-[#C5A880] px-8 py-3 font-mono text-xs uppercase tracking-[0.22em] text-[#0B0C0E] font-semibold transition-all duration-300 hover:bg-white hover:border-white"
             >
-              <span>{t("Comprar láminas firmadas", "Shop limited prints")}</span>
+              <span>{t("Comprar láminas", "Shop Prints")}</span>
               <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
             </Link>
             <Link
               href="/portfolio"
-              className="w-full sm:w-auto inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-white/25 bg-[#0B0C0E]/80 px-7 py-3.5 text-xs uppercase tracking-[0.2em] text-[#F7F4EE] font-medium backdrop-blur-md transition-all duration-300 hover:border-white hover:bg-white/10"
+              className="inline-flex min-h-[44px] items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-[#EBE7DF] underline underline-offset-4 decoration-white/25 transition hover:text-[#C5A880] hover:decoration-[#C5A880]"
             >
-              <span>{t("Explorar colecciones", "Explore collections")}</span>
+              <span>{t("Explorar archivo", "Explore archive")}</span>
+              <span>→</span>
             </Link>
           </div>
-
-          <p className="mt-4 font-mono text-[10px] tracking-[0.14em] text-[#D4CEC3]/85">
-            {t(
-              "Desde 100 € · Envío gratis en Canarias y pedidos +220 € · Certificado firmado",
-              "From $110 USD · Free Insured US Shipping Over $240 · Signed Certificate of Authenticity"
-            )}
-          </p>
         </div>
 
         {/* Barra de obra activa y selector de portada en escritorio */}

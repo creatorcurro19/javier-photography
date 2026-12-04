@@ -84,7 +84,9 @@ async function classifyImage(absPath) {
 }
 
 async function main() {
-  const src = fs.readFileSync(WORKS_FILE, "utf8");
+  const fullSrc = fs.readFileSync(WORKS_FILE, "utf8");
+  const worksIdx = fullSrc.indexOf("export const WORKS");
+  const src = worksIdx >= 0 ? fullSrc.slice(worksIdx) : fullSrc;
   const slugRe = /"slug":\s*"([^"]+)"[\s\S]*?"image":\s*"([^"]+)"/g;
   const entries = [];
   let m;

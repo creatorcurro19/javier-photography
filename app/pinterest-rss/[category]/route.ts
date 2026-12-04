@@ -126,6 +126,7 @@ export async function GET(
   const normalized = rawParam.replace(/\.xml$/i, "").toLowerCase();
   const { searchParams } = new URL(request.url);
   const forceAll = searchParams.get("all") === "1";
+  const useRawImages = searchParams.get("raw") === "1";
   const startWindow = parseStartDayUtc(searchParams.get("start"));
   const rateRaw = Number(searchParams.get("rate"));
   const hasCustomRate = Number.isFinite(rateRaw) && rateRaw >= 1;
@@ -209,7 +210,13 @@ export async function GET(
     .map(({ raw, pubTs }) => {
       const photo = getLocalizedPhoto(raw, "en");
       const url = `${SITE_URL}/en/portfolio/${photo.slug}`;
-      const imgUrl = `${SITE_URL}${photo.image}`;
+      const useVerticalPin = !useRawImages && photo.width > photo.height;
+      const imgUrl = useVerticalPin
+        ? `${SITE_URL}/api/pin-image/${photo.slug}?lang=en`
+        : `${SITE_URL}${photo.image}`;
+      const imgType = useVerticalPin ? "image/png" : "image/jpeg";
+      const imgWidth = useVerticalPin ? 1000 : photo.width;
+      const imgHeight = useVerticalPin ? 1500 : photo.height;
       const loc = photo.location
         ? `${photo.location}${photo.country && !photo.location.includes(photo.country) ? `, ${photo.country}` : ""}`
         : "Tenerife, Canary Islands";
@@ -228,8 +235,8 @@ export async function GET(
       <guid isPermaLink="true">${escapeXml(url)}</guid>
       <pubDate>${new Date(pubTs).toUTCString()}</pubDate>
       <description><![CDATA[<p><img src="${imgUrl}" alt="${escapeXml(pinTitle)}" /></p><p>${escapeXml(pinDesc)}</p>]]></description>
-      <enclosure url="${escapeXml(imgUrl)}" type="image/jpeg" length="1500000" />
-      <media:content url="${escapeXml(imgUrl)}" type="image/jpeg" medium="image" width="${photo.width}" height="${photo.height}">
+      <enclosure url="${escapeXml(imgUrl)}" type="${imgType}" length="1500000" />
+      <media:content url="${escapeXml(imgUrl)}" type="${imgType}" medium="image" width="${imgWidth}" height="${imgHeight}">
         <media:title>${escapeXml(pinTitle)}</media:title>
         <media:description>${escapeXml(pinDesc)}</media:description>
       </media:content>

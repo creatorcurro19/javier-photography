@@ -17,7 +17,7 @@ export const COLOR_TONE_OPTIONS: readonly ColorToneOption[] = [
 ] as const;
 
 export const PHOTO_COLOR_PALETTES: Record<string, PhotoColorTone[]> = {
-  "custodios": [
+  "cotorra-en-reposo": [
     "warm",
     "green"
   ],
@@ -298,10 +298,6 @@ export const PHOTO_COLOR_PALETTES: Record<string, PhotoColorTone[]> = {
     "warm",
     "dark"
   ],
-  "vidriera-y-silueta-en-el-patio": [
-    "warm",
-    "dark"
-  ],
   "tornero-de-madera-en-el-zoco": [
     "warm",
     "dark"
@@ -344,14 +340,7 @@ export const PHOTO_COLOR_PALETTES: Record<string, PhotoColorTone[]> = {
   "vuelvepiedras-en-la-orilla-volcanica": [
     "dark"
   ],
-  "gamo-en-el-encinar": [
-    "warm"
-  ],
   "frontal-clasico-bmw-e30": [
-    "warm",
-    "dark"
-  ],
-  "el-esfuerzo-del-portador": [
     "warm",
     "dark"
   ],
@@ -369,9 +358,6 @@ export const PHOTO_COLOR_PALETTES: Record<string, PhotoColorTone[]> = {
   ],
   "esmeralda-en-penumbra": [
     "warm",
-    "dark"
-  ],
-  "garza-blanca-en-la-orilla": [
     "dark"
   ],
   "cotorra-en-la-palmera": [
@@ -409,10 +395,6 @@ export const PHOTO_COLOR_PALETTES: Record<string, PhotoColorTone[]> = {
   ],
   "cruce-de-huellas-en-el-sahara": [
     "warm"
-  ],
-  "refugio-en-la-luz-marrakech": [
-    "warm",
-    "dark"
   ],
   "siesta-en-la-medina": [
     "warm"

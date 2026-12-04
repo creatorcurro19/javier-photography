@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { SITE_CONFIG } from "@/data/site-config";
+import { DEFAULT_EUR_USD_RATE, eurToUsd } from "@/lib/fx-constants";
 import { localizeHref, normalizeRoutePath, type SiteLang } from "@/lib/i18n-helpers";
 import { getLocalizedPhoto } from "@/lib/i18n-works";
+import { getEditionAvailability } from "@/lib/photos";
+import { getFormatsForPhoto } from "@/types/cart";
 import { CATEGORY_METADATA, type Photo } from "@/types/photo";
 
 export const SITE_URL = SITE_CONFIG.siteUrl;
@@ -269,6 +272,32 @@ export function buildPhotoMetadata(
   )}&lang=${lang}`;
 
   const siteName = SITE_CONFIG.brandName;
+  const isEn = lang === "en";
+
+  let productOtherMeta: Record<string, string> | undefined;
+  if (photo.prints) {
+    const formats = getFormatsForPhoto(photo, lang);
+    const availableFormats = [formats.estudio, formats.galeria, formats.coleccion].filter(
+      (fmt) => !fmt.disabled
+    );
+    const eurPrices = availableFormats.map((fmt) => fmt.price);
+    const minEur = eurPrices.length > 0 ? Math.min(...eurPrices) : 170;
+    const priceMajor = isEn ? eurToUsd(minEur, DEFAULT_EUR_USD_RATE) : minEur;
+    const currencyCode = isEn ? "USD" : "EUR";
+    const edition = getEditionAvailability(photo);
+    const availability = edition.isSoldOut ? "out of stock" : "in stock";
+
+    productOtherMeta = {
+      "product:price:amount": `${priceMajor}.00`,
+      "product:price:currency": currencyCode,
+      "og:price:amount": `${priceMajor}.00`,
+      "og:price:currency": currencyCode,
+      "product:availability": availability,
+      "og:availability": edition.isSoldOut ? "out of stock" : "instock",
+      "product:condition": "new",
+      "product:brand": siteName,
+    };
+  }
 
   return {
     title: {
@@ -276,6 +305,7 @@ export function buildPhotoMetadata(
     },
     description: seoDescription,
     alternates: buildLanguageAlternates(basePath, lang),
+    ...(productOtherMeta ? { other: productOtherMeta } : {}),
     openGraph: {
       title: seoTitle,
       description: seoDescription,

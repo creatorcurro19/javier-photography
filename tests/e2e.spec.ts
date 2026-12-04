@@ -254,6 +254,20 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     expect(ogRes.status()).toBe(200);
     expect(ogRes.headers()["content-type"]).toContain("image/png");
 
+    // Generador vertical 2:3 de Pines con passe-partout para Pinterest
+    const pinRes = await request.get("/api/pin-image/mar-de-dunas-al-ocaso?lang=en");
+    expect(pinRes.status()).toBe(200);
+    expect(pinRes.headers()["content-type"]).toContain("image/png");
+    expect((await pinRes.body()).byteLength).toBeGreaterThan(20_000);
+
+    const missingPinRes = await request.get("/api/pin-image/slug-que-no-existe-e2e");
+    expect(missingPinRes.status()).toBe(404);
+
+    const rssRes = await request.get("/pinterest-rss/paisajes-documental.xml");
+    expect(rssRes.status()).toBe(200);
+    const rssXml = await rssRes.text();
+    expect(rssXml).toContain("/api/pin-image/");
+
     const event = JSON.stringify({
       type: "checkout.session.completed",
       data: {
@@ -362,14 +376,27 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     expect(printsEnHtml).toContain("US Shipping, Framing");
     expect(printsEnHtml).not.toContain("To be confirmed");
 
+    const homeEsRes = await request.get("/");
+    expect(homeEsRes.status()).toBe(200);
+    const homeEsHtml = await homeEsRes.text();
+    expect(homeEsHtml).toContain("Luz real y naturaleza");
+    expect(homeEsHtml).toContain('href="/prints"');
+
     const workEs = await request.get("/portfolio/mirada-del-lince-boreal");
     expect(workEs.status()).toBe(200);
-    expect(await workEs.text()).not.toContain("USD");
+    const workEsHtml = await workEs.text();
+    expect(workEsHtml).not.toContain("USD");
+    expect(workEsHtml).toContain('name="product:price:amount"');
+    expect(workEsHtml).toContain('name="product:price:currency" content="EUR"');
+    expect(workEsHtml).toContain('name="product:availability" content="in stock"');
 
     const workEn = await request.get("/en/portfolio/mirada-del-lince-boreal");
     expect(workEn.status()).toBe(200);
     const workEnHtml = await workEn.text();
     expect(workEnHtml).toContain("USD");
+    expect(workEnHtml).toContain('name="product:price:amount"');
+    expect(workEnHtml).toContain('name="product:price:currency" content="USD"');
+    expect(workEnHtml).toContain('name="product:availability" content="in stock"');
     expect(workEnHtml).toContain("View to scale on wall");
     expect(workEnHtml).toContain("pinterest.com/pin/create/button/");
     expect(workEnHtml).toContain('"priceCurrency":"USD"');
@@ -616,6 +643,11 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     const unauthTest = await request.post("/api/admin/notify-test");
     expect(unauthTest.status()).toBe(401);
 
+    const unauthInboxPatch = await request.patch("/api/admin/inbox", {
+      data: { id: "fake-id", status: "pendiente" },
+    });
+    expect(unauthInboxPatch.status()).toBe(401);
+
     const unauthTgDetect = await request.post("/api/admin/telegram-detect", {
       data: { token: "123456:test" },
     });
@@ -659,6 +691,16 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     expect(Array.isArray(worksBody.cuadernoPosts)).toBe(true);
     expect(worksBody.cuadernoPosts.length).toBeGreaterThanOrEqual(3);
     expect(worksBody.cuadernoPosts[0].en?.title).toBeTruthy();
+
+    const invalidInboxStatus = await request.patch("/api/admin/inbox", {
+      data: { id: "inbox-inexistente", status: "hacked_status" },
+    });
+    expect(invalidInboxStatus.status()).toBe(400);
+
+    const missingInboxId = await request.patch("/api/admin/inbox", {
+      data: { status: "pendiente" },
+    });
+    expect(missingInboxId.status()).toBe(400);
 
     const logoutRes = await request.post("/api/admin/logout");
     expect(logoutRes.status()).toBe(200);
