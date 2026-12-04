@@ -443,18 +443,14 @@ export default function GiftCardPageContent() {
 
         {/* Cómo funciona (3 pasos claros + autoridad documental para SEO y conversión) */}
         <section className="mt-16 border-t border-white/[0.08] pt-12">
-          <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#C5A880]">
-            {t("Cómo funciona", "How It Works")}
-          </p>
-          <h2 className="mt-2 font-serif text-2xl sm:text-3xl font-light text-[#F7F4EE]">
+          <h2 className="font-serif text-2xl sm:text-3xl font-light text-[#F7F4EE]">
             {t(
-              "Un regalo de galería en tres pasos sencillos",
+              "Cómo funciona en tres pasos",
               "Gift signed Fine Art photography in three simple steps"
             )}
           </h2>
-          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
-            <div className="rounded-xl border border-white/[0.08] bg-[#141519] p-5 space-y-2">
-              <span className="font-mono text-[10px] text-[#C5A880]">01</span>
+          <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3">
+            <div className="border-t border-white/[0.12] pt-4 space-y-2">
               <h3 className="font-serif text-lg text-[#F7F4EE]">
                 {t("Configura importe y dedicatoria", "Choose value & dedication")}
               </h3>
@@ -465,8 +461,7 @@ export default function GiftCardPageContent() {
                 )}
               </p>
             </div>
-            <div className="rounded-xl border border-white/[0.08] bg-[#141519] p-5 space-y-2">
-              <span className="font-mono text-[10px] text-[#C5A880]">02</span>
+            <div className="border-t border-white/[0.12] pt-4 space-y-2">
               <h3 className="font-serif text-lg text-[#F7F4EE]">
                 {t("Activación inmediata en Stripe", "Instant Stripe code & PDF")}
               </h3>
@@ -477,8 +472,7 @@ export default function GiftCardPageContent() {
                 )}
               </p>
             </div>
-            <div className="rounded-xl border border-white/[0.08] bg-[#141519] p-5 space-y-2">
-              <span className="font-mono text-[10px] text-[#C5A880]">03</span>
+            <div className="border-t border-white/[0.12] pt-4 space-y-2">
               <h3 className="font-serif text-lg text-[#F7F4EE]">
                 {t("Prueba en pared y envío en tubo rígido", "Preview on wall & insured dispatch")}
               </h3>
@@ -495,17 +489,12 @@ export default function GiftCardPageContent() {
         {/* Preguntas frecuentes de Tarjeta Regalo (sincronizadas con FAQPage Schema) */}
         <section className="mt-14 border-t border-white/[0.08] pt-12">
           <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-            <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#C5A880]">
-                {t("Dudas Frecuentes", "Gift Card FAQ")}
-              </p>
-              <h2 className="mt-1 font-serif text-2xl font-light text-[#F7F4EE]">
-                {t("Validez, envíos y canje", "Validity, Shipping & Redemption")}
-              </h2>
-            </div>
+            <h2 className="font-serif text-2xl font-light text-[#F7F4EE]">
+              {t("Validez, envíos y canje", "Validity, Shipping & Redemption")}
+            </h2>
             <Link
               href="/prints"
-              className="font-mono text-xs uppercase tracking-[0.2em] text-[#C5A880] hover:text-white transition"
+              className="text-xs text-[#C5A880] underline underline-offset-4 decoration-white/25 hover:text-white transition"
             >
               {t(
                 `Ver las ${PRINT_EDITIONS_COUNT} láminas firmadas →`,
@@ -514,17 +503,17 @@ export default function GiftCardPageContent() {
             </Link>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div className="mt-6 grid grid-cols-1 gap-x-8 gap-y-2 md:grid-cols-3">
             {giftFaqs.map((faq) => (
               <details
                 key={faq.q}
                 open
-                className="rounded-xl border border-white/[0.08] bg-[#141519] p-5"
+                className="border-b border-white/[0.08] py-4"
               >
                 <summary className="cursor-pointer list-none font-serif text-base text-[#F7F4EE]">
                   {faq.q}
                 </summary>
-                <p className="mt-2.5 text-xs font-light leading-relaxed text-[#A39E93]">
+                <p className="mt-2 text-xs font-light leading-relaxed text-[#A39E93]">
                   {faq.a}
                 </p>
               </details>

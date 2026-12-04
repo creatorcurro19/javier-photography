@@ -121,7 +121,7 @@ export default function PortfolioPageContent({
                   "Buscar por lugar, especie o equipo (ej. Tenerife, Teide, 600mm, Rally…)",
                   "Search by location, subject, or lens (e.g. Tenerife, Wildlife, 600mm, Rally…)"
                 )}
-                className="w-full rounded-xl border border-white/[0.12] bg-[#151618] py-2.5 pl-10 pr-20 font-sans text-sm text-[#EBE7DF] placeholder-[#7C7870] transition focus:border-[#C5A880] focus:outline-none"
+                className="w-full border-b border-white/25 bg-transparent py-2.5 pl-9 pr-20 font-sans text-sm text-[#EBE7DF] placeholder-[#7C7870] transition focus:border-[#C5A880] focus:outline-none"
               />
               {searchQuery && (
                 <button
@@ -130,7 +130,7 @@ export default function PortfolioPageContent({
                     window.history.replaceState(null, "", window.location.pathname);
                     window.dispatchEvent(new Event("je-search-query-change"));
                   }}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md border border-white/15 bg-[#0B0C0E] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-[#C5A880] hover:border-[#C5A880] hover:text-white transition cursor-pointer"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 border border-white/20 px-2.5 py-1 text-[10px] uppercase tracking-wider text-[#C5A880] hover:border-[#C5A880] hover:text-white transition cursor-pointer"
                 >
                   {t("Limpiar", "Clear")}
                 </button>

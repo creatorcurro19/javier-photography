@@ -35,10 +35,10 @@ export default function RelatedPhotos({ photo }: RelatedPhotosProps) {
           }
         />
         {photo.prints && (
-          <p className="max-w-md font-mono text-[11px] leading-relaxed text-[#C5A880]">
+          <p className="max-w-md text-xs leading-relaxed text-[#C5A880]">
             {t(
-              "✦ Al añadir 2 o más láminas a tu cesta aplicamos automáticamente un 15 % de descuento de Pack Coleccionista.",
-              "✦ Add any 2 or more prints to your bag for an automatic 15% Collector Set discount at checkout."
+              "Al añadir 2 o más láminas a tu cesta aplicamos automáticamente un 15 % de descuento.",
+              "Add any 2 or more prints to your bag for an automatic 15% Collector Set discount at checkout."
             )}
           </p>
         )}

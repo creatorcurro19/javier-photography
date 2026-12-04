@@ -93,10 +93,10 @@ export default function ShareButton({
       <button
         type="button"
         onClick={handleShare}
-        className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-white/15 bg-[#151618] px-3 py-1 text-xs font-mono text-[#EBE7DF] transition hover:border-[#C5A880] hover:text-white cursor-pointer"
+        className="inline-flex min-h-[36px] items-center gap-1.5 border border-white/20 px-3 py-1 text-xs font-mono text-[#EBE7DF] transition hover:border-[#C5A880] hover:text-white cursor-pointer"
         aria-label={t(`Compartir ${title}`, `Share ${title}`)}
       >
-        <span>{status === "copied" ? t("✓ Enlace copiado", "✓ Link copied") : t("↗ Compartir", "↗ Share")}</span>
+        <span>{status === "copied" ? t("Enlace copiado", "Link copied") : t("Compartir", "Share")}</span>
       </button>
     );
   }
@@ -109,7 +109,7 @@ export default function ShareButton({
           target="_blank"
           rel="noopener noreferrer"
           aria-label={t(`Guardar ${title} en Pinterest`, `Pin ${title} on Pinterest`)}
-          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[#202226] bg-[#202226]/50 px-3.5 py-1.5 text-xs uppercase tracking-[0.18em] text-[#EBE7DF] hover:border-[#C5A880] hover:text-white transition"
+          className="inline-flex min-h-[36px] items-center gap-1.5 border border-white/15 px-3 py-1 text-xs text-[#EBE7DF] hover:border-[#C5A880] hover:text-white transition"
         >
           <svg
             aria-hidden="true"
@@ -126,14 +126,14 @@ export default function ShareButton({
       <button
         type="button"
         onClick={handleShare}
-        className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-full border px-4 py-1.5 text-xs uppercase tracking-[0.2em] transition cursor-pointer ${
+        className={`inline-flex min-h-[36px] items-center gap-1.5 border px-3 py-1 text-xs transition cursor-pointer ${
           status === "copied"
             ? "border-[#C5A880] bg-[#C5A880] text-[#0B0C0E] font-medium"
-            : "border-[#202226] bg-[#202226]/50 text-[#EBE7DF] hover:border-[#8E8A80]"
+            : "border-white/15 text-[#EBE7DF] hover:border-[#C5A880] hover:text-white"
         }`}
         aria-label={t(`Compartir ${title}`, `Share ${title}`)}
       >
-        <span>{status === "copied" ? t("✓ Enlace copiado", "✓ Link copied") : t("↗ Compartir", "↗ Share")}</span>
+        <span>{status === "copied" ? t("Enlace copiado", "Link copied") : t("Compartir", "Share")}</span>
       </button>
     </div>
   );

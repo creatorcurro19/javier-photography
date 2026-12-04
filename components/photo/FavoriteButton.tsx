@@ -37,16 +37,16 @@ export default function FavoriteButton({ title }: { title: string }) {
       <button
         type="button"
         onClick={toggleSave}
-        className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs uppercase tracking-[0.2em] transition ${
+        className={`inline-flex min-h-[36px] items-center gap-2 border px-3 py-1 text-xs transition cursor-pointer ${
           isSaved
-            ? "border-[#8E8A80] bg-[#8E8A80] text-[#0B0C0E] font-medium"
-            : "border-[#202226] bg-[#202226]/50 text-[#EBE7DF] hover:border-[#8E8A80]"
+            ? "border-[#C5A880] bg-[#C5A880] text-[#0B0C0E] font-medium"
+            : "border-white/15 text-[#EBE7DF] hover:border-[#C5A880] hover:text-white"
         }`}
       >
         <span>
           {isSaved
-            ? t("♥ En tu selección", "♥ In your selection")
-            : t("♡ Guardar en selección", "♡ Save to selection")}
+            ? t("En tu selección", "Saved to list")
+            : t("Guardar en selección", "Save to list")}
         </span>
       </button>
 

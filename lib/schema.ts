@@ -97,8 +97,14 @@ export function generatePersonSchema(lang: SiteLang = "es") {
       ? "Independent Fine Art & Documentary Photographer — Wildlife, Landscape, Motorsport & Architecture"
       : "Fotógrafo Independiente & Fine Art Photographer — Naturaleza, Paisajes, Arquitectura y Cultura",
     description: isEn
-      ? "Independent photographer based in Tenerife (Canary Islands) creating Fine Art prints on 100% cotton Hahnemühle Photo Rag 308g paper and Rights-Managed photography across wildlife, landscape, historic rally motorsport, architecture, and documentary essays."
-      : "Soy Javier Espinosa, fotógrafo independiente afincado en Tenerife. Mi fotografía se mueve entre la naturaleza, los paisajes, la arquitectura y la cultura buscando nuevas maneras de mirar, con luz natural y copias Fine Art en papel Hahnemühle Photo Rag 308g.",
+      ? "Independent Fine Art and documentary photographer born in Despeñaperros (Sierra Morena, Andalusia) and currently living in Tenerife. Creates museum-grade archival prints on 100% cotton Hahnemühle Photo Rag 308g paper and Rights-Managed photography."
+      : "Soy Javier Espinosa, fotógrafo independiente nacido en Despeñaperros (Sierra Morena, Jaén) y residente actualmente en Tenerife. Trabajo la luz natural entre naturaleza, paisajes, rally histórico, arquitectura y cultura, con ediciones Fine Art sobre papel Hahnemühle Photo Rag 308g.",
+    birthPlace: {
+      "@type": "Place",
+      name: isEn
+        ? "Despeñaperros, Sierra Morena, Jaén, Andalusia, Spain"
+        : "Despeñaperros, Sierra Morena, Jaén, España",
+    },
     knowsLanguage: isEn ? ["en", "es"] : ["es", "en"],
     nationality: {
       "@type": "Country",

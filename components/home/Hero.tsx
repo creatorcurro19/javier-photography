@@ -271,157 +271,138 @@ export default function Hero() {
         })}
         </div>
 
-        {/* Degradado sutil solo en el borde inferior para que la fotografía se vea limpia */}
+        {/* Degradado discreto en el borde inferior e izquierdo para dejar respirar la fotografía */}
         <div
-          className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-b from-[#0B0C0E]/20 via-transparent to-[#0B0C0E]/85 md:from-[#0B0C0E]/40 md:via-transparent md:to-[#0B0C0E]/95"
+          className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#0B0C0E]/85 via-transparent to-[#0B0C0E]/20 md:from-[#0B0C0E]/92 md:via-[#0B0C0E]/15 md:to-[#0B0C0E]/30"
           aria-hidden="true"
         />
-        {/* Segundo velo inferior compacto en escritorio */}
         <div
-          className="pointer-events-none hidden md:block absolute inset-x-0 bottom-0 z-10 h-[38%] bg-gradient-to-t from-[#0B0C0E] via-[#0B0C0E]/65 to-transparent"
+          className="pointer-events-none hidden md:block absolute inset-y-0 left-0 z-10 w-[55%] bg-gradient-to-r from-[#0B0C0E]/65 via-[#0B0C0E]/20 to-transparent"
           aria-hidden="true"
         />
+      </div>
 
-        {/* EN MÓVIL: Selector de portada y datos de la obra situados directamente sobre la fotografía */}
-        <div className="absolute inset-x-3 bottom-3 z-20 flex items-center justify-between gap-3 rounded-lg border border-[#C5A880]/30 bg-[#0B0C0E]/85 px-3.5 py-2 backdrop-blur-md md:hidden shadow-xl">
-          <Link href={`/portfolio/${currentSlide.slug}`} className="min-w-0 flex-1 group/title">
-            <p className="truncate font-serif text-xs font-light text-[#F7F4EE] group-hover/title:text-[#C5A880] transition-colors">
-              {currentMeta.title}
-            </p>
-            <p className="truncate font-mono text-[9px] text-[#C5A880] tracking-wider mt-0.5">
-              {currentMeta.location}
-            </p>
-          </Link>
+      {/* EN MÓVIL: pie limpio fuera de la fotografía (sin recuadros flotantes ni blur encima) */}
+      <div className="relative z-20 flex items-center justify-between gap-4 border-b border-white/[0.08] px-5 py-3 md:hidden">
+        <Link href={`/portfolio/${currentSlide.slug}`} className="min-w-0 flex-1">
+          <p className="truncate font-serif text-sm font-light text-[#F7F4EE]">
+            {currentMeta.title}
+          </p>
+          <p className="truncate text-[11px] text-[#8E8A80]">
+            {currentMeta.location}
+          </p>
+        </Link>
 
-          {/* Números táctiles para elegir la portada sobre la propia foto */}
-          <div className="flex items-center gap-0.5 shrink-0" role="tablist" aria-label={t("Elegir portada", "Choose cover frame")}>
-            {HERO_SLIDES.map((slide, idx) => {
-              const isSelected = idx === activeSlide;
-              const slideTitle = resolveSlideMeta(slide).title;
-              return (
-                <button
-                  key={slide.id}
-                  type="button"
-                  onClick={() => setActiveSlide(idx)}
-                  role="tab"
-                  aria-selected={isSelected}
-                  aria-label={t(`Ver portada 0${idx + 1}: ${slideTitle}`, `View cover 0${idx + 1}: ${slideTitle}`)}
-                  className="flex min-h-[38px] min-w-[34px] items-center justify-center p-1 focus:outline-none"
+        <div className="flex items-center gap-0.5 shrink-0" role="tablist" aria-label={t("Elegir portada", "Choose cover frame")}>
+          {HERO_SLIDES.map((slide, idx) => {
+            const isSelected = idx === activeSlide;
+            const slideTitle = resolveSlideMeta(slide).title;
+            return (
+              <button
+                key={slide.id}
+                type="button"
+                onClick={() => setActiveSlide(idx)}
+                role="tab"
+                aria-selected={isSelected}
+                aria-label={t(`Ver portada 0${idx + 1}: ${slideTitle}`, `View cover 0${idx + 1}: ${slideTitle}`)}
+                className="flex min-h-[40px] min-w-[32px] items-center justify-center p-1 focus:outline-none cursor-pointer"
+              >
+                <span
+                  className={`font-mono text-[11px] pb-1 transition-colors border-b ${
+                    isSelected ? "border-[#C5A880] text-[#EBE7DF]" : "border-transparent text-[#7C7870]"
+                  }`}
                 >
-                  <div className="flex flex-col items-center">
-                    <span
-                      className={`font-mono text-[11px] tracking-wider transition-colors duration-200 ${
-                        isSelected ? "text-[#C5A880] font-bold" : "text-[#8E8A80]"
-                      }`}
-                    >
-                      0{idx + 1}
-                    </span>
-                    <div
-                      className={`mt-0.5 h-[2px] rounded-full transition-all duration-300 ${
-                        isSelected ? "w-4 bg-[#C5A880]" : "w-1.5 bg-white/20"
-                      }`}
-                    />
-                  </div>
-                </button>
-              );
-            })}
-          </div>
+                  0{idx + 1}
+                </span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {/* Bloque de Propuesta de Valor y Conversión Directa */}
-      <div className="relative z-20 mx-auto w-full max-w-4xl px-5 pt-6 pb-10 text-center text-[#F7F4EE] sm:px-8 md:pt-0 md:pb-10">
-        <div className="mx-auto max-w-2xl">
-          <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.34em] text-[#C5A880]">
-            {t("JARAL · Fine Art", "JARAL · Fine Art Prints")}
-          </p>
+      {/* Propuesta sobria y asimétrica abajo-izquierda (sin cajas centradas de plantilla) */}
+      <div className="relative z-20 mx-auto w-full max-w-7xl px-5 pt-6 pb-8 text-[#F7F4EE] sm:px-8 md:px-12 lg:px-16 md:pt-0 md:pb-10">
+        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-xl text-left">
+            <h1 className="font-serif text-3xl sm:text-5xl md:text-[52px] font-light tracking-tight text-[#F7F4EE] leading-[1.06] [text-shadow:0_2px_20px_rgba(0,0,0,0.7)]">
+              {t(
+                "Luz real y naturaleza, en papel de museo",
+                "Untamed Light, Crafted for Your Walls"
+              )}
+            </h1>
 
-          <h1 className="mt-2.5 font-serif text-3xl sm:text-5xl md:text-[54px] font-light tracking-tight text-[#F7F4EE] leading-[1.08] [text-shadow:0_2px_24px_rgba(0,0,0,0.85)]">
-            {t(
-              "Luz real y naturaleza, en papel de museo",
-              "Untamed Light, Crafted for Your Walls"
-            )}
-          </h1>
+            <p className="mt-3 max-w-md text-xs sm:text-sm font-light leading-relaxed text-[#EBE7DF]/85 [text-shadow:0_1px_12px_rgba(0,0,0,0.8)]">
+              {t(
+                "Ediciones limitadas y firmadas por Javier Espinosa en papel 100 % algodón Hahnemühle 308g.",
+                "Signed, numbered editions by Javier Espinosa on 100% cotton Hahnemühle 308g paper."
+              )}
+            </p>
 
-          <p className="mx-auto mt-3 max-w-lg text-xs sm:text-sm font-light leading-relaxed text-[#EBE7DF]/85 [text-shadow:0_1px_12px_rgba(0,0,0,0.9)]">
-            {t(
-              "Ediciones limitadas y firmadas por Javier Espinosa en papel 100 % algodón 308g.",
-              "Signed, numbered archival cotton prints by Javier Espinosa. Insured global delivery."
-            )}
-          </p>
-
-          <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
-            <Link
-              href="/prints"
-              className="w-full sm:w-auto group inline-flex min-h-[46px] items-center justify-center gap-2 border border-[#C5A880] bg-[#C5A880] px-8 py-3 font-mono text-xs uppercase tracking-[0.22em] text-[#0B0C0E] font-semibold transition-all duration-300 hover:bg-white hover:border-white"
-            >
-              <span>{t("Comprar láminas", "Shop Prints")}</span>
-              <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-            </Link>
-            <Link
-              href="/portfolio"
-              className="inline-flex min-h-[44px] items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-[#EBE7DF] underline underline-offset-4 decoration-white/25 transition hover:text-[#C5A880] hover:decoration-[#C5A880]"
-            >
-              <span>{t("Explorar archivo", "Explore archive")}</span>
-              <span>→</span>
-            </Link>
+            <div className="mt-6 flex flex-wrap items-center gap-5">
+              <Link
+                href="/prints"
+                className="inline-flex min-h-[44px] items-center gap-2 border border-[#C5A880] bg-[#C5A880] px-6 py-2.5 text-xs uppercase tracking-[0.2em] text-[#0B0C0E] font-medium transition hover:bg-[#EBE7DF] hover:border-[#EBE7DF]"
+              >
+                <span>{t("Ver láminas", "Shop prints")}</span>
+                <span>→</span>
+              </Link>
+              <Link
+                href="/portfolio"
+                className="inline-flex min-h-[44px] items-center gap-1.5 text-xs uppercase tracking-[0.2em] text-[#EBE7DF] underline underline-offset-4 decoration-white/30 transition hover:text-[#C5A880] hover:decoration-[#C5A880]"
+              >
+                <span>{t("Explorar archivo", "Explore archive")}</span>
+                <span>→</span>
+              </Link>
+            </div>
           </div>
-        </div>
 
-        {/* Barra de obra activa y selector de portada en escritorio */}
-        <div className="hidden md:flex mt-6 items-center justify-between gap-4 border-t border-white/15 pt-4">
-          <Link
-            href={`/portfolio/${currentSlide.slug}`}
-            className="text-center sm:text-left group/title"
-          >
-            <p className="font-serif text-sm sm:text-base font-light text-[#F7F4EE] tracking-wide group-hover/title:text-[#C5A880] transition-colors">
-              {currentMeta.title}
-            </p>
-            <p className="font-mono text-[10px] text-[#C5A880] tracking-wider mt-0.5">
-              {currentMeta.location}
-            </p>
-          </Link>
+          {/* En escritorio: ficha discreta y selector de lámina a la derecha */}
+          <div className="hidden md:flex flex-col items-end gap-3 text-right">
+            <Link
+              href={`/portfolio/${currentSlide.slug}`}
+              className="group/title"
+            >
+              <p className="font-serif text-base font-light text-[#F7F4EE] transition-colors group-hover/title:text-[#C5A880]">
+                {currentMeta.title}
+              </p>
+              <p className="text-[11px] text-[#A39E93] mt-0.5">
+                {currentMeta.location}
+              </p>
+            </Link>
 
-          <div className="flex items-center gap-1.5">
-            {HERO_SLIDES.map((slide, idx) => {
-              const isSelected = idx === activeSlide;
-              const slideTitle = resolveSlideMeta(slide).title;
-              return (
-                <button
-                  key={slide.id}
-                  type="button"
-                  onClick={() => setActiveSlide(idx)}
-                  aria-label={t(`Ver portada 0${idx + 1}: ${slideTitle}`, `View cover 0${idx + 1}: ${slideTitle}`)}
-                  className="group relative flex min-h-[44px] min-w-[44px] items-center justify-center py-2 px-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C5A880]"
-                >
-                  <div className="flex flex-col items-center">
+            <div className="flex items-center gap-3 border-t border-white/15 pt-2.5">
+              {HERO_SLIDES.map((slide, idx) => {
+                const isSelected = idx === activeSlide;
+                const slideTitle = resolveSlideMeta(slide).title;
+                return (
+                  <button
+                    key={slide.id}
+                    type="button"
+                    onClick={() => setActiveSlide(idx)}
+                    aria-label={t(`Ver portada 0${idx + 1}: ${slideTitle}`, `View cover 0${idx + 1}: ${slideTitle}`)}
+                    className="py-1 font-mono text-[11px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C5A880] cursor-pointer"
+                  >
                     <span
-                      className={`font-mono text-[10px] uppercase tracking-widest transition-colors duration-300 ${
-                        isSelected ? "text-[#F7F4EE] font-medium" : "text-[#A39E93] group-hover:text-[#EBE7DF]"
+                      className={`pb-0.5 border-b ${
+                        isSelected
+                          ? "border-[#C5A880] text-[#F7F4EE]"
+                          : "border-transparent text-[#8E8A80] hover:text-[#EBE7DF]"
                       }`}
                     >
                       0{idx + 1}
                     </span>
-                    <div
-                      className={`mt-1.5 h-[2px] transition-all duration-500 rounded-full ${
-                        isSelected
-                          ? "w-7 sm:w-10 bg-[#C5A880]"
-                          : "w-4 sm:w-5 bg-white/35 group-hover:bg-[#C5A880]/75"
-                      }`}
-                    />
-                  </div>
-                </button>
-              );
-            })}
+                  </button>
+                );
+              })}
+              <a
+                href="#colecciones"
+                aria-label={t("Bajar a colecciones", "Scroll to collections")}
+                className="ml-3 pl-3 border-l border-white/15 font-mono text-[11px] text-[#A39E93] hover:text-[#C5A880] transition"
+              >
+                ↓
+              </a>
+            </div>
           </div>
-
-          <a
-            href="#colecciones"
-            className="hidden md:inline-flex min-h-[44px] items-center gap-2 text-right font-mono text-[10px] uppercase tracking-[0.25em] text-[#EBE7DF]/90 transition hover:text-[#C5A880]"
-          >
-            <span>{t("Descubrir", "Discover")}</span>
-            <span>↓</span>
-          </a>
         </div>
       </div>
     </section>

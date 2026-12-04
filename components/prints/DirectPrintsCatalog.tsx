@@ -105,22 +105,22 @@ export default function DirectPrintsCatalog({
 
   return (
     <div id="catalogo-fine-art" className="mt-6 scroll-mt-24">
-      {/* Barra de Filtro (categoría + orientación + orden + buscador) */}
-      <div className="flex flex-col gap-3 rounded-lg border border-white/[0.08] bg-[#151618]/80 p-4">
-        <div className="flex flex-wrap items-center gap-2">
+      {/* Barra de Filtro abierta y lineal (sin recuadro gris ni cápsulas redondeadas) */}
+      <div className="flex flex-col gap-4 border-y border-white/[0.1] py-4">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
           <button
             type="button"
             onClick={() => {
               setActiveCategory("all");
               setVisibleCount(INITIAL_BATCH);
             }}
-            className={`rounded-full px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-wider transition cursor-pointer ${
+            className={`border-b pb-1 text-xs transition cursor-pointer ${
               activeCategory === "all"
-                ? "bg-[#EBE7DF] text-[#0B0C0E] font-medium"
-                : "border border-white/10 bg-[#0B0C0E] text-[#A39E93] hover:text-white"
+                ? "border-[#C5A880] text-[#F7F4EE]"
+                : "border-transparent text-[#8E8A80] hover:text-white"
             }`}
           >
-            {t(`Todas (${allPhotos.length})`, `All Prints (${allPhotos.length})`)}
+            {t(`Todas (${allPhotos.length})`, `All (${allPhotos.length})`)}
           </button>
           {printableCategories.map((cat) => (
             <button
@@ -130,10 +130,10 @@ export default function DirectPrintsCatalog({
                 setActiveCategory(cat);
                 setVisibleCount(INITIAL_BATCH);
               }}
-              className={`rounded-full px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-wider transition cursor-pointer ${
+              className={`border-b pb-1 text-xs transition cursor-pointer ${
                 activeCategory === cat
-                  ? "bg-[#EBE7DF] text-[#0B0C0E] font-medium"
-                  : "border border-white/10 bg-[#0B0C0E] text-[#A39E93] hover:text-white"
+                  ? "border-[#C5A880] text-[#F7F4EE]"
+                  : "border-transparent text-[#8E8A80] hover:text-white"
               }`}
             >
               {isEn ? CATEGORY_METADATA[cat].titleEn : CATEGORY_METADATA[cat].title}
@@ -141,13 +141,13 @@ export default function DirectPrintsCatalog({
           ))}
         </div>
 
-        <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between border-t border-white/[0.06] pt-3">
-          <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-col gap-3 border-t border-white/[0.06] pt-3 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-wrap items-center gap-4">
             {/* Filtro de Orientación (Horizontal / Vertical) */}
             <div
               role="group"
               aria-label={t("Filtrar por orientación", "Filter by orientation")}
-              className="flex items-center gap-1 rounded-md border border-white/10 bg-[#0B0C0E] p-0.5 font-mono text-[10px]"
+              className="flex items-center gap-3 text-xs"
             >
               {(
                 [
@@ -171,10 +171,10 @@ export default function DirectPrintsCatalog({
                     setOrientationFilter(opt.id);
                     setVisibleCount(INITIAL_BATCH);
                   }}
-                  className={`rounded px-2.5 py-1 uppercase tracking-wider transition cursor-pointer ${
+                  className={`border-b pb-0.5 transition cursor-pointer ${
                     orientationFilter === opt.id
-                      ? "bg-[#C5A880] text-[#0B0C0E] font-semibold"
-                      : "text-[#A39E93] hover:text-white"
+                      ? "border-[#C5A880] text-[#EBE7DF]"
+                      : "border-transparent text-[#8E8A80] hover:text-white"
                   }`}
                 >
                   {t(opt.labelEs, opt.labelEn)}
@@ -182,14 +182,16 @@ export default function DirectPrintsCatalog({
               ))}
             </div>
 
+            <span className="hidden sm:inline text-white/15">|</span>
+
             {/* Filtro por Paleta de Color Dominante */}
             <div
               role="group"
               aria-label={t("Filtrar por paleta de color", "Filter by color palette")}
-              className="flex flex-wrap items-center gap-1.5"
+              className="flex flex-wrap items-center gap-2.5"
             >
-              <span className="font-mono text-[10px] uppercase tracking-wider text-[#8E8A80]">
-                {t("Paleta:", "Color:")}
+              <span className="text-xs text-[#8E8A80]">
+                {t("Tono:", "Tone:")}
               </span>
               <button
                 type="button"
@@ -197,10 +199,10 @@ export default function DirectPrintsCatalog({
                   setColorFilter("all");
                   setVisibleCount(INITIAL_BATCH);
                 }}
-                className={`rounded-full px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider transition cursor-pointer ${
+                className={`border-b pb-0.5 text-xs transition cursor-pointer ${
                   colorFilter === "all"
-                    ? "bg-[#EBE7DF] text-[#0B0C0E] font-medium"
-                    : "border border-white/15 text-[#A39E93] hover:text-white"
+                    ? "border-[#C5A880] text-[#EBE7DF]"
+                    : "border-transparent text-[#8E8A80] hover:text-white"
                 }`}
               >
                 {t("Todos", "All")}
@@ -219,16 +221,16 @@ export default function DirectPrintsCatalog({
                       setColorFilter(isSelected ? "all" : tone.id);
                       setVisibleCount(INITIAL_BATCH);
                     }}
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 font-mono text-[10px] transition cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 border-b pb-0.5 text-xs transition cursor-pointer ${
                       isSelected
-                        ? "border-[#C5A880] bg-[#C5A880]/15 text-[#F7F4EE]"
-                        : "border-white/10 bg-[#0B0C0E] text-[#A39E93] hover:border-white/30 hover:text-white"
+                        ? "border-[#C5A880] text-[#F7F4EE]"
+                        : "border-transparent text-[#8E8A80] hover:text-white"
                     }`}
                   >
                     <span
                       aria-hidden="true"
                       style={{ backgroundColor: tone.swatch }}
-                      className="h-3 w-3 rounded-full ring-1 ring-white/25"
+                      className="h-2.5 w-2.5 rounded-full ring-1 ring-white/25"
                     />
                     <span className="hidden xl:inline">{label}</span>
                   </button>
@@ -237,14 +239,14 @@ export default function DirectPrintsCatalog({
             </div>
 
             <div className="flex items-center gap-2">
-              <label htmlFor="prints-sort" className="font-mono text-[10px] uppercase tracking-wider text-[#8E8A80]">
-                {t("Ordenar:", "Sort:")}
+              <label htmlFor="prints-sort" className="text-xs text-[#8E8A80]">
+                {t("Orden:", "Sort:")}
               </label>
               <select
                 id="prints-sort"
                 value={sortMode}
                 onChange={(e) => setSortMode(e.target.value as SortMode)}
-                className="border border-white/15 bg-[#0B0C0E] px-3 py-1.5 font-mono text-[11px] text-[#EBE7DF] focus:border-[#C5A880] focus:outline-none"
+                className="border-b border-white/20 bg-transparent px-1 py-1 text-xs text-[#EBE7DF] focus:border-[#C5A880] focus:outline-none"
               >
                 <option value="curated" className="bg-[#0B0C0E]">
                   {t("Selección Coleccionista", "Collector Favorites")}
@@ -259,7 +261,7 @@ export default function DirectPrintsCatalog({
             </div>
           </div>
 
-          <div className="relative w-full shrink-0 lg:w-72">
+          <div className="relative w-full shrink-0 lg:w-64">
             <input
               type="search"
               value={searchQuery}
@@ -269,7 +271,7 @@ export default function DirectPrintsCatalog({
               }}
               placeholder={t("Buscar obra o lugar...", "Search prints or places...")}
               aria-label={t("Buscar obra para comprar copia Fine Art", "Search artwork to order Fine Art print")}
-              className="w-full border border-white/15 bg-[#0B0C0E] px-3.5 py-2 font-mono text-xs text-[#EBE7DF] placeholder-[#8E8A80]/60 focus:border-[#C5A880] focus:outline-none"
+              className="w-full border-b border-white/20 bg-transparent px-1 py-1.5 text-xs text-[#EBE7DF] placeholder-[#7C7870] focus:border-[#C5A880] focus:outline-none"
             />
             {searchQuery && (
               <button
@@ -278,7 +280,7 @@ export default function DirectPrintsCatalog({
                   setManualQuery("");
                   setVisibleCount(INITIAL_BATCH);
                 }}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 font-mono text-xs text-[#8E8A80] hover:text-white cursor-pointer"
+                className="absolute right-1 top-1/2 -translate-y-1/2 font-mono text-xs text-[#8E8A80] hover:text-white cursor-pointer"
                 aria-label={t("Limpiar búsqueda", "Clear search")}
               >
                 ✕
@@ -288,15 +290,12 @@ export default function DirectPrintsCatalog({
         </div>
       </div>
 
-      {/* Cuadrícula de Obras */}
+      {/* Cuadrícula de Obras sin tarjetas cerradas ni etiquetas encima de las fotografías */}
       {visiblePhotos.length === 0 ? (
-        <div className="mt-10 rounded-xl border border-white/10 bg-[#151618] p-8 sm:p-12 text-center max-w-2xl mx-auto">
-          <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#C5A880]">
-            {t("Sin resultados", "No results")}
-          </p>
-          <h3 className="mt-2 font-serif text-xl text-[#EBE7DF]">
+        <div className="mt-12 border-t border-white/10 py-12 text-center max-w-xl mx-auto">
+          <h3 className="font-serif text-xl text-[#EBE7DF]">
             {t(
-              "No hay obras disponibles con este criterio de búsqueda",
+              "No hay obras disponibles con este criterio",
               "No artworks match this search criteria"
             )}
           </h3>
@@ -309,13 +308,13 @@ export default function DirectPrintsCatalog({
               setManualQuery("");
               setVisibleCount(INITIAL_BATCH);
             }}
-            className="mt-5 border border-white/20 bg-[#0B0C0E] px-4 py-2 font-mono text-xs text-[#EBE7DF] hover:border-[#C5A880] transition cursor-pointer"
+            className="mt-5 border border-white/25 px-5 py-2 text-xs text-[#EBE7DF] hover:border-[#C5A880] transition cursor-pointer"
           >
             {t("Restablecer filtros →", "Reset filters →")}
           </button>
         </div>
       ) : (
-        <div className="mt-8 columns-1 gap-7 sm:columns-2 lg:columns-3">
+        <div className="mt-10 columns-1 gap-8 sm:columns-2 lg:columns-3">
           {visiblePhotos.map((rawPhoto) => {
             const photo = getLocalizedPhoto(rawPhoto, lang);
             const catMeta = CATEGORY_METADATA[photo.category];
@@ -325,67 +324,58 @@ export default function DirectPrintsCatalog({
             return (
               <div
                 key={photo.id}
-                className="group mb-7 flex break-inside-avoid flex-col justify-between overflow-hidden rounded-lg border border-white/[0.08] bg-[#151618] transition hover:border-[#C5A880]/55"
+                className="group mb-10 flex break-inside-avoid flex-col"
               >
-                <div>
-                  <Link
-                    href={`/portfolio/${photo.slug}`}
-                    className="relative block w-full overflow-hidden bg-[#0B0C0E]"
-                  >
-                    <Image
-                      src={photo.image}
-                      alt={photo.alt}
-                      width={photo.width}
-                      height={photo.height}
-                      loading="lazy"
-                      placeholder="blur"
-                      blurDataURL="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxNicgaGVpZ2h0PScxMCc+PHJlY3Qgd2lkdGg9JzE2JyBoZWlnaHQ9JzEwJyBmaWxsPSclMjMxNTE2MTgnLz48L3N2Zz4="
-                      sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 420px"
-                      quality={85}
-                      className="h-auto w-full transition duration-500 group-hover:scale-[1.02]"
-                    />
-                    <div className="absolute left-3 top-3 flex flex-wrap items-center gap-1.5">
-                      <span className="border border-white/[0.08] bg-[#0B0C0E]/90 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.22em] text-[#EBE7DF] backdrop-blur-sm">
-                        {(isEn ? catMeta?.titleEn : catMeta?.title) ?? photo.category}
-                      </span>
-                      <span className="border border-[#C5A880]/30 bg-[#0B0C0E]/90 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.15em] text-[#C5A880] backdrop-blur-sm">
-                        {t(`Ed. ${edTotal}`, `Ed. of ${edTotal}`)}
-                      </span>
-                    </div>
-                  </Link>
+                <Link
+                  href={`/portfolio/${photo.slug}`}
+                  className="relative block w-full overflow-hidden bg-[#121316]"
+                >
+                  <Image
+                    src={photo.image}
+                    alt={photo.alt}
+                    width={photo.width}
+                    height={photo.height}
+                    loading="lazy"
+                    placeholder="blur"
+                    blurDataURL="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxNicgaGVpZ2h0PScxMCc+PHJlY3Qgd2lkdGg9JzE2JyBoZWlnaHQ9JzEwJyBmaWxsPSclMjMxNTE2MTgnLz48L3N2Zz4="
+                    sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 420px"
+                    quality={85}
+                    className="h-auto w-full transition duration-700 group-hover:scale-[1.02]"
+                  />
+                </Link>
 
-                  <div className="p-5">
-                    <div className="flex items-baseline justify-between gap-3">
-                      <h3 className="font-serif text-lg sm:text-xl font-light text-[#EBE7DF] transition group-hover:text-white">
-                        <Link href={`/portfolio/${photo.slug}`} className="hover:underline underline-offset-4">
-                          {photo.title}
-                        </Link>
-                      </h3>
-                      <div className="shrink-0 text-right">
-                        <span className="block whitespace-nowrap font-serif text-base text-[#C5A880]">
-                          {t("Desde", "From")} {formatFull(baseEur)}
-                        </span>
-                        {currency !== "eur" && (
-                          <span className="block whitespace-nowrap font-mono text-[10px] text-[#8E8A80]">
-                            (€{baseEur})
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                    {photo.location && (
-                      <p className="mt-1 font-mono text-[10px] text-[#A39E93]">
-                        {photo.location}
-                      </p>
+                <div className="mt-3 flex items-baseline justify-between gap-3">
+                  <div className="min-w-0">
+                    <h3 className="font-serif text-lg font-light text-[#F7F4EE] transition group-hover:text-white">
+                      <Link href={`/portfolio/${photo.slug}`} className="hover:text-[#C5A880]">
+                        {photo.title}
+                      </Link>
+                    </h3>
+                    <p className="mt-0.5 text-xs text-[#8E8A80]">
+                      {(isEn ? catMeta?.titleEn : catMeta?.title) ?? photo.category}
+                      {" · "}
+                      {t(`Ed. ${edTotal}`, `Ed. of ${edTotal}`)}
+                    </p>
+                  </div>
+
+                  <div className="shrink-0 text-right">
+                    <span className="block whitespace-nowrap font-serif text-base text-[#C5A880]">
+                      {t("Desde", "From")} {formatFull(baseEur)}
+                    </span>
+                    {currency !== "eur" && (
+                      <span className="block whitespace-nowrap font-mono text-[10px] text-[#8E8A80]">
+                        (€{baseEur})
+                      </span>
                     )}
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between gap-3 border-t border-white/[0.08] bg-[#0B0C0E]/40 px-5 py-3.5">
+                <div className="mt-2.5 flex items-center justify-between gap-3 border-t border-white/[0.06] pt-2.5">
                   <Link
                     href={`/portfolio/${photo.slug}#adquirir-copia`}
-                    className="whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.14em] text-[#A39E93] transition hover:text-[#EBE7DF]"
+                    className="text-xs text-[#8E8A80] underline underline-offset-4 decoration-white/20 transition hover:text-[#EBE7DF]"
                   >
-                    {t("Ver en pared →", "View on wall →")}
+                    {t("Ver en pared", "View on wall")}
                   </Link>
                   <PrintCardAction photo={rawPhoto} />
                 </div>
@@ -397,7 +387,7 @@ export default function DirectPrintsCatalog({
 
       {filteredPhotos.length > visibleCount && (
         <div className="mt-10 flex flex-col items-center justify-center gap-3">
-          <p className="font-mono text-xs text-[#8E8A80]">
+          <p className="text-xs text-[#8E8A80]">
             {t(
               `Mostrando ${visiblePhotos.length} de ${filteredPhotos.length} láminas disponibles`,
               `Showing ${visiblePhotos.length} of ${filteredPhotos.length} limited-edition prints`
@@ -407,66 +397,66 @@ export default function DirectPrintsCatalog({
             <button
               type="button"
               onClick={() => setVisibleCount((prev) => prev + INITIAL_BATCH)}
-              className="rounded-lg border border-[#C5A880] bg-[#C5A880] px-8 py-3 text-xs uppercase font-mono tracking-[0.22em] text-[#0B0C0E] font-semibold transition-all duration-300 hover:bg-white hover:border-white cursor-pointer"
+              className="border border-[#C5A880] bg-[#C5A880] px-7 py-2.5 text-xs uppercase tracking-[0.2em] text-[#0B0C0E] font-medium transition hover:bg-[#EBE7DF] hover:border-[#EBE7DF] cursor-pointer"
             >
               {t("Ver más láminas", "Load more prints")}
             </button>
             <button
               type="button"
               onClick={() => setVisibleCount(filteredPhotos.length)}
-              className="rounded-lg border border-white/20 bg-white/[0.05] px-6 py-3 text-xs uppercase font-mono tracking-[0.22em] text-[#EBE7DF] transition-all duration-300 hover:border-white/40 hover:text-white cursor-pointer"
+              className="border border-white/20 px-6 py-2.5 text-xs uppercase tracking-[0.18em] text-[#EBE7DF] transition hover:border-white cursor-pointer"
             >
-              {t(`Ver las ${filteredPhotos.length} láminas`, `View all ${filteredPhotos.length} prints`)}
+              {t(`Ver las ${filteredPhotos.length}`, `View all ${filteredPhotos.length}`)}
             </button>
           </div>
         </div>
       )}
 
       {/* Nota discreta para coleccionistas y pilotos de Rally Histórico */}
-      <div className="mt-14 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl border border-white/[0.08] bg-[#151618]/60 p-5 sm:p-6">
+      <div className="mt-16 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/[0.08] pt-8">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#C5A880]">
+          <p className="font-serif text-lg text-[#EBE7DF]">
             {t("Archivo Rally Histórico · Solicitud Privada", "Historic Rally Archive · Private Inquiry")}
           </p>
-          <p className="mt-1 text-xs font-light text-[#A39E93]">
+          <p className="mt-1 text-xs font-light text-[#8E8A80]">
             {t(
               "¿Buscas una fotografía de competición o rally clásico? Pilotos, equipos y prensa pueden solicitar copias o licencias directamente.",
               "Looking for Classic & Historic Rally photographs? Drivers, teams, and collectors can request bespoke prints or licensing directly."
             )}
           </p>
         </div>
-        <div className="flex shrink-0 flex-wrap gap-2.5">
+        <div className="flex shrink-0 flex-wrap gap-3">
           <Link
             href="/portfolio/coches-rally"
-            className="rounded border border-white/15 bg-[#0B0C0E] px-4 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#EBE7DF] transition hover:border-[#C5A880]"
+            className="border border-white/20 px-4 py-2 text-xs text-[#EBE7DF] transition hover:border-[#C5A880]"
           >
             {t("Ver archivo Rally", "View Rally Archive")}
           </Link>
           <Link
             href="/contact?motivo=rally"
-            className="rounded border border-[#C5A880]/50 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#C5A880] transition hover:bg-[#C5A880] hover:text-[#0B0C0E]"
+            className="border border-[#C5A880]/55 px-4 py-2 text-xs text-[#C5A880] transition hover:bg-[#C5A880] hover:text-[#0B0C0E]"
           >
             {t("Solicitar →", "Inquire →")}
           </Link>
         </div>
       </div>
 
-      {/* Índice SSR completo de todas las láminas en edición limitada (mejora rastreo SEO directo desde /prints) */}
-      <details className="mt-10 rounded-xl border border-white/[0.08] bg-[#141519]/65 p-5 sm:p-6">
+      {/* Índice SSR completo de todas las láminas en edición limitada */}
+      <details className="mt-8 border-t border-white/[0.08] pt-6">
         <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#C5A880]">
-              {t(`Índice Completo de Ediciones (${allPhotos.length})`, `Complete Print Edition Index (${allPhotos.length})`)}
+            <p className="font-serif text-base text-[#EBE7DF]">
+              {t(`Índice completo de ediciones (${allPhotos.length})`, `Complete print edition index (${allPhotos.length})`)}
             </p>
-            <p className="mt-1 text-xs font-light text-[#A39E93]">
+            <p className="mt-0.5 text-xs font-light text-[#8E8A80]">
               {t(
                 "Acceso directo por título, colección y precio base a las fichas con vista en pared a escala.",
                 "Direct index by title, collection, and starting price to every signed edition sheet."
               )}
             </p>
           </div>
-          <span className="rounded border border-white/15 bg-[#0B0C0E] px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#EBE7DF]">
-            {t("Ver índice +", "Expand index +")}
+          <span className="text-xs text-[#C5A880] underline underline-offset-4 decoration-white/20">
+            {t("Desplegar listado +", "Expand list +")}
           </span>
         </summary>
 

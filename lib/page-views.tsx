@@ -745,12 +745,12 @@ export function getAboutMetadata(lang: SiteLang): Metadata {
     lang,
     title:
       lang === "en"
-        ? "About Javier Espinosa | Fine Art Photographer"
-        : "Javier Espinosa — Fotógrafo Fine Art en Tenerife",
+        ? "About Javier Espinosa | Andalusia to Tenerife"
+        : "Javier Espinosa — Natural de Jaén, hoy en Tenerife",
     description:
       lang === "en"
-        ? "Javier Espinosa Martinez is an independent Fine Art and documentary photographer based in Tenerife capturing wildlife, landscapes, historic rallies, and crafts."
-        : "Soy Javier Espinosa, fotógrafo independiente en Tenerife. Naturaleza, paisajes, arquitectura y cultura buscando nuevas maneras de mirar.",
+        ? "Born in Despeñaperros (Sierra Morena, Andalusia) and living in Tenerife. Javier Espinosa creates natural-light photography across wildlife, landscapes, and rallies."
+        : "Javier Espinosa, nacido en Despeñaperros (Sierra Morena, Jaén) y afincado actualmente en Tenerife. Fotografía de luz natural e impresiones Fine Art.",
     path: "/about",
     image:
       SITE_SETTINGS.showAuthorPortrait && SITE_SETTINGS.authorPortraitUrl
@@ -794,7 +794,7 @@ export function getContactMetadata(lang: SiteLang): Metadata {
     description:
       lang === "en"
         ? "Contact Javier Espinosa to order limited edition Fine Art prints shipped to the US & worldwide, request image licensing, or discuss a commission."
-        : "Contacta con Javier Espinosa en Tenerife para solicitar una copia Fine Art, pedir presupuesto para un reportaje o resolver cualquier duda.",
+        : "Escríbeme para solicitar una copia Fine Art, pedir presupuesto para un reportaje o resolver cualquier duda. Respuesta en 24–48 h.",
     path: "/contact",
   });
 }

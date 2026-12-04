@@ -254,17 +254,17 @@ export default function ServiciosPageContent() {
         {/* Calendario de próximas coberturas confirmadas (se oculta automáticamente si no hay eventos futuros) */}
         <UpcomingEventsSection />
 
-        {/* Services Grid */}
-        <div className="mt-20 space-y-16">
-          {servicios.map((s, idx) => (
+        {/* Services Grid — abierto con filetes finos, sin cajas redondeadas */}
+        <div className="mt-20 space-y-16 border-t border-white/[0.08] pt-12">
+          {servicios.map((s) => (
             <section
               key={s.id}
-              className="rounded-xl border border-[#202226] bg-[#202226]/40 p-8 sm:p-10 md:p-12 transition hover:border-[#8E8A80]/60"
+              className="border-b border-white/[0.08] pb-14 last:border-b-0"
             >
               <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8">
                 <div className="lg:max-w-xl">
-                  <span className="text-[11px] font-mono uppercase tracking-[0.3em] text-[#8E8A80]">
-                    0{idx + 1} · {s.kicker}
+                  <span className="text-xs font-mono text-[#C5A880]">
+                    {s.kicker}
                   </span>
                   <h2 className="mt-2 font-serif text-3xl font-light text-[#EBE7DF] md:text-4xl">
                     {s.title}
@@ -273,17 +273,17 @@ export default function ServiciosPageContent() {
                     {s.description}
                   </p>
 
-                  <div className="mt-6 rounded-md border border-[#202226] bg-[#0B0C0E]/60 p-4 text-xs text-neutral-400">
-                    <span className="font-mono uppercase tracking-wider text-[#8E8A80]">
-                      {t("Dirigido a:", "Ideal for:")}
+                  <p className="mt-5 border-l border-[#C5A880]/40 pl-4 text-xs text-[#A39E93]">
+                    <span className="text-[#EBE7DF]">
+                      {t("Pensado para:", "Ideal for:")}
                     </span>{" "}
                     {s.ideal}
-                  </div>
+                  </p>
                 </div>
 
-                <div className="lg:max-w-md w-full border-t border-[#202226] pt-6 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">
-                  <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-[#8E8A80]">
-                    {t("Qué incluye la propuesta:", "Scope & deliverables:")}
+                <div className="lg:max-w-md w-full border-t border-white/[0.08] pt-6 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">
+                  <h3 className="text-xs uppercase tracking-[0.18em] text-[#A39E93]">
+                    {t("Qué incluye", "Scope & deliverables")}
                   </h3>
                   <ul className="mt-4 space-y-3 text-sm text-[#EBE7DF]/80">
                     {s.features.map((f, i) => (
@@ -297,16 +297,16 @@ export default function ServiciosPageContent() {
                   <div className="mt-8 space-y-2.5">
                     <Link
                       href={`/contact?servicio=${s.id}`}
-                      className="inline-flex w-full items-center justify-center border border-[#EBE7DF] bg-[#EBE7DF] px-6 py-3 text-xs font-mono uppercase tracking-[0.25em] text-[#0B0C0E] font-semibold transition hover:bg-transparent hover:text-white"
+                      className="inline-flex w-full items-center justify-center border border-[#EBE7DF] bg-[#EBE7DF] px-6 py-3 text-xs uppercase tracking-[0.2em] text-[#0B0C0E] font-medium transition hover:bg-transparent hover:text-white"
                     >
-                      {t("Solicitar Propuesta", "Request Proposal")}
+                      {t("Solicitar propuesta", "Request Proposal")}
                     </Link>
                     <Link
                       href={`/servicios/${s.landingSlug}`}
-                      className="inline-flex w-full items-center justify-center border border-white/15 bg-[#0B0C0E]/70 px-6 py-2.5 text-[11px] font-mono uppercase tracking-[0.22em] text-[#C5A880] transition hover:border-[#C5A880] hover:text-white"
+                      className="inline-flex w-full items-center justify-center border border-white/20 px-6 py-2.5 text-xs text-[#C5A880] transition hover:border-[#C5A880] hover:text-white"
                     >
                       {t(
-                        "Ver Dossier y Especificaciones →",
+                        "Ver ficha técnica y detalles →",
                         "View Dossier & Specifications →"
                       )}
                     </Link>
@@ -318,77 +318,73 @@ export default function ServiciosPageContent() {
         </div>
 
         {/* Methodology */}
-        <section className="mt-28 border-t border-[#202226] pt-20">
+        <section className="mt-24 border-t border-white/[0.08] pt-16">
           <SectionHeader
-            label={t("Metodología de Trabajo", "Workflow & Methodology")}
-            title={t("Cómo Desarrollamos Cada Encargo", "How Every Commission Unfolds")}
+            label={t("Proceso de trabajo", "Workflow & Methodology")}
+            title={t("Cómo trabajamos cada encargo", "How Every Commission Unfolds")}
             description={t(
-              "Un proceso estructurado para garantizar resultados excepcionales y entrega cuidada en cada proyecto.",
-              "A clear, structured process ensuring consistent craft and careful delivery on every assignment."
+              "Un proceso claro para cuidar la luz, el criterio técnico y los plazos desde el primer contacto.",
+              "A clear process ensuring consistent craft and careful delivery on every assignment."
             )}
           />
 
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-4 gap-6">
-            <div className="rounded-lg border border-[#202226] bg-[#202226]/30 p-6">
-              <span className="font-mono text-2xl font-light text-[#8E8A80]">01</span>
-              <h3 className="mt-3 font-serif text-lg text-[#EBE7DF]">
-                {t("Briefing y Planificación", "Briefing & Planning")}
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div className="border-t border-white/[0.12] pt-4">
+              <h3 className="font-serif text-lg text-[#EBE7DF]">
+                {t("Planificación previa", "Briefing & Planning")}
               </h3>
-              <p className="mt-2 text-xs font-light leading-relaxed text-neutral-400">
+              <p className="mt-2 text-xs font-light leading-relaxed text-[#A39E93]">
                 {t(
-                  "Definición de objetivos, horarios de luz, localizaciones y estilo visual requerido antes de salir al campo.",
+                  "Definición de objetivos, horarios de luz, localizaciones y estilo visual antes de salir al campo.",
                   "Defining goals, daylight windows, locations, and visual direction prior to going on location."
                 )}
               </p>
             </div>
 
-            <div className="rounded-lg border border-[#202226] bg-[#202226]/30 p-6">
-              <span className="font-mono text-2xl font-light text-[#8E8A80]">02</span>
-              <h3 className="mt-3 font-serif text-lg text-[#EBE7DF]">
-                {t("Producción en Campo", "On-Location Production")}
+            <div className="border-t border-white/[0.12] pt-4">
+              <h3 className="font-serif text-lg text-[#EBE7DF]">
+                {t("Producción en campo", "On-Location Production")}
               </h3>
-              <p className="mt-2 text-xs font-light leading-relaxed text-neutral-400">
+              <p className="mt-2 text-xs font-light leading-relaxed text-[#A39E93]">
                 {t(
-                  "Jornada de disparo con equipo Canon EOS R7, ópticas profesionales y adaptación constante a la luz natural.",
-                  "Field production with Canon EOS R7 systems, pro glass, and continuous adaptation to natural light."
+                  "Jornada de disparo con equipo Canon EOS R7, ópticas profesionales y luz natural.",
+                  "Field production with Canon EOS R7 systems, pro glass, and natural light."
                 )}
               </p>
             </div>
 
-            <div className="rounded-lg border border-[#202226] bg-[#202226]/30 p-6">
-              <span className="font-mono text-2xl font-light text-[#8E8A80]">03</span>
-              <h3 className="mt-3 font-serif text-lg text-[#EBE7DF]">
-                {t("Revelado de Autor", "Author Color Grading")}
+            <div className="border-t border-white/[0.12] pt-4">
+              <h3 className="font-serif text-lg text-[#EBE7DF]">
+                {t("Edición de autor", "Author Color Grading")}
               </h3>
-              <p className="mt-2 text-xs font-light leading-relaxed text-neutral-400">
+              <p className="mt-2 text-xs font-light leading-relaxed text-[#A39E93]">
                 {t(
-                  "Edición digital en Lightroom Classic, calibración de color precisa y corrección óptica individualizada.",
+                  "Selección cuidadosa, calibración de color en Lightroom Classic y corrección óptica individual.",
                   "Digital editing in Lightroom Classic, calibrated color grading, and individual optical correction."
                 )}
               </p>
             </div>
 
-            <div className="rounded-lg border border-[#202226] bg-[#202226]/30 p-6">
-              <span className="font-mono text-2xl font-light text-[#8E8A80]">04</span>
-              <h3 className="mt-3 font-serif text-lg text-[#EBE7DF]">
-                {t("Entrega y Licencia", "Delivery & Licensing")}
+            <div className="border-t border-white/[0.12] pt-4">
+              <h3 className="font-serif text-lg text-[#EBE7DF]">
+                {t("Entrega y licencia", "Delivery & Licensing")}
               </h3>
-              <p className="mt-2 text-xs font-light leading-relaxed text-neutral-400">
+              <p className="mt-2 text-xs font-light leading-relaxed text-[#A39E93]">
                 {t(
-                  "Galería privada para descarga de archivos maestros en alta resolución y formatos web optimizados con contrato de cesión.",
-                  "Private gallery for downloading full-resolution masters and web-ready derivatives with clear licensing terms."
+                  "Galería privada con archivos maestros en alta resolución y formatos web con cesión clara.",
+                  "Private gallery for downloading full-resolution masters and web-ready derivatives."
                 )}
               </p>
             </div>
           </div>
         </section>
 
-        {/* CTA Banner */}
-        <section className="mt-24 rounded-2xl border border-[#202226] bg-[#202226]/40 p-10 md:p-14 text-center">
+        {/* CTA Banner abierto */}
+        <section className="mt-20 border-y border-white/[0.1] py-14 text-center">
           <h2 className="font-serif text-3xl font-light text-[#EBE7DF] md:text-4xl">
             {t("Conversemos sobre tu proyecto", "Let's discuss your project")}
           </h2>
-          <p className="mt-4 max-w-xl mx-auto text-sm font-light text-[#EBE7DF]/80">
+          <p className="mt-4 max-w-xl mx-auto text-sm font-light text-[#A39E93]">
             {t(
               "Cuéntame las fechas, la localización y el objetivo de tu encargo.",
               "Tell me your planned dates, location, and project brief."
@@ -398,9 +394,9 @@ export default function ServiciosPageContent() {
           <div className="mt-8 flex justify-center gap-4">
             <Link
               href="/contact"
-              className="border border-[#EBE7DF] bg-[#EBE7DF] px-8 py-3.5 text-xs font-mono uppercase tracking-[0.25em] text-[#0B0C0E] font-semibold transition hover:bg-transparent hover:text-white"
+              className="border border-[#EBE7DF] bg-[#EBE7DF] px-8 py-3 text-xs uppercase tracking-[0.2em] text-[#0B0C0E] font-medium transition hover:bg-transparent hover:text-white"
             >
-              {t("Iniciar Conversación", "Start a Conversation")}
+              {t("Iniciar conversación", "Start a Conversation")}
             </Link>
           </div>
         </section>

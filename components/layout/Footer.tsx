@@ -21,7 +21,7 @@ export default function Footer() {
             >
               <JaralEmblem
                 label={t("Emblema JARAL", "JARAL Emblem")}
-                className="h-9 w-9 shrink-0 rounded-lg ring-1 ring-[#C5A880]/35"
+                className="h-9 w-9 shrink-0 ring-1 ring-[#C5A880]/30"
               />
               <div className="flex flex-col">
                 <span className="font-serif font-medium text-base tracking-[0.34em] text-[#F7F4EE] leading-none">
@@ -38,8 +38,8 @@ export default function Footer() {
 
             <p className="max-w-sm text-xs font-light leading-relaxed text-[#A39E93]">
               {t(
-                "Ediciones limitadas numeradas y firmadas por Javier Espinosa en papel 100% algodón Hahnemühle 308g. De raíz andaluza (Sierra Morena) al Atlántico en Tenerife.",
-                "Signed, numbered limited-edition photographs by Javier Espinosa on 100% cotton Hahnemühle museum paper. Rooted in Sierra Morena (Andalusia) and crafted in Tenerife for collectors worldwide."
+                "Nacido en Despeñaperros (Sierra Morena, Jaén), viviendo y enviando copias hoy desde Tenerife. Ediciones limitadas firmadas por Javier Espinosa en papel 100% algodón Hahnemühle 308g.",
+                "Born in Despeñaperros (Sierra Morena, Andalusia), currently living and printing from Tenerife. Signed limited-edition photographs by Javier Espinosa on 100% cotton Hahnemühle paper."
               )}
             </p>
           </div>

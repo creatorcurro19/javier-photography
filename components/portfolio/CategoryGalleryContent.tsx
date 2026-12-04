@@ -185,8 +185,8 @@ export default function CategoryGalleryContent({
           <ExhibitionGallery photos={photos} />
         </div>
 
-        <aside className="mt-14 border border-white/[0.08] bg-[#151618]/80 p-6 sm:p-8">
-          <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#C5A880]">
+        <aside className="mt-14 border-t border-white/[0.08] pt-8">
+          <p className="text-xs text-[#A39E93]">
             {t(crossLinks.eyebrowEs, crossLinks.eyebrowEn)}
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
@@ -194,7 +194,7 @@ export default function CategoryGalleryContent({
               <Link
                 key={item.href}
                 href={item.href}
-                className="inline-flex min-h-[42px] items-center border border-white/15 bg-[#0B0C0E] px-4 py-2.5 text-xs font-mono text-[#EBE7DF] transition hover:border-[#C5A880]/60 hover:text-[#C5A880]"
+                className="inline-flex min-h-[40px] items-center border border-white/20 px-4 py-2 text-xs text-[#EBE7DF] transition hover:border-[#C5A880] hover:text-[#C5A880]"
               >
                 {t(item.labelEs, item.labelEn)} →
               </Link>

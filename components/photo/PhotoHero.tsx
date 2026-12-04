@@ -171,7 +171,7 @@ export default function PhotoHero({ photo: rawPhoto, categoryPhotos }: PhotoHero
 
               {loupeEnabled && !loupePos && (
                 <div className="pointer-events-none absolute inset-x-0 top-3 flex justify-center">
-                  <span className="rounded-full border border-[#C5A880]/40 bg-[#0B0C0E]/88 px-3.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#E5D3B3] backdrop-blur-sm">
+                  <span className="border border-[#C5A880]/40 bg-[#0B0C0E]/88 px-3.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#E5D3B3]">
                     {t(
                       "Pasa el cursor o desliza sobre la foto para ver el detalle",
                       "Hover or drag over the artwork to inspect fine detail"
@@ -182,7 +182,7 @@ export default function PhotoHero({ photo: rawPhoto, categoryPhotos }: PhotoHero
             </div>
           </div>
 
-          <div className="absolute bottom-3 right-3 z-20 flex flex-wrap items-center justify-end gap-2">
+          <div className="mt-2.5 flex flex-wrap items-center justify-end gap-2">
             <button
               type="button"
               onClick={() => {
@@ -191,22 +191,22 @@ export default function PhotoHero({ photo: rawPhoto, categoryPhotos }: PhotoHero
               }}
               aria-pressed={loupeEnabled}
               aria-label={t("Activar lupa de detalle de impresión", "Toggle 1:1 print detail loupe")}
-              className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[11px] font-mono tracking-wider backdrop-blur-md transition shadow-lg cursor-pointer ${
+              className={`inline-flex min-h-[38px] items-center gap-1.5 border px-3 py-1 text-[11px] font-mono tracking-wider transition cursor-pointer ${
                 loupeEnabled
-                  ? "border-[#C5A880] bg-[#C5A880] text-[#0B0C0E] font-semibold"
-                  : "border-white/20 bg-[#0B0C0E]/90 text-[#EBE7DF] hover:border-[#C5A880] hover:text-white"
+                  ? "border-[#C5A880] bg-[#C5A880] text-[#0B0C0E] font-medium"
+                  : "border-white/20 text-[#A39E93] hover:border-[#C5A880] hover:text-white"
               }`}
             >
-              <span>{loupeEnabled ? t("✕ Cerrar lupa", "✕ Close loupe") : t("⌕ Lupa 1:1", "⌕ 1:1 Loupe")}</span>
+              <span>{loupeEnabled ? t("Cerrar lupa", "Close loupe") : t("Lupa 1:1", "1:1 Loupe")}</span>
             </button>
 
             <button
               type="button"
               onClick={() => openFullscreenViewer(true)}
               aria-label={t("Abrir fotografía a pantalla completa", "Open photograph in fullscreen")}
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[#C5A880]/50 bg-[#0B0C0E]/90 px-3.5 py-1.5 text-[11px] font-mono tracking-wider text-[#EBE7DF] backdrop-blur-md transition hover:border-[#C5A880] hover:bg-[#C5A880] hover:text-[#0B0C0E] shadow-lg cursor-pointer"
+              className="inline-flex min-h-[38px] items-center gap-2 border border-white/20 px-3 py-1 text-[11px] font-mono tracking-wider text-[#EBE7DF] transition hover:border-[#C5A880] hover:bg-[#C5A880] hover:text-[#0B0C0E] cursor-pointer"
             >
-              <span>{t("⛶ Pantalla completa", "⛶ Fullscreen")}</span>
+              <span>{t("Pantalla completa", "Fullscreen")}</span>
             </button>
           </div>
         </div>

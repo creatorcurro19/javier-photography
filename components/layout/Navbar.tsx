@@ -65,7 +65,7 @@ export default function Navbar() {
         >
           <JaralEmblem
             label={t("Emblema JARAL", "JARAL Emblem")}
-            className="h-8 w-8 shrink-0 sm:h-9 sm:w-9 rounded-lg ring-1 ring-[#C5A880]/30 transition-transform duration-300 group-hover:scale-105"
+            className="h-8 w-8 shrink-0 sm:h-9 sm:w-9 ring-1 ring-[#C5A880]/30 transition-transform duration-300 group-hover:scale-105"
           />
           <div className="flex min-w-0 flex-col">
             <span className="whitespace-nowrap font-serif font-medium text-base tracking-[0.28em] text-[#F7F4EE] transition group-hover:text-white sm:text-lg sm:tracking-[0.36em] leading-none">

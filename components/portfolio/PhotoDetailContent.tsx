@@ -150,7 +150,7 @@ export default function PhotoDetailContent({
             <PhotoMeta photo={rawPhoto} />
 
             {rawPhoto.prints ? (
-              <div className="rounded-xl border border-[#C5A880]/30 bg-[#151618] p-5 space-y-4">
+              <div className="border-t border-white/[0.12] pt-5 space-y-5">
                 <div className="flex items-baseline justify-between gap-3">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
@@ -166,7 +166,7 @@ export default function PhotoDetailContent({
                             )}
                       </p>
                       {edition.isLowStock && (
-                        <span className="rounded border border-amber-400/40 bg-amber-400/10 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-amber-200">
+                        <span className="border border-amber-400/40 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-amber-200">
                           {t("Últimas copias", "Final prints")}
                         </span>
                       )}
@@ -201,12 +201,12 @@ export default function PhotoDetailContent({
                         type="button"
                         disabled={isDisabled}
                         onClick={() => !isDisabled && setSelectedFormatId(fmtKey)}
-                        className={`flex flex-col rounded-lg border px-2.5 py-2 text-left transition ${
+                        className={`flex flex-col border px-2.5 py-2 text-left transition ${
                           isDisabled
-                            ? "cursor-not-allowed border-white/[0.05] bg-[#0B0C0E]/30 opacity-40"
+                            ? "cursor-not-allowed border-white/[0.05] opacity-40"
                             : isSelected
-                            ? "border-[#C5A880] bg-[#C5A880]/15 text-[#F7F4EE] ring-1 ring-[#C5A880]/60 cursor-pointer"
-                            : "border-white/[0.08] bg-[#0B0C0E]/60 text-[#A39E93] hover:border-white/30 hover:text-white cursor-pointer"
+                            ? "border-[#C5A880] bg-[#C5A880]/10 text-[#F7F4EE] cursor-pointer"
+                            : "border-white/[0.12] text-[#A39E93] hover:border-white/40 hover:text-white cursor-pointer"
                         }`}
                       >
                         <span className="font-mono text-[9px] uppercase tracking-wider text-[#C5A880] truncate">
@@ -233,7 +233,7 @@ export default function PhotoDetailContent({
                   {edition.isSoldOut ? (
                     <Link
                       href={`/contact?motivo=print&obra=${encodeURIComponent(photo.title)}`}
-                      className="w-full inline-flex min-h-[44px] items-center justify-center rounded-lg border border-white/20 bg-[#0B0C0E] px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#EBE7DF] transition hover:border-[#C5A880] hover:text-white"
+                      className="w-full inline-flex min-h-[44px] items-center justify-center border border-white/25 px-4 py-2.5 text-xs uppercase tracking-[0.16em] text-[#EBE7DF] transition hover:border-[#C5A880] hover:text-white"
                     >
                       {t("Edición agotada · Consultar prueba de artista →", "Edition sold out · Inquire Artist Proof →")}
                     </Link>
@@ -243,7 +243,7 @@ export default function PhotoDetailContent({
                         type="button"
                         disabled={quickCheckingOut}
                         onClick={handleQuickBuyNow}
-                        className="flex-1 inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-[#C5A880] bg-[#C5A880] px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] font-semibold text-[#0B0C0E] transition hover:bg-white hover:border-white disabled:opacity-60 cursor-pointer"
+                        className="flex-1 inline-flex min-h-[44px] items-center justify-center gap-1.5 border border-[#C5A880] bg-[#C5A880] px-4 py-2.5 text-xs uppercase tracking-[0.16em] font-medium text-[#0B0C0E] transition hover:bg-[#EBE7DF] hover:border-[#EBE7DF] disabled:opacity-60 cursor-pointer"
                       >
                         <span>
                           {quickCheckingOut
@@ -255,52 +255,52 @@ export default function PhotoDetailContent({
                         type="button"
                         disabled={quickCheckingOut}
                         onClick={handleQuickAddToBag}
-                        className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-white/20 bg-[#0B0C0E] px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#EBE7DF] transition hover:border-[#C5A880] hover:text-white cursor-pointer"
+                        className="inline-flex min-h-[44px] items-center justify-center border border-white/20 px-4 py-2.5 text-xs uppercase tracking-[0.14em] text-[#EBE7DF] transition hover:border-[#C5A880] hover:text-white cursor-pointer"
                       >
-                        {quickAdded ? t("✓ En cesta", "✓ Added") : t("+ Cesta", "+ Bag")}
+                        {quickAdded ? t("En cesta", "Added") : t("+ Cesta", "+ Bag")}
                       </button>
                     </>
                   ) : (
                     <Link
                       href={`/contact?motivo=print&obra=${encodeURIComponent(photo.title)}&formato=${encodeURIComponent(`${selectedFormat.name} (${selectedFormat.dimensions})`)}`}
-                      className="w-full inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#C5A880] bg-[#C5A880] px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.18em] font-semibold text-[#0B0C0E] transition hover:bg-white hover:border-white"
+                      className="w-full inline-flex min-h-[44px] items-center justify-center border border-[#C5A880] bg-[#C5A880] px-4 py-2.5 text-xs uppercase tracking-[0.16em] font-medium text-[#0B0C0E] transition hover:bg-[#EBE7DF] hover:border-[#EBE7DF]"
                     >
                       {t("Solicitar esta copia →", "Request this print →")}
                     </Link>
                   )}
                 </div>
 
-                <div className="space-y-1.5 border-t border-white/[0.08] pt-3 font-mono text-[10px] text-[#A39E93]">
+                <div className="space-y-1.5 border-t border-white/[0.08] pt-3 text-[11px] text-[#A39E93]">
                   <p className="text-[#E5D3B3]">
-                    ✦ {t("Díptico / Tríptico: -15 % automático al llevar 2 o más láminas", "Collector Set: automatic 15% off when ordering 2+ prints")}
+                    {t("Díptico / Tríptico: −15 % automático al llevar 2 o más láminas", "Collector Set: automatic 15% off when ordering 2+ prints")}
                   </p>
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span>
                       {isEn
                         ? qualifiesFreeIntl
-                          ? "✓ FREE insured worldwide shipping included"
-                          : `✓ Free shipping over ${formatShort(FREE_INTL_SHIPPING_THRESHOLD_EUR)}`
+                          ? "Free insured worldwide shipping included"
+                          : `Free shipping over ${formatShort(FREE_INTL_SHIPPING_THRESHOLD_EUR)}`
                         : qualifiesFreeIntl
-                        ? "✓ Envío asegurado GRATIS incluido · Tubo rígido"
-                        : `✓ Gratis en Canarias y +${formatShort(FREE_INTL_SHIPPING_THRESHOLD_EUR)}`}
+                        ? "Envío asegurado gratis incluido · Tubo rígido"
+                        : `Gratis en Canarias y +${formatShort(FREE_INTL_SHIPPING_THRESHOLD_EUR)}`}
                     </span>
                     <a
                       href="#adquirir-copia"
                       className="text-[#C5A880] underline underline-offset-4 hover:text-white"
                     >
-                      {t("Probar en tu pared ↓", "Preview on your wall ↓")}
+                      {t("Probar en pared ↓", "Preview on wall ↓")}
                     </a>
                   </div>
                 </div>
               </div>
             ) : (
-              <div className="rounded-xl border border-white/[0.1] bg-[#151618] p-5 flex items-center justify-between gap-3">
-                <p className="font-mono text-[11px] text-[#A39E93]">
+              <div className="border-t border-white/[0.12] pt-5 flex items-center justify-between gap-3">
+                <p className="text-xs text-[#A39E93]">
                   {t("Obra de archivo · Solicitud directa", "Archive work · Direct studio inquiry")}
                 </p>
                 <a
                   href="#adquirir-copia"
-                  className="shrink-0 rounded border border-[#C5A880] bg-[#C5A880] px-4 py-2 font-mono text-[10px] uppercase tracking-[0.18em] font-semibold text-[#0B0C0E] hover:bg-white hover:border-white transition"
+                  className="shrink-0 border border-[#C5A880]/60 px-4 py-2 text-xs text-[#EBE7DF] hover:bg-[#C5A880] hover:text-[#0B0C0E] transition"
                 >
                   {t("Solicitar ↓", "Inquire ↓")}
                 </a>

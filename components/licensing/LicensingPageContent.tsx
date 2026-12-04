@@ -187,20 +187,17 @@ export default function LicensingPageContent({
         {/* Interactive Commercial Licensing Configurator */}
         <LicenseConfigurator />
 
-        {/* Technical Specs Banner */}
-        <div className="mt-16 rounded-xl border border-[#202226] bg-[#202226]/40 p-8 sm:p-10">
-          <div className="border-b border-[#202226] pb-4">
-            <h2 className="text-xs uppercase tracking-[0.35em] text-[#8E8A80] font-mono">
-              {t("Estándar de Calidad de los Archivos Master", "Master File Quality Standard")}
-            </h2>
-            <p className="mt-1 font-serif text-xl text-[#EBE7DF]">
+        {/* Technical Specs Banner — limpio con reglas */}
+        <div className="mt-16 border-t border-white/[0.1] pt-10">
+          <div>
+            <h2 className="font-serif text-2xl font-light text-[#EBE7DF]">
               {t("Especificaciones técnicas de entrega directa", "Direct Delivery Technical Specifications")}
-            </p>
+            </h2>
           </div>
           <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {technicalSpecs.map((spec) => (
-              <div key={spec.label} className="border-l border-[#202226] pl-4">
-                <p className="text-[10px] uppercase tracking-[0.25em] text-[#8E8A80] font-mono">
+              <div key={spec.label} className="border-t border-white/[0.08] pt-3">
+                <p className="text-[10px] uppercase tracking-[0.18em] text-[#8E8A80] font-mono">
                   {spec.label}
                 </p>
                 <p className="mt-1 font-mono text-xs text-[#EBE7DF]">
@@ -212,24 +209,21 @@ export default function LicensingPageContent({
         </div>
 
         {/* Licensing Tiers */}
-        <div className="mt-20">
-          <div className="border-b border-[#202226] pb-4">
-            <h2 className="text-xs uppercase tracking-[0.35em] text-[#8E8A80] font-mono">
-              {t("Modalidades de Licenciamiento", "Licensing Tiers")}
-            </h2>
-            <p className="mt-1 font-serif text-2xl text-[#EBE7DF]">
+        <div className="mt-20 border-t border-white/[0.1] pt-10">
+          <div>
+            <h2 className="font-serif text-2xl sm:text-3xl font-light text-[#EBE7DF]">
               {t(
-                "Términos adaptados al tipo de difusión y alcance",
+                "Modalidades de licencia y alcance",
                 "Terms tailored to distribution channels and campaign scope"
               )}
-            </p>
+            </h2>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
             {tiers.map((tier) => (
               <div
                 key={tier.name}
-                className="flex flex-col justify-between rounded-lg border border-[#202226] bg-[#202226]/40 p-8 sm:p-10 transition hover:border-[#8E8A80]/60"
+                className="flex flex-col justify-between border-t border-white/[0.12] pt-6"
               >
                 <div>
                   <div className="flex items-start sm:items-center justify-between gap-3">
@@ -370,12 +364,9 @@ export default function LicensingPageContent({
         </div>
 
         {/* Agency Note & Direct CTA */}
-        <div className="mt-24 rounded-xl border border-[#202226] bg-[#202226]/30 p-8 sm:p-14">
+        <div className="mt-20 border-t border-white/[0.1] pt-12">
           <div className="max-w-2xl">
-            <span className="text-xs uppercase tracking-[0.35em] text-[#8E8A80] font-mono">
-              {t("Agencias & Gestores de Derechos", "Agencies & Rights Buyers")}
-            </span>
-            <h2 className="mt-3 font-serif text-2xl text-[#EBE7DF] sm:text-3xl">
+            <h2 className="font-serif text-2xl text-[#EBE7DF] sm:text-3xl font-light">
               {t(
                 "¿Representa a una agencia editorial o gabinete de prensa?",
                 "Representing a publishing group or press office?"

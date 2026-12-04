@@ -604,7 +604,7 @@ export default function ContactForm() {
           <button
             type="submit"
             disabled={submitting || !privacyAccepted}
-            className="inline-flex min-h-[44px] items-center justify-center border border-[#EBE7DF] bg-[#EBE7DF] px-8 py-3.5 font-mono text-xs uppercase tracking-[0.28em] text-[#0B0C0E] font-medium transition hover:bg-transparent hover:text-white disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+            className="inline-flex min-h-[44px] shrink-0 whitespace-nowrap items-center justify-center border border-[#EBE7DF] bg-[#EBE7DF] px-7 py-3 font-mono text-xs uppercase tracking-[0.22em] text-[#0B0C0E] font-medium transition hover:bg-transparent hover:text-white disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white cursor-pointer"
           >
             {submitting
               ? t("Transmitiendo solicitud...", "Sending inquiry...")

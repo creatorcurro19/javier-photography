@@ -86,13 +86,13 @@ export default function CuadernoPageContent({
               return (
                 <article
                   key={post.slug}
-                  className="flex flex-col justify-between border border-white/[0.08] bg-[#151618] transition hover:border-[#C5A880]/50"
+                  className="flex flex-col justify-between"
                 >
                   <div>
                     {relatedWork && (
                       <Link
                         href={`/cuaderno/${post.slug}`}
-                        className="relative block w-full overflow-hidden bg-[#0B0C0E]"
+                        className="relative block w-full overflow-hidden bg-[#121316]"
                       >
                         <Image
                           src={relatedWork.image}
@@ -101,23 +101,20 @@ export default function CuadernoPageContent({
                           height={rawPost.relatedWork?.height ?? 1067}
                           sizes="(max-width: 1024px) 100vw, 33vw"
                           quality={85}
-                          className="block h-auto w-full"
+                          className="block h-auto w-full transition duration-700 hover:scale-[1.02]"
                         />
-                        <span className="absolute top-3 left-3 border border-[#C5A880]/40 bg-[#0B0C0E]/90 px-2.5 py-1 font-mono text-[9px] uppercase tracking-widest text-[#C5A880]">
-                          {isPublished
-                            ? `${t("Artículo", "Article")} ${post.number} · ${post.categoryLabel}`
-                            : `${t("Borrador", "Draft")} ${post.number} · ${post.categoryLabel}`}
-                        </span>
                       </Link>
                     )}
 
-                    <div className="p-6">
-                      <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] text-[#A39E93]">
-                        <span>
-                          {t("Fecha", "Date")}: {post.date}
+                    <div className="pt-4">
+                      <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] text-[#8E8A80]">
+                        <span className="text-[#C5A880]">
+                          {isPublished
+                            ? `${t("Entrada", "Entry")} ${post.number} · ${post.categoryLabel}`
+                            : `${t("Borrador", "Draft")} ${post.number} · ${post.categoryLabel}`}
                         </span>
                         <span>·</span>
-                        <span>{post.author}</span>
+                        <span>{post.date}</span>
                       </div>
 
                       <h3 className="mt-3 font-serif text-xl font-light text-[#EBE7DF]">
@@ -134,7 +131,7 @@ export default function CuadernoPageContent({
                       </p>
 
                       {relatedWork && (
-                        <p className="mt-3 border-t border-white/[0.06] pt-3 font-mono text-[10px] text-[#A39E93]">
+                        <p className="mt-3 border-t border-white/[0.06] pt-3 font-mono text-[10px] text-[#8E8A80]">
                           {t("Obra relacionada:", "Related work:")}{" "}
                           <Link
                             href={`/portfolio/${relatedWork.slug}`}
@@ -147,10 +144,10 @@ export default function CuadernoPageContent({
                     </div>
                   </div>
 
-                  <div className="border-t border-white/[0.08] bg-[#0B0C0E]/50 px-6 py-4 flex items-center justify-between">
+                  <div className="mt-4 border-t border-white/[0.08] pt-3 flex items-center justify-between">
                     <Link
                       href={`/cuaderno/${post.slug}`}
-                      className="inline-flex min-h-[44px] items-center font-mono text-xs uppercase tracking-[0.22em] text-[#C5A880] hover:text-white transition"
+                      className="inline-flex min-h-[40px] items-center text-xs text-[#C5A880] underline underline-offset-4 decoration-white/20 hover:text-white transition"
                     >
                       {isPublished
                         ? t("Leer artículo →", "Read article →")

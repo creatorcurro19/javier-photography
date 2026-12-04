@@ -174,7 +174,7 @@ export default function PrintCTA({
     <section
       id="adquirir-copia"
       aria-labelledby="print-heading"
-      className="relative rounded-xl border border-white/[0.1] bg-[#151618] p-6 sm:p-8 transition-colors scroll-mt-24"
+      className="relative border-t border-white/[0.12] pt-8 transition-colors scroll-mt-24"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
@@ -226,12 +226,12 @@ export default function PrintCTA({
                 type="button"
                 disabled={isDisabled}
                 onClick={() => !isDisabled && setSelectedFormatId(fmtKey)}
-                className={`flex flex-col justify-between rounded-lg border p-4 text-left transition cursor-pointer ${
+                className={`flex flex-col justify-between border p-4 text-left transition cursor-pointer ${
                   isDisabled
-                    ? "cursor-not-allowed border-white/[0.04] bg-[#0B0C0E]/30 opacity-45"
+                    ? "cursor-not-allowed border-white/[0.05] opacity-45"
                     : isSelected
-                    ? "border-[#C5A880] bg-[#0B0C0E] text-[#EBE7DF] shadow-md ring-1 ring-[#C5A880]/50"
-                    : "border-white/[0.08] bg-[#0B0C0E]/50 text-[#A39E93] hover:border-white/30"
+                    ? "border-[#C5A880] bg-[#C5A880]/10 text-[#EBE7DF]"
+                    : "border-white/[0.1] text-[#A39E93] hover:border-white/30"
                 }`}
               >
                 <div className="flex items-center justify-between gap-2 w-full">
@@ -239,7 +239,7 @@ export default function PrintCTA({
                     {fmt.name}
                   </span>
                   {freeUsTag ? (
-                    <span className="rounded bg-[#C5A880]/15 px-1.5 py-0.5 font-mono text-[9px] uppercase text-[#C5A880]">
+                    <span className="font-mono text-[9px] uppercase text-[#C5A880]">
                       Free US Ship
                     </span>
                   ) : (
@@ -268,7 +268,7 @@ export default function PrintCTA({
         </div>
 
         {formats.coleccion.disabled && formats.coleccion.disabledReason && (
-          <p className="rounded-lg border border-[#C5A880]/25 bg-[#0B0C0E]/70 px-3.5 py-2.5 font-mono text-[11px] leading-relaxed text-[#E5D3B3]">
+          <p className="border-l border-[#C5A880]/40 pl-3.5 py-1 font-mono text-[11px] leading-relaxed text-[#E5D3B3]">
             {formats.coleccion.disabledReason}
           </p>
         )}
@@ -312,7 +312,7 @@ export default function PrintCTA({
           {edition.isSoldOut ? (
             <Link
               href={`/contact?motivo=print&obra=${encodeURIComponent(photo.title)}`}
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-white/25 bg-[#0B0C0E] px-7 py-3 font-mono text-xs uppercase tracking-[0.18em] text-[#EBE7DF] transition hover:border-[#C5A880] hover:text-white"
+              className="inline-flex min-h-[46px] items-center justify-center gap-2 border border-white/25 px-7 py-3 text-xs uppercase tracking-[0.18em] text-[#EBE7DF] transition hover:border-[#C5A880] hover:text-white"
             >
               <span>{t("Edición agotada · Consultar prueba de artista →", "Sold Out · Inquire Artist Proof →")}</span>
             </Link>
@@ -322,7 +322,7 @@ export default function PrintCTA({
                 type="button"
                 disabled={checkingOut}
                 onClick={handleBuyDirectly}
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-[#C5A880] bg-[#C5A880] px-7 py-3 font-mono text-xs uppercase tracking-[0.18em] text-[#0B0C0E] font-semibold transition hover:bg-white hover:border-white disabled:opacity-60 cursor-pointer"
+                className="inline-flex min-h-[46px] items-center justify-center gap-2 border border-[#C5A880] bg-[#C5A880] px-7 py-3 text-xs uppercase tracking-[0.18em] text-[#0B0C0E] font-medium transition hover:bg-[#EBE7DF] hover:border-[#EBE7DF] disabled:opacity-60 cursor-pointer"
               >
                 <span>
                   {checkingOut
@@ -336,15 +336,15 @@ export default function PrintCTA({
                 type="button"
                 onClick={handleAddToCart}
                 disabled={checkingOut}
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-white/20 bg-[#0B0C0E] px-5 py-3 font-mono text-xs uppercase tracking-[0.18em] text-[#EBE7DF] font-medium transition hover:border-white/40 hover:text-white cursor-pointer"
+                className="inline-flex min-h-[46px] items-center justify-center gap-2 border border-white/20 px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#EBE7DF] transition hover:border-white hover:text-white cursor-pointer"
               >
-                <span>{added ? t("✓ En la Cesta", "✓ Added to Bag") : t("+ Añadir a la Cesta", "+ Add to Bag")}</span>
+                <span>{added ? t("En cesta", "Added") : t("+ Añadir a la cesta", "+ Add to Bag")}</span>
               </button>
             </>
           ) : (
             <Link
               href={`/contact?motivo=print&obra=${encodeURIComponent(photo.title)}&formato=${encodeURIComponent(`${currentFormat.name} (${currentFormat.dimensions} · ${formatFull(unitPrice)})`)}`}
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-[#C5A880] bg-[#C5A880] px-7 py-3 font-mono text-xs uppercase tracking-[0.2em] text-[#0B0C0E] font-semibold transition hover:bg-white hover:border-white"
+              className="inline-flex min-h-[46px] items-center justify-center gap-2 border border-[#C5A880] bg-[#C5A880] px-7 py-3 text-xs uppercase tracking-[0.18em] text-[#0B0C0E] font-medium transition hover:bg-[#EBE7DF] hover:border-[#EBE7DF]"
             >
               <span>{t("Solicitar esta copia", "Request this print")}</span>
               <span>→</span>

@@ -18,11 +18,11 @@ export default function ContactPageContent() {
       note: `${t("Atención directa por el autor", "Direct author response")} · ${plazos.respuesta}`,
     },
     {
-      label: t("Base de Operaciones", "Home Base"),
+      label: t("Lugar de Residencia y Envíos", "Current Base & Studio"),
       value: lang === "en" ? SITE_CONFIG.locationLabelEn : SITE_CONFIG.locationLabel,
       note: t(
-        "Base en Tenerife con disponibilidad para desplazamientos",
-        "Based in Tenerife and available to travel"
+        "Natural de Despeñaperros (Jaén) · Vivo en Tenerife y me desplazo por encargo",
+        "From Sierra Morena (Andalusia) · Currently living in Tenerife, available to travel"
       ),
     },
   ];
@@ -32,10 +32,10 @@ export default function ContactPageContent() {
       <Container className="relative z-10">
         {/* Header */}
         <div className="max-w-2xl">
-          <p className="font-mono text-xs uppercase tracking-[0.28em] text-[#C5A880]">
-            {t("Atención Personalizada", "Personal Attention")}
+          <p className="font-mono text-xs text-[#A39E93]">
+            {t("Atención directa del autor", "Direct studio correspondence")}
           </p>
-          <h1 className="mt-2 font-serif text-3xl font-light tracking-wide text-[#EBE7DF] sm:text-5xl">
+          <h1 className="mt-2 font-serif text-3xl font-light tracking-tight text-[#EBE7DF] sm:text-5xl">
             {t("Contacto", "Contact")}
           </h1>
           <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#A39E93] font-light">
@@ -47,9 +47,9 @@ export default function ContactPageContent() {
         </div>
 
         {/* Content Layout */}
-        <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
+        <div className="mt-12 grid grid-cols-1 gap-12 border-t border-white/[0.1] pt-10 lg:grid-cols-12">
           {/* Main Form (8 cols) */}
-          <div className="relative border border-white/[0.1] bg-[#151618] p-6 sm:p-10 lg:col-span-8">
+          <div className="lg:col-span-8 lg:pr-8">
             <h2 className="font-serif text-xl sm:text-2xl font-light text-[#EBE7DF]">
               {t("Envíame un mensaje", "Send me a message")}
             </h2>
@@ -60,34 +60,32 @@ export default function ContactPageContent() {
           </div>
 
           {/* Sidebar Info (4 cols) */}
-          <div className="flex flex-col gap-6 lg:col-span-4">
-            <div className="border border-white/[0.08] bg-[#151618] p-6 sm:p-8">
-              <h2 className="font-mono text-xs uppercase tracking-[0.25em] text-[#C5A880]">
-                {t("Contacto Directo", "Direct Contact")}
-              </h2>
-              <div className="mt-5 space-y-5">
-                {contactInfo.map((item) => (
-                  <div
-                    key={item.label}
-                    className="border-b border-white/[0.06] pb-4 last:border-b-0 last:pb-0"
-                  >
-                    <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#8E8A80]">
-                      {item.label}
-                    </p>
-                    {item.href ? (
-                      <a
-                        href={item.href}
-                        className="mt-1.5 block font-mono text-sm text-[#EBE7DF] transition hover:text-white hover:underline underline-offset-4"
-                      >
-                        {item.value}
-                      </a>
-                    ) : (
-                      <p className="mt-1.5 font-mono text-sm text-[#EBE7DF]">{item.value}</p>
-                    )}
-                    <p className="mt-1 text-xs text-[#8E8A80] font-light">{item.note}</p>
-                  </div>
-                ))}
-              </div>
+          <div className="border-t border-white/[0.08] pt-8 lg:col-span-4 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">
+            <h2 className="font-serif text-lg text-[#F7F4EE]">
+              {t("Contacto directo", "Direct contact")}
+            </h2>
+            <div className="mt-5 space-y-5">
+              {contactInfo.map((item) => (
+                <div
+                  key={item.label}
+                  className="border-b border-white/[0.06] pb-4 last:border-b-0 last:pb-0"
+                >
+                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8E8A80]">
+                    {item.label}
+                  </p>
+                  {item.href ? (
+                    <a
+                      href={item.href}
+                      className="mt-1.5 block font-mono text-sm text-[#EBE7DF] transition hover:text-white hover:underline underline-offset-4"
+                    >
+                      {item.value}
+                    </a>
+                  ) : (
+                    <p className="mt-1.5 font-mono text-sm text-[#EBE7DF]">{item.value}</p>
+                  )}
+                  <p className="mt-1 text-xs text-[#8E8A80] font-light">{item.note}</p>
+                </div>
+              ))}
             </div>
           </div>
         </div>

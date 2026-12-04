@@ -205,7 +205,6 @@ export default function CartDrawer() {
             <div className="border-b border-white/[0.08] bg-[#151618]/80 px-6 py-3 sm:px-8 font-mono text-[10px] space-y-1.5">
               {bundle.hasBundleDiscount ? (
                 <p className="text-emerald-300">
-                  ✦{" "}
                   {t(
                     `Pack Coleccionista activo: ahorras ${formatShort(bundle.discountEur)} (-15 % automático en 2+ obras)`,
                     `Collector Set unlocked: saving ${formatShort(bundle.discountEur)} (15% off 2+ prints)`
@@ -213,7 +212,6 @@ export default function CartDrawer() {
                 </p>
               ) : (
                 <p className="text-[#E5D3B3]">
-                  ✦{" "}
                   {t(
                     "Añade 1 obra más (Díptico / Tríptico) y ahorra un 15 % automático",
                     "Add 1 more print (Diptych / Triptych) to unlock 15% off automatically"
@@ -223,8 +221,8 @@ export default function CartDrawer() {
               {qualifiesFreeUs ? (
                 <p className="text-[#C5A880]">
                   {t(
-                    "✓ Tu pedido incluye envío asegurado GRATIS en tubo rígido",
-                    "✓ Unlocked: FREE Insured Worldwide Air Shipping"
+                    "Tu pedido incluye envío asegurado gratis en tubo rígido",
+                    "Unlocked: FREE Insured Worldwide Air Shipping"
                   )}
                 </p>
               ) : (

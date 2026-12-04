@@ -123,42 +123,36 @@ export default function CollectorSignup({ compact = false }: CollectorSignupProp
       }
     >
       <Container>
-        <div className="border-y border-white/[0.08] py-10 sm:py-12">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+        <div className="border-t border-white/[0.1] pt-12">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-6">
-              <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#C5A880]">
-                {t("Lista Privada", "Private Studio List")}
-              </p>
-              <h2 className="mt-2 font-serif text-2xl sm:text-3xl font-light text-[#F7F4EE] tracking-tight">
+              <h2 className="font-serif text-2xl sm:text-3xl font-light text-[#F7F4EE] tracking-tight">
                 {t(
-                  "Nuevas ediciones, 3 fondos 4K y 10 % de bienvenida",
+                  "Nuevas ediciones, 3 fondos 4K y 10 % en tu primera copia",
                   "New editions, 3 free 4K wallpapers & 10% off"
                 )}
               </h2>
-              <p className="mt-2 max-w-md text-xs sm:text-sm font-light leading-relaxed text-[#A39E93]">
+              <p className="mt-2.5 max-w-md text-xs sm:text-sm font-light leading-relaxed text-[#A39E93]">
                 {isEn
-                  ? "Receive early access to numbered drops, an instant 10% welcome code, and 3 signed 4K wallpapers."
-                  : "Acceso anticipado a tiradas numeradas, 10 % en tu primera lámina y descarga inmediata de 3 fondos 4K."}
+                  ? "Receive quiet notes when new numbered drops open, plus an instant 10% welcome code and 3 signed 4K wallpapers."
+                  : "Aviso solo cuando sale obra nueva o tirada especial, junto con un 10 % de bienvenida y descarga de 3 fondos 4K."}
               </p>
             </div>
 
             <div className="lg:col-span-6">
               {status === "success" ? (
-                <div className="rounded-lg border border-[#C5A880]/40 bg-[#0B0C0E] p-6 space-y-4">
-                  <div className="text-center">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#C5A880]">
-                      {t("✓ Bienvenido al Círculo", "✓ Welcome to the Collector's Circle")}
-                    </p>
-                    <p className="mt-1.5 font-serif text-xl text-[#F7F4EE]">
+                <div className="border-l border-[#C5A880] pl-5 space-y-4">
+                  <div>
+                    <p className="font-serif text-xl text-[#F7F4EE]">
                       {t(
-                        "Aquí tienes tu regalo de estudio y tu 10 %",
-                        "Your free 4K wallpapers & 10% code are ready"
+                        "Fondos 4K y código listos para descargar",
+                        "Your 4K wallpapers & 10% code are ready"
                       )}
                     </p>
                     {promoCode && (
-                      <p className="mt-2.5 font-mono text-xs text-[#D4CEC3]">
-                        {t("Código 10 % DTO:", "10% Off Code:")}{" "}
-                        <span className="ml-1 inline-block rounded border border-[#C5A880]/40 bg-[#C5A880]/15 px-2.5 py-0.5 font-semibold tracking-[0.2em] text-[#C5A880]">
+                      <p className="mt-1.5 text-xs text-[#D4CEC3]">
+                        {t("Código 10 %:", "10% Code:")}{" "}
+                        <span className="ml-1 font-mono font-medium tracking-[0.18em] text-[#C5A880]">
                           {promoCode}
                         </span>
                       </p>
@@ -166,18 +160,18 @@ export default function CollectorSignup({ compact = false }: CollectorSignupProp
                   </div>
 
                   {/* Descarga directa de los 3 fondos 4K firmados */}
-                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 pt-2 border-t border-white/[0.08]">
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 pt-2">
                     {FREE_WALLPAPERS.map((wp) => (
                       <a
                         key={wp.id}
                         href={wp.href}
                         download={wp.fileName}
-                        className="flex flex-col items-center gap-1 rounded border border-white/15 bg-[#151618] px-3 py-2.5 text-center transition hover:border-[#C5A880] hover:bg-[#C5A880]/10"
+                        className="flex flex-col gap-0.5 border-t border-white/15 pt-2.5 text-left transition hover:border-[#C5A880]"
                       >
-                        <span className="font-serif text-xs text-[#F7F4EE]">
+                        <span className="font-serif text-sm text-[#F7F4EE]">
                           {isEn ? wp.titleEn : wp.titleEs}
                         </span>
-                        <span className="font-mono text-[9px] uppercase tracking-wider text-[#C5A880]">
+                        <span className="font-mono text-[10px] text-[#C5A880]">
                           ↓ {isEn ? wp.formatEn : wp.formatEs}
                         </span>
                       </a>
@@ -209,12 +203,12 @@ export default function CollectorSignup({ compact = false }: CollectorSignupProp
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder={t("tu@correo.com", "Enter your email address")}
-                      className="min-h-[48px] flex-1 rounded-lg border border-white/15 bg-[#0B0C0E] px-4 py-3 text-sm text-[#EBE7DF] placeholder-[#8E8A80]/60 focus:border-[#C5A880] focus:outline-none"
+                      className="min-h-[46px] flex-1 border-b border-white/25 bg-transparent px-1 py-2.5 text-sm text-[#EBE7DF] placeholder-[#7C7870] focus:border-[#C5A880] focus:outline-none"
                     />
                     <button
                       type="submit"
                       disabled={status === "loading"}
-                      className="min-h-[48px] shrink-0 rounded-lg border border-[#C5A880] bg-[#C5A880] px-6 py-3 font-mono text-xs uppercase tracking-[0.2em] font-semibold text-[#0B0C0E] transition hover:bg-white hover:border-white disabled:opacity-60 cursor-pointer"
+                      className="min-h-[44px] shrink-0 border border-[#C5A880]/70 px-6 py-2.5 text-xs uppercase tracking-[0.18em] text-[#EBE7DF] transition hover:border-[#C5A880] hover:bg-[#C5A880] hover:text-[#0B0C0E] disabled:opacity-60 cursor-pointer"
                     >
                       {status === "loading"
                         ? t("Enviando...", "Unlocking...")

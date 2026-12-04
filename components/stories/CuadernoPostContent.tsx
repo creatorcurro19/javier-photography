@@ -116,8 +116,8 @@ export default function CuadernoPostContent({
 
         {/* Obra Relacionada del Archivo (/data/works.ts) */}
         {relatedWork && (
-          <figure className="mt-10 border border-white/[0.08] bg-[#151618] p-4 sm:p-6">
-            <div className="relative w-full overflow-hidden bg-[#0B0C0E]">
+          <figure className="mt-10">
+            <div className="relative w-full overflow-hidden bg-[#121316]">
               <Image
                 src={relatedWork.image}
                 alt={relatedWork.alt}
@@ -128,7 +128,7 @@ export default function CuadernoPostContent({
                 className="mx-auto block h-auto max-h-[75vh] w-auto max-w-full"
               />
             </div>
-            <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.06] pt-3 font-mono text-xs text-[#A39E93]">
+            <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-3 font-mono text-xs text-[#8E8A80]">
               <span>
                 {relatedWork.title} · {relatedWork.location} ({relatedWork.year})
               </span>
@@ -140,16 +140,16 @@ export default function CuadernoPostContent({
           </figure>
         )}
 
-        {/* Cuerpo del Artículo */}
+        {/* Cuerpo del Artículo sin caja alrededor */}
         <div
-          className={`mt-10 space-y-6 p-7 sm:p-10 ${
+          className={`mt-10 space-y-6 ${
             isPublished
-              ? "border border-white/[0.08] bg-[#151618]/80"
-              : "border border-dashed border-[#C5A880]/35 bg-[#151618]/60"
+              ? ""
+              : "border-l border-dashed border-[#C5A880]/45 pl-6"
           }`}
         >
           {!isPublished && (
-            <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#C5A880]">
+            <p className="font-mono text-xs text-[#C5A880]">
               {t(
                 "Borrador en preparación",
                 "Draft in preparation"
@@ -169,12 +169,9 @@ export default function CuadernoPostContent({
         <AndalusianCenefa variant="estrella" className="mt-12 text-[#C5A880]/35" />
 
         {/* CTA al pie del artículo */}
-        <footer className="mt-10 flex flex-wrap items-center justify-between gap-4 border border-white/[0.08] bg-[#151618] p-6 sm:p-8">
+        <footer className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.1] pt-8">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#C5A880]">
-              {t("Obra y Adquisición", "Work & Acquisition")}
-            </p>
-            <p className="mt-1 font-serif text-xl font-light text-[#EBE7DF]">
+            <p className="font-serif text-xl font-light text-[#EBE7DF]">
               {t(
                 "¿Te interesa la obra o serie vinculada a este artículo?",
                 "Interested in the work or series featured in this entry?"

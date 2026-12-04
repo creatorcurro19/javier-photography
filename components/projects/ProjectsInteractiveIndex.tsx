@@ -89,7 +89,7 @@ export default function ProjectsInteractiveIndex({
           return (
             <article
               key={project.id}
-              className="grid grid-cols-1 items-center gap-10 border border-[#202226] bg-[#151618]/40 p-6 transition duration-500 hover:border-[#8E8A80]/60 sm:p-10 lg:grid-cols-12 lg:gap-14"
+              className="grid grid-cols-1 items-center gap-10 border-t border-white/[0.1] pt-12 lg:grid-cols-12 lg:gap-14"
             >
               {/* Cover + Interactive Filmstrip side (7 cols) */}
               <div
@@ -97,10 +97,10 @@ export default function ProjectsInteractiveIndex({
                   index % 2 === 1 ? "lg:order-2" : "lg:order-1"
                 }`}
               >
-                <div className="flex items-center justify-center">
+                <div className="flex flex-col items-center justify-center">
                   <Link
                     href={`/projects/${project.slug}`}
-                    className="group relative block w-fit max-w-full overflow-hidden border border-[#202226] bg-[#0B0C0E]"
+                    className="group relative block w-fit max-w-full overflow-hidden bg-[#121316]"
                   >
                     <Image
                       key={stageImage}
@@ -110,27 +110,15 @@ export default function ProjectsInteractiveIndex({
                       height={stageHeight}
                       sizes="(max-width: 1024px) 100vw, 60vw"
                       quality={85}
-                      className="block h-auto max-h-[460px] w-auto max-w-full transition duration-700 group-hover:scale-[1.03]"
+                      className="block h-auto max-h-[460px] w-auto max-w-full transition duration-700 group-hover:scale-[1.02]"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0B0C0E] via-transparent to-transparent" />
-
-                    <div className="absolute top-4 left-4 flex items-center gap-2">
-                      <span className="border border-[#202226] bg-[#0B0C0E]/90 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.25em] text-[#8E8A80] backdrop-blur-md">
-                        {t("ENSAYO", "ESSAY")} 0{index + 1} · {project.discipline}
-                      </span>
-                    </div>
-
-                    <div className="absolute right-4 bottom-4 left-4 flex items-end justify-between">
-                      <div className="border border-[#202226] bg-[#0B0C0E]/85 px-3.5 py-2 backdrop-blur-md">
-                        <p className="font-serif text-base text-[#EBE7DF]">
-                          {stageTitle}
-                        </p>
-                        <p className="font-mono text-[9px] uppercase tracking-wider text-[#8E8A80]">
-                          {stageSub}
-                        </p>
-                      </div>
-                    </div>
                   </Link>
+                  <div className="mt-2.5 flex w-full flex-wrap items-baseline justify-between gap-2">
+                    <p className="font-serif text-sm text-[#EBE7DF]">{stageTitle}</p>
+                    <p className="font-mono text-[10px] text-[#8E8A80]">
+                      {project.discipline} · {stageSub}
+                    </p>
+                  </div>
                 </div>
 
                 {/* Interactive Sequence Filmstrip */}

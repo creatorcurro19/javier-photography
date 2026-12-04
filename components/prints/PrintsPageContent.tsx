@@ -70,54 +70,50 @@ export default function PrintsPageContent({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 self-start lg:self-end">
+          <div className="flex flex-wrap items-center gap-3 self-start lg:self-end">
             <Link
               href="/regalar"
-              className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[#C5A880]/40 bg-[#C5A880]/10 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#E5D3B3] transition hover:border-[#C5A880] hover:bg-[#C5A880] hover:text-[#0B0C0E]"
+              className="inline-flex min-h-[44px] shrink-0 items-center justify-center border border-[#C5A880]/45 px-4 py-2.5 text-xs uppercase tracking-[0.16em] text-[#E5D3B3] transition hover:border-[#C5A880] hover:bg-[#C5A880] hover:text-[#0B0C0E]"
             >
-              <span>✦ {t("Tarjeta Regalo", "Gift Card")}</span>
+              <span>{t("Tarjeta regalo", "Gift Card")}</span>
             </Link>
             <button
               type="button"
               onClick={() => setGuideOpen((prev) => !prev)}
               aria-expanded={guideOpen}
-              className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-lg border border-white/15 bg-[#151618] px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#EBE7DF] transition hover:border-[#C5A880] hover:text-white cursor-pointer"
+              className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 border border-white/20 px-4 py-2.5 text-xs uppercase tracking-[0.16em] text-[#EBE7DF] transition hover:border-white hover:text-white cursor-pointer"
             >
               <span>
-                {t("Guía de tamaños y envío", "Size & Framing Guide")}
+                {t("Tamaños y envíos", "Sizes & delivery")}
               </span>
-              <span className="text-[#C5A880]">{guideOpen ? "▴" : "▾"}</span>
+              <span className="text-[#C5A880]">{guideOpen ? "−" : "+"}</span>
             </button>
           </div>
         </div>
 
-        {/* Barra Compacta de Garantías (No empuja el catálogo fuera del viewport móvil) */}
-        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-white/[0.08] py-3 font-mono text-[10px] sm:text-[11px] text-[#D4CEC3]">
+        {/* Línea limpia de condiciones */}
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-y border-white/[0.08] py-3 text-xs text-[#A39E93]">
           <span className="text-[#E5D3B3]">
-            <span className="text-[#C5A880]">✦</span>{" "}
-            {t("Díptico / Tríptico: -15 % automático (2+ obras)", "Collector Set: Auto 15% off 2+ prints")}
+            {t("Pack 2+ obras: −15 % automático", "2+ prints: automatic 15% off")}
           </span>
+          <span className="hidden sm:inline" aria-hidden="true">·</span>
           <span>
-            <span className="text-[#C5A880]">✓</span>{" "}
             {isEn
               ? `Free Insured US Shipping over ${freeThresholdLabel} (${formatShort(29)} under)`
               : `Envío asegurado gratis desde ${freeThresholdLabel} (Canarias 0 €)`}
           </span>
+          <span className="hidden sm:inline" aria-hidden="true">·</span>
           <span>
-            <span className="text-[#C5A880]">✓</span>{" "}
             {t("Certificado firmado ISO 9706", "Hand-signed COA · ISO 9706")}
           </span>
+          <span className="hidden sm:inline" aria-hidden="true">·</span>
           <span>
-            <span className="text-[#C5A880]">✓</span>{" "}
-            {t("Reposición gratis por daño", "100% free damage replacement")}
+            {t("Reposición gratis por daño", "Free transit-damage replacement")}
           </span>
         </div>
 
         {/* Enlaces contextuales a las Guías Fine Art */}
-        <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 font-mono text-[10px] text-[#A39E93]">
-          <span className="uppercase tracking-[0.18em] text-[#C5A880]">
-            {t("Guías útiles:", "Collector guides:")}
-          </span>
+        <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-[#8E8A80]">
           <Link
             href="/guias/guia-tamanos-sobre-sofa"
             className="underline decoration-white/20 underline-offset-4 hover:text-white hover:decoration-[#C5A880]"
@@ -134,15 +130,15 @@ export default function PrintsPageContent({
             href="/guias"
             className="text-[#C5A880] hover:text-white"
           >
-            {t("Todas las guías →", "All guides →")}
+            {t("Guías →", "Guides →")}
           </Link>
         </div>
 
-        {/* Guía Desplegable de Formatos (Cards en móvil, tabla en escritorio — sin recortes!) */}
+        {/* Guía Desplegable de Formatos (Líneas limpias, sin recuadros grises) */}
         {guideOpen && (
-          <div className="mt-5 rounded-xl border border-[#C5A880]/25 bg-[#141519] p-4 sm:p-6 space-y-4">
-            {/* Mobile stacked cards */}
-            <div className="grid grid-cols-1 gap-3 md:hidden">
+          <div className="mt-6 border-y border-white/[0.12] py-6 space-y-5">
+            {/* Mobile stacked rows */}
+            <div className="divide-y divide-white/[0.08] md:hidden">
               {PRINT_FORMAT_ORDER.map((id) => {
                 const spec = BASE_PRINT_FORMATS[id];
                 const mancha = computeManchaDimensions(spec.dimensions, id, lang);
@@ -150,13 +146,13 @@ export default function PrintsPageContent({
                 return (
                   <div
                     key={id}
-                    className="rounded-lg border border-white/[0.08] bg-[#0B0C0E]/75 p-4 space-y-1.5 font-mono text-xs"
+                    className="py-3.5 first:pt-0 last:pb-0 space-y-1 font-mono text-xs"
                   >
                     <div className="flex items-baseline justify-between gap-2">
                       <span className="font-serif text-base text-[#F7F4EE]">
                         {isEn ? spec.nameEn : spec.name}
                       </span>
-                      <span className="text-[#C5A880] font-semibold">
+                      <span className="text-[#C5A880] font-medium">
                         {formatRange(range.min, range.max)}
                       </span>
                     </div>
@@ -171,15 +167,15 @@ export default function PrintsPageContent({
             </div>
 
             {/* Desktop clean table */}
-            <div className="hidden md:block overflow-x-auto border border-white/[0.08] bg-[#0B0C0E]/50">
+            <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-left font-mono text-[11px]">
-                <thead className="border-b border-white/[0.08] text-[10px] uppercase tracking-[0.2em] text-[#A39E93]">
+                <thead className="border-b border-white/[0.12] text-[10px] uppercase tracking-[0.18em] text-[#8E8A80]">
                   <tr>
-                    <th className="px-4 py-2.5 font-normal">{t("Formato", "Format")}</th>
+                    <th className="py-2.5 pr-4 font-normal">{t("Formato", "Format")}</th>
                     <th className="px-4 py-2.5 font-normal">{t("Papel", "Paper Size")}</th>
                     <th className="px-4 py-2.5 font-normal">{t("Mancha de imagen", "Image Area")}</th>
                     <th className="px-4 py-2.5 font-normal">{t("Precio", "Price")}</th>
-                    <th className="px-4 py-2.5 font-normal">{t("Entrega", "Delivery")}</th>
+                    <th className="py-2.5 pl-4 font-normal">{t("Entrega", "Delivery")}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/[0.06] text-[#D4CEC3]">
@@ -189,7 +185,7 @@ export default function PrintsPageContent({
                     const range = priceRanges[id];
                     return (
                       <tr key={id}>
-                        <td className="px-4 py-2.5 text-[#EBE7DF]">
+                        <td className="py-2.5 pr-4 font-serif text-sm text-[#EBE7DF]">
                           {isEn ? spec.nameEn : spec.name}
                         </td>
                         <td className="px-4 py-2.5">{formatPaperDimensions(spec.dimensions, lang)}</td>
@@ -197,7 +193,7 @@ export default function PrintsPageContent({
                         <td className="px-4 py-2.5 text-[#C5A880] whitespace-nowrap">
                           {formatRange(range.min, range.max)}
                         </td>
-                        <td className="px-4 py-2.5 text-[#A39E93]">{plazos.tabla}</td>
+                        <td className="py-2.5 pl-4 text-[#A39E93]">{plazos.tabla}</td>
                       </tr>
                     );
                   })}
@@ -205,9 +201,9 @@ export default function PrintsPageContent({
               </table>
             </div>
 
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 text-xs text-[#A39E93] font-light">
+            <div className="grid grid-cols-1 gap-4 border-t border-white/[0.08] pt-4 sm:grid-cols-2 text-xs text-[#A39E93] font-light">
               <p>
-                <strong className="text-[#EBE7DF] font-medium">
+                <strong className="text-[#EBE7DF] font-normal">
                   {t("Envíos asegurados:", "US & Worldwide Shipping:")}
                 </strong>{" "}
                 {isEn
@@ -215,18 +211,18 @@ export default function PrintsPageContent({
                   : `Canarias 0 € · Península 18 € · Europa y EE. UU. 29 € · Envío asegurado GRATIS en pedidos desde ${freeThresholdLabel}.`}
               </p>
               <p>
-                <strong className="text-[#EBE7DF] font-medium">
-                  {t("Consejo de enmarcado:", "Easy US Framing Tip:")}
+                <strong className="text-[#EBE7DF] font-normal">
+                  {t("Enmarcado:", "Framing:")}
                 </strong>{" "}
                 {isEn
                   ? "Every print includes a 3–5 cm (1.2–2 in) archival white border ready for off-the-shelf IKEA US frames (50×70 / 70×100 cm) or online US custom framers like Framebridge—zero glass breakage risk in transit."
-                  : "Cada lámina incluye margen blanco perimetral de 3–5 cm listo para enmarcar directamente sin cristal roto en el envío (compatible con marcos estándar 50×70 y 70×100 cm)."}
+                  : "Cada lámina incluye margen blanco perimetral de 3–5 cm listo para enmarcar sin riesgo de cristal roto (compatible con marcos estándar 50×70 y 70×100 cm)."}
               </p>
             </div>
           </div>
         )}
 
-        {/* Catálogo de Compra Directa 100% presente en SSR HTML (sin bailout Suspense) */}
+        {/* Catálogo de Compra Directa 100% presente en SSR HTML */}
         <DirectPrintsCatalog allPhotos={printable} />
 
         {/* Visible Collector FAQ Accordion (Sincronizado 100% con JSON-LD FAQPage) */}
@@ -236,26 +232,23 @@ export default function PrintsPageContent({
             className="mt-20 border-t border-white/[0.08] pt-14"
           >
             <div className="max-w-2xl">
-              <p className="font-mono text-xs uppercase tracking-[0.28em] text-[#C5A880]">
-                {t("Preguntas Frecuentes", "Collector FAQ")}
-              </p>
               <h2
                 id="prints-faq-heading"
-                className="mt-2 font-serif text-3xl font-light text-[#EBE7DF]"
+                className="font-serif text-3xl font-light text-[#EBE7DF]"
               >
                 {t(
-                  "Envío, papel de museo y garantía de entrega",
-                  "US Shipping, Framing & Authenticity"
+                  "Preguntas frecuentes sobre envío, papel y enmarcado",
+                  "US Shipping, Framing & Paper FAQ"
                 )}
               </h2>
             </div>
 
-            <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="mt-8 grid grid-cols-1 gap-x-10 gap-y-2 md:grid-cols-2">
               {faqs.map((item) => (
                 <details
                   key={item.q}
                   open
-                  className="group rounded-lg border border-white/[0.08] bg-[#151618]/70 p-5 sm:p-6 transition hover:border-[#C5A880]/40"
+                  className="group border-b border-white/[0.08] py-5"
                 >
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-lg text-[#F7F4EE]">
                     <span>{item.q}</span>
@@ -263,7 +256,7 @@ export default function PrintsPageContent({
                       +
                     </span>
                   </summary>
-                  <p className="mt-3 text-xs sm:text-sm font-light leading-relaxed text-[#A39E93]">
+                  <p className="mt-2.5 text-xs sm:text-sm font-light leading-relaxed text-[#A39E93]">
                     {item.a}
                   </p>
                 </details>
