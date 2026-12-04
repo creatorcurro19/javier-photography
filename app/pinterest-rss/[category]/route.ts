@@ -34,8 +34,7 @@ const TOTAL_BASELINE_COUNT = 95;
 const PRINTS_BASELINE_COUNT = 95;
 
 // Calendario de goteo determinista (desde 3 dic 2026) para publicar bloques diarios
-// suaves (~4 obras/día por categoría) dentro de la ventana de 24 h de Pinterest RSS.
-// Los lotes diarios desde día 1 salen a las 21:00 UTC para cubrir todo el día siguiente.
+// suaves (2 obras/día por categoría tras el lote inicial) dentro de la ventana de 24 h.
 const DAY_0_START_UTC = Date.UTC(2026, 11, 3, 16, 40, 0);
 const NEXT_DAY_BASE_UTC = Date.UTC(2026, 11, 3, 21, 0, 0);
 const ONE_DAY_MS = 86_400_000;
@@ -64,23 +63,36 @@ function parseStartDayUtc(
 function getScheduledTimestamp(params: {
   fromEnd: number;
   baseline: number;
+  day0Batch: number;
   batchSize: number;
   nowMs: number;
   forceAll: boolean;
   day0Start: number;
   nextDayBase: number;
 }): number {
-  const { fromEnd, baseline, batchSize, nowMs, forceAll, day0Start, nextDayBase } =
-    params;
+  const {
+    fromEnd,
+    baseline,
+    day0Batch,
+    batchSize,
+    nowMs,
+    forceAll,
+    day0Start,
+    nextDayBase,
+  } = params;
   if (forceAll) {
     return nowMs - 300_000 - fromEnd * 120_000;
   }
   if (fromEnd < baseline) {
-    const day = Math.floor(fromEnd / batchSize);
-    const slot = fromEnd % batchSize;
+    if (fromEnd < day0Batch) {
+      const intervalMs = day0Batch > 8 ? 300_000 : 600_000;
+      return day0Start + fromEnd * intervalMs;
+    }
+    const remaining = fromEnd - day0Batch;
+    const day = 1 + Math.floor(remaining / batchSize);
+    const slot = remaining % batchSize;
     const intervalMs = batchSize > 8 ? 300_000 : 600_000;
-    const base = day === 0 ? day0Start : nextDayBase + day * ONE_DAY_MS;
-    return base + slot * intervalMs;
+    return nextDayBase + day * ONE_DAY_MS + slot * intervalMs;
   }
   const extraIdx = fromEnd - baseline;
   const d = new Date(nowMs);
@@ -100,7 +112,7 @@ function getScheduledTimestamp(params: {
  * - /pinterest-rss/viajes-cultura.xml
  * - /pinterest-rss/coches-rally.xml
  *
- * Por defecto libera ~4 obras nuevas al día por categoría (~12/día en all/prints)
+ * Por defecto libera 2 obras nuevas al día por categoría (8/día en all/prints)
  * dentro de la ventana de 24 h. Soporta:
  * - ?start=YYYY-MM-DD (fecha de inicio si conectas un tablero días después)
  * - ?rate=N (pines por día, 1..50)
@@ -116,6 +128,7 @@ export async function GET(
   const forceAll = searchParams.get("all") === "1";
   const startWindow = parseStartDayUtc(searchParams.get("start"));
   const rateRaw = Number(searchParams.get("rate"));
+  const hasCustomRate = Number.isFinite(rateRaw) && rateRaw >= 1;
 
   const isAll = normalized === "all";
   const isPrints = normalized === "prints";
@@ -137,11 +150,12 @@ export async function GET(
     : isPrints
       ? PRINTS_BASELINE_COUNT
       : BASELINE_COUNT_BY_CAT[normalized as PhotoCategory];
-  const defaultBatch = isAll || isPrints ? 12 : 4;
-  const batchSize =
-    Number.isFinite(rateRaw) && rateRaw >= 1
-      ? Math.min(Math.trunc(rateRaw), 50)
-      : defaultBatch;
+  const defaultBatch = isAll || isPrints ? 8 : 2;
+  const batchSize = hasCustomRate
+    ? Math.min(Math.trunc(rateRaw), 50)
+    : defaultBatch;
+  const day0Batch =
+    !startWindow && !hasCustomRate && !isAll && !isPrints ? 4 : batchSize;
 
   const legacyPhotos = rawPhotos.filter((raw) => {
     if (!raw.createdAt) return true;
@@ -163,6 +177,7 @@ export async function GET(
       : getScheduledTimestamp({
           fromEnd,
           baseline,
+          day0Batch,
           batchSize,
           nowMs,
           forceAll: false,
