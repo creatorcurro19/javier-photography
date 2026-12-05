@@ -1919,7 +1919,7 @@ export const WORKS: Photo[] = [
     "focalLength": "18mm",
     "description": "Donde antes hubo techo y voces, hoy el bosque asoma iluminado a través de los muros en penumbra para reclamar su lugar.",
     "year": 2026,
-    "featured": true,
+    "featured": false,
     "featuredOrder": 9,
     "prints": true,
     "licensing": true,
