@@ -5814,7 +5814,7 @@ export const WORKS: Photo[] = [
     "aperture": "f/6.3",
     "shutter": "1/500s",
     "iso": 100,
-    "featured": true,
+    "featured": false,
     "prints": true,
     "licensing": true,
     "image": "/images/portfolio/viajes-cultura/siesta-en-la-medina.jpg",
