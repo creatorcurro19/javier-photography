@@ -2116,7 +2116,7 @@ export const WORKS: Photo[] = [
     "focalLength": "79mm",
     "description": "Por encima de las copas iluminadas y las farolas en fila, una fina uña de plata vigila la noche urbana.",
     "year": 2025,
-    "featured": false,
+    "featured": true,
     "prints": true,
     "licensing": true,
     "keywords": [
