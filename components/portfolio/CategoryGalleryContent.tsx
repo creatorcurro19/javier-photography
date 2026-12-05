@@ -32,8 +32,8 @@ const CATEGORY_CROSS_LINKS: Record<
       },
       {
         href: "/prints",
-        labelEs: "Comprar láminas firmadas",
-        labelEn: "Shop Signed Prints",
+        labelEs: "Comprar láminas",
+        labelEn: "Shop Limited Prints",
       },
     ],
   },
@@ -85,8 +85,8 @@ const CATEGORY_CROSS_LINKS: Record<
     links: [
       {
         href: "/guias/como-enmarcar-lamina-fine-art",
-        labelEs: "Cómo enmarcar una lámina 100% algodón sin reflejos",
-        labelEn: "Museum Framing Guide for Unframed Prints",
+        labelEs: "Cómo enmarcar una lámina Fine Art sin reflejos",
+        labelEn: "Framing Guide for Unframed Prints",
       },
       {
         href: "/servicios/fotografo-arquitectura-espacio-urbano",

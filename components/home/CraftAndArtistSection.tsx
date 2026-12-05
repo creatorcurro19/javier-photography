@@ -46,8 +46,8 @@ export default function CraftAndArtistSection() {
 
               <p className="mt-4 max-w-lg text-sm font-light leading-relaxed text-[#EBE7DF]/80">
                 {isEn
-                  ? "I was born in Despeñaperros in Sierra Morena, Andalusia, and today I live and ship prints from Tenerife. Every photograph in JARAL is shot strictly in natural light—no staging, no generative shortcuts—and printed individually to order on museum cotton rag."
-                  : "Soy Javier Espinosa, nacido en Despeñaperros (Sierra Morena, Jaén) y afincado hoy en Tenerife. Todas las imágenes de JARAL están hechas con luz natural, sin montajes ni añadidos artificiales, y se imprimen una a una bajo pedido en algodón de museo."}
+                  ? "I was born in Despeñaperros in Sierra Morena, Andalusia, and today I live in Tenerife. Every photograph in JARAL is shot strictly in natural light—no staging, no generative shortcuts—and printed individually to order on archival Fine Art paper."
+                  : "Soy Javier Espinosa, nacido en Despeñaperros (Sierra Morena, Jaén) y afincado hoy en Tenerife. Todas las imágenes de JARAL están hechas con luz natural, sin montajes ni añadidos artificiales, y se imprimen una a una bajo pedido en papel Fine Art profesional de archivo."}
               </p>
 
               <div className="mt-6 flex flex-wrap items-center gap-6">
@@ -70,24 +70,24 @@ export default function CraftAndArtistSection() {
           <div className="lg:col-span-5 space-y-6">
             <div className="border-t border-white/[0.1] pt-4">
               <h3 className="font-serif text-lg font-light text-[#F7F4EE]">
-                {t("Hahnemühle Photo Rag 308g", "Hahnemühle 308g Cotton Rag")}
+                {t("Papel Fine Art profesional", "Professional Archival Paper")}
               </h3>
               <p className="mt-1.5 text-xs font-light leading-relaxed text-[#A39E93]">
                 {t(
-                  "Papel mate 100 % algodón libre de ácidos (ISO 9706) y tintas pigmentadas pensadas para durar más de cien años.",
-                  "100% acid-free archival cotton paper (ISO 9706) printed with 12-channel pigment inks rated past 100 years."
+                  "Soporte fotográfico de archivo e tintas pigmentadas pensadas para conservar color y contraste a largo plazo.",
+                  "Professional Fine Art print stock produced with pigment inks built for long-term color fidelity."
                 )}
               </p>
             </div>
 
             <div className="border-t border-white/[0.1] pt-4">
               <h3 className="font-serif text-lg font-light text-[#F7F4EE]">
-                {t("Ediciones cortas firmadas a lápiz", "Pencil-signed short editions")}
+                {t("Ediciones limitadas cortas", "Short Limited Editions")}
               </h3>
               <p className="mt-1.5 text-xs font-light leading-relaxed text-[#A39E93]">
                 {t(
-                  "Tiradas cerradas de 12 a 30 copias, revisadas una a una y acompañadas de certificado firmado.",
-                  "Strictly closed runs of 12–30 sheets, personally inspected and signed with a Certificate of Authenticity."
+                  "Tiradas cerradas de 12 a 30 copias numeradas por obra, impresas individualmente bajo pedido.",
+                  "Strictly closed runs of 12–30 numbered prints per artwork, produced individually to order."
                 )}
               </p>
             </div>

@@ -51,7 +51,7 @@ export const SERVICE_LANDINGS_EN: Record<string, ServiceLandingTranslation> = {
       "Documentary coverage in the service park, scrutineering, and crew briefings",
       PLAZOS_EN.rallyPrensa,
       "Private Client Gallery delivery (/cliente) with calibrated 32.5 MP master files (TIFF / JPEG 300 DPI)",
-      "Optional certified Fine Art enlargement on Hahnemühle Photo Rag 308g cotton paper",
+      "Optional Fine Art enlargement on professional archival Fine Art paper",
     ],
     idealFor:
       "Historic and speed rally teams, privateer drivers, event organizers, technical sponsors, and classic competition car owners.",
@@ -240,7 +240,7 @@ export const SERVICE_LANDINGS_EN: Record<string, ServiceLandingTranslation> = {
       },
       {
         q: "Can a commissioned story later become an exhibition or printed catalog?",
-        a: "Yes. Every frame is shot in 32.5 MP RAW and can be delivered both for print layout and as Fine Art cotton prints.",
+        a: "Yes. Every frame is shot in 32.5 MP RAW and can be delivered both for print layout and as Fine Art archival prints.",
       },
     ],
     primaryCta: {
@@ -295,7 +295,7 @@ export const SERVICE_LANDINGS_EN: Record<string, ServiceLandingTranslation> = {
         step: "03",
         title: "Master TIFF / JPEG Delivery",
         description:
-          "High-resolution calibrated file sent with signed reproduction license certificate.",
+          "High-resolution calibrated file delivered with commercial reproduction license.",
       },
     ],
     faqs: [
@@ -318,30 +318,30 @@ export const SERVICE_LANDINGS_EN: Record<string, ServiceLandingTranslation> = {
     },
   },
   "copias-fine-art-coleccionismo": {
-    kicker: "Limited Editions · Hahnemühle Photo Rag® 308g",
+    kicker: "Limited Editions · Archival Fine Art Paper",
     title: "Fine Art Editions for Collectors & Interiors",
     seoTitle: "Fine Art Prints for Interiors & Homes | JARAL",
     seoDescription:
-      "Signed museum-grade archival prints on 100% cotton Hahnemühle 308g paper for US and global collectors. Shipped unframed in rigid tubes.",
+      "Numbered limited-edition prints on professional archival Fine Art paper for US and global collectors. Shipped unframed in rigid tubes.",
     subtitle:
-      "Signed and numbered archival museum-grade prints (ISO 9706) produced for private collectors, interior design studios, and hospitality spaces.",
+      "Numbered limited-edition archival prints produced for private collectors, interior design studios, and hospitality spaces.",
     intro: [
-      "Every Fine Art print is crafted as an enduring physical object. Each piece is printed to order on 12-pigment archival Giclée systems onto acid-free, OBA-free 100% cotton Hahnemühle Photo Rag® 308 gsm paper compliant with ISO 9706 permanence.",
+      "Every Fine Art print is crafted as an enduring physical object. Each piece is printed to order with archival pigment inks onto professional archival Fine Art paper.",
       "I work with interior designers, offices, boutique hotels, and collectors to curate individual prints, diptychs, or cohesive room sequences scaled cleanly to architectural light and proportion.",
     ],
     deliverables: [
       `Individual edition pricing: Studio (€${FORMAT_RANGES.estudio.min}–€${FORMAT_RANGES.estudio.max}), Gallery (€${FORMAT_RANGES.galeria.min}–€${FORMAT_RANGES.galeria.max}), Grand Collection (€${FORMAT_RANGES.coleccion.min}–€${FORMAT_RANGES.coleccion.max})`,
-      "Paper matched to light and contrast: 100% Cotton Matte (308g) or Baryta Satin (340g)",
-      "Hand-signed and numbered Certificate of Authenticity (editions of 12 to 30 total prints)",
+      "Printed on professional archival Fine Art paper matched to light and tonal depth",
+      "Strictly numbered limited editions (editions of 12 to 30 total prints)",
       "Interactive format selection in the Fine Art catalog (/prints)",
       "Shipped unframed wrapped in acid-free tissue inside a high-density rigid tube",
     ],
     idealFor:
       "Photography collectors, interior design practices, architects, boutique hotels, and corporate headquarters.",
     technicalSpecs: [
-      { label: "Museum papers", value: "Hahnemühle Photo Rag® 308g & Canson Baryta II 340g" },
-      { label: "Archival standard", value: "ISO 9706 · Archival pigment inks" },
-      { label: "Maximum editions", value: "12 to 30 signed prints total per work" },
+      { label: "Paper", value: "Professional archival Fine Art paper" },
+      { label: "Pigments", value: "Archival pigment inks" },
+      { label: "Maximum editions", value: "12 to 30 numbered prints total per work" },
       { label: "Delivery format", value: "Unframed Fine Art print with white border · Rigid tube" },
     ],
     process: [
@@ -353,15 +353,15 @@ export const SERVICE_LANDINGS_EN: Record<string, ServiceLandingTranslation> = {
       },
       {
         step: "02",
-        title: "Color Proof & Giclée Print",
+        title: "Color Proof & Archival Print",
         description:
-          "Printed under calibrated ICC profiles specific to matte cotton or baryta paper in a specialist Tenerife lab.",
+          "Printed under calibrated ICC profiles specific to professional archival Fine Art paper in a specialist lab.",
       },
       {
         step: "03",
-        title: "Signature, Numbering & Certificate",
+        title: "Edition Ledger & Numbering",
         description:
-          "Entered in the author edition ledger with a hand-signed Certificate of Authenticity.",
+          "Logged in the studio edition ledger and sequentially numbered within its limited edition.",
       },
       {
         step: "04",

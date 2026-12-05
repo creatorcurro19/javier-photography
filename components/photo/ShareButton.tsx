@@ -45,8 +45,8 @@ export default function ShareButton({
         `${title}${location ? ` (${location})` : ""} — ${
           prints
             ? t(
-                "Copia Fine Art en papel Hahnemühle Photo Rag 308g · JARAL por Javier Espinosa",
-                "Fine Art Print on Hahnemühle Photo Rag 308g · JARAL by Javier Espinosa"
+                "Lámina en papel Fine Art profesional · JARAL por Javier Espinosa",
+                "Fine Art Print on Archival Paper · JARAL by Javier Espinosa"
               )
             : t(
                 "Fotografía de autor · JARAL por Javier Espinosa",

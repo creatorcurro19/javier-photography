@@ -54,8 +54,8 @@ export function generateWebSiteSchema(lang: SiteLang = "es") {
       SITE_CONFIG.social.getty,
     ],
     description: isEn
-      ? "JARAL is the independent Fine Art print house of Javier Espinosa: signed limited-edition wildlife, volcanic landscape, classic rally, and architecture photographs on 100% cotton Hahnemühle Photo Rag 308g paper shipped worldwide."
-      : "JARAL es la casa de ediciones Fine Art de Javier Espinosa: fotografía de naturaleza, paisajes, arquitectura, motor clásico y cultura con luz natural sobre papel 100% algodón Hahnemühle Photo Rag 308g.",
+      ? "JARAL is the independent Fine Art print house of Javier Espinosa: numbered limited-edition wildlife, volcanic landscape, classic rally, and architecture photographs on professional archival Fine Art paper shipped worldwide."
+      : "JARAL es la casa de ediciones Fine Art de Javier Espinosa: fotografía de naturaleza, paisajes, arquitectura, motor clásico y cultura con luz natural sobre papel Fine Art profesional de archivo.",
     publisher: {
       "@id": absoluteUrl("/#author"),
     },
@@ -97,8 +97,8 @@ export function generatePersonSchema(lang: SiteLang = "es") {
       ? "Independent Fine Art & Documentary Photographer — Wildlife, Landscape, Motorsport & Architecture"
       : "Fotógrafo Independiente & Fine Art Photographer — Naturaleza, Paisajes, Arquitectura y Cultura",
     description: isEn
-      ? "Independent Fine Art and documentary photographer born in Despeñaperros (Sierra Morena, Andalusia) and currently living in Tenerife. Creates museum-grade archival prints on 100% cotton Hahnemühle Photo Rag 308g paper and Rights-Managed photography."
-      : "Soy Javier Espinosa, fotógrafo independiente nacido en Despeñaperros (Sierra Morena, Jaén) y residente actualmente en Tenerife. Trabajo la luz natural entre naturaleza, paisajes, rally histórico, arquitectura y cultura, con ediciones Fine Art sobre papel Hahnemühle Photo Rag 308g.",
+      ? "Independent Fine Art and documentary photographer born in Despeñaperros (Sierra Morena, Andalusia) and currently living in Tenerife. Creates numbered limited-edition prints on professional archival Fine Art paper and Rights-Managed photography."
+      : "Soy Javier Espinosa, fotógrafo independiente nacido en Despeñaperros (Sierra Morena, Jaén) y residente actualmente en Tenerife. Trabajo la luz natural entre naturaleza, paisajes, rally histórico, arquitectura y cultura, con ediciones limitadas sobre papel Fine Art profesional de archivo.",
     birthPlace: {
       "@type": "Place",
       name: isEn
@@ -122,7 +122,7 @@ export function generatePersonSchema(lang: SiteLang = "es") {
       "Motorsport: Classic & Historic Rally Photography",
       "Urban & Architecture: Architectural & Heritage Photography",
       "Documentary: Cultural Crafts & Documentary Photography",
-      "Museum-grade Fine Art Printing (Hahnemühle Photo Rag 308g ISO 9706)",
+      "Archival Fine Art Printing (Professional Fine Art Paper)",
     ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
@@ -133,8 +133,8 @@ export function generatePersonSchema(lang: SiteLang = "es") {
         {
           "@type": "OfferCatalog",
           name: isEn
-            ? "Limited Edition Hahnemühle Photo Rag 308g Prints (Worldwide & US Shipping)"
-            : "Copias Fine Art Hahnemühle Photo Rag 308g",
+            ? "Limited Edition Archival Fine Art Prints (Worldwide & US Shipping)"
+            : "Copias en Papel Fine Art Profesional de Archivo",
           url: absoluteUrl(localizeHref("/prints", lang)),
         },
         {
@@ -283,14 +283,14 @@ export function generatePhotoSchema(rawPhoto: Photo, lang: SiteLang = "es") {
   schema.artMedium = pricing?.paper
     ? translatePaper(pricing.paper, lang)
     : isEn
-      ? "12-pigment archival Giclée print on 100% cotton Hahnemühle Photo Rag 308 gsm"
-      : "Impresión Giclée de 12 tintas pigmentadas sobre papel 100% algodón Hahnemühle Photo Rag 308 g/m²";
+      ? "Archival Giclée print on professional archival Fine Art paper"
+      : "Impresión Giclée sobre papel Fine Art profesional de archivo";
   schema.surface = isEn
-    ? "ISO 9706 Certified Archival Fine Art Paper (shipped unframed in rigid protective tube)"
-    : "Papel Fine Art Certificado ISO 9706 (entrega en tubo rígido sin marco)";
+    ? "Professional Archival Fine Art Paper (shipped unframed in rigid protective tube)"
+    : "Papel Fine Art profesional de archivo (entrega en tubo rígido sin marco)";
   schema.artEdition = isEn
-    ? `Signed and numbered limited edition of ${editionTotal} prints`
-    : `Edición limitada numerada y firmada de ${editionTotal} ejemplares`;
+    ? `Numbered limited edition of ${editionTotal} prints`
+    : `Edición limitada numerada de ${editionTotal} ejemplares`;
 
   if (photo.prints) {
     const makeDeliveryTime = (minTransit: number, maxTransit: number) => ({
@@ -314,8 +314,8 @@ export function generatePhotoSchema(rawPhoto: Photo, lang: SiteLang = "es") {
     schema.material = pricing?.paper
       ? translatePaper(pricing.paper, lang)
       : isEn
-        ? "100% Cotton Hahnemühle Photo Rag 308 gsm"
-        : "100% Algodón Hahnemühle Photo Rag 308 g/m²";
+        ? "Professional Archival Fine Art Paper"
+        : "Papel Fine Art profesional de archivo";
     schema.brand = {
       "@type": "Brand",
       name: "JARAL",
@@ -445,7 +445,7 @@ export function generatePhotoSchema(rawPhoto: Photo, lang: SiteLang = "es") {
         inventoryLevel: {
           "@type": "QuantitativeValue",
           value: edition.remaining,
-          unitText: isEn ? "signed prints remaining in edition" : "ejemplares restantes de la edición",
+          unitText: isEn ? "numbered prints remaining in edition" : "ejemplares restantes de la edición",
         },
         url: offerUrl,
         shippingDetails: buildShippingForPrice(fmt.price),
@@ -515,8 +515,8 @@ export function generateGiftCardProductSchema(lang: SiteLang, tiersEur: number[]
     "@id": `${url}#giftcard`,
     name: isEn ? "JARAL Fine Art Gift Card" : "Tarjeta Regalo Fine Art JARAL",
     description: isEn
-      ? "Digital gift card redeemable for 12 months on any signed limited-edition Fine Art print on 100% cotton Hahnemühle paper."
-      : "Tarjeta regalo digital canjeable durante 12 meses en cualquier lámina Fine Art firmada y numerada sobre papel algodón Hahnemühle.",
+      ? "Digital gift card redeemable for 12 months on any numbered limited-edition Fine Art print on professional archival Fine Art paper."
+      : "Tarjeta regalo digital canjeable durante 12 meses en cualquier lámina Fine Art de edición limitada sobre papel Fine Art profesional de archivo.",
     image: [absoluteUrl("/icon-512.png")],
     url,
     brand: { "@type": "Brand", name: "JARAL" },

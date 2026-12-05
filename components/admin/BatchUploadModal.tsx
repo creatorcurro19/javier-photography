@@ -173,7 +173,7 @@ export default function BatchUploadModal({
           galeria: galeriaPrice,
           coleccion: coleccionPrice,
           dimensions: dims,
-          paper: "Hahnemühle Photo Rag 308g (100% Algodón)",
+          paper: "Papel Fine Art profesional de archivo",
           editionTotal: 25,
           score: 85,
         },

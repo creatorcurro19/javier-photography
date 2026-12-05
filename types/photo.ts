@@ -121,7 +121,7 @@ export const CATEGORY_METADATA: Record<
     seoDescription:
       "Fotografía de fauna, aves y naturaleza a 600mm con luz natural. Lugar y condiciones indicados en cada ficha. Copias Fine Art y licencias.",
     seoDescriptionEn:
-      "Limited edition 600mm wildlife & birdlife Fine Art prints on 100% cotton Hahnemühle paper. Signed editions of 25 shipped insured to the US.",
+      "Limited edition 600mm wildlife & birdlife Fine Art prints on professional archival Fine Art paper. Numbered editions of 25 shipped insured to the US.",
     seoKeywords: [
       "fotografía de fauna salvaje",
       "fotógrafo de naturaleza españa",
@@ -147,9 +147,9 @@ export const CATEGORY_METADATA: Record<
     seoTitle: "Paisajes y Territorio | Javier Espinosa",
     seoTitleEn: "Fine Art Landscape Photography Prints | Javier Espinosa",
     seoDescription:
-      "Fotografía de paisaje en Tenerife (Teide, Anaga), Sahara, Alto Atlas y Península. Copias Fine Art en papel Hahnemühle Photo Rag 308g.",
+      "Fotografía de paisaje en Tenerife (Teide, Anaga), Sahara, Alto Atlas y Península. Copias en papel Fine Art profesional de archivo.",
     seoDescriptionEn:
-      "Museum-grade Fine Art landscape prints from Tenerife volcanic peaks, the Sahara Desert, and the High Atlas. Limited cotton rag editions shipped to the US.",
+      "Fine Art landscape prints from Tenerife volcanic peaks, the Sahara Desert, and the High Atlas. Limited archival editions shipped to the US.",
     seoKeywords: [
       "fotografía de paisaje",
       "fine art landscape photography",
@@ -176,7 +176,7 @@ export const CATEGORY_METADATA: Record<
     seoDescription:
       "Fotografía de rally histórico en Tenerife (52º Rallye Orvecame Isla Tenerife Histórico, El Tanque), vehículos clásicos y asistencia.",
     seoDescriptionEn:
-      "Classic rally & vintage motorsport Fine Art prints (BMW E30, historic stages). Signed editions of 25 on Hahnemühle cotton, shipped worldwide.",
+      "Classic rally & vintage motorsport Fine Art prints (BMW E30, historic stages). Numbered editions of 25 on archival Fine Art paper, shipped worldwide.",
     seoKeywords: [
       "fotografía de rally",
       "52 rallye orvecame isla tenerife histórico",
@@ -206,7 +206,7 @@ export const CATEGORY_METADATA: Record<
     seoDescription:
       "Fotografía de arquitectura tradicional y espacio urbano en Villanueva de la Vera, Cádiz, Tenerife y Marrakech por Javier Espinosa.",
     seoDescriptionEn:
-      "Fine Art architectural and nocturnal urban photography from Marrakech, historic Spanish villages, and Andalusia. Cotton paper prints & TIFF licensing.",
+      "Fine Art architectural and nocturnal urban photography from Marrakech, historic Spanish villages, and Andalusia. Archival Fine Art prints & TIFF licensing.",
     seoKeywords: [
       "fotografía de arquitectura",
       "fotógrafo de arquitectura y patrimonio",

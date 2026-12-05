@@ -451,7 +451,7 @@ export default function DirectPrintsCatalog({
             <p className="mt-0.5 text-xs font-light text-[#8E8A80]">
               {t(
                 "Acceso directo por título, colección y precio base a las fichas con vista en pared a escala.",
-                "Direct index by title, collection, and starting price to every signed edition sheet."
+                "Direct index by title, collection, and starting price to every limited edition sheet."
               )}
             </p>
           </div>

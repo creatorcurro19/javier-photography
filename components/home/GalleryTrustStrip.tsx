@@ -7,9 +7,9 @@ export default function GalleryTrustStrip() {
   const { t } = useLanguage();
 
   const items = [
-    t("Hahnemühle Photo Rag 308g", "Hahnemühle 308g Cotton Rag"),
-    t("Tiradas de 12 a 30 copias firmadas", "Signed editions of 12–30"),
-    t("Certificado numerado a mano", "Hand-numbered certificate"),
+    t("Papel Fine Art profesional de archivo", "Archival Fine Art Paper"),
+    t("Ediciones limitadas de 12 a 30 copias", "Limited editions of 12–30"),
+    t("Reproducción calibrada de autor", "Calibrated tonal reproduction"),
     t("Envío en tubo rígido asegurado", "Insured rigid-tube delivery"),
   ];
 

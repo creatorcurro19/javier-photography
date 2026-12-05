@@ -251,7 +251,7 @@ export default function CuadernoPostContent({
               href="/prints"
               className="inline-flex items-center border border-white/15 bg-[#0B0C0E] px-3.5 py-2 text-xs font-mono text-[#C5A880] transition hover:border-[#C5A880]"
             >
-              {t("Comprar láminas firmadas", "Shop Signed Prints")} →
+              {t("Comprar láminas", "Shop Limited Prints")} →
             </Link>
             <Link
               href="/guias"

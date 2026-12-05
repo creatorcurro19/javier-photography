@@ -63,15 +63,15 @@ export async function GET(request: Request) {
 
       const title = truncateText(
         isEn
-          ? `${photo.title} — Signed Limited Edition Fine Art Print | JARAL`
-          : `${photo.title} — Lámina Fine Art Edición Limitada Firmada | JARAL`,
+          ? `${photo.title} — Limited Edition Fine Art Print | JARAL`
+          : `${photo.title} — Lámina Fine Art Edición Limitada | JARAL`,
         150
       );
 
       const description = truncateText(
         isEn
-          ? `${photo.description} Captured in ${loc} (${photo.camera}, ${photo.focalLength}). Signed & numbered limited edition of ${editionTotal} on 100% cotton Hahnemühle Photo Rag 308g archival paper with Certificate of Authenticity. Shipped unframed in a rigid protective tube worldwide (free US/EU shipping over $240).`
-          : `${photo.description} Capturada en ${loc} (${photo.camera}, ${photo.focalLength}). Edición limitada numerada y firmada de ${editionTotal} copias en papel 100% algodón Hahnemühle Photo Rag 308g con Certificado de Autenticidad. Envío asegurado en tubo rígido sin marco.`,
+          ? `${photo.description} Captured in ${loc} (${photo.camera}, ${photo.focalLength}). Limited edition of ${editionTotal} printed on professional archival Fine Art paper. Shipped unframed in a rigid protective tube worldwide (free US/EU shipping over $240).`
+          : `${photo.description} Capturada en ${loc} (${photo.camera}, ${photo.focalLength}). Edición limitada de ${editionTotal} copias en papel Fine Art profesional de archivo. Envío asegurado en tubo rígido sin marco.`,
         1000
       );
 
@@ -126,14 +126,14 @@ ${shippingXml}
   <channel>
     <title>${escapeXml(
       isEn
-        ? "JARAL — Signed Limited Edition Fine Art Prints Catalog"
+        ? "JARAL — Limited Edition Fine Art Prints Catalog"
         : "JARAL — Catálogo de Láminas Fine Art de Edición Limitada"
     )}</title>
     <link>${escapeXml(`${SITE_URL}${localizeHref("/prints", lang)}`)}</link>
     <description>${escapeXml(
       isEn
-        ? "Museum-grade signed limited edition photography prints by Javier Espinosa on 100% cotton Hahnemühle Photo Rag 308g paper."
-        : "Ediciones limitadas numeradas y firmadas por Javier Espinosa sobre papel 100% algodón Hahnemühle Photo Rag 308g."
+        ? "Museum-quality limited edition photography prints by Javier Espinosa on archival Fine Art paper."
+        : "Ediciones limitadas por Javier Espinosa sobre papel Fine Art profesional de archivo."
     )}</description>
 ${itemsXml}
   </channel>

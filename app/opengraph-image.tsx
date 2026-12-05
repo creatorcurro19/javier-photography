@@ -208,7 +208,7 @@ export default function OpenGraphImage() {
             fontFamily: "monospace",
           }}
         >
-          SIGNED FINE ART EDITIONS · HAHNEMÜHLE 308G · ISO 9706
+          LIMITED FINE ART EDITIONS · ARCHIVAL FINE ART PAPER
         </div>
       </div>
     ),

@@ -118,17 +118,17 @@ export default function GiftCardPageContent() {
               ✓ {t("Tarjeta Regalo Activada", "Gift Card Activated")}
             </p>
             <h1 className="mt-2 font-serif text-3xl sm:text-4xl font-light text-[#F7F4EE]">
-              {t("Tu Certificado Regalo está listo", "Your Fine Art Gift Certificate is Ready")}
+              {t("Tu Tarjeta Regalo está lista", "Your Fine Art Gift Voucher is Ready")}
             </h1>
             <p className="mt-2 text-sm text-[#A39E93] font-light">
               {t(
-                "También hemos enviado el código activo por correo electrónico. Puedes imprimir o guardar este certificado en PDF para entregarlo en mano.",
-                "We have also emailed the active code. You can print or save this luxury certificate as a PDF to present in person."
+                "También hemos enviado el código activo por correo electrónico. Puedes imprimir o guardar este vale regalo en PDF para entregarlo en mano.",
+                "We have also emailed the active code. You can print or save this gift voucher as a PDF to present in person."
               )}
             </p>
           </div>
 
-          {/* Certificado imprimible de lujo */}
+          {/* Vale regalo imprimible */}
           <article className="mt-8 relative overflow-hidden rounded-xl border border-[#C5A880]/55 bg-[#121317] p-8 sm:p-12 text-center shadow-2xl print:border-neutral-800 print:bg-white print:shadow-none">
             <div className="pointer-events-none absolute inset-3 border border-[#C5A880]/20 print:border-neutral-300" />
             <div className="relative z-10 flex flex-col items-center">
@@ -137,7 +137,7 @@ export default function GiftCardPageContent() {
                 JARAL
               </p>
               <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.28em] text-[#C5A880] print:text-neutral-600">
-                {t("Certificado de Regalo Fine Art", "Fine Art Gift Certificate")}
+                {t("Vale Regalo Fine Art", "Fine Art Gift Voucher")}
               </p>
 
               <p className="mt-7 font-serif text-4xl sm:text-5xl font-light text-[#F7F4EE] print:text-neutral-900">
@@ -178,8 +178,8 @@ export default function GiftCardPageContent() {
 
               <p className="mt-6 max-w-md font-mono text-[10px] leading-relaxed text-[#8E8A80] print:text-neutral-600">
                 {t(
-                  "Canjeable en www.jaraleditions.com/prints durante 12 meses en cualquier lámina de edición limitada firmada sobre papel algodón Hahnemühle 308g.",
-                  "Redeemable at www.jaraleditions.com/en/prints for 12 months toward any signed limited-edition cotton Hahnemühle Fine Art print."
+                  "Canjeable en www.jaraleditions.com/prints durante 12 meses en cualquier lámina Fine Art de edición limitada.",
+                  "Redeemable at www.jaraleditions.com/en/prints for 12 months toward any limited-edition Fine Art print."
                 )}
               </p>
             </div>
@@ -217,8 +217,8 @@ export default function GiftCardPageContent() {
           </h1>
           <p className="mt-3 text-sm sm:text-base font-light leading-relaxed text-[#A39E93]">
             {t(
-              "¿Quieres regalar una fotografía de edición limitada pero prefieres que la otra persona elija su obra y tamaño exactos? Recibirás un código único activo al instante y un certificado imprimible de lujo válido 12 meses.",
-              "Want to gift a signed limited-edition photograph while letting them choose their favorite frame and wall size? Receive an instant active code plus a printable gallery gift certificate valid for 12 months."
+              "¿Quieres regalar una fotografía de edición limitada pero prefieres que la otra persona elija su obra y tamaño exactos? Recibirás un código único activo al instante y un vale imprimible válido 12 meses.",
+              "Want to gift a limited-edition photograph while letting them choose their favorite frame and wall size? Receive an instant active code plus a printable gift voucher valid for 12 months."
             )}
           </p>
         </div>
@@ -276,32 +276,29 @@ export default function GiftCardPageContent() {
                 </div>
 
                 <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.18em] text-[#8E8A80]">
-                  <span>Hahnemühle 308g · COA</span>
+                  <span>{t("Papel Fine Art", "Archival Fine Art Paper")}</span>
                   <span className="text-[#C5A880]">{t("Válida 12 meses", "Valid 12 months")}</span>
                 </div>
               </div>
             </div>
 
-            <div className="rounded-lg border border-white/[0.08] bg-[#141519] p-4 space-y-1.5 font-mono text-[10px] text-[#A39E93]">
+            <div className="border-t border-white/[0.08] pt-4 space-y-1.5 font-mono text-[10px] text-[#A39E93]">
               <p>
-                <span className="text-[#C5A880]">✓</span>{" "}
                 {t(
                   "Código único activado al instante en Stripe Checkout",
                   "Unique redemption code activated instantly at Stripe Checkout"
                 )}
               </p>
               <p>
-                <span className="text-[#C5A880]">✓</span>{" "}
                 {t(
-                  "Certificado PDF listo para imprimir o reenviar por email",
-                  "Printable PDF gift certificate ready immediately after payment"
+                  "Vale PDF listo para imprimir o reenviar por email",
+                  "Printable PDF gift voucher ready immediately after payment"
                 )}
               </p>
               <p>
-                <span className="text-[#C5A880]">✓</span>{" "}
                 {t(
-                  `Válida para las ${PRINT_EDITIONS_COUNT} láminas firmadas y envío mundial`,
-                  `Valid across all ${PRINT_EDITIONS_COUNT} signed prints with worldwide shipping`
+                  `Válida para las ${PRINT_EDITIONS_COUNT} láminas de edición limitada y envío mundial`,
+                  `Valid across all ${PRINT_EDITIONS_COUNT} limited prints with worldwide shipping`
                 )}
               </p>
             </div>
@@ -446,7 +443,7 @@ export default function GiftCardPageContent() {
           <h2 className="font-serif text-2xl sm:text-3xl font-light text-[#F7F4EE]">
             {t(
               "Cómo funciona en tres pasos",
-              "Gift signed Fine Art photography in three simple steps"
+              "Gift limited-edition Fine Art photography in three simple steps"
             )}
           </h2>
           <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3">
@@ -456,7 +453,7 @@ export default function GiftCardPageContent() {
               </h3>
               <p className="text-xs font-light leading-relaxed text-[#A39E93]">
                 {t(
-                  "Elige entre 100 €, 200 €, 350 € o 500 € (también en USD o GBP), personaliza el mensaje y decide si quieres enviarla directo a su email o entregar el certificado en mano.",
+                  "Elige entre 100 €, 200 €, 350 € o 500 € (también en USD o GBP), personaliza el mensaje y decide si quieres enviarla directo a su email o entregar el vale en mano.",
                   "Pick 100, 200, 350, or 500 EUR equivalents in EUR, USD, or GBP, add your note, and choose direct recipient email delivery or printable hand delivery."
                 )}
               </p>
@@ -467,8 +464,8 @@ export default function GiftCardPageContent() {
               </h3>
               <p className="text-xs font-light leading-relaxed text-[#A39E93]">
                 {t(
-                  "Al confirmarse el pago se genera automáticamente el código único JARAL-GIFT-XXXXXX con validez de 12 meses y el certificado listo para imprimir.",
-                  "Right after payment completes, your unique 12-month JARAL-GIFT-XXXXXX redemption code activates automatically alongside a printable gallery PDF certificate."
+                  "Al confirmarse el pago se genera automáticamente el código único JARAL-GIFT-XXXXXX con validez de 12 meses y el vale listo para imprimir.",
+                  "Right after payment completes, your unique 12-month JARAL-GIFT-XXXXXX redemption code activates automatically alongside a printable gallery PDF voucher."
                 )}
               </p>
             </div>
@@ -478,8 +475,8 @@ export default function GiftCardPageContent() {
               </h3>
               <p className="text-xs font-light leading-relaxed text-[#A39E93]">
                 {t(
-                  `El destinatario explora las ${PRINT_EDITIONS_COUNT} láminas, las prueba en una foto de su propia pared y recibe su obra firmada a lápiz sobre Hahnemühle Photo Rag 308g.`,
-                  `Your recipient explores all ${PRINT_EDITIONS_COUNT} limited editions, previews artwork on a photo of their own room, and receives their hand-signed cotton rag print in a rigid tube.`
+                  `El destinatario explora las ${PRINT_EDITIONS_COUNT} láminas, las prueba en una foto de su propia pared y recibe su copia en papel Fine Art profesional de archivo.`,
+                  `Your recipient explores all ${PRINT_EDITIONS_COUNT} limited editions, previews artwork on a photo of their own room, and receives their print on professional archival Fine Art paper in a rigid tube.`
                 )}
               </p>
             </div>
@@ -497,7 +494,7 @@ export default function GiftCardPageContent() {
               className="text-xs text-[#C5A880] underline underline-offset-4 decoration-white/25 hover:text-white transition"
             >
               {t(
-                `Ver las ${PRINT_EDITIONS_COUNT} láminas firmadas →`,
+                `Ver las ${PRINT_EDITIONS_COUNT} láminas de edición limitada →`,
                 `Explore all ${PRINT_EDITIONS_COUNT} limited prints →`
               )}
             </Link>

@@ -186,8 +186,8 @@ export default function CartDrawer() {
             </h3>
             <p className="mt-2 text-xs leading-relaxed text-[#8E8A80] font-light max-w-xs">
               {t(
-                "Selecciona una obra en el catálogo Fine Art para encargar tiradas limitadas sobre papel de algodón Hahnemühle Photo Rag® 308g con certificado de autor.",
-                "Choose a limited-edition artwork on museum-grade Hahnemühle Photo Rag® 308g cotton paper. Free insured US shipping on orders over $240 USD."
+                "Selecciona una obra en el catálogo para encargar ediciones limitadas en papel Fine Art profesional de archivo.",
+                "Choose a limited-edition artwork on professional archival Fine Art paper. Free insured US shipping on orders over $240 USD."
               )}
             </p>
             <Link
@@ -298,7 +298,7 @@ export default function CartDrawer() {
 
                         <div className="mt-1.5 flex flex-wrap gap-1.5">
                           <span className="font-mono text-[9px] uppercase tracking-wider text-[#8E8A80] border border-white/[0.06] bg-black/40 px-1.5 py-0.5">
-                            Signed COA · ISO 9706
+                            {t("Papel Fine Art", "Archival Paper")}
                           </span>
                           <span className="font-mono text-[9px] uppercase tracking-wider text-[#C5A880] border border-[#C5A880]/25 bg-black/40 px-1.5 py-0.5">
                             {t("Tubo rígido", "Rigid tube")}
@@ -343,22 +343,19 @@ export default function CartDrawer() {
 
               {/* Archival Guarantees */}
               <div className="border border-white/[0.06] bg-[#151618]/30 p-4 text-[11px] text-[#8E8A80] space-y-1.5 font-light">
-                <p className="flex items-center gap-2">
-                  <span className="text-[#C5A880]">✓</span>{" "}
+                <p>
                   {t(
-                    "Certificado de autenticidad numerado y firma manuscrita.",
-                    "Hand-signed & numbered Certificate of Authenticity."
+                    "Ediciones limitadas numeradas sobre papel Fine Art profesional de archivo.",
+                    "Numbered limited editions on professional archival Fine Art paper."
                   )}
                 </p>
-                <p className="flex items-center gap-2">
-                  <span className="text-[#C5A880]">✓</span>{" "}
+                <p>
                   {t(
-                    "Impresión y firma en 7–10 días laborables · Envío asegurado con tracking.",
-                    "Printed & signed in 7–10 business days · Tracked US air delivery (12–20 days)."
+                    "Impresión en 7–10 días laborables · Envío asegurado con tracking.",
+                    "Printed in 7–10 business days · Tracked US air delivery (12–20 days)."
                   )}
                 </p>
-                <p className="flex items-center gap-2">
-                  <span className="text-[#C5A880]">✓</span>{" "}
+                <p>
                   {t(
                     "Reposición 100% gratuita ante cualquier daño en tránsito.",
                     "100% free replacement if damaged in transit · 30-day returns."
@@ -381,7 +378,7 @@ export default function CartDrawer() {
                   </div>
                 )}
                 <div className="flex items-center justify-between text-[#8E8A80]">
-                  <span>{t("Certificado y tubo rígido:", "Signed COA & rigid tube:")}</span>
+                  <span>{t("Embalaje en tubo rígido:", "Rigid tube packaging:")}</span>
                   <span className="text-[#EBE7DF]">{t("Incluido", "Included")}</span>
                 </div>
                 <div className="flex items-center justify-between text-[#8E8A80]">

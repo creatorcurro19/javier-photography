@@ -228,7 +228,7 @@ export function buildPhotoMetadata(
   let rawDescription: string;
   if (lang === "en") {
     const printNote = photo.prints
-      ? ` Limited Fine Art cotton print${locText ? ` (${locText})` : ""}.`
+      ? ` Limited archival Fine Art print${locText ? ` (${locText})` : ""}.`
       : locText && !baseDesc.toLowerCase().includes(locText.toLowerCase())
       ? ` ${locText}.`
       : "";

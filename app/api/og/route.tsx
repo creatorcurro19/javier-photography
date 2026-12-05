@@ -21,8 +21,8 @@ export async function GET(req: NextRequest) {
     const meta = (
       searchParams.get("meta") ||
       (isEn
-        ? "Hahnemühle Photo Rag 308g · Hand-Signed by Javier Espinosa"
-        : "Hahnemühle Photo Rag 308g · Firmado por Javier Espinosa")
+        ? "Archival Fine Art Paper · Javier Espinosa"
+        : "Papel Fine Art de Archivo · Javier Espinosa")
     ).slice(0, 90);
     const roleLabel = isEn ? "BY JAVIER ESPINOSA" : "POR JAVIER ESPINOSA";
     const originRight = isEn ? "WORLDWIDE & US SHIPPING" : "ESPAÑA";

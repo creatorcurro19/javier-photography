@@ -18,11 +18,11 @@ const primaryLinks = [
         noteEn: `${WORKS.length} works · ${PHOTO_CATEGORIES.length} collections`,
       },
       "/prints": {
-        noteEs: "Algodón 308g · Firmadas",
-        noteEn: "Signed editions · Free US $240+",
+        noteEs: "Papel Fine Art · Ed. limitadas",
+        noteEn: "Limited editions · Free US $240+",
       },
       "/about": {
-        noteEs: "Autor, equipo y papel de museo",
+        noteEs: "Autor, equipo y papel Fine Art",
         noteEn: "Artist, gear & archival craft",
       },
       "/contact": {

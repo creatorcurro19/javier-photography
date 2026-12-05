@@ -141,16 +141,16 @@ export default function ServiciosPageContent() {
           "Curated selection of works tailored to spatial palette and wall scale"
         ),
         t(
-          "Papeles baritados o 100% algodón Hahnemühle con tintas de museo",
-          "100% cotton Hahnemühle or museum-grade baryta papers with archival pigment inks"
+          "Papel Fine Art profesional de archivo preparado para durar con fidelidad cromática",
+          "Professional archival Fine Art paper printed with fade-resistant pigment inks"
         ),
         t(
           "Copias sin enmarcar enviadas en tubo rígido protector, listas para el enmarcado que elijas",
           "Unframed prints shipped inside rigid protective tubes, ready for custom framing"
         ),
         t(
-          "Certificado de autenticidad y numeración de tirada firmado por el autor",
-          "Signed and numbered Certificate of Authenticity included with each edition"
+          "Ediciones limitadas y numeradas con control individual antes de cada envío",
+          "Limited, numbered editions inspected individually before every dispatch"
         ),
       ],
       ideal: t(

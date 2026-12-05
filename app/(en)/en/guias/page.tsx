@@ -12,7 +12,7 @@ export const metadata: Metadata = buildPageMetadata({
   lang: "en",
   title: "Wall Art Sizing, Framing & Collector Guides | JARAL",
   description:
-    "Practical collector guides on wall art proportions above a sofa, museum framing for unframed cotton prints, 600mm wildlife photography, and volcanic landscapes.",
+    "Practical collector guides on wall art proportions above a sofa, framing unframed Fine Art prints, 600mm wildlife photography, and volcanic landscapes.",
   path: "/guias",
   image: "/images/portfolio/paisajes-documental/mar-de-dunas-al-ocaso.jpg",
 });

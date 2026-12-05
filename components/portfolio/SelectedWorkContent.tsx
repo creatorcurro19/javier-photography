@@ -93,8 +93,8 @@ export default function SelectedWorkContent({
             </h2>
             <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#8E8A80] font-light">
               {t(
-                "A veces una fotografía aparece después de horas esperando en el campo; otras, al doblar una esquina y encontrar cómo entra el sol en una calle estrecha. Todas las imágenes de esta página están tomadas con luz natural y pueden encargarse como copia sobre papel de algodón Hahnemühle Photo Rag® 308g o bajo licencia editorial.",
-                "Sometimes a photograph appears after hours waiting in the field; at other times, when turning a corner and finding sunlight cutting through a narrow street. Every image on this page is captured in natural light and available as a Fine Art print on Hahnemühle Photo Rag® 308g cotton paper or under editorial licensing."
+                "A veces una fotografía aparece después de horas esperando en el campo; otras, al doblar una esquina y encontrar cómo entra el sol en una calle estrecha. Todas las imágenes de esta página están tomadas con luz natural y pueden encargarse como copia sobre papel Fine Art profesional de archivo o bajo licencia editorial.",
+                "Sometimes a photograph appears after hours waiting in the field; at other times, when turning a corner and finding sunlight cutting through a narrow street. Every image on this page is captured in natural light and available as a limited Fine Art print on archival paper or under editorial licensing."
               )}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -103,8 +103,8 @@ export default function SelectedWorkContent({
                 className="inline-flex border border-[#EBE7DF] bg-[#EBE7DF] px-8 py-3.5 font-mono text-xs uppercase tracking-[0.28em] text-[#0B0C0E] font-medium transition-all duration-300 hover:bg-transparent hover:text-white"
               >
                 {t(
-                  "Ver Copias en Papel Hahnemühle",
-                  "View Hahnemühle Cotton Prints"
+                  "Ver Copias Fine Art",
+                  "View Fine Art Prints"
                 )}
               </Link>
               <Link

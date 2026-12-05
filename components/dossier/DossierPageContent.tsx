@@ -136,8 +136,8 @@ export default function DossierPageContent({
                     Fine Art:
                   </strong>{" "}
                   {t(
-                    "Hahnemühle Photo Rag® 308 g/m² (100% algodón, ISO 9706)",
-                    "Hahnemühle Photo Rag® 308 gsm (100% cotton, ISO 9706)"
+                    "Papel Fine Art profesional de archivo",
+                    "Professional archival Fine Art paper"
                   )}
                 </li>
                 <li>
@@ -145,8 +145,8 @@ export default function DossierPageContent({
                     {t("Tiradas:", "Editions:")}
                   </strong>{" "}
                   {t(
-                    "Ediciones limitadas (12 a 30 ejemplares), numeradas y firmadas a mano",
-                    "Limited editions (12 to 30 copies), hand-numbered and signed"
+                    "Ediciones limitadas y numeradas (12 a 30 ejemplares)",
+                    "Numbered limited editions (12 to 30 copies)"
                   )}
                 </li>
               </ul>

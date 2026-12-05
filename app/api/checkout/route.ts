@@ -110,8 +110,8 @@ function appendLineItems(
     );
     const finishLabel =
       checkoutLang === "en"
-        ? "Unframed archival Hahnemühle Photo Rag 308g print · Signed & Numbered COA"
-        : "Lámina Fine Art Hahnemühle Photo Rag 308g · Certificado firmado y numerado";
+        ? "Unframed archival Fine Art print · Limited edition"
+        : "Lámina en papel Fine Art profesional de archivo · Edición limitada";
     const bundleNote = hasBundleDiscount
       ? checkoutLang === "en"
         ? " · Collector Set -15% Applied"
@@ -172,8 +172,8 @@ function appendJaralCheckoutBranding(
   params.append(
     "custom_text[submit][message]",
     isEn
-      ? "Signed & numbered Hahnemühle Photo Rag 308g limited edition · Includes Certificate of Authenticity · Insured rigid-tube delivery · 30-day return guarantee."
-      : "Edición limitada firmada y numerada en Hahnemühle Photo Rag 308g · Incluye Certificado de Autenticidad · Envío asegurado en tubo rígido."
+      ? "Limited edition on archival Fine Art paper · Insured rigid-tube delivery · 30-day return guarantee."
+      : "Edición limitada en papel Fine Art profesional de archivo · Envío asegurado en tubo rígido."
   );
 }
 

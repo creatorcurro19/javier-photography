@@ -162,7 +162,7 @@ export default function PhotoDetailContent({
                             )
                           : t(
                               `Edición Limitada · Quedan ${edition.remaining} de ${edition.total}`,
-                              `Signed Edition · ${edition.remaining} of ${edition.total} left`
+                              `Limited Edition · ${edition.remaining} of ${edition.total} left`
                             )}
                       </p>
                       {edition.isLowStock && (

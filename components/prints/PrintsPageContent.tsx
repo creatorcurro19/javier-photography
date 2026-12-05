@@ -53,7 +53,7 @@ export default function PrintsPageContent({
               {PAGOS_ACTIVOS
                 ? t(
                     `Tienda Fine Art · -15 % en 2+ obras · Envío gratis Canarias y +${freeThresholdLabel}`,
-                    `Signed Limited Editions · 15% Off 2+ Prints · Free Shipping Over ${freeThresholdLabel}`
+                    `Limited Editions · 15% Off 2+ Prints · Free Shipping Over ${freeThresholdLabel}`
                   )
                 : t(
                     "Copias Fine Art por encargo · Envío gratis en Canarias",
@@ -65,8 +65,8 @@ export default function PrintsPageContent({
             </h1>
             <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-[#A39E93] font-light">
               {isEn
-                ? "Museum-grade 100% cotton Hahnemühle prints, hand-signed and numbered (12–30 editions). Printed in 7–10 business days and shipped unframed in a crush-proof rigid tube to the US (12–20 business days)."
-                : "Elige tu fotografía y tamaño (Estudio, Galería o Gran Colección). Impresión bajo pedido en papel 100% algodón Hahnemühle 308g, firmada, numerada y enviada sin marco en tubo rígido asegurado."}
+                ? "Professional archival Fine Art prints in numbered editions (12–30 copies). Printed in 7–10 business days and shipped unframed in a crush-proof rigid tube to the US (12–20 business days)."
+                : "Elige tu fotografía y tamaño (Estudio, Galería o Gran Colección). Impresión bajo pedido en papel Fine Art profesional de archivo, numerada y enviada sin marco en tubo rígido asegurado."}
             </p>
           </div>
 
@@ -104,7 +104,7 @@ export default function PrintsPageContent({
           </span>
           <span className="hidden sm:inline" aria-hidden="true">·</span>
           <span>
-            {t("Certificado firmado ISO 9706", "Hand-signed COA · ISO 9706")}
+            {t("Papel Fine Art profesional", "Professional archival paper")}
           </span>
           <span className="hidden sm:inline" aria-hidden="true">·</span>
           <span>

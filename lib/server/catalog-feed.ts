@@ -68,15 +68,15 @@ export function buildPinterestCatalogCsv(lang: SiteLang): string {
 
     const title = truncateText(
       isEn
-        ? `${photo.title} — Signed Limited Edition Fine Art Print | JARAL`
-        : `${photo.title} — Lámina Fine Art Edición Limitada Firmada | JARAL`,
+        ? `${photo.title} — Limited Edition Fine Art Print | JARAL`
+        : `${photo.title} — Lámina Fine Art Edición Limitada | JARAL`,
       150
     );
 
     const description = truncateText(
       isEn
-        ? `${photo.description} Captured in ${loc} (${photo.camera}, ${photo.focalLength}). Signed and numbered limited edition of ${editionTotal} on 100% cotton Hahnemühle Photo Rag 308g archival paper with Certificate of Authenticity. Shipped unframed in a rigid protective tube worldwide.`
-        : `${photo.description} Capturada en ${loc} (${photo.camera}, ${photo.focalLength}). Edición limitada numerada y firmada de ${editionTotal} copias en papel 100% algodón Hahnemühle Photo Rag 308g con Certificado de Autenticidad. Envío asegurado en tubo rígido sin marco.`,
+        ? `${photo.description} Captured in ${loc} (${photo.camera}, ${photo.focalLength}). Limited edition of ${editionTotal} printed on professional archival Fine Art paper. Shipped unframed in a rigid protective tube worldwide.`
+        : `${photo.description} Capturada en ${loc} (${photo.camera}, ${photo.focalLength}). Edición limitada de ${editionTotal} copias en papel Fine Art profesional de archivo. Envío asegurado en tubo rígido sin marco.`,
       1000
     );
 

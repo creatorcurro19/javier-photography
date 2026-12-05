@@ -49,13 +49,13 @@ const SCOPES = [
     id: "prints-interiorismo",
     labelEs: "Fine Art & Interiorismo",
     labelEn: "Fine Art & Interiors",
-    opticalKitEs: "Impresión Giclée 12 tintas · Hahnemühle Photo Rag 308g",
-    opticalKitEn: "12-pigment Giclée Print · Hahnemühle Photo Rag 308g",
+    opticalKitEs: "Impresión Fine Art profesional de archivo",
+    opticalKitEn: "Professional Archival Fine Art Print",
     getTurnaround: (lang: "es" | "en") => getPlazos(lang).copias,
     summaryEs:
-      "Comisariado a medida de obra gráfica firmada y seriada para proyectos de interiorismo residencial, corporativo u hotelero.",
+      "Selección a medida de láminas de edición limitada para proyectos de interiorismo residencial, corporativo u hotelero.",
     summaryEn:
-      "Tailored curation of signed limited-edition prints for residential, corporate, and hospitality interiors.",
+      "Tailored curation of limited-edition prints for residential, corporate, and hospitality interiors.",
   },
 ];
 
@@ -83,8 +83,8 @@ const DELIVERABLES = [
   },
   {
     id: "prints",
-    es: "Copias Físicas Fine Art Hahnemühle 308g",
-    en: "Physical Fine Art Prints on Hahnemühle 308g",
+    es: "Copias Físicas en Papel Fine Art",
+    en: "Physical Fine Art Prints",
   },
 ];
 

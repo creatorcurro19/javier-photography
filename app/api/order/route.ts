@@ -94,8 +94,8 @@ export async function POST(request: Request) {
       `------------------`,
       itemsSummary,
       ``,
-      `SOPORTE: Papel 100% algodón Hahnemühle Photo Rag® 308 g/m² (ISO 9706).`,
-      `CERTIFICADO: Numerado y firmado a mano por Javier Espinosa Martínez.`,
+      `SOPORTE: Papel Fine Art profesional de archivo.`,
+      `EDICIÓN: Edición limitada numerada de Javier Espinosa Martínez.`,
     ].join("\n");
 
     const whatsappUrl = buildWhatsAppReplyUrl(

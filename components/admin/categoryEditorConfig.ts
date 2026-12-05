@@ -149,7 +149,7 @@ export function createBlankPhoto(
         galeria: "50 × 70 cm",
         coleccion: "70 × 100 cm",
       },
-      paper: "Hahnemühle Photo Rag 308g (100% Algodón)",
+      paper: "Papel Fine Art profesional de archivo",
       editionTotal: 25,
       score: 85,
     },

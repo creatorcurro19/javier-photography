@@ -60,8 +60,8 @@ export default function CondicionesPageContent() {
               </h2>
               <p>
                 {t(
-                  "Todas las copias Fine Art se producen bajo pedido individual en laboratorio especializado de Tenerife sobre papel 100% algodón mate (Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g) o papel baritado de sulfato de bario (Canson Baryta II 340g / Hahnemühle FineArt Baryta 325g), según la obra seleccionada.",
-                  "All Fine Art prints are produced individually to order at a specialist print studio in Tenerife on 100% cotton matte paper (Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g) or barium-sulfate baryta paper (Canson Baryta II 340g / Hahnemühle FineArt Baryta 325g), depending on the selected photograph."
+                  "Todas las copias Fine Art se producen bajo pedido individual sobre papel Fine Art profesional de archivo, según la obra seleccionada.",
+                  "All Fine Art prints are produced individually to order on professional archival Fine Art paper, depending on the selected photograph."
                 )}
               </p>
               <ul className="list-disc space-y-1.5 pl-5 text-[#A39E93]">
@@ -70,8 +70,8 @@ export default function CondicionesPageContent() {
                     {t("Modalidad exclusiva sin enmarcar:", "Unframed prints only:")}
                   </strong>{" "}
                   {t(
-                    "Las obras se entregan únicamente como lámina con margen blanco perimetral de conservación (3 a 5 cm según formato), protegidas con papel tisú libre de ácido dentro de un tubo rígido cilíndrico de alta densidad (3–4 mm de grosor) junto a su Certificado de Autenticidad firmado y numerado.",
-                    "Prints are delivered unframed with an archival white border (3 to 5 cm depending on format), protected in acid-free tissue paper inside a high-density cylindrical tube (3–4 mm wall thickness) together with a signed and numbered Certificate of Authenticity."
+                    "Las obras se entregan únicamente como lámina con margen blanco perimetral (3 a 5 cm según formato), protegidas con papel protector dentro de un tubo rígido cilíndrico de alta densidad (3–4 mm de grosor).",
+                    "Prints are delivered unframed with an archival white border (3 to 5 cm depending on format), protected in protective tissue paper inside a high-density cylindrical tube (3–4 mm wall thickness)."
                   )}
                 </li>
                 <li>
@@ -162,8 +162,8 @@ export default function CondicionesPageContent() {
                     )}
                   </strong>{" "}
                   {t(
-                    "El comprador dispone de derecho de desistimiento sobre copias en formatos estándar del catálogo (14 días naturales legales en España/UE y 30 días en envíos internacionales), siempre que la lámina y el Certificado de Autenticidad se devuelvan en su tubo rígido original sin dobleces ni enmarcado previo.",
-                    "If a standard catalog print isn't the right fit for your space, you have 30 calendar days from delivery to request a return or size exchange, provided the print and signed Certificate of Authenticity are returned undamaged inside the original rigid tube."
+                    "El comprador dispone de derecho de desistimiento sobre copias en formatos estándar del catálogo (14 días naturales legales en España/UE y 30 días en envíos internacionales), siempre que la lámina se devuelva en su tubo rígido original sin dobleces ni enmarcado previo.",
+                    "If a standard catalog print isn't the right fit for your space, you have 30 calendar days from delivery to request a return or size exchange, provided the print is returned undamaged inside the original rigid tube."
                   )}
                 </li>
                 <li>
@@ -188,8 +188,8 @@ export default function CondicionesPageContent() {
                   )}
                   <span className="font-mono text-[#EBE7DF]">{SITE_CONFIG.contactEmail}</span>{" "}
                   {t(
-                    "para proceder a la reposición sin coste de un nuevo ejemplar certificado.",
-                    "so a replacement certified print can be dispatched at no extra cost."
+                    "para proceder a la reposición sin coste de un nuevo ejemplar.",
+                    "so a replacement print can be dispatched at no extra cost."
                   )}
                 </li>
               </ul>

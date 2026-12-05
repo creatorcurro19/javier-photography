@@ -134,7 +134,7 @@ export default function CollectorSignup({ compact = false }: CollectorSignupProp
               </h2>
               <p className="mt-2.5 max-w-md text-xs sm:text-sm font-light leading-relaxed text-[#A39E93]">
                 {isEn
-                  ? "Receive quiet notes when new numbered drops open, plus an instant 10% welcome code and 3 signed 4K wallpapers."
+                  ? "Receive quiet notes when new numbered drops open, plus an instant 10% welcome code and 3 curated 4K wallpapers."
                   : "Aviso solo cuando sale obra nueva o tirada especial, junto con un 10 % de bienvenida y descarga de 3 fondos 4K."}
               </p>
             </div>
@@ -159,7 +159,7 @@ export default function CollectorSignup({ compact = false }: CollectorSignupProp
                     )}
                   </div>
 
-                  {/* Descarga directa de los 3 fondos 4K firmados */}
+                  {/* Descarga directa de los 3 fondos 4K */}
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 pt-2">
                     {FREE_WALLPAPERS.map((wp) => (
                       <a

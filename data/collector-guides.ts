@@ -44,9 +44,9 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
     seoTitleEs: "Guía de Tamaños de Láminas sobre Sofá y Pared | JARAL",
     seoTitleEn: "Wall Art Sizing Guide Above a Sofa or Bed | JARAL",
     seoDescriptionEs:
-      "Regla de los dos tercios, comparativa 30×40, 50×70 y 70×100 cm, y selección de fotografías horizontales Fine Art en papel Hahnemühle 308g.",
+      "Regla de los dos tercios, comparativa 30×40, 50×70 y 70×100 cm, y selección de fotografías horizontales en papel Fine Art profesional de archivo.",
     seoDescriptionEn:
-      "The 2/3 wall-art rule explained for 12×16, 20×28, and 28×40 in signed Hahnemühle Fine Art prints, plus curated horizontal statement pieces.",
+      "The 2/3 wall-art rule explained for 12×16, 20×28, and 28×40 in limited-edition Fine Art prints on archival paper, plus curated horizontal statement pieces.",
     introEs:
       "Elegir una lámina demasiado pequeña es el error más frecuente al decorar un salón. Sigue la regla de galería (ocupar entre el 60 % y el 75 % del ancho del sofá o aparador) y usa la herramienta «Tu propia pared» dentro de cualquier ficha para ver el encaje exacto.",
     introEn:
@@ -113,9 +113,9 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
     seoTitleEs: "Láminas Fine Art de Fauna Salvaje en 600mm | JARAL",
     seoTitleEn: "Large Wildlife Fine Art Photography Prints (600mm) | JARAL",
     seoDescriptionEs:
-      "Fotografía de fauna salvaje y aves en luz natural a 600mm: lince boreal, lobo, venado y aves atlánticas en papel 100% algodón Hahnemühle 308g.",
+      "Fotografía de fauna salvaje y aves en luz natural a 600mm: lince boreal, lobo, venado y aves atlánticas en papel Fine Art profesional de archivo.",
     seoDescriptionEn:
-      "Signed limited-edition wildlife fine art prints shot in natural light with a 600mm lens: boreal lynx, wolf, red stag, and birds on museum cotton paper.",
+      "Numbered limited-edition wildlife fine art prints shot in natural light with a 600mm lens: boreal lynx, wolf, red stag, and birds on archival Fine Art paper.",
     introEs:
       "La fotografía de fauna con teleobjetivo largo (600mm) y fondos desenfocados limpia visualmente la pared y aporta una presencia serena y orgánica a salones contemporáneos y despachos. Todas nuestras capturas se realizan con luz natural, sin flash ni cebos, y detallan con transparencia su contexto documental.",
     introEn:
@@ -134,12 +134,12 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
     },
     tips: [
       {
-        titleEs: "Papel mate algodón 308g para texturas de pelaje y plumaje",
-        titleEn: "Matte 100% Cotton Rag 308 gsm Enhances Fur & Feather Detail",
+        titleEs: "Papel Fine Art de archivo para texturas de pelaje y plumaje",
+        titleEn: "Archival Fine Art Paper Enhances Fur & Feather Detail",
         bodyEs:
-          "El papel Hahnemühle Photo Rag 308g absorbe reflejos de ventanas y realza la tridimensionalidad de cada pluma o mirada sin brillos molestos.",
+          "El papel Fine Art profesional de archivo absorbe reflejos de ventanas y realza la tridimensionalidad de cada pluma o mirada sin brillos molestos.",
         bodyEn:
-          "Hahnemühle Photo Rag 308 gsm eliminates window glare while rendering micro-contrast in eyes, fur, and feathers with velvety gallery depth.",
+          "Professional archival Fine Art paper eliminates window glare while rendering micro-contrast in eyes, fur, and feathers with subtle tonal depth.",
       },
       {
         titleEs: "Usa la Lupa 1:1 en cada ficha para comprobar el enfoque en el ojo",
@@ -154,8 +154,8 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
       {
         qEs: "¿Cuántas copias existen de cada obra de fauna?",
         qEn: "How limited are JARAL wildlife editions?",
-        aEs: "Cada obra está estrictamente limitada entre 12 y 25 ejemplares firmados y numerados a mano con Certificado de Autenticidad. Una vez cerrada la edición, no se vuelve a imprimir.",
-        aEn: "Every wildlife piece is strictly capped between 12 and 25 hand-signed, numbered prints with a Certificate of Authenticity. Once sold out, the edition is permanently closed.",
+        aEs: "Cada obra está estrictamente limitada entre 12 y 25 ejemplares numerados en papel Fine Art profesional de archivo. Una vez cerrada la edición, no se vuelve a imprimir.",
+        aEn: "Every wildlife piece is strictly capped between 12 and 25 numbered prints on professional archival Fine Art paper. Once sold out, the edition is permanently closed.",
       },
     ],
   },
@@ -168,9 +168,9 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
     seoTitleEs: "Láminas de Paisajes Volcánicos y Desierto Minimalista | JARAL",
     seoTitleEn: "Minimalist Volcanic & Desert Landscape Fine Art Prints | JARAL",
     seoDescriptionEs:
-      "Láminas de paisajes volcánicos de Tenerife (Teide y Anaga) y dunas doradas del Sahara en tonos tierra y azul atlántico. Ediciones limitadas firmadas.",
+      "Láminas de paisajes volcánicos de Tenerife (Teide y Anaga) y dunas doradas del Sahara en tonos tierra y azul atlántico. Ediciones limitadas numeradas.",
     seoDescriptionEn:
-      "Signed limited-edition landscape prints of Tenerife volcanic peaks, misty laurel forests, and Sahara sand dunes in warm earth and Atlantic tones.",
+      "Numbered limited-edition landscape prints of Tenerife volcanic peaks, misty laurel forests, and Sahara sand dunes in warm earth and Atlantic tones.",
     introEs:
       "De la piedra volcánica helada del Teide al amanecer a las aristas doradas del desierto del Sahara y la bruma húmeda de Anaga. Composiciones limpias de líneas puras que encajan con arquitectura minimalista, maderas naturales y paredes en tonos cálidos o piedra.",
     introEn:
@@ -223,9 +223,9 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
     seoTitleEs: "Cómo Enmarcar Láminas Fine Art Sin Marco (Guía 2026) | JARAL",
     seoTitleEn: "How to Frame an Unframed Fine Art Print (Museum Guide) | JARAL",
     seoDescriptionEs:
-      "Por qué enviamos sin marco en tubo rígido, cómo desenrollar papel algodón 308g, marcos compatibles (IKEA 50×70 / 70×100, Framebridge) y conservación UV.",
+      "Por qué enviamos sin marco en tubo rígido, cómo desenrollar papel Fine Art de archivo, marcos compatibles (IKEA 50×70 / 70×100, Framebridge) y conservación UV.",
     seoDescriptionEn:
-      "Why archival prints ship unframed in rigid tubes, how to unroll 308 gsm cotton rag safely, compatible IKEA / Framebridge frame sizes, and UV museum glazing tips.",
+      "Why archival prints ship unframed in rigid tubes, how to unroll Fine Art paper safely, compatible IKEA / Framebridge frame sizes, and UV glazing tips.",
     introEs:
       "Enviar sin marco en tubo rígido evita roturas de cristal, reduce la huella de transporte y te permite elegir la moldura exacta de tu decoración (roble, nogal, negro mate o aluminio). Todas las láminas JARAL llegan con un margen blanco de conservación de 3 a 5 cm listo para enmarcar sin recortar ni un milímetro de la fotografía.",
     introEn:
@@ -246,7 +246,7 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
         titleEs: "1. Desenrollado suave sobre mesa limpia",
         titleEn: "1. Safe Unrolling on a Clean Flat Surface",
         bodyEs:
-          "Al sacar la copia del tubo, manéjala solo por los márgenes blancos con manos limpias (o guantes de algodón). Déjala reposar 24 h en plano bajo el propio papel tisú libre de ácido con unos libros sobre las esquinas.",
+          "Al sacar la copia del tubo, manéjala solo por los márgenes blancos con manos limpias (o guantes limpios sin pelusa). Déjala reposar 24 h en plano bajo el propio papel tisú libre de ácido con unos libros sobre las esquinas.",
         bodyEn:
           "Handle the print only by its white archival borders with clean hands. Let it relax flat under the included acid-free tissue for 24 hours with soft weights on the corners before framing.",
       },

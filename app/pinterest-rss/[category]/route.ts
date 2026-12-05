@@ -195,7 +195,7 @@ export async function GET(
   const feedTitle = isAll
     ? "JARAL — Limited Edition Fine Art Photography Prints"
     : isPrints
-      ? "JARAL — Shop Signed Limited Edition Fine Art Prints"
+      ? "JARAL — Shop Limited Edition Fine Art Prints"
       : `JARAL — ${CATEGORY_METADATA[normalized as PhotoCategory].titleEn} Fine Art Prints`;
   const feedLink =
     isAll || isPrints
@@ -226,7 +226,7 @@ export async function GET(
         ? `${photo.title} — ${suffix}`
         : `${photo.title} — ${CATEGORY_METADATA[photo.category].titleEn} Photography | JARAL`;
       const pinDesc = photo.prints
-        ? `${photo.description} Photographed in ${loc} (${photo.camera} · ${photo.focalLength}). Signed & numbered limited edition of ${editionTotal} on 100% cotton Hahnemühle Photo Rag 308g archival paper with COA. Insured worldwide & US shipping. Use code COLLECTOR10 for 10% off your first print at JARAL.`
+        ? `${photo.description} Photographed in ${loc} (${photo.camera} · ${photo.focalLength}). Limited edition of ${editionTotal} printed on professional archival Fine Art paper. Insured worldwide & US shipping. Use code COLLECTOR10 for 10% off your first print at JARAL.`
         : `${photo.description} Photographed in ${loc} (${photo.camera} · ${photo.focalLength}). Original motorsport & documentary photography archive by Javier Espinosa (JARAL) — collector print inquiries & editorial licensing available at jaraleditions.com.`;
 
       return `    <item>
@@ -251,7 +251,7 @@ export async function GET(
   <channel>
     <title>${escapeXml(feedTitle)}</title>
     <link>${escapeXml(feedLink)}</link>
-    <description>Signed limited-edition Fine Art photography prints by Javier Espinosa (JARAL) on 100% cotton Hahnemühle Photo Rag 308g paper, shipped insured to the US &amp; worldwide.</description>
+    <description>Limited-edition Fine Art photography prints by Javier Espinosa (JARAL) on professional archival Fine Art paper, shipped insured to the US &amp; worldwide.</description>
     <language>en-US</language>
     <ttl>60</ttl>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>

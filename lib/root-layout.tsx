@@ -36,8 +36,8 @@ export function buildRootMetadata(lang: SiteLang): Metadata {
     isEn ? "JARAL — Fine Art Prints" : "JARAL — Fotografía de Autor"
   )}&subtitle=${encodeURIComponent(
     isEn
-      ? "Signed Limited Editions by Javier Espinosa · Wildlife, Landscape & Rally"
-      : "Ediciones Fine Art firmadas por Javier Espinosa · Fauna, paisaje y rally"
+      ? "Limited Editions by Javier Espinosa · Wildlife, Landscape & Rally"
+      : "Ediciones Fine Art por Javier Espinosa · Fauna, paisaje y rally"
   )}&badge=${isEn ? "FINE%20ART%20EDITIONS" : "EDICIONES%20FINE%20ART"}&lang=${lang}`;
 
   return {
@@ -51,14 +51,14 @@ export function buildRootMetadata(lang: SiteLang): Metadata {
 
     title: {
       default: isEn
-        ? "JARAL | Signed Limited Edition Fine Art Prints by Javier Espinosa"
+        ? "JARAL | Limited Edition Fine Art Prints by Javier Espinosa"
         : "JARAL | Fotografía de Autor y Láminas Fine Art — Javier Espinosa",
       template: "%s | JARAL",
     },
 
     description: isEn
-      ? "JARAL by Javier Espinosa: signed limited-edition wildlife, volcanic landscape, classic rally & architecture Fine Art prints on 100% cotton Hahnemühle paper, shipped insured to the US & worldwide."
-      : "JARAL de Javier Espinosa: ediciones limitadas numeradas y firmadas de fauna, paisaje, rally histórico y arquitectura sobre papel 100% algodón Hahnemühle 308g.",
+      ? "JARAL by Javier Espinosa: numbered limited-edition wildlife, volcanic landscape & architecture Fine Art prints on archival Fine Art paper, shipped to the US."
+      : "JARAL de Javier Espinosa: ediciones limitadas numeradas de fauna, paisaje, rally histórico y arquitectura sobre papel Fine Art profesional de archivo.",
 
     applicationName: "JARAL",
 

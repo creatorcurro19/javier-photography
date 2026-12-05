@@ -411,7 +411,7 @@ async function handlePaidSession(session: Record<string, unknown>) {
         `ID de Transacción Stripe: ${ctx.gatewayRef}`,
         ``,
         `El estado del pedido en tu panel de administración ha pasado automáticamente a "Pagado (Stripe)".`,
-        `Ya puedes comenzar a imprimir la copia en papel Hahnemühle Photo Rag 308g y preparar el tubo rígido.`,
+        `Ya puedes gestionar la impresión de la lámina en papel Fine Art profesional de archivo y preparar el envío.`,
       ]
         .filter(Boolean)
         .join("\n"),

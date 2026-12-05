@@ -38,8 +38,8 @@ export default function Footer() {
 
             <p className="max-w-sm text-xs font-light leading-relaxed text-[#A39E93]">
               {t(
-                "Nacido en Despeñaperros (Sierra Morena, Jaén), viviendo y enviando copias hoy desde Tenerife. Ediciones limitadas firmadas por Javier Espinosa en papel 100% algodón Hahnemühle 308g.",
-                "Born in Despeñaperros (Sierra Morena, Andalusia), currently living and printing from Tenerife. Signed limited-edition photographs by Javier Espinosa on 100% cotton Hahnemühle paper."
+                "Nacido en Despeñaperros (Sierra Morena, Jaén), viviendo actualmente en Tenerife. Ediciones limitadas de Javier Espinosa en papel Fine Art profesional de archivo.",
+                "Born in Despeñaperros (Sierra Morena, Andalusia), currently living in Tenerife. Limited-edition prints by Javier Espinosa on archival Fine Art paper."
               )}
             </p>
           </div>

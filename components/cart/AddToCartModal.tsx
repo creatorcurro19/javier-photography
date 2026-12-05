@@ -46,9 +46,7 @@ export default function AddToCartModal({
   const totalPrice = unitPrice * quantity;
   const qualifiesFreeUsShipping = totalPrice >= FREE_INTL_SHIPPING_THRESHOLD_EUR;
   const edition = getEditionAvailability(rawPhoto);
-  const shortPaper = rawPhoto.pricing?.paper.includes("Baritado")
-    ? t("Papel Baritado 340g · ISO 9706", "Baryta Satin Paper 340g · ISO 9706")
-    : t("Papel 100% Algodón 308g · ISO 9706", "100% Cotton Hahnemühle 308g · ISO 9706");
+  const shortPaper = t("Papel Fine Art profesional · Archivo", "Professional Archival Fine Art Paper");
 
   const handleAdd = () => {
     if (edition.isSoldOut) return;
@@ -224,8 +222,8 @@ export default function AddToCartModal({
             </p>
             <p className="text-[11px] text-[#8E8A80] font-light leading-relaxed">
               {t(
-                "Impresa y firmada a mano en 7–10 días laborables con Certificado de Autenticidad numerado y reposición gratuita por daño en tránsito.",
-                "Printed & hand-signed in 7–10 business days with signed Certificate of Authenticity, 30-day returns & 100% free replacement if damaged in transit."
+                "Impresa en 7–10 días laborables sobre papel Fine Art profesional de archivo y reposición gratuita por daño en tránsito.",
+                "Printed to order in 7–10 business days on professional archival Fine Art paper, with 30-day returns & 100% free replacement if damaged in transit."
               )}
             </p>
           </div>

@@ -208,7 +208,7 @@ export async function POST(request: Request) {
     params.append(
       "line_items[0][price_data][product_data][description]",
       isEn
-        ? `For ${recipientName} from ${senderName} · Redeemable for 12 months on any signed limited-edition print`
+        ? `For ${recipientName} from ${senderName} · Redeemable for 12 months on any limited-edition print`
         : `Para ${recipientName} de ${senderName} · Canjeable durante 12 meses en cualquier lámina de edición limitada`
     );
     params.append("line_items[0][price_data][product_data][images][0]", `${SITE_URL}/icon-512.png`);

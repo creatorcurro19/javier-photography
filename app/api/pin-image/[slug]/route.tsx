@@ -41,8 +41,8 @@ export async function GET(
     const editionTotal = photo.pricing?.editionTotal ?? 25;
     const footerSpec = photo.prints
       ? isEn
-        ? `HAHNEMÜHLE 308G COTTON · SIGNED ED. OF ${editionTotal}`
-        : `HAHNEMÜHLE 308G ALGODÓN · ED. FIRMADA DE ${editionTotal}`
+        ? `ARCHIVAL FINE ART PAPER · EDITION OF ${editionTotal}`
+        : `PAPEL FINE ART DE ARCHIVO · EDICIÓN LIMITADA DE ${editionTotal}`
       : isEn
         ? `FINE ART ARCHIVE · ${photo.camera.toUpperCase()}`
         : `ARCHIVO FINE ART · ${photo.camera.toUpperCase()}`;

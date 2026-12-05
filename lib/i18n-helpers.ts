@@ -151,10 +151,10 @@ export function translateLocation(loc: string | undefined, lang: SiteLang): stri
 
 export function translatePaper(paper: string, lang: SiteLang): string {
   if (lang !== "en") return paper;
-  if (paper.includes("Baritado")) {
-    return "Canson Infinity Baryta Photographique II 340g / Hahnemühle FineArt Baryta 325g (Baryta Satin)";
+  if (paper.includes("Baritado") || paper.toLowerCase().includes("baryta")) {
+    return "Professional Satin Archival Fine Art Paper";
   }
-  return "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Cotton Matte)";
+  return "Professional Archival Fine Art Paper";
 }
 
 function dimsWithInches(dims: string): string {

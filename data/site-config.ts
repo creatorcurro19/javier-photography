@@ -148,7 +148,7 @@ export const CUADERNO_POSTS: CuadernoPost[] = [
       "Cuando los vientos alisios empujan el mar de nubes contra las crestas de Anaga, el paisaje cambia por completo de carácter. En el interior del bosque, la luz directa desaparece y da paso a una difusión natural perfecta para leer el musgo, los troncos retorcidos de la laurisilva y la profundidad de los senderos. Trabajando en gran angular a 18mm («El Aliento del Monte», f/3.5 · 1/40s · ISO 640) y a 24mm («Luz en la Laurisilva», f/4.0 · 1/40s · ISO 250), conviene medir con cuidado las altas luces de la niebla para no quemar el cielo entre las copas.",
       "Para conservar el detalle en las sombras del bosque y en las texturas minerales de la roca volcánica, evito forzar HDR agresivos o colores estridentes en edición. La fuerza de estas imágenes reside precisamente en la transición sutil de temperaturas: del azul frío de la sombra húmeda al ámbar tenue del primer rayo sobre la bruma.",
       "Al descender hacia la costa norte y oeste de la isla, el protagonismo pasa a la geología viva del litoral. En «Páginas de Tierra y Sal» (50mm · f/5.6 · 1/800s · ISO 250) y en los acantilados atlánticos al caer la tarde, la luz rasante dibuja cada estrato volcánico antes de fundirse con la espuma del mar.",
-      "Todas estas fotografías forman el hilo conductor de la serie «Entre la Bruma y el Volcán», pensada como un recorrido vertical desde los más de tres mil metros de cumbre hasta la orilla negra de las Islas Canarias, y disponible en edición limitada sobre papel 100% algodón Hahnemühle Photo Rag 308g."
+      "Todas estas fotografías forman el hilo conductor de la serie «Entre la Bruma y el Volcán», pensada como un recorrido vertical desde los más de tres mil metros de cumbre hasta la orilla negra de las Islas Canarias, y disponible en edición limitada sobre papel Fine Art profesional de archivo."
     ],
     "cta": {
       "label": "Explorar serie Entre la Bruma y el Volcán",
@@ -166,7 +166,7 @@ export const CUADERNO_POSTS: CuadernoPost[] = [
         "When Atlantic trade winds push mist across the ridges of Anaga, harsh contrast disappears and the forest turns into a natural softbox. Inside the ancient laurel canopy, wide focal lengths—18mm in 'Breath of the Forest' (f/3.5 · 1/40s · ISO 640) and 24mm in 'Light in the Laurel Forest' (f/4.0 · 1/40s · ISO 250)—require careful highlight metering so mist glowing between branches preserves delicate tonal detail.",
         "Rather than pushing aggressive HDR curves or oversaturated color in post-processing, I aim to respect the quiet tonal shifts found on site: cool blue shadow under damp moss balanced against subtle amber warmth filtering through drifting fog.",
         "Descending toward the shoreline shifts attention back to raw volcanic geology. In 'Pages of Earth and Salt' (50mm · f/5.6 · 1/800s · ISO 250) and coastal twilight frames, low angled sunlight reveals every layered lava stratum just above white ocean surf.",
-        "Together, these photographs form the monographic series 'Between Mist & Volcano', conceived as a vertical journey from Tenerife's high volcanic summits down to black Atlantic sand, offered in signed limited editions on 100% cotton Hahnemühle Photo Rag 308g paper."
+        "Together, these photographs form the monographic series 'Between Mist & Volcano', conceived as a vertical journey from Tenerife's high volcanic summits down to black Atlantic sand, offered in numbered limited editions on professional archival Fine Art paper."
       ]
     }
   },

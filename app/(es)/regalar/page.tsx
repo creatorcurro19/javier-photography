@@ -13,7 +13,7 @@ export const metadata: Metadata = buildPageMetadata({
   lang: "es",
   title: "Tarjeta Regalo Fine Art | JARAL",
   description:
-    "Regala una lámina Fine Art firmada y numerada sobre papel algodón Hahnemühle 308g. Código digital inmediato y certificado imprimible válido 12 meses.",
+    "Regala una lámina Fine Art de edición limitada en papel profesional de archivo. Código digital inmediato y vale imprimible válido 12 meses.",
   path: "/regalar",
   image: "/images/portfolio/paisajes-documental/mar-de-dunas-al-ocaso.jpg",
 });

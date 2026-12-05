@@ -137,24 +137,24 @@ export default function AboutInteractiveStudio() {
 
           <div className="border-t border-white/[0.12] pt-5">
             <h3 className="font-serif text-lg text-[#F7F4EE]">
-              {t("Papel de algodón 308g", "Hahnemühle Photo Rag 308g")}
+              {t("Papel Fine Art profesional", "Professional Archival Paper")}
             </h3>
             <p className="mt-2.5 text-sm font-light leading-relaxed text-[#A39E93]">
               {t(
-                "Las copias se imprimen bajo perfil calibrado sobre algodón 100 % libre de ácidos (ISO 9706) y papel baritado, con tintas pigmentadas de museo preparadas para durar más de un siglo.",
-                "Prints are proofed under calibrated ICC profiles on 100% acid-free cotton rag (ISO 9706) and archival baryta using 12-pigment mineral inks rated past 100 years."
+                "Las copias se producen bajo perfil calibrado sobre papel Fine Art profesional de archivo, preparado para mantener el detalle y los tonos naturales de cada escena.",
+                "Prints are produced under calibrated color profiles on professional archival Fine Art paper built to preserve fine tonal detail and natural light."
               )}
             </p>
           </div>
 
           <div className="border-t border-white/[0.12] pt-5">
             <h3 className="font-serif text-lg text-[#F7F4EE]">
-              {t("Tiradas firmadas y envío", "Signed editions & delivery")}
+              {t("Ediciones limitadas y envío", "Limited editions & delivery")}
             </h3>
             <p className="mt-2.5 text-sm font-light leading-relaxed text-[#A39E93]">
               {t(
-                "Cada edición limitada (entre 12 y 30 ejemplares) se revisa en persona, se firma y numera a lápiz, y viaja sin cristal en tubo rígido asegurado con margen listo para enmarcar.",
-                "Editions are strictly limited to 12–30 prints, personally inspected, pencil-signed, and shipped worldwide in crush-proof tubes ready for custom framing."
+                "Cada obra tiene tirada cerrada (entre 12 y 30 ejemplares) y viaja sin cristal en tubo rígido asegurado con margen blanco listo para enmarcar.",
+                "Editions are strictly limited to 12–30 prints and shipped worldwide in crush-proof rigid tubes with white border ready for custom framing."
               )}
             </p>
           </div>

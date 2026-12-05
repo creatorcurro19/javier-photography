@@ -11,10 +11,10 @@ const FEATURED_LINKS = [
   {
     href: "/prints",
     image: "/images/portfolio/fauna-naturaleza/mirada-del-lince-boreal.jpg",
-    badgeEs: "Ediciones de 25 · Hahnemühle 308g",
-    badgeEn: "Editions of 25 · Hahnemühle 308g",
-    titleEs: "Comprar Láminas Fine Art Firmadas",
-    titleEn: "Shop Signed Fine Art Prints",
+    badgeEs: "Ediciones limitadas de 25",
+    badgeEn: "Limited Editions of 25",
+    titleEs: "Comprar Láminas Fine Art",
+    titleEn: "Shop Limited Fine Art Prints",
     subtitleEs: "Envío asegurado en tubo rígido · Desde 95 €",
     subtitleEn: "Insured US & worldwide tube shipping · From $105",
     highlight: true,
@@ -56,7 +56,7 @@ const FEATURED_LINKS = [
     href: "/regalar",
     image: "/images/portfolio/paisajes-documental/cumbre-nevada-al-alba.jpg",
     badgeEs: "Regalo Inmediato · PDF Imprimible",
-    badgeEn: "Instant Gift · Printable Certificate",
+    badgeEn: "Instant Gift · Printable Voucher",
     titleEs: "Tarjeta Regalo Fine Art JARAL",
     titleEn: "JARAL Fine Art Gift Card",
     subtitleEs: "De 100 € a 500 € · Válida 12 meses en toda la tienda",
@@ -105,8 +105,8 @@ export default function LinksHubContent() {
           </p>
           <p className="mt-3 max-w-sm text-xs font-light leading-relaxed text-[#A39E93]">
             {t(
-              "Ediciones limitadas numeradas y firmadas sobre papel 100% algodón Hahnemühle Photo Rag 308g. Envío asegurado a todo el mundo.",
-              "Signed & numbered limited editions on 100% cotton Hahnemühle Photo Rag 308g archival paper. Insured US & worldwide delivery."
+              "Ediciones limitadas numeradas sobre papel Fine Art profesional de archivo. Envío asegurado a todo el mundo.",
+              "Numbered limited editions on professional archival Fine Art paper. Insured US & worldwide delivery."
             )}
           </p>
         </div>

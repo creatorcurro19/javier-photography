@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "JARAL | Fine Art Editions by Javier Espinosa",
     short_name: "JARAL",
     description:
-      "JARAL de Javier Espinosa: ediciones limitadas Fine Art en papel 100% algodón Hahnemühle, fauna salvaje, paisajes, rally histórico y arquitectura.",
+      "JARAL de Javier Espinosa: ediciones limitadas Fine Art en papel profesional de archivo, fauna salvaje, paisajes, rally histórico y arquitectura.",
     start_url: "/",
     display: "standalone",
     background_color: "#0B0C0E",

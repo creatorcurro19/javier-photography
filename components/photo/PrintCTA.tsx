@@ -129,10 +129,10 @@ export default function PrintCTA({
                 "Para respetar los derechos de imagen de escuderías, patrocinadores y participantes, las imágenes de competición no se comercializan a través de venta abierta al público. Si eres piloto, copiloto, miembro del equipo, organizador o medio acreditado, puedes solicitar archivos máster en alta resolución (TIFF 16-bit / 32,5 MP) o copias de autor para tu escudería o patrocinadores.",
                 "To respect the image rights of teams, sponsors, and competitors, motorsport frames are not sold as open public merchandise. If you are a driver, co-driver, team member, organizer, or accredited media, you may request high-resolution master files (16-bit TIFF / 32.5 MP) or Fine Art prints for your crew or sponsors."
               )
-            : t(
-                "Esta fotografía forma parte del archivo documental y no cuenta con venta automatizada en cesta. Si deseas adquirir una copia Fine Art firmada o tramitar una cesión particular, contacta directamente con el autor.",
-                "This photograph belongs to the documentary archive and is not listed for automated bag checkout. If you would like to acquire a signed Fine Art print or arrange a private license, contact the studio directly."
-              )}
+              : t(
+                  "Esta fotografía forma parte del archivo documental y no cuenta con venta automatizada en cesta. Si deseas adquirir una copia en papel Fine Art profesional o tramitar una cesión particular, contacta directamente con el autor.",
+                  "This photograph belongs to the documentary archive and is not listed for automated bag checkout. If you would like to acquire a Fine Art print on archival paper or arrange a private license, contact the studio directly."
+                )}
         </p>
 
         <div className="mt-8 pt-6 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-4">
@@ -185,8 +185,8 @@ export default function PrintCTA({
                   `Sold Out Edition (${edition.total}/${edition.total})`
                 )
               : t(
-                  `Edición Limitada · Quedan ${edition.remaining} de ${edition.total} · Papel Algodón ISO 9706`,
-                  `Signed Limited Edition · ${edition.remaining} of ${edition.total} remaining · Archival Cotton`
+                  `Edición Limitada · Quedan ${edition.remaining} de ${edition.total} · Papel Fine Art profesional`,
+                  `Limited Edition · ${edition.remaining} of ${edition.total} remaining · Archival Fine Art Paper`
                 )}
           </p>
           <h2
@@ -194,7 +194,7 @@ export default function PrintCTA({
             className="mt-1 font-serif text-2xl sm:text-3xl font-light text-[#EBE7DF]"
           >
             {PAGOS_ACTIVOS
-              ? t("Comprar esta lámina firmada", "Collect this Signed Print")
+              ? t("Comprar esta lámina", "Collect this Limited Print")
               : t("Solicitar esta copia", "Request this Print")}
           </h2>
         </div>
@@ -303,7 +303,7 @@ export default function PrintCTA({
             {isEn
               ? qualifiesFreeUs
                 ? `✓ Free Insured Air Shipping · Billed natively in ${currency.toUpperCase()} · 15% off 2+ prints`
-                : `Printed & signed in 7–10 business days · Billed in ${currency.toUpperCase()} · 15% off 2+ prints`
+                : `Printed & inspected in 7–10 business days · Billed in ${currency.toUpperCase()} · 15% off 2+ prints`
               : `Cobro seguro en ${currency.toUpperCase()} · Ahorra 15 % automático al añadir 2+ láminas`}
           </span>
         </div>
@@ -356,15 +356,12 @@ export default function PrintCTA({
       {/* Collector Guarantees & US Framing Tip */}
       <div className="mt-5 grid grid-cols-1 gap-2.5 border-t border-white/[0.06] pt-4 sm:grid-cols-3 font-mono text-[10px] text-[#A39E93]">
         <p>
-          <span className="text-[#C5A880]">✓</span>{" "}
-          {t("Certificado firmado y numerado a mano", "Hand-signed & numbered Certificate of Authenticity")}
+          {t("Ediciones limitadas numeradas en papel Fine Art", "Limited numbered editions on archival Fine Art paper")}
         </p>
         <p>
-          <span className="text-[#C5A880]">✓</span>{" "}
           {t("Reposición 100% gratis por daño en envío", "100% free replacement if damaged in transit")}
         </p>
         <p>
-          <span className="text-[#C5A880]">✓</span>{" "}
           {isEn
             ? "Easy US framing: 3–5 cm border fits IKEA US / Framebridge"
             : "Margen blanco 3–5 cm listo para enmarcar sin cristal roto"}

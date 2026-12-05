@@ -132,7 +132,7 @@ export function getShippingZones(lang: SiteLang): Record<ShippingZoneId, Shippin
       cost: 29,
       freeOverEur: FREE_INTL_SHIPPING_THRESHOLD_EUR,
       taxNote: "Tracked insured air tube from the Canary Islands (FREE on orders $240+ USD) · Declared as original fine art print (HS 4911.91) · 100% free damage replacement",
-      deliveryDays: "7–10 business days print & signature · 12–20 business days to US",
+      deliveryDays: "7–10 business days production · 12–20 business days to US",
     },
   };
 }

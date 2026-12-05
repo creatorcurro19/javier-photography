@@ -77,7 +77,7 @@ export const SERVICE_LANDINGS: ServiceLanding[] = [
       "Reportaje documental en parque de asistencia, verificaciones técnicas y briefing",
       PLAZOS.rallyPrensa,
       "Entrega en Sala Privada (/cliente) con archivos máster calibrados de 32,5 MP (TIFF/JPEG 300 DPI)",
-      "Opción de ampliación Fine Art certificada en papel algodón Hahnemühle Photo Rag 308g",
+      "Opción de ampliación en papel Fine Art profesional de archivo",
     ],
     idealFor:
       "Escuderías de rally histórico y velocidad, pilotos privados, organizadores de pruebas automovilísticas, patrocinadores técnicos y propietarios de clásicos de competición.",
@@ -274,7 +274,7 @@ export const SERVICE_LANDINGS: ServiceLanding[] = [
       },
       {
         q: "¿El reportaje puede adaptarse después a una exposición o catálogo impreso?",
-        a: "Sí. Todos los archivos se trabajan en RAW de 32,5 MP y pueden entregarse tanto para maquetación editorial como en copias Fine Art sobre papel de algodón Hahnemühle 308g.",
+        a: "Sí. Todos los archivos se trabajan en RAW de 32,5 MP y pueden entregarse tanto para maquetación editorial como en copias sobre papel Fine Art profesional de archivo.",
       },
     ],
     primaryCta: {
@@ -358,31 +358,31 @@ export const SERVICE_LANDINGS: ServiceLanding[] = [
   {
     slug: "copias-fine-art-coleccionismo",
     serviceId: "prints-interiorismo",
-    kicker: "Ediciones Limitadas · Hahnemühle Photo Rag® 308g",
+    kicker: "Ediciones Limitadas · Papel Fine Art Profesional",
     title: "Obra Gráfica Fine Art para Coleccionismo e Interiorismo",
     seoTitle: "Copias Fine Art e Interiorismo | JARAL",
     seoDescription:
-      "Impresiones Fine Art de edición limitada en papel 100% algodón Hahnemühle Photo Rag 308g para coleccionistas, interioristas y hoteles.",
+      "Impresiones Fine Art de edición limitada en papel Fine Art profesional de archivo para coleccionistas, interioristas y hoteles.",
     subtitle:
-      "Series numeradas y firmadas sobre papel 100% algodón de calidad museo (norma ISO 9706), producidas para coleccionistas privados, estudios de interiorismo y espacios corporativos.",
+      "Ediciones limitadas y numeradas sobre papel Fine Art profesional de archivo, producidas para coleccionistas privados, estudios de interiorismo y espacios corporativos.",
     category: "paisajes-documental",
     heroImage: "/images/portfolio/paisajes-documental/cumbre-nevada-al-alba.jpg",
     intro: [
-      "Cada copia Fine Art se concibe como un objeto físico perdurable. Se imprime por encargo individual mediante sistema Giclée de 12 tintas pigmentadas sobre papel 100% algodón Hahnemühle Photo Rag® de 308 g/m², libre de ácidos y blanqueadores ópticos conforme a la norma de conservación ISO 9706.",
+      "Cada copia Fine Art se concibe como un objeto físico perdurable. Se imprime por encargo individual mediante tintas pigmentadas de archivo sobre papel Fine Art profesional de conservación.",
       "Colaboro con estudios de interiorismo, despachos profesionales, hoteles boutique y coleccionistas particulares para comisariar obras individuales, dípticos o series completas adaptadas a la escala arquitectónica y temperatura lumínica de cada estancia.",
     ],
     deliverables: [
       `Valoración individualizada por obra: Estudio (${FORMAT_RANGES.estudio.min}–${FORMAT_RANGES.estudio.max} €), Galería (${FORMAT_RANGES.galeria.min}–${FORMAT_RANGES.galeria.max} €) y Gran Colección (${FORMAT_RANGES.coleccion.min}–${FORMAT_RANGES.coleccion.max} €)`,
-      "Soporte asignado según la luz de cada captura: Algodón 100% Mate (308g) o Baritado Satinado de Sulfato de Bario (340g)",
-      "Certificado de autenticidad numerado y firmado a mano por Javier Espinosa Martínez (máximo 12 a 30 copias por obra)",
+      "Impresión profesional sobre papel Fine Art de archivo seleccionado para cada fotografía",
+      "Ediciones limitadas y numeradas (máximo 12 a 30 copias por obra)",
       "Asesoramiento visual y simulación a escala real en sala (/prints)",
       "Expedición exclusiva en tubo rígido de alta densidad (sin enmarcar) con papel tisú libre de ácido y envío asegurado",
     ],
     idealFor:
       "Coleccionistas de fotografía contemporánea, estudios de diseño de interiores, arquitectos, hoteles con encanto y sedes corporativas.",
     technicalSpecs: [
-      { label: "Soportes museo", value: "Hahnemühle Photo Rag® 308g & Canson Baryta II 340g" },
-      { label: "Longevidad certificada", value: "Norma ISO 9706 · Tintas pigmentadas de archivo" },
+      { label: "Papel", value: "Papel Fine Art profesional de archivo" },
+      { label: "Tintas", value: "Tintas pigmentadas profesionales de archivo" },
       { label: "Tiradas máximas", value: "12 a 30 ejemplares totales por obra (Objeto de Arte Original)" },
       { label: "Modalidad de entrega", value: "Impresión Fine Art con margen blanco · Envío en tubo rígido" },
     ],
@@ -395,15 +395,15 @@ export const SERVICE_LANDINGS: ServiceLanding[] = [
       },
       {
         step: "02",
-        title: "Prueba de Color e Impresión Giclée",
+        title: "Prueba de Color e Impresión",
         description:
-          "Impresión bajo perfil ICC específico para papel de algodón mate o baritado satinado en laboratorio especializado de Tenerife.",
+          "Impresión bajo perfil ICC específico para papel Fine Art profesional de archivo en laboratorio especializado.",
       },
       {
         step: "03",
-        title: "Firma, Numeración y Certificado",
+        title: "Numeración y Registro de Edición",
         description:
-          "Registro en el libro de ediciones del autor y emisión del Certificado de Autenticidad firmado.",
+          "Registro en el libro de ediciones del autor y numeración de la copia dentro de su serie limitada.",
       },
       {
         step: "04",

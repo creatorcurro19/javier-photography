@@ -116,17 +116,17 @@ export default function PaymentFeedback() {
                 {t("Próximos Pasos:", "Next Steps:")}
               </p>
               <p>
-                1. <strong>{t("Impresión Giclée:", "Giclée Printing:")}</strong>{" "}
+                1. <strong>{t("Impresión profesional:", "Fine Art Printing:")}</strong>{" "}
                 {t(
-                  "Copia producida en papel 100% algodón Hahnemühle Photo Rag 308g bajo norma ISO 9706.",
-                  "Printed onto 100% cotton Hahnemühle Photo Rag 308g archival paper (ISO 9706)."
+                  "Copia producida bajo demanda en papel Fine Art profesional de archivo.",
+                  "Printed to order on professional archival Fine Art paper."
                 )}
               </p>
               <p>
-                2. <strong>{t("Firma y Certificado:", "Signature & Certificate:")}</strong>{" "}
+                2. <strong>{t("Control y embalaje:", "Inspection & Packaging:")}</strong>{" "}
                 {t(
-                  "Numeración correlativa y firma autógrafa a lápiz de grafito.",
-                  "Sequential numbering and hand signature in archival graphite pencil."
+                  "Revisión individual de color y numeración de edición limitada.",
+                  "Color inspection and limited-edition numbering."
                 )}
               </p>
               <p>

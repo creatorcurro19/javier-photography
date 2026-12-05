@@ -158,7 +158,7 @@ export default function WorkEditorModal({
             estudio: 95,
             galeria: 175,
             coleccion: 290,
-            paper: "Hahnemühle Photo Rag 308g (100% Algodón)",
+            paper: "Papel Fine Art profesional de archivo",
             editionTotal: 25,
             score: 85,
           }),
@@ -204,7 +204,7 @@ export default function WorkEditorModal({
         galeria: 175,
         coleccion: 290,
         dimensions: { ...DEFAULT_DIMENSIONS },
-        paper: "Hahnemühle Photo Rag Baryta 315g",
+        paper: "Papel Fine Art profesional de archivo",
         editionTotal: 25,
         score: 85,
       };

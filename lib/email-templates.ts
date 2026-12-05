@@ -70,8 +70,8 @@ function wrapEmailShell(
               <p style="margin:0;">
                 ${
                   isEn
-                    ? "Hahnemühle Photo Rag® 308 gsm · ISO 9706 Archival · Hand-Signed & Numbered COA"
-                    : "Hahnemühle Photo Rag® 308 g/m² · Norma ISO 9706 · Certificado Firmado y Numerado"
+                    ? "Professional Archival Fine Art Paper · Numbered Limited Editions"
+                    : "Papel Fine Art Profesional de Archivo · Ediciones Limitadas Numeradas"
                 }
               </p>
             </td>
@@ -101,7 +101,7 @@ function buildItemsTableHtml(order: CartOrder, lang: SiteLang = "es"): string {
           <div style="font-family:Georgia,serif;font-size:15px;color:#F7F4EE;">${escapeHtml(displayTitle)}</div>
           <div style="font-size:12px;color:#8E8A80;margin-top:3px;">
             ${escapeHtml(displayFormat)} (${escapeHtml(displayDims)}) · ${
-              isEn ? "Unframed Hahnemühle archival print" : "Lámina Fine Art sin enmarcar"
+              isEn ? "Unframed archival Fine Art print" : "Lámina Fine Art sin enmarcar"
             } · ${isEn ? "Qty" : "Cantidad"}: ${item.quantity}
           </div>
         </td>
@@ -191,7 +191,7 @@ export function buildOrderOwnerEmailHtml(order: CartOrder): string {
 
   return wrapEmailShell(
     `Nuevo Pedido Fine Art · ${orderId}`,
-    "Adquisición de Obra Certificada",
+    "Adquisición de Obra de Edición Limitada",
     body,
     "es"
   );
@@ -216,7 +216,7 @@ export function buildOrderCustomerEmailHtml(
     </p>
     ${buildItemsTableHtml(order, "en")}
     <p style="margin:20px 0 0 0;font-size:13px;color:#8E8A80;">
-      Each limited edition print is individually color-checked on 100% cotton Hahnemühle Photo Rag® 308 gsm paper, hand-signed and sequentially numbered before insured tube shipping. ${escapeHtml(plazos.copias)}
+      Each limited edition print is individually color-checked on professional archival Fine Art paper and sequentially numbered before insured tube shipping. ${escapeHtml(plazos.copias)}
     </p>
   `
     : `
@@ -229,7 +229,7 @@ export function buildOrderCustomerEmailHtml(
     </p>
     ${buildItemsTableHtml(order, "es")}
     <p style="margin:20px 0 0 0;font-size:13px;color:#8E8A80;">
-      Cada ejemplar se produce bajo demanda con supervisión de color sobre papel 100% algodón Hahnemühle Photo Rag® 308 g/m², numerado y firmado a mano por el autor. ${escapeHtml(plazos.copias)}
+      Cada ejemplar se produce bajo demanda con supervisión de color sobre papel Fine Art profesional de archivo y numerado dentro de su edición limitada. ${escapeHtml(plazos.copias)}
     </p>
   `;
 
@@ -334,7 +334,7 @@ export function buildWelcomeSubscriberEmailHtml(params: {
   const wallpaperBlock = `
     <div style="margin:20px 0;padding:16px 20px;border:1px solid rgba(255,255,255,0.08);background-color:#0E0F11;">
       <div style="font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:#C5A880;margin-bottom:10px;">
-        ${isEn ? "Your 3 Free Signed 4K Wallpapers" : "Tus 3 Fondos de Pantalla 4K Firmados (Gratis)"}
+        ${isEn ? "Your 3 Free 4K Wallpapers" : "Tus 3 Fondos de Pantalla 4K (Gratis)"}
       </div>
       <p style="margin:6px 0;font-size:13px;">
         • <a href="${siteBase}/downloads/wallpapers/jaral-ojos-de-ambar-4k.jpg" style="color:#E5D3B3;text-decoration:underline;">${isEn ? "Amber Eyes — Lynx (4K Desktop)" : "Ojos de Ámbar — Lince (4K Escritorio)"}</a>
@@ -354,7 +354,7 @@ export function buildWelcomeSubscriberEmailHtml(params: {
       Welcome to the <strong style="color:#F7F4EE;">JARAL Collector's Circle</strong> by Javier Espinosa.
     </p>
     <p style="margin:0 0 16px 0;">
-      You now have priority access to newly released limited editions (strictly capped at 12–25 signed prints on 100% cotton Hahnemühle Photo Rag 308 gsm paper), studio field notes, and private collector releases.
+      You now have priority access to newly released limited editions (strictly capped at 12–25 numbered prints on professional archival Fine Art paper), studio field notes, and private collector releases.
     </p>
     ${promoBlock}
     ${wallpaperBlock}
@@ -367,7 +367,7 @@ export function buildWelcomeSubscriberEmailHtml(params: {
       Bienvenido/a al <strong style="color:#F7F4EE;">Círculo de Coleccionistas de JARAL</strong> (Javier Espinosa).
     </p>
     <p style="margin:0 0 16px 0;">
-      Recibirás acceso anticipado a nuevas ediciones limitadas (numeradas y firmadas sobre papel 100% algodón Hahnemühle Photo Rag 308 g/m²) y crónicas de campo antes de su publicación general.
+      Recibirás acceso anticipado a nuevas ediciones limitadas y numeradas sobre papel Fine Art profesional de archivo, además de crónicas de campo antes de su publicación general.
     </p>
     ${promoBlock}
     ${wallpaperBlock}
@@ -408,14 +408,14 @@ export function buildGiftCardEmailHtml(params: {
     <p style="margin:0 0 16px 0;">
       ${
         isEn
-          ? `<strong style="color:#F7F4EE;">${escapeHtml(params.senderName)}</strong> has gifted you a <strong style="color:#C5A880;">JARAL Fine Art Gift Card</strong> valid toward any signed limited-edition print on 100% cotton Hahnemühle paper.`
-          : `<strong style="color:#F7F4EE;">${escapeHtml(params.senderName)}</strong> te ha regalado una <strong style="color:#C5A880;">Tarjeta Regalo Fine Art de JARAL</strong> canjeable por cualquier lámina de edición limitada firmada sobre papel algodón Hahnemühle.`
+          ? `<strong style="color:#F7F4EE;">${escapeHtml(params.senderName)}</strong> has gifted you a <strong style="color:#C5A880;">JARAL Fine Art Gift Card</strong> valid toward any numbered limited-edition print on professional archival Fine Art paper.`
+          : `<strong style="color:#F7F4EE;">${escapeHtml(params.senderName)}</strong> te ha regalado una <strong style="color:#C5A880;">Tarjeta Regalo Fine Art de JARAL</strong> canjeable por cualquier lámina de edición limitada sobre papel Fine Art profesional de archivo.`
       }
     </p>
     ${noteBlock}
     <div style="margin:22px 0;padding:22px 20px;border:1px solid rgba(197,168,128,0.5);background-color:#0E0F11;text-align:center;">
       <div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#C5A880;">
-        ${isEn ? "Fine Art Gift Certificate" : "Tarjeta Regalo Fine Art"} · ${escapeHtml(params.amountLabel)}
+        ${isEn ? "Fine Art Gift Voucher" : "Tarjeta Regalo Fine Art"} · ${escapeHtml(params.amountLabel)}
       </div>
       <div style="margin-top:10px;font-family:monospace;font-size:22px;letter-spacing:4px;color:#F7F4EE;font-weight:bold;">
         ${escapeHtml(params.giftCode)}
@@ -476,13 +476,13 @@ export function buildStripePaymentCustomerEmailHtml(params: {
           ? `<p style="margin:4px 0;"><strong style="color:#F7F4EE;">${isEn ? "Shipping address:" : "Envío:"}</strong> ${escapeHtml(params.shippingAddress)}</p>`
           : ""
       }
-      <p style="margin:4px 0;"><strong style="color:#F7F4EE;">${isEn ? "Paper & Certificate:" : "Soporte y Certificado:"}</strong> Hahnemühle Photo Rag® 308 g/m² · ISO 9706</p>
+      <p style="margin:4px 0;"><strong style="color:#F7F4EE;">${isEn ? "Archival Paper:" : "Soporte de Archivo:"}</strong> ${isEn ? "Professional Archival Fine Art Paper · Numbered Edition" : "Papel Fine Art Profesional de Archivo · Edición Numerada"}</p>
     </div>
     <p style="margin:16px 0 0 0;font-size:13px;color:#8E8A80;">
       ${
         isEn
-          ? `Each edition print is produced to museum standard, hand-signed and sequentially numbered in graphite pencil before insured dispatch in a high-density rigid tube. ${escapeHtml(plazos.copias)}`
-          : `Cada ejemplar se produce bajo demanda con supervisión de color sobre papel 100% algodón Hahnemühle Photo Rag® 308 g/m², numerado y firmado a mano por el autor. ${escapeHtml(plazos.copias)}`
+          ? `Each edition print is color-checked on professional archival Fine Art paper and sequentially numbered before insured dispatch in a high-density rigid tube. ${escapeHtml(plazos.copias)}`
+          : `Cada ejemplar se produce bajo demanda con supervisión de color sobre papel Fine Art profesional de archivo, numerado dentro de su edición limitada. ${escapeHtml(plazos.copias)}`
       }
     </p>
   `;

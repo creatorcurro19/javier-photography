@@ -279,7 +279,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "70 × 100 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 25,
       "score": 76
     },
@@ -334,7 +334,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "70 × 100 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 25,
       "score": 77
     },
@@ -388,7 +388,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Canson Infinity Baryta Prestige II 340g / Hahnemühle Photo Rag Baryta 315g (Baritado)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 20,
       "score": 83
     },
@@ -442,7 +442,7 @@ export const WORKS: Photo[] = [
         "galeria": "45 × 80 cm",
         "coleccion": "60 × 105 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 12,
       "score": 92
     },
@@ -495,7 +495,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 62 cm",
         "coleccion": "70 × 88 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 30,
       "score": 75
     },
@@ -550,7 +550,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 18,
       "score": 84
     },
@@ -601,7 +601,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 30,
       "score": 74
     },
@@ -654,7 +654,7 @@ export const WORKS: Photo[] = [
         "galeria": "45 × 80 cm",
         "coleccion": "60 × 105 cm"
       },
-      "paper": "Canson Infinity Baryta Prestige II 340g / Hahnemühle Photo Rag Baryta 315g (Baritado)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 12,
       "score": 90
     },
@@ -707,7 +707,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Canson Infinity Baryta Prestige II 340g / Hahnemühle Photo Rag Baryta 315g (Baritado)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 20,
       "score": 84
     },
@@ -761,7 +761,7 @@ export const WORKS: Photo[] = [
         "galeria": "45 × 80 cm",
         "coleccion": "60 × 105 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 12,
       "score": 95
     },
@@ -810,7 +810,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 25,
       "score": 79
     },
@@ -858,7 +858,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "70 × 100 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 18,
       "score": 87
     },
@@ -908,7 +908,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "70 × 100 cm"
       },
-      "paper": "Canson Infinity Baryta Prestige II 340g / Hahnemühle Photo Rag Baryta 315g (Baritado)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 25,
       "score": 79
     },
@@ -959,7 +959,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Canson Infinity Baryta Prestige II 340g / Hahnemühle Photo Rag Baryta 315g (Baritado)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 25,
       "score": 83
     },
@@ -1009,7 +1009,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 18,
       "score": 85
     },
@@ -1060,7 +1060,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 25,
       "score": 78
     },
@@ -1108,7 +1108,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "70 × 100 cm"
       },
-      "paper": "Canson Infinity Baryta Prestige II 340g / Hahnemühle Photo Rag Baryta 315g (Baritado)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 25,
       "score": 78
     },
@@ -1162,7 +1162,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Canson Infinity Baryta Prestige II 340g / Hahnemühle Photo Rag Baryta 315g (Baritado)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 18,
       "score": 86
     },
@@ -1214,7 +1214,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "70 × 100 cm"
       },
-      "paper": "Canson Infinity Baryta Prestige II 340g / Hahnemühle Photo Rag Baryta 315g (Baritado)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 25,
       "score": 79
     },
@@ -1267,7 +1267,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "70 × 100 cm"
       },
-      "paper": "Canson Infinity Baryta Prestige II 340g / Hahnemühle Photo Rag Baryta 315g (Baritado)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 18,
       "score": 87
     },
@@ -1319,7 +1319,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "70 × 100 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 30,
       "score": 75
     },
@@ -1369,7 +1369,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "70 × 100 cm"
       },
-      "paper": "Canson Infinity Baryta Prestige II 340g / Hahnemühle Photo Rag Baryta 315g (Baritado)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 25,
       "score": 77
     },
@@ -1421,7 +1421,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "70 × 100 cm"
       },
-      "paper": "Canson Infinity Baryta Prestige II 340g / Hahnemühle Photo Rag Baryta 315g (Baritado)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 18,
       "score": 87
     },
@@ -1474,7 +1474,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "70 × 100 cm"
       },
-      "paper": "Canson Infinity Baryta Prestige II 340g / Hahnemühle Photo Rag Baryta 315g (Baritado)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 20,
       "score": 84
     },
@@ -1526,7 +1526,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "70 × 100 cm"
       },
-      "paper": "Canson Infinity Baryta Prestige II 340g / Hahnemühle Photo Rag Baryta 315g (Baritado)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 25,
       "score": 79
     },
@@ -1577,7 +1577,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "70 × 100 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 25,
       "score": 79
     },
@@ -1629,7 +1629,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Canson Infinity Baryta Prestige II 340g / Hahnemühle Photo Rag Baryta 315g (Baritado)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 15,
       "score": 90
     },
@@ -1682,7 +1682,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "70 × 100 cm"
       },
-      "paper": "Canson Infinity Baryta Prestige II 340g / Hahnemühle Photo Rag Baryta 315g (Baritado)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 25,
       "score": 81
     },
@@ -1737,7 +1737,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "70 × 100 cm"
       },
-      "paper": "Canson Infinity Baryta Prestige II 340g / Hahnemühle Photo Rag Baryta 315g (Baritado)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 12,
       "score": 93
     },
@@ -1792,7 +1792,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "70 × 100 cm"
       },
-      "paper": "Canson Infinity Baryta Prestige II 340g / Hahnemühle Photo Rag Baryta 315g (Baritado)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 15,
       "score": 88
     },
@@ -1844,7 +1844,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Canson Infinity Baryta Prestige II 340g / Hahnemühle Photo Rag Baryta 315g (Baritado)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 25,
       "score": 81
     },
@@ -1895,7 +1895,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Canson Infinity Baryta Prestige II 340g / Hahnemühle Photo Rag Baryta 315g (Baritado)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 25,
       "score": 81
     },
@@ -1943,7 +1943,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 62 cm",
         "coleccion": "70 × 88 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 15,
       "score": 88
     },
@@ -1992,7 +1992,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "70 × 100 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 12,
       "score": 92
     },
@@ -2042,7 +2042,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 18,
       "score": 89
     },
@@ -2091,7 +2091,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 25,
       "score": 79
     },
@@ -2137,7 +2137,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Canson Infinity Baryta Prestige II 340g / Hahnemühle Photo Rag Baryta 315g (Baritado)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 25,
       "score": 79
     },
@@ -2185,7 +2185,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 30,
       "score": 75
     },
@@ -2235,7 +2235,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 25,
       "score": 79
     },
@@ -2283,7 +2283,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Canson Infinity Baryta Prestige II 340g / Hahnemühle Photo Rag Baryta 315g (Baritado)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 25,
       "score": 79
     },
@@ -2331,7 +2331,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Canson Infinity Baryta Prestige II 340g / Hahnemühle Photo Rag Baryta 315g (Baritado)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 25,
       "score": 82
     },
@@ -2379,7 +2379,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 20,
       "score": 84
     },
@@ -2429,7 +2429,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Canson Infinity Baryta Prestige II 340g / Hahnemühle Photo Rag Baryta 315g (Baritado)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 25,
       "score": 79
     },
@@ -2479,7 +2479,7 @@ export const WORKS: Photo[] = [
         "galeria": "45 × 80 cm",
         "coleccion": "60 × 105 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 20,
       "score": 83
     },
@@ -2532,7 +2532,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 25,
       "score": 77
     },
@@ -2583,7 +2583,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 20,
       "score": 83
     },
@@ -2631,7 +2631,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "70 × 100 cm"
       },
-      "paper": "Canson Infinity Baryta Prestige II 340g / Hahnemühle Photo Rag Baryta 315g (Baritado)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 30,
       "score": 76
     },
@@ -2681,7 +2681,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 25,
       "score": 81
     },
@@ -2731,7 +2731,7 @@ export const WORKS: Photo[] = [
         "galeria": "45 × 80 cm",
         "coleccion": "60 × 105 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 18,
       "score": 85
     },
@@ -2784,7 +2784,7 @@ export const WORKS: Photo[] = [
         "galeria": "45 × 80 cm",
         "coleccion": "60 × 105 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 20,
       "score": 84
     },
@@ -2839,7 +2839,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Canson Infinity Baryta Prestige II 340g / Hahnemühle Photo Rag Baryta 315g (Baritado)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 25,
       "score": 81
     },
@@ -2886,7 +2886,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "70 × 100 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 20,
       "score": 84
     },
@@ -2935,7 +2935,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 12,
       "score": 90
     },
@@ -2984,7 +2984,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "70 × 100 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 30,
       "score": 76
     },
@@ -3034,7 +3034,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 25,
       "score": 80
     },
@@ -3083,7 +3083,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 30,
       "score": 75
     },
@@ -3130,7 +3130,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 25,
       "score": 80
     },
@@ -3179,7 +3179,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 30,
       "score": 76
     },
@@ -3228,7 +3228,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 30,
       "score": 76
     },
@@ -3277,7 +3277,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 18,
       "score": 85
     },
@@ -3326,7 +3326,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 25,
       "score": 82
     },
@@ -3375,7 +3375,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 20,
       "score": 83
     },
@@ -3424,7 +3424,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "70 × 100 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 25,
       "score": 83
     },
@@ -3473,7 +3473,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 18,
       "score": 84
     },
@@ -3522,7 +3522,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 25,
       "score": 79
     },
@@ -3571,7 +3571,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 18,
       "score": 85
     },
@@ -3620,7 +3620,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 25,
       "score": 79
     },
@@ -3669,7 +3669,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 25,
       "score": 81
     },
@@ -3721,7 +3721,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "70 × 100 cm"
       },
-      "paper": "Canson Infinity Baryta Prestige II 340g / Hahnemühle Photo Rag Baryta 315g (Baritado)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 18,
       "score": 88
     },
@@ -3773,7 +3773,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "70 × 100 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 20,
       "score": 84
     },
@@ -3821,7 +3821,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 25,
       "score": 79
     },
@@ -3868,7 +3868,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 25,
       "score": 78
     },
@@ -3915,7 +3915,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 18,
       "score": 85
     },
@@ -3964,7 +3964,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 30,
       "score": 76
     },
@@ -4011,7 +4011,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "70 × 100 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 18,
       "score": 87
     },
@@ -4060,7 +4060,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "70 × 100 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 12,
       "score": 92
     },
@@ -4112,7 +4112,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 18,
       "score": 87
     },
@@ -4160,7 +4160,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 18,
       "score": 86
     },
@@ -4209,7 +4209,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "70 × 100 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 12,
       "score": 92
     },
@@ -4262,7 +4262,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "70 × 100 cm"
       },
-      "paper": "Canson Infinity Baryta Prestige II 340g / Hahnemühle Photo Rag Baryta 315g (Baritado)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 12,
       "score": 92
     },
@@ -4312,7 +4312,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 20,
       "score": 83
     },
@@ -4362,7 +4362,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 18,
       "score": 86
     },
@@ -4410,7 +4410,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 20,
       "score": 84
     },
@@ -4460,7 +4460,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 18,
       "score": 86
     },
@@ -4509,7 +4509,7 @@ export const WORKS: Photo[] = [
         "galeria": "45 × 80 cm",
         "coleccion": "60 × 105 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 18,
       "score": 87
     },
@@ -4559,7 +4559,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 12,
       "score": 90
     },
@@ -4610,7 +4610,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 75 cm",
         "coleccion": "70 × 105 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 20,
       "score": 85
     },
@@ -4662,7 +4662,7 @@ export const WORKS: Photo[] = [
         "galeria": "45 × 80 cm",
         "coleccion": "60 × 105 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 15,
       "score": 92
     },
@@ -4715,7 +4715,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "70 × 100 cm"
       },
-      "paper": "Canson Infinity Baryta Prestige II 340g / Hahnemühle Photo Rag Baryta 315g (Baritado)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 15,
       "score": 89
     },
@@ -4767,7 +4767,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Canson Infinity Baryta Prestige II 340g / Hahnemühle Photo Rag Baryta 315g (Baritado)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 20,
       "score": 86
     },
@@ -4820,7 +4820,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "70 × 100 cm"
       },
-      "paper": "Canson Infinity Baryta Prestige II 340g / Hahnemühle Photo Rag Baryta 315g (Baritado)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 18,
       "score": 87
     },
@@ -4872,7 +4872,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "70 × 100 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 25,
       "score": 82
     },
@@ -4924,7 +4924,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 70 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 25,
       "score": 80
     },
@@ -4977,7 +4977,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 62 cm",
         "coleccion": "70 × 88 cm"
       },
-      "paper": "Canson Infinity Baryta Prestige II 340g / Hahnemühle Photo Rag Baryta 315g (Baritado)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 25,
       "score": 82
     },
@@ -5033,7 +5033,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 62 cm",
         "coleccion": "70 × 88 cm"
       },
-      "paper": "Canson Infinity Baryta Prestige II 340g / Hahnemühle Photo Rag Baryta 315g (Baritado)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 18,
       "score": 87
     },
@@ -5083,7 +5083,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 75 cm",
         "coleccion": "70 × 105 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 20,
       "score": 94
     },
@@ -5129,7 +5129,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 75 cm",
         "coleccion": "70 × 105 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 20,
       "score": 93
     },
@@ -5174,7 +5174,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 75 cm",
         "coleccion": "70 × 105 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 25,
       "score": 88
     },
@@ -5223,7 +5223,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 75 cm",
         "coleccion": "70 × 105 cm"
       },
-      "paper": "Canson Infinity Baryta Prestige II 340g / Hahnemühle Photo Rag Baryta 315g (Baritado)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 20,
       "score": 91
     },
@@ -5268,7 +5268,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 75 cm",
         "coleccion": "70 × 105 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 25,
       "score": 86
     },
@@ -5321,7 +5321,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 75 cm",
         "coleccion": "70 × 105 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 25,
       "score": 82
     },
@@ -5375,7 +5375,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 75 cm",
         "coleccion": "60 × 90 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 15,
       "score": 90
     },
@@ -5427,7 +5427,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 75 cm",
         "coleccion": "70 × 105 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 18,
       "score": 88
     },
@@ -5480,7 +5480,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 75 cm",
         "coleccion": "70 × 105 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 15,
       "score": 89
     },
@@ -5533,7 +5533,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 75 cm",
         "coleccion": "70 × 105 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 20,
       "score": 84
     },
@@ -5585,7 +5585,7 @@ export const WORKS: Photo[] = [
         "galeria": "45 × 80 cm",
         "coleccion": "60 × 107 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 15,
       "score": 89
     },
@@ -5637,7 +5637,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 75 cm",
         "coleccion": "70 × 105 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 18,
       "score": 86
     },
@@ -5689,7 +5689,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 75 cm",
         "coleccion": "70 × 105 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 18,
       "score": 88
     },
@@ -5741,7 +5741,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 75 cm",
         "coleccion": "70 × 105 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 18,
       "score": 87
     },
@@ -5793,7 +5793,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 75 cm",
         "coleccion": "70 × 105 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g / Canson Rag Photographique 310g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 15,
       "score": 89
     },
@@ -5844,7 +5844,7 @@ export const WORKS: Photo[] = [
         "galeria": "50 × 75 cm",
         "coleccion": "70 × 105 cm"
       },
-      "paper": "Hahnemühle Photo Rag® 308g (100% Algodón Mate)",
+      "paper": "Papel Fine Art profesional de archivo",
       "editionTotal": 20,
       "score": 85
     },
