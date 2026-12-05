@@ -768,8 +768,7 @@ export const WORKS: Photo[] = [
     "series": "Entre la Bruma y el Volcán: Paisaje Insular",
     "seriesSlug": "entre-la-bruma-y-el-volcan",
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 320) apto para ampliación hasta Gran Colección (60 × 105 cm).",
-    "heroOrder": 2
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 320) apto para ampliación hasta Gran Colección (60 × 105 cm)."
   },
   {
     "id": "pd-03",
@@ -5848,7 +5847,8 @@ export const WORKS: Photo[] = [
       "score": 85
     },
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,3 MP a ISO 100 apto para ampliación hasta Gran Colección (70 × 105 cm)."
+    "maxFormatReason": "Archivo máster de 32,3 MP a ISO 100 apto para ampliación hasta Gran Colección (70 × 105 cm).",
+    "heroOrder": 2
   }
 ];
 
