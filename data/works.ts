@@ -58,7 +58,6 @@ export const SERIES: Project[] = [
       "pd-04",
       "pd-01",
       "pd-06",
-      "vc-26",
       "pd-18",
       "pd-19"
     ]
@@ -3383,55 +3382,6 @@ export const WORKS: Photo[] = [
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 2500) apto para ampliación hasta Gran Colección (60 × 90 cm).",
     "story": "En los pasillos del zoco de Marrakech, 100mm (f/6.3 · 1/1000s · ISO 2500) aísla la densidad cromática de las especias y cestos aprovechando solo la luz natural que se cuela desde arriba."
-  },
-  {
-    "id": "vc-26",
-    "slug": "estratos-volcanicos-junto-al-mar",
-    "title": "Páginas de Tierra y Sal",
-    "category": "paisajes-documental",
-    "image": "/images/portfolio/paisajes-documental/estratos-volcanicos-junto-al-mar.jpg",
-    "width": 3200,
-    "height": 2133,
-    "alt": "Estratos geológicos y pliegues de roca volcánica junto al mar iluminados por el sol cálido de la tarde en Canarias",
-    "camera": "Canon EOS R7",
-    "lens": "Canon RF-S 18-150mm f/3.5-6.3 IS STM",
-    "iso": 250,
-    "aperture": "f/5.6",
-    "shutter": "1/800s",
-    "focalLength": "50mm",
-    "description": "Capas de ceniza antigua esculpidas por el viento y el mar, encendidas por la luz oblicua de la tarde.",
-    "year": 2026,
-    "featured": false,
-    "prints": true,
-    "licensing": true,
-    "keywords": [
-      "estratos volcánicos",
-      "geología canaria",
-      "acantilado costero",
-      "islas canarias",
-      "paisaje mineral",
-      "volcanic geology"
-    ],
-    "location": "Costa Volcánica, Islas Canarias",
-    "country": "España",
-    "pricing": {
-      "estudio": 135,
-      "galeria": 240,
-      "coleccion": 395,
-      "dimensions": {
-        "estudio": "30 × 45 cm",
-        "galeria": "50 × 70 cm",
-        "coleccion": "70 × 100 cm"
-      },
-      "paper": "Papel Fine Art profesional de archivo",
-      "editionTotal": 25,
-      "score": 83
-    },
-    "series": "Entre la Bruma y el Volcán: Paisaje Insular",
-    "seriesSlug": "entre-la-bruma-y-el-volcan",
-    "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 250) apto para ampliación hasta Gran Colección (70 × 100 cm).",
-    "story": "Con 50mm a f/5.6 y 1/800s (ISO 250) en la costa volcánica de Canarias, la luz oblicua de la tarde destaca cada estrato de ceniza sedimentada frente al movimiento del mar."
   },
   {
     "id": "vc-27",
