@@ -3880,7 +3880,7 @@ export const WORKS: Photo[] = [
     "id": "vc-36",
     "slug": "escalinata-de-la-kasbah",
     "title": "La Escala del Tiempo",
-    "category": "arquitectura-urbana",
+    "category": "viajes-cultura",
     "image": "/images/portfolio/arquitectura-urbana/escalinata-de-la-kasbah.jpg",
     "width": 2400,
     "height": 3200,
