@@ -58,7 +58,6 @@ export const SERIES: Project[] = [
       "pd-04",
       "pd-01",
       "pd-06",
-      "vc-26",
       "pd-18",
       "pd-19"
     ]
@@ -768,8 +767,7 @@ export const WORKS: Photo[] = [
     "series": "Entre la Bruma y el Volcán: Paisaje Insular",
     "seriesSlug": "entre-la-bruma-y-el-volcan",
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 320) apto para ampliación hasta Gran Colección (60 × 105 cm).",
-    "heroOrder": 2
+    "maxFormatReason": "Archivo máster de 32,5 MP (ISO 320) apto para ampliación hasta Gran Colección (60 × 105 cm)."
   },
   {
     "id": "pd-03",
@@ -3428,8 +3426,6 @@ export const WORKS: Photo[] = [
       "editionTotal": 25,
       "score": 83
     },
-    "series": "Entre la Bruma y el Volcán: Paisaje Insular",
-    "seriesSlug": "entre-la-bruma-y-el-volcan",
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 250) apto para ampliación hasta Gran Colección (70 × 100 cm).",
     "story": "Con 50mm a f/5.6 y 1/800s (ISO 250) en la costa volcánica de Canarias, la luz oblicua de la tarde destaca cada estrato de ceniza sedimentada frente al movimiento del mar."
@@ -4019,8 +4015,7 @@ export const WORKS: Photo[] = [
     "seriesSlug": "silencio-del-desierto",
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 100) apto para ampliación hasta Gran Colección (70 × 100 cm).",
-    "story": "A 111mm (f/6.3 · 1/1600s · ISO 100) en el Sahara, la focal larga agranda el disco solar en el horizonte y reduce las dos figuras sobre la duna a siluetas mínimas frente al desierto.",
-    "heroOrder": 4
+    "story": "A 111mm (f/6.3 · 1/1600s · ISO 100) en el Sahara, la focal larga agranda el disco solar en el horizonte y reduce las dos figuras sobre la duna a siluetas mínimas frente al desierto."
   },
   {
     "id": "vc-39",
@@ -4673,6 +4668,7 @@ export const WORKS: Photo[] = [
     "wildlifeCondition": "libre",
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 400) apto para ampliación hasta Gran Colección (60 × 105 cm).",
+    "heroOrder": 4,
     "condiciones": "sin indicar",
     "story": "En las crestas ventosas de Anaga, trabajar a 50mm (f/5.6 · 1/800s) sin acercarse de más permitió situar al cuervo canario en su escala real frente a la bruma y las laderas volcánicas."
   },
@@ -5310,8 +5306,6 @@ export const WORKS: Photo[] = [
       "600mm",
       "ring-necked parakeet"
     ],
-    "series": "Macaronesia: Fauna y Costa Volcánica",
-    "seriesSlug": "biodiversidad-canaria",
     "pricing": {
       "estudio": 115,
       "galeria": 205,
@@ -5814,7 +5808,7 @@ export const WORKS: Photo[] = [
     "aperture": "f/6.3",
     "shutter": "1/500s",
     "iso": 100,
-    "featured": true,
+    "featured": false,
     "prints": true,
     "licensing": true,
     "image": "/images/portfolio/viajes-cultura/siesta-en-la-medina.jpg",
@@ -5848,7 +5842,8 @@ export const WORKS: Photo[] = [
       "score": 85
     },
     "maxRecommendedFormat": "coleccion",
-    "maxFormatReason": "Archivo máster de 32,3 MP a ISO 100 apto para ampliación hasta Gran Colección (70 × 105 cm)."
+    "maxFormatReason": "Archivo máster de 32,3 MP a ISO 100 apto para ampliación hasta Gran Colección (70 × 105 cm).",
+    "heroOrder": 2
   }
 ];
 
