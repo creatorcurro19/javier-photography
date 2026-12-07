@@ -30,6 +30,7 @@ import Container from "@/components/ui/Container";
 import { AndalusianPageBackdrop } from "@/components/ui/AndalusianMotif";
 import { getAllCuadernoPosts, getCuadernoPostBySlug } from "@/data/cuaderno";
 import { getFormatPriceRanges } from "@/data/formatos";
+import { getLicensingFaqs } from "@/data/licensing-faqs";
 import { getPlazos } from "@/data/plazos";
 import { getServiceLandingBySlug, SERVICE_AREA } from "@/data/service-landings";
 import { getLocalizedServiceLanding, SERVICE_AREA_EN } from "@/data/service-landings-en";
@@ -61,7 +62,10 @@ import {
   generateCollectionListSchema,
   generateContactPageSchema,
   generateFAQSchema,
+  generateLicensingServiceSchema,
+  generateOnlineStoreSchema,
   generatePhotoSchema,
+  generatePrintsCatalogOfferSchema,
   generateProjectSchema,
   generateServiceSchema,
   generateWebSiteSchema,
@@ -91,7 +95,7 @@ export function getHomeMetadata(lang: SiteLang): Metadata {
 export function HomeView({ lang }: { lang: SiteLang }) {
   return (
     <>
-      <JsonLd data={generateWebSiteSchema(lang)} />
+      <JsonLd data={[generateWebSiteSchema(lang), generateOnlineStoreSchema(lang)]} />
       <Hero />
       <GalleryTrustStrip />
       <CollectorFavorites />
@@ -524,6 +528,7 @@ export function PrintsView({ lang }: { lang: SiteLang }) {
       <JsonLd
         data={[
           printsCatalogSchema,
+          generatePrintsCatalogOfferSchema(lang, priceRanges, printable.length),
           generateFAQSchema(printFaqs),
           generateBreadcrumbSchema(
             [
@@ -717,16 +722,20 @@ export function LicensingView({ lang }: { lang: SiteLang }) {
   return (
     <>
       <JsonLd
-        data={generateBreadcrumbSchema(
-          [
-            { name: lang === "en" ? "Home" : "Inicio", path: "/" },
-            {
-              name: lang === "en" ? "Image Licensing" : "Licencias de Imagen",
-              path: "/licensing",
-            },
-          ],
-          lang
-        )}
+        data={[
+          generateLicensingServiceSchema(lang),
+          generateFAQSchema(getLicensingFaqs(lang)),
+          generateBreadcrumbSchema(
+            [
+              { name: lang === "en" ? "Home" : "Inicio", path: "/" },
+              {
+                name: lang === "en" ? "Image Licensing" : "Licencias de Imagen",
+                path: "/licensing",
+              },
+            ],
+            lang
+          ),
+        ]}
       />
       <LicensingPageContent
         totalLicensedCount={allLicensed.length}

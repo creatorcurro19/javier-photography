@@ -128,7 +128,15 @@ function isValidInternalPath(rawPath) {
     const slug = cleanPath.slice("/cuaderno/".length);
     return cuadernoSlugs.has(slug);
   }
-  if (cleanPath === "/sitemap.xml" || cleanPath === "/robots.txt" || cleanPath === "/manifest.webmanifest") {
+  if (
+    cleanPath === "/sitemap.xml" ||
+    cleanPath === "/image-sitemap.xml" ||
+    cleanPath === "/feed.xml" ||
+    cleanPath === "/llms.txt" ||
+    cleanPath === "/llms-full.txt" ||
+    cleanPath === "/robots.txt" ||
+    cleanPath === "/manifest.webmanifest"
+  ) {
     return true;
   }
   if (cleanPath.startsWith("/guias/")) {

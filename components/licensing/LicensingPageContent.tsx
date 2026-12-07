@@ -8,6 +8,7 @@ import {
   AndalusianCenefa,
   AndalusianPageBackdrop,
 } from "@/components/ui/AndalusianMotif";
+import { getLicensingFaqs } from "@/data/licensing-faqs";
 import { getPlazos } from "@/data/plazos";
 import { SITE_CONFIG } from "@/data/site-config";
 import { formatUsd, useUsdRate } from "@/lib/currency";
@@ -365,6 +366,35 @@ export default function LicensingPageContent({
             })}
           </div>
         </div>
+
+        {/* FAQs de Licencias y Cesión */}
+        <section
+          aria-labelledby="licensing-faqs"
+          className="mt-20 border-t border-white/[0.1] pt-12"
+        >
+          <p className="font-mono text-[10px] uppercase tracking-[0.35em] text-[#8E8A80]">
+            {t("Preguntas Frecuentes", "Frequently Asked Questions")}
+          </p>
+          <h2 id="licensing-faqs" className="mt-2 font-serif text-3xl font-light text-[#EBE7DF]">
+            {t("Dudas habituales sobre licencias de imagen", "Common Questions on Image Licensing")}
+          </h2>
+          <div className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-2">
+            {getLicensingFaqs(lang).map((item) => (
+              <details
+                key={item.q}
+                className="group border border-[#202226] bg-[#151618]/40 p-6 transition hover:border-[#8E8A80]/50"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-lg text-[#EBE7DF]">
+                  <span>{item.q}</span>
+                  <span className="text-xs text-[#C5A880] transition group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-4 text-xs font-light leading-relaxed text-[#EBE7DF]/80">
+                  {item.a}
+                </p>
+              </details>
+            ))}
+          </div>
+        </section>
 
         {/* Agency Note & Direct CTA */}
         <div className="mt-20 border-t border-white/[0.1] pt-12">

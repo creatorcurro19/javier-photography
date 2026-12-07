@@ -19,7 +19,16 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: ["/", "/en/", "/_opt/", "/images/", "/api/og", "/api/pin-image/"],
+        allow: [
+          "/",
+          "/en/",
+          "/_opt/",
+          "/images/",
+          "/api/og",
+          "/api/pin-image/",
+          "/llms.txt",
+          "/llms-full.txt",
+        ],
         disallow: disallowed,
       },
       {

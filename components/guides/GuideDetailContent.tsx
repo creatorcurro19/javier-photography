@@ -70,6 +70,12 @@ export default function GuideDetailContent({
               >
                 {t("Tarjeta regalo", "Fine Art Gift Card")}
               </Link>
+              <Link
+                href="/servicios/copias-fine-art-coleccionismo"
+                className="inline-flex min-h-[44px] items-center text-xs text-[#A39E93] underline underline-offset-4 decoration-white/25 transition hover:text-[#C5A880] hover:decoration-[#C5A880]"
+              >
+                {t("Proyectos de interiorismo", "Collector & Interior Advisory")}
+              </Link>
             </div>
           </div>
 

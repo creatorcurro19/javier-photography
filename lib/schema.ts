@@ -1,3 +1,4 @@
+import { BASE_PRINT_FORMATS, type PrintFormatId } from "@/data/formatos";
 import { SITE_CONFIG, SITE_SETTINGS } from "@/data/site-config";
 import { DEFAULT_EUR_USD_RATE, eurToUsd } from "@/lib/fx-constants";
 import { localizeHref, translatePaper, type SiteLang } from "@/lib/i18n-helpers";
@@ -24,6 +25,38 @@ export function generateWebSiteSchema(lang: SiteLang = "es") {
       ? "JARAL — Fine Art Editions by Javier Espinosa"
       : "JARAL — Ediciones Fine Art de Javier Espinosa",
     url: absoluteUrl(localizeHref("/", lang)),
+    inLanguage: isEn ? "en-US" : "es-ES",
+    description: isEn
+      ? "JARAL is the independent Fine Art print house of Javier Espinosa: numbered limited-edition wildlife, volcanic landscape, classic rally, and architecture photographs on professional archival Fine Art paper shipped worldwide."
+      : "JARAL es la casa de ediciones Fine Art de Javier Espinosa: fotografía de naturaleza, paisajes, arquitectura, motor clásico y cultura con luz natural sobre papel Fine Art profesional de archivo.",
+    publisher: {
+      "@id": absoluteUrl("/#organization"),
+    },
+    creator: {
+      "@id": absoluteUrl("/#author"),
+    },
+    potentialAction: {
+      "@type": "SearchAction",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: searchTarget,
+      },
+      "query-input": "required name=search_term_string",
+    },
+  };
+}
+
+export function generateOnlineStoreSchema(lang: SiteLang = "es") {
+  const isEn = lang === "en";
+  return {
+    "@context": "https://schema.org",
+    "@type": ["OnlineStore", "ArtGallery"],
+    "@id": absoluteUrl("/#organization"),
+    name: "JARAL",
+    alternateName: isEn
+      ? "JARAL Fine Art Editions"
+      : "JARAL — Ediciones Fine Art",
+    url: absoluteUrl(localizeHref("/", lang)),
     logo: {
       "@type": "ImageObject",
       url: absoluteUrl("/icon-512.png"),
@@ -32,8 +65,10 @@ export function generateWebSiteSchema(lang: SiteLang = "es") {
     },
     image: absoluteUrl("/images/portfolio/paisajes-documental/mar-de-dunas-al-ocaso.jpg"),
     email: `mailto:${SITE_CONFIG.contactEmail}`,
-    inLanguage: isEn ? "en-US" : "es-ES",
     priceRange: "€€–€€€",
+    founder: {
+      "@id": absoluteUrl("/#author"),
+    },
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer service",
@@ -47,29 +82,24 @@ export function generateWebSiteSchema(lang: SiteLang = "es") {
       addressRegion: isEn ? "Canary Islands" : "Canarias",
       addressCountry: "ES",
     },
+    areaServed: isEn
+      ? ["US", "CA", "GB", "ES", "DE", "FR", "IT", "NL", "AU", "JP"]
+      : ["ES", "DE", "FR", "GB", "IT", "PT", "US"],
+    hasMerchantReturnPolicy: {
+      "@type": "MerchantReturnPolicy",
+      applicableCountry: isEn ? ["US", "CA", "GB", "ES"] : ["ES", "US", "GB"],
+      returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+      merchantReturnDays: isEn ? 30 : 14,
+      returnMethod: "https://schema.org/ReturnByMail",
+      returnFees: "https://schema.org/ReturnShippingFees",
+      merchantReturnLink: absoluteUrl(localizeHref("/condiciones", lang)),
+    },
     sameAs: [
       SITE_CONFIG.social.instagram,
       SITE_CONFIG.social.pinterest,
       SITE_CONFIG.social.saatchi,
       SITE_CONFIG.social.getty,
     ],
-    description: isEn
-      ? "JARAL is the independent Fine Art print house of Javier Espinosa: numbered limited-edition wildlife, volcanic landscape, classic rally, and architecture photographs on professional archival Fine Art paper shipped worldwide."
-      : "JARAL es la casa de ediciones Fine Art de Javier Espinosa: fotografía de naturaleza, paisajes, arquitectura, motor clásico y cultura con luz natural sobre papel Fine Art profesional de archivo.",
-    publisher: {
-      "@id": absoluteUrl("/#author"),
-    },
-    creator: {
-      "@id": absoluteUrl("/#author"),
-    },
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: searchTarget,
-      },
-      "query-input": "required name=search_term_string",
-    },
   };
 }
 
@@ -480,7 +510,7 @@ export function generateGuideArticleSchema(params: {
     mainEntityOfPage: url,
     inLanguage: lang === "en" ? "en-US" : "es-ES",
     datePublished: "2026-12-03",
-    dateModified: "2026-12-03",
+    dateModified: "2026-12-07",
     author: {
       "@type": "Person",
       "@id": absoluteUrl("/#author"),
@@ -489,6 +519,7 @@ export function generateGuideArticleSchema(params: {
     },
     publisher: {
       "@type": "Organization",
+      "@id": absoluteUrl("/#organization"),
       name: "JARAL",
       url: absoluteUrl("/"),
       logo: {
@@ -497,6 +528,132 @@ export function generateGuideArticleSchema(params: {
         width: 512,
         height: 512,
       },
+    },
+  };
+}
+
+/**
+ * Producto agregado / OfferCatalog para /prints con rango de precios reales del catálogo.
+ */
+export function generatePrintsCatalogOfferSchema(
+  lang: SiteLang,
+  priceRanges: Record<
+    PrintFormatId,
+    { min: number; max: number; editionMin: number; editionMax: number }
+  >,
+  printableCount: number
+) {
+  const isEn = lang === "en";
+  const url = absoluteUrl(localizeHref("/prints", lang));
+  const currency = isEn ? "USD" : "EUR";
+  const toAmount = (eur: number) =>
+    isEn ? `${eurToUsd(eur, DEFAULT_EUR_USD_RATE)}.00` : `${eur}.00`;
+
+  const formatOffers = (Object.keys(BASE_PRINT_FORMATS) as PrintFormatId[]).map((id) => {
+    const spec = BASE_PRINT_FORMATS[id];
+    const range = priceRanges[id];
+    return {
+      "@type": "Offer",
+      name: isEn
+        ? `${spec.nameEn} (${spec.dimensions})`
+        : `${spec.name} (${spec.dimensions})`,
+      price: toAmount(range.min),
+      priceCurrency: currency,
+      priceValidUntil: "2027-12-31",
+      availability: "https://schema.org/InStock",
+      url,
+    };
+  });
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "@id": `${url}#catalog-product`,
+    name: isEn
+      ? "JARAL Numbered Limited Edition Fine Art Prints"
+      : "Láminas Fine Art de Edición Limitada JARAL",
+    description: isEn
+      ? `Numbered limited editions (${printableCount} artworks, 12–30 prints per edition) printed individually on archival Fine Art paper and shipped insured worldwide in rigid protective tubes.`
+      : `Ediciones limitadas numeradas (${printableCount} obras, 12 a 30 ejemplares por obra) sobre papel Fine Art profesional de archivo con envío asegurado en tubo rígido.`,
+    image: [
+      absoluteUrl("/images/portfolio/fauna-naturaleza/despliegue-de-alas-en-la-cresta.jpg"),
+      absoluteUrl("/images/portfolio/paisajes-documental/mar-de-dunas-al-ocaso.jpg"),
+    ],
+    brand: { "@type": "Brand", name: "JARAL" },
+    category: isEn ? "Fine Art Photography Prints" : "Láminas Fotográficas Fine Art",
+    offers: {
+      "@type": "AggregateOffer",
+      priceCurrency: currency,
+      lowPrice: toAmount(priceRanges.estudio.min),
+      highPrice: toAmount(priceRanges.coleccion.max),
+      offerCount: String(printableCount),
+      availability: "https://schema.org/InStock",
+      url,
+      seller: { "@id": absoluteUrl("/#organization") },
+      offers: formatOffers,
+    },
+  };
+}
+
+/**
+ * Service schema específico para /licensing (licencias editoriales, comerciales y murales).
+ */
+export function generateLicensingServiceSchema(lang: SiteLang) {
+  const isEn = lang === "en";
+  const url = absoluteUrl(localizeHref("/licensing", lang));
+  const currency = isEn ? "USD" : "EUR";
+  const toAmount = (eur: number) =>
+    isEn ? String(eurToUsd(eur, DEFAULT_EUR_USD_RATE)) : String(eur);
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${url}#licensing-service`,
+    name: isEn
+      ? "Rights-Managed Fine Art & Documentary Photography Licensing"
+      : "Licencias de Imagen Rights-Managed (TIFF 16-bit)",
+    serviceType: "Rights-Managed Image Licensing",
+    description: isEn
+      ? "Direct Rights-Managed licensing for magazines, books, cultural publications, commercial campaigns, and large-scale corporate displays at 32.5 MP 16-bit TIFF resolution."
+      : "Cesión directa de derechos Rights-Managed para prensa, libros, editoriales, campañas comerciales y murales corporativos en archivos TIFF de 16 bits a 32,5 MP.",
+    url,
+    image: absoluteUrl("/images/portfolio/arquitectura-urbana/paseo-nocturno-bajo-las-farolas.jpg"),
+    provider: {
+      "@type": "Person",
+      "@id": absoluteUrl("/#author"),
+      name: "Javier Espinosa Martínez",
+      url: absoluteUrl(localizeHref("/about", lang)),
+    },
+    areaServed: isEn ? "Worldwide" : "Todo el mundo",
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: isEn ? "Image Licensing Tiers" : "Modalidades de Licencia",
+      itemListElement: [
+        {
+          "@type": "Offer",
+          name: isEn ? "Editorial & Press" : "Editorial y Prensa",
+          price: toAmount(60),
+          priceCurrency: currency,
+        },
+        {
+          "@type": "Offer",
+          name: isEn ? "Commercial & Advertising" : "Comercial y Publicidad",
+          price: toAmount(150),
+          priceCurrency: currency,
+        },
+        {
+          "@type": "Offer",
+          name: isEn ? "Digital & Audiovisual" : "Digital y Audiovisual",
+          price: toAmount(45),
+          priceCurrency: currency,
+        },
+        {
+          "@type": "Offer",
+          name: isEn ? "Corporate Spaces & Interiors" : "Espacios Corporativos",
+          price: toAmount(250),
+          priceCurrency: currency,
+        },
+      ],
     },
   };
 }
@@ -842,7 +999,7 @@ export function generateArticleSchema({
     ...(articleSection ? { articleSection } : {}),
     ...(image ? { image: absoluteUrl(image) } : {}),
     ...(isoDate ? { datePublished: isoDate } : {}),
-    dateModified: isoDate && isoDate > "2026-11-28" ? isoDate : "2026-11-28",
+    dateModified: isoDate && isoDate > "2026-12-07" ? isoDate : "2026-12-07",
     author: {
       "@type": "Person",
       "@id": absoluteUrl("/#author"),
@@ -851,7 +1008,7 @@ export function generateArticleSchema({
     },
     publisher: {
       "@type": "Organization",
-      "@id": absoluteUrl("/#website"),
+      "@id": absoluteUrl("/#organization"),
       name: "JARAL",
       url: absoluteUrl("/"),
       logo: {

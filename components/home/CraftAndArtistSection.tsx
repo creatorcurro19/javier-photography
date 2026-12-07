@@ -63,6 +63,12 @@ export default function CraftAndArtistSection() {
                 >
                   {t("Guía de tamaños y enmarcado", "Sizing & framing guides")}
                 </Link>
+                <Link
+                  href="/guias/papel-fine-art-edicion-limitada"
+                  className="text-xs text-[#8E8A80] transition hover:text-[#EBE7DF]"
+                >
+                  {t("Qué es el papel Fine Art", "Archival Fine Art standard")}
+                </Link>
               </div>
             </div>
           </div>
@@ -74,7 +80,7 @@ export default function CraftAndArtistSection() {
               </h3>
               <p className="mt-1.5 text-xs font-light leading-relaxed text-[#A39E93]">
                 {t(
-                  "Soporte fotográfico de archivo e tintas pigmentadas pensadas para conservar color y contraste a largo plazo.",
+                  "Soporte fotográfico de archivo y tintas pigmentadas pensadas para conservar color y contraste a largo plazo.",
                   "Professional Fine Art print stock produced with pigment inks built for long-term color fidelity."
                 )}
               </p>

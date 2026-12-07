@@ -333,8 +333,8 @@ export default function Hero() {
 
             <p className="mt-3 max-w-md text-xs sm:text-sm font-light leading-relaxed text-[#EBE7DF]/85 [text-shadow:0_1px_12px_rgba(0,0,0,0.8)]">
               {t(
-                "Ediciones limitadas de Javier Espinosa en papel Fine Art profesional de archivo.",
-                "Limited numbered editions by Javier Espinosa on professional archival Fine Art paper."
+                "Fotografía de autor y ediciones limitadas de Javier Espinosa en papel Fine Art profesional de archivo.",
+                "Fine Art photography & numbered editions by Javier Espinosa on professional archival paper."
               )}
             </p>
 

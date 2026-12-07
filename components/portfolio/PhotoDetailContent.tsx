@@ -18,7 +18,78 @@ import { useLanguage } from "@/lib/i18n";
 import { getLocalizedPhoto } from "@/lib/i18n-works";
 import { getEditionAvailability } from "@/lib/photos";
 import { FREE_INTL_SHIPPING_THRESHOLD_EUR, type PrintFormat } from "@/types/cart";
-import { CATEGORY_METADATA, type Photo } from "@/types/photo";
+import { CATEGORY_METADATA, type Photo, type PhotoCategory } from "@/types/photo";
+
+const CATEGORY_EDITORIAL_CONTEXT: Record<
+  PhotoCategory,
+  {
+    journalHref: string;
+    journalLabelEs: string;
+    journalLabelEn: string;
+    guideHref: string;
+    guideLabelEs: string;
+    guideLabelEn: string;
+    serviceHref: string;
+    serviceLabelEs: string;
+    serviceLabelEn: string;
+  }
+> = {
+  "fauna-naturaleza": {
+    journalHref: "/cuaderno/observacion-fauna-600mm",
+    journalLabelEs: "Cuaderno: Fauna a 600mm en luz natural",
+    journalLabelEn: "Journal: 600mm Wildlife in Natural Light",
+    guideHref: "/guias/laminas-fauna-salvaje-salon",
+    guideLabelEs: "Guía: Láminas de fauna para salón",
+    guideLabelEn: "Guide: Wildlife Prints for Interiors",
+    serviceHref: "/servicios/licencias-fotografia-fauna-naturaleza",
+    serviceLabelEs: "Licencias editoriales de fauna",
+    serviceLabelEn: "Wildlife Image Licensing",
+  },
+  "paisajes-documental": {
+    journalHref: "/cuaderno/luz-y-bruma-en-tenerife",
+    journalLabelEs: "Cuaderno: Luz de alba en Teide y Anaga",
+    journalLabelEn: "Journal: Dawn Light from Teide to Anaga",
+    guideHref: "/guias/fotografia-volcanica-minimalista",
+    guideLabelEs: "Guía: Paisajes volcánicos y desierto",
+    guideLabelEn: "Guide: Volcanic & Desert Minimalism",
+    serviceHref: "/servicios/copias-fine-art-coleccionismo",
+    serviceLabelEs: "Interiorismo y coleccionismo Fine Art",
+    serviceLabelEn: "Interiors & Collector Editions",
+  },
+  "coches-rally": {
+    journalHref: "/cuaderno/tramo-y-asistencia-rally-historico",
+    journalLabelEs: "Cuaderno: Tramo y asistencia en rally histórico",
+    journalLabelEn: "Journal: Classic Rally Stage & Paddock",
+    guideHref: "/projects/trazadas-rally",
+    guideLabelEs: "Serie: Trazadas y Paddock",
+    guideLabelEn: "Series: Racing Lines & Paddock",
+    serviceHref: "/servicios/fotografo-rally-motorsport",
+    serviceLabelEs: "Encargos de rally y motorsport",
+    serviceLabelEn: "Rally & Motorsport Commissions",
+  },
+  "arquitectura-urbana": {
+    journalHref: "/cuaderno/geometria-silencio-arquitectura",
+    journalLabelEs: "Cuaderno: Geometría y silencio en arquitectura",
+    journalLabelEn: "Journal: Geometry & Silence in Architecture",
+    guideHref: "/guias/fotografia-arquitectura-luz-natural-interiores",
+    guideLabelEs: "Guía: Láminas de arquitectura en pared",
+    guideLabelEn: "Guide: Architectural Prints for Walls",
+    serviceHref: "/servicios/fotografo-arquitectura-espacio-urbano",
+    serviceLabelEs: "Fotografía de arquitectura y espacios",
+    serviceLabelEn: "Architecture & Space Commissions",
+  },
+  "viajes-cultura": {
+    journalHref: "/cuaderno/oficios-y-calle-luz-natural",
+    journalLabelEs: "Cuaderno: Oficios y mercados en luz natural",
+    journalLabelEn: "Journal: Crafts & Markets in Natural Light",
+    guideHref: "/guias/papel-fine-art-edicion-limitada",
+    guideLabelEs: "Guía: Papel Fine Art y edición limitada",
+    guideLabelEn: "Guide: Archival Fine Art Paper & Editions",
+    serviceHref: "/servicios/proyectos-documentales-fotografia-editorial",
+    serviceLabelEs: "Reportajes documentales y editorial",
+    serviceLabelEn: "Documentary & Editorial Commissions",
+  },
+};
 
 interface PhotoDetailContentProps {
   rawPhoto: Photo;
@@ -375,6 +446,49 @@ export default function PhotoDetailContent({
             )}
           </div>
         </nav>
+
+        {/* Contexto editorial, guías y encargo relacionados */}
+        {(() => {
+          const ctx = CATEGORY_EDITORIAL_CONTEXT[rawPhoto.category];
+          return (
+            <aside
+              aria-label={t("Lecturas y guías relacionadas", "Related journal & collector guides")}
+              className="border-t border-white/[0.08] pt-6"
+            >
+              <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#8E8A80]">
+                {t("Contexto y Coleccionismo Relacionado", "Related Journal & Collector Context")}
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2.5">
+                <Link
+                  href={ctx.journalHref}
+                  className="inline-flex items-center border border-white/15 bg-[#121316] px-3.5 py-2 text-xs text-[#EBE7DF] transition hover:border-[#C5A880] hover:text-[#C5A880]"
+                >
+                  {t(ctx.journalLabelEs, ctx.journalLabelEn)} →
+                </Link>
+                <Link
+                  href={ctx.guideHref}
+                  className="inline-flex items-center border border-white/15 bg-[#121316] px-3.5 py-2 text-xs text-[#EBE7DF] transition hover:border-[#C5A880] hover:text-[#C5A880]"
+                >
+                  {t(ctx.guideLabelEs, ctx.guideLabelEn)} →
+                </Link>
+                <Link
+                  href={ctx.serviceHref}
+                  className="inline-flex items-center border border-white/15 bg-[#121316] px-3.5 py-2 text-xs text-[#EBE7DF] transition hover:border-[#C5A880] hover:text-[#C5A880]"
+                >
+                  {t(ctx.serviceLabelEs, ctx.serviceLabelEn)} →
+                </Link>
+                {rawPhoto.prints && rawPhoto.category !== "paisajes-documental" && (
+                  <Link
+                    href="/servicios/copias-fine-art-coleccionismo"
+                    className="inline-flex items-center border border-white/15 bg-[#121316] px-3.5 py-2 text-xs text-[#A39E93] transition hover:border-[#C5A880] hover:text-[#C5A880]"
+                  >
+                    {t("Interiorismo y coleccionistas", "Interiors & Collector Advisory")} →
+                  </Link>
+                )}
+              </div>
+            </aside>
+          );
+        })()}
 
         <ChillReveal delayMs={100}>
           <RelatedPhotos photo={rawPhoto} />

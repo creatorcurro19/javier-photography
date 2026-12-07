@@ -1,0 +1,118 @@
+import { COLLECTOR_GUIDES } from "@/data/collector-guides";
+import { BASE_PRINT_FORMATS, getFormatPriceRanges } from "@/data/formatos";
+import { SERVICE_LANDINGS } from "@/data/service-landings";
+import { SERVICE_LANDINGS_EN } from "@/data/service-landings-en";
+import { CUADERNO_POSTS, SITE_CONFIG } from "@/data/site-config";
+import { DEFAULT_EUR_USD_RATE, eurToUsd } from "@/lib/fx-constants";
+import { getLocalizedPhoto } from "@/lib/i18n-works";
+import { SITE_URL } from "@/lib/metadata";
+import {
+  getAllPhotos,
+  getAllProjects,
+  getEditionAvailability,
+  getPhotosByCategory,
+  getPrintablePhotos,
+  PHOTO_CATEGORIES,
+} from "@/lib/photos";
+import { CATEGORY_METADATA } from "@/types/photo";
+
+export function buildLlmsSummary(): string {
+  const allPhotos = getAllPhotos();
+  const printable = getPrintablePhotos();
+  const series = getAllProjects();
+  const ranges = getFormatPriceRanges(printable);
+  const minUsd = eurToUsd(ranges.estudio.min, DEFAULT_EUR_USD_RATE);
+  const maxUsd = eurToUsd(ranges.coleccion.max, DEFAULT_EUR_USD_RATE);
+  const publishedPosts = CUADERNO_POSTS.filter((p) => p.status === "publicado");
+
+  const lines: string[] = [
+    `# JARAL — Fine Art Editions by Javier Espinosa`,
+    ``,
+    `> Independent Fine Art photography print house founded by Spanish photographer Javier Espinosa Martínez (born in Despeñaperros / Jaén, working from Puerto de la Cruz, Tenerife, Canary Islands).`,
+    ``,
+    `## About JARAL`,
+    `JARAL produces numbered limited-edition Fine Art prints on professional archival Fine Art paper. Every edition is capped at ${ranges.estudio.editionMin}–${ranges.estudio.editionMax} copies and ships insured worldwide (US, Canada, UK, EU) in a crush-proof rigid protective tube.`,
+    ``,
+    `- Official Website (English / US): ${SITE_URL}/en`,
+    `- Official Website (Spanish / ES): ${SITE_URL}`,
+    `- Author Bio: ${SITE_URL}/en/about`,
+    `- Contact & Studio Inquiries: ${SITE_CONFIG.contactEmail}`,
+    `- Instagram: ${SITE_CONFIG.social.instagram}`,
+    `- Pinterest: ${SITE_CONFIG.social.pinterest}`,
+    `- Saatchi Art: ${SITE_CONFIG.social.saatchi}`,
+    `- Getty Images / iStock: ${SITE_CONFIG.social.getty}`,
+    ``,
+    `## Collections & Live Catalog (${allPhotos.length} Works · ${printable.length} Print Editions · ${series.length} Monograph Series)`,
+    ...PHOTO_CATEGORIES.map((cat) => {
+      const meta = CATEGORY_METADATA[cat];
+      const count = getPhotosByCategory(cat).length;
+      return `- ${meta.titleEn} / ${meta.title} (${count} works): ${SITE_URL}/en/portfolio/${cat}`;
+    }),
+    `- Selected Works Showcase: ${SITE_URL}/en/selected-work`,
+    ``,
+    `## Print Editions, Pricing & Collector Policies`,
+    `- Buy Fine Art Prints (EN): ${SITE_URL}/en/prints`,
+    `- Comprar Láminas Fine Art (ES): ${SITE_URL}/prints`,
+    `- Digital Gift Cards (12-month validity): ${SITE_URL}/en/regalar`,
+    `- Print Price Range: €${ranges.estudio.min}–€${ranges.coleccion.max} (~$${minUsd}–$${maxUsd} USD) across Studio (${BASE_PRINT_FORMATS.estudio.dimensions}), Gallery (${BASE_PRINT_FORMATS.galeria.dimensions}), and Grand Collection (${BASE_PRINT_FORMATS.coleccion.dimensions})`,
+    `- Collector Set benefit: Automatic 15% discount when ordering 2 or more prints (Diptych / Triptych)`,
+    `- Production: 7–10 business days · Free worldwide insured shipping on orders over €220 (~$240 USD)`,
+    ``,
+    `## Collector Guides (${COLLECTOR_GUIDES.length} Bilingual Guides)`,
+    ...COLLECTOR_GUIDES.map(
+      (g) => `- ${g.titleEn}: ${SITE_URL}/en/guias/${g.slug} (ES: ${SITE_URL}/guias/${g.slug})`
+    ),
+    ``,
+    `## Field Journal (${publishedPosts.length} Published Articles)`,
+    ...publishedPosts.map(
+      (p) =>
+        `- ${p.en?.title || p.title}: ${SITE_URL}/en/cuaderno/${p.slug} (ES: ${SITE_URL}/cuaderno/${p.slug})`
+    ),
+    ``,
+    `## Commissions & Rights-Managed Licensing`,
+    `- Rights-Managed Image Licensing (32.5 MP 16-bit TIFF): ${SITE_URL}/en/licensing`,
+    ...SERVICE_LANDINGS.map((s) => {
+      const enTitle = SERVICE_LANDINGS_EN[s.slug]?.title || s.title;
+      return `- ${enTitle}: ${SITE_URL}/en/servicios/${s.slug}`;
+    }),
+    `- Author & Press Dossier: ${SITE_URL}/en/dossier`,
+    ``,
+    `## Full Machine-Readable Indexes`,
+    `- Complete Work Catalog Index (Markdown): ${SITE_URL}/llms-full.txt`,
+    `- XML Sitemap (ES + EN hreflang): ${SITE_URL}/sitemap.xml`,
+    `- Google Image Sitemap: ${SITE_URL}/image-sitemap.xml`,
+    `- Google Shopping / Merchant Feed (USD): ${SITE_URL}/catalog-feed.xml`,
+    `- Media RSS Feed: ${SITE_URL}/feed.xml`,
+  ];
+
+  return `${lines.join("\n")}\n`;
+}
+
+export function buildLlmsFull(): string {
+  const printable = getPrintablePhotos();
+  const series = getAllProjects();
+
+  const lines: string[] = [
+    buildLlmsSummary().trimEnd(),
+    ``,
+    `## Monograph Series (${series.length})`,
+    ...series.map(
+      (s) => `- **${s.title}** (${s.location}, ${s.year}): ${s.description} — ${SITE_URL}/projects/${s.slug}`
+    ),
+    ``,
+    `## Complete Limited-Edition Print Catalog (${printable.length} Editions)`,
+  ];
+
+  for (const raw of printable) {
+    const en = getLocalizedPhoto(raw, "en");
+    const minEur = raw.pricing?.estudio ?? BASE_PRINT_FORMATS.estudio.defaultPrice;
+    const minUsd = eurToUsd(minEur, DEFAULT_EUR_USD_RATE);
+    const ed = getEditionAvailability(raw);
+    const loc = en.location ? ` · ${en.location}` : "";
+    lines.push(
+      `- **${en.title}** / *${raw.title}*${loc} · Ed. ${ed.remaining}/${ed.total} left · From €${minEur} (~$${minUsd} USD) · ${raw.camera} (${raw.focalLength}) — ${SITE_URL}/en/portfolio/${raw.slug} | ${SITE_URL}/portfolio/${raw.slug}`
+    );
+  }
+
+  return `${lines.join("\n")}\n`;
+}

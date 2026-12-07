@@ -276,6 +276,211 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
       },
     ],
   },
+  {
+    slug: "papel-fine-art-edicion-limitada",
+    badgeEs: "Museo y Archivo · Qué Estás Comprando",
+    badgeEn: "Archival Quality · Edition Transparency",
+    titleEs: "Qué es una copia Fine Art Giclée de edición limitada numerada",
+    titleEn: "What Is an Archival Fine Art Giclée Print? Limited Editions Explained",
+    seoTitleEs: "Papel Fine Art y Edición Limitada | JARAL",
+    seoTitleEn: "Archival Fine Art Giclée Prints Explained | JARAL",
+    seoDescriptionEs:
+      "Qué significa una copia Giclée sobre papel Fine Art profesional de archivo, tintas pigmentadas y edición limitada numerada de 12 a 30 ejemplares.",
+    seoDescriptionEn:
+      "What archival pigment Giclée printing means, why JARAL caps editions at 12–30 numbered prints, and how museum-grade paper preserves deep contrast.",
+    introEs:
+      "No todas las impresiones fotográficas envejecen igual. Una copia Fine Art no es un póster comercial en papel estucado brillante: combina papel libre de ácido de archivo con tintas pigmentadas estables bajo perfil ICC calibrado para conservar negros profundos, transiciones tonales suaves y fidelidad cromática durante décadas dentro de una tirada cerrada.",
+    introEn:
+      "Not all photographic prints age the same way. A true Fine Art edition is not a commercial poster on thin glossy stock: it pairs acid-free archival Fine Art paper with pigment inks printed under calibrated ICC profiles—preserving shadow depth, subtle tonal gradations, and color stability for decades within a strictly numbered edition.",
+    coverImage: "/images/portfolio/paisajes-documental/mar-de-dunas-al-ocaso.jpg",
+    filter: {
+      preferredSlugs: [
+        "mar-de-dunas-al-ocaso",
+        "mirada-del-lince-boreal",
+        "cumbre-nevada-al-alba",
+        "columnata-de-la-madrasa",
+        "el-oficio-y-la-chispa",
+        "garza-blanca-al-sol",
+      ],
+    },
+    tips: [
+      {
+        titleEs: "Papel Fine Art de archivo + tintas pigmentadas",
+        titleEn: "Archival Fine Art Paper + Pigment Inks",
+        bodyEs:
+          "Cada lámina se imprime una a una bajo pedido sobre papel Fine Art profesional libre de ácidos con tintas pigmentadas de alta permanencia, eliminando reflejos artificiales frente a ventanas.",
+        bodyEn:
+          "Every piece is produced individually to order on acid-free professional archival Fine Art paper with museum-grade pigment inks that minimize glare under room light.",
+      },
+      {
+        titleEs: "Tiradas estrictas de 12 a 30 copias numeradas",
+        titleEn: "Strictly Capped Runs of 12 to 30 Numbered Prints",
+        bodyEs:
+          "Cada fotografía indica en tiempo real cuántas unidades quedan disponibles de su tirada (12 a 30 copias). Cuando se alcanza el límite, la edición queda cerrada definitivamente.",
+        bodyEn:
+          "Each artwork displays live remaining stock in its numbered run (12 to 30 prints). Once sold out, the edition is permanently closed.",
+      },
+      {
+        titleEs: "Control técnico nativo de 32,5 MP sin ampliaciones artificiales",
+        titleEn: "True 32.5 MP Optical Detail Without Artificial Upscaling",
+        bodyEs:
+          "Limitamos el formato máximo disponible según el ISO y la nitidez óptica real de cada captura para que incluso el tamaño Gran Colección (70 × 100 cm) responda con detalle limpio.",
+        bodyEn:
+          "Maximum available sheet size is gated by the real ISO and optical sharpness of each file so even Collector prints (70 × 100 cm / 27.6 × 39.4 in) stay crisp.",
+      },
+    ],
+    faqs: [
+      {
+        qEs: "¿Por qué una copia Fine Art cuesta más que una impresión estándar de tienda rápida?",
+        qEn: "Why does an archival Fine Art edition cost more than a mass-market poster?",
+        aEs: "Porque combina un archivo maestro calibrado por el autor, papel de conservación libre de blanqueadores ópticos, tintas pigmentadas de larga permanencia, revisión manual y una tirada limitada cerrada de solo 12 a 30 ejemplares.",
+        aEn: "Because you receive an author-graded master reproduction on acid-free archival paper using archival pigment inks, individual inspection, and scarcity capped at 12–30 prints.",
+      },
+      {
+        qEs: "¿Se vuelve a reimprimir una fotografía cuando la edición llega a 0?",
+        qEn: "Will an edition ever be reprinted once it sells out?",
+        aEs: "No. Una vez vendidos todos los ejemplares numerados de la serie, la obra queda marcada como agotada para proteger el valor de quienes ya coleccionan la edición.",
+        aEn: "No. Once every numbered print in an edition is collected, no additional prints are issued.",
+      },
+    ],
+  },
+  {
+    slug: "regalar-fotografia-de-autor",
+    badgeEs: "Regalo Cultural · Láminas y Tarjeta Regalo",
+    badgeEn: "Gift Guide · Collector Prints & Gift Cards",
+    titleEs: "Guía para regalar fotografía Fine Art de autor sin equivocarte",
+    titleEn: "Fine Art Photography Gift Guide: Collector Prints & Instant Gift Cards",
+    seoTitleEs: "Regalar Fotografía Fine Art de Autor | JARAL",
+    seoTitleEn: "Fine Art Photography Gift Guide | JARAL",
+    seoDescriptionEs:
+      "Cómo elegir una lámina Fine Art para regalar sin conocer la pared exacta, formato Estudio 30×45 cm o Tarjeta Regalo digital válida 12 meses.",
+    seoDescriptionEn:
+      "How to gift limited edition Fine Art photography confidently: versatile Studio 30×45 cm prints, subject selection tips, or instant 12-month Gift Cards.",
+    introEs:
+      "Regalar una obra fotográfica numerada convierte un regalo puntual en una pieza permanente para casa o despacho. Si conoces los gustos de la persona (naturaleza salvaje, paisaje volcánico, arquitectura o viajes) puedes regalar directamente una lámina en Formato Estudio o Galería; si prefieres que elija su obra y medidas exactas, la Tarjeta Regalo digital JARAL llega al instante y caduca a los 12 meses.",
+    introEn:
+      "Gifting a numbered Fine Art print turns an occasion into a lasting wall piece. When you know the recipient's taste—wildlife, volcanic peaks, Sahara dunes, or quiet architecture—choose a ready-to-frame Studio or Gallery edition; or send a digital JARAL Gift Card so they can test artworks right on their own wall and choose their favorite.",
+    coverImage: "/images/portfolio/fauna-naturaleza/garza-blanca-al-sol.jpg",
+    filter: {
+      preferredSlugs: [
+        "garza-blanca-al-sol",
+        "mar-de-dunas-al-ocaso",
+        "cumbre-nevada-al-alba",
+        "el-oficio-y-la-chispa",
+        "farola-y-sombra-en-la-cal",
+        "cotorra-en-reposo",
+      ],
+    },
+    tips: [
+      {
+        titleEs: "Si no conoces sus medidas: Formato Estudio (30 × 45 cm)",
+        titleEn: "Unsure About Wall Size? Studio Format (30 × 45 cm / 11.8 × 17.7 in)",
+        bodyEs:
+          "Es el formato más versátil para regalar: encaja igual de bien en un escritorio, una estantería o un recibidor y no exige gran espacio de pared para brillar.",
+        bodyEn:
+          "Our Studio sheet fits bookshelves, desks, hallways, and gallery groupings effortlessly—making it the safest architectural choice when gifting a physical print.",
+      },
+      {
+        titleEs: "¿Con dudas entre varias obras? Tarjeta Regalo instantánea",
+        titleEn: "Let Them Choose: Instant Digital Fine Art Gift Card",
+        bodyEs:
+          "Disponible desde 50 € hasta 305 € en /regalar: la persona destinataria recibe un código válido durante 12 meses para elegir obra, formato y probarla sobre su propia pared.",
+        bodyEn:
+          "Available from $55+ in USD or EUR on our Gift Card page, delivered digitally with 12-month validity so the recipient can preview prints on their own wall.",
+      },
+      {
+        titleEs: "Envío asegurado sin cristal ni riesgos",
+        titleEn: "Safe Crush-Proof Tube Delivery Direct to Their Door",
+        bodyEs:
+          "Toda copia viaja protegida con papel tisú libre de ácido en tubo rígido de 3–4 mm, con margen blanco perimetral listo para enmarcar.",
+        bodyEn:
+          "Every print travels rolled in acid-free archival tissue inside a crush-proof 3–4 mm tube, complete with generous white framing borders.",
+      },
+    ],
+    faqs: [
+      {
+        qEs: "¿Cuánto tarda en llegar una Tarjeta Regalo vs. una lámina física?",
+        qEn: "How fast is Gift Card delivery compared to a printed edition?",
+        aEs: "La Tarjeta Regalo digital incluye tu código inmediatamente tras completar la compra en /regalar. Las láminas físicas se imprimen bajo pedido en 7–10 días laborables más el tránsito asegurado en tubo rígido.",
+        aEn: "Digital Gift Cards are issued immediately upon checkout completion. Physical archival prints take 7–10 business days to produce individually plus insured rigid-tube transit.",
+      },
+      {
+        qEs: "¿Se puede devolver un regalo si no encaja en el espacio?",
+        qEn: "Can a gifted print be exchanged if it doesn't fit the room?",
+        aEs: "Sí: las copias en tamaños estándar de catálogo cuentan con garantía de devolución y reposición gratuita por cualquier incidencia de transporte.",
+        aEn: "Yes—standard catalog sizes include our collector return window as well as free replacement for any transit damage.",
+      },
+    ],
+  },
+  {
+    slug: "fotografia-arquitectura-luz-natural-interiores",
+    badgeEs: "Arquitectura y Geometría · Interiores Contemporáneos",
+    badgeEn: "Architectural Photography · Natural Light Studies",
+    titleEs: "Láminas de arquitectura, piedra y luz natural para espacios serenos",
+    titleEn: "Architectural Geometry & Natural Light Prints for Calm Interiors",
+    seoTitleEs: "Láminas de Arquitectura y Luz Natural | JARAL",
+    seoTitleEn: "Architectural Fine Art Wall Prints | JARAL",
+    seoDescriptionEs:
+      "Fotografía de arquitectura histórica, piedra y cal con luz natural para despachos, hoteles y salones minimalistas. Ediciones numeradas Fine Art.",
+    seoDescriptionEn:
+      "Architectural geometry, whitewashed walls, and twilight street studies shot strictly in natural light—curated limited-edition Fine Art wall prints.",
+    introEs:
+      "Las líneas limpias de la arquitectura histórica, el ritmo de una columnata, la cal contrastada al sol de Extremadura o la piedra envejecida dialogan de forma natural con estudios de arquitectura, despachos y salones de líneas depuradas. Todas las obras de esta selección se capturaron únicamente con luz natural o iluminación urbana real, respetando sombras y proporción sin deformaciones forzadas.",
+    introEn:
+      "Quiet architectural lines—historic colonnades, sunlit whitewashed plaster in rural Extremadura, ancient stone lanes, and twilight lampposts—pair effortlessly with modern interiors, architecture offices, and boutique hospitality spaces. Captured strictly in existing daylight or ambient night light, these numbered prints bring structure and calm.",
+    coverImage: "/images/portfolio/arquitectura-urbana/farola-y-sombra-en-la-cal.jpg",
+    filter: {
+      category: "arquitectura-urbana",
+      preferredSlugs: [
+        "columnata-de-la-madrasa",
+        "farola-y-sombra-en-la-cal",
+        "calleja-entre-muros-de-piedra",
+        "paseo-nocturno-bajo-las-farolas",
+        "celosia-de-hierro-y-otono",
+        "ventanas-tomadas-por-el-bosque",
+      ],
+    },
+    tips: [
+      {
+        titleEs: "Simetría e interiorismo: arcos, celosías y piedra",
+        titleEn: "Symmetry & Rhythm: Arches, Latticework & Aged Stone",
+        bodyEs:
+          "Piezas como «Silencio Tallado» (Madrasa de Marrakech) o «La Sombra y la Cal» ordenan visualmente paredes amplias con una paleta cálida de arena, piedra y sombra profunda.",
+        bodyEn:
+          "Pieces like 'Carved Stillness' and 'Shadow & Whitewash' anchor calm minimalist walls through balanced geometry and warm limestone and ochre tones.",
+      },
+      {
+        titleEs: "Dípticos arquitectónicos con −15 % automático",
+        titleEn: "Pair Architectural Works for 15% Collector Set Savings",
+        bodyEs:
+          "Combinar dos estudios nocturnos o dos láminas de piedra y cal de Villanueva de la Vera crea una secuencia expositiva continua en pasillos, salas de reuniones o cabeceros.",
+        bodyEn:
+          "Combining two nocturnal street studies or two stone-and-whitewash compositions builds a cohesive hallway or boardroom sequence while unlocking 15% off automatically.",
+      },
+      {
+        titleEs: "Encargos de arquitectura y proyectos para estudios",
+        titleEn: "Architectural Commissions & Studio Spec Projects",
+        bodyEs:
+          "Si buscas fotografía de obra nueva, hoteles o series de gran formato para un proyecto de interiorismo, consulta las opciones en Servicios e Interiorismo.",
+        bodyEn:
+          "For bespoke architectural documentation, boutique hotels, or multi-print interior specifications, explore our dedicated Architecture & Collector Services.",
+      },
+    ],
+    faqs: [
+      {
+        qEs: "¿Qué marco funciona mejor para las láminas de arquitectura de JARAL?",
+        qEn: "Which frame finish suits architectural Fine Art prints best?",
+        aEs: "Moldura negra mate fina para acentuar el contraste arquitectónico (especialmente en escenas nocturnas y piedra oscura), o roble natural claro para escenas de cal y tonos tierra.",
+        aEn: "A slim matte-black frame sharpens contrast on nocturnal and stonework studies, while natural oak brings warmth to sunlit plaster and sandstone hues.",
+      },
+      {
+        qEs: "¿Pueden utilizarse estas imágenes también en gran mural corporativo bajo licencia?",
+        qEn: "Can architectural works be licensed for large corporate murals?",
+        aEs: "Sí. Además de las copias numeradas de 30 × 45 hasta 70 × 100 cm, nuestros archivos maestros TIFF de 32,5 MP permiten licencias para murales corporativos en /licensing.",
+        aEn: "Yes. Alongside numbered editions up to 70 × 100 cm, uncompressed 32.5 MP TIFF masters can be licensed for custom large-scale corporate murals on /licensing.",
+      },
+    ],
+  },
 ];
 
 export function getCollectorGuideBySlug(slug: string): CollectorGuide | undefined {

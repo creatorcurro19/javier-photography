@@ -17,6 +17,72 @@ interface CuadernoPostContentProps {
   rawPost: CuadernoPost & { relatedWork?: Photo };
 }
 
+const RELATED_BY_POST_SLUG: Record<
+  string,
+  { href: string; labelEs: string; labelEn: string }[]
+> = {
+  "observacion-fauna-600mm": [
+    {
+      href: "/guias/laminas-fauna-salvaje-salon",
+      labelEs: "Guía de láminas de fauna para el salón",
+      labelEn: "Wildlife Print Styling Guide",
+    },
+    {
+      href: "/servicios/licencias-fotografia-fauna-naturaleza",
+      labelEs: "Licencias de fauna salvaje",
+      labelEn: "Wildlife Image Licensing",
+    },
+  ],
+  "luz-y-bruma-en-tenerife": [
+    {
+      href: "/guias/fotografia-volcanica-minimalista",
+      labelEs: "Fotografía volcánica minimalista",
+      labelEn: "Volcanic Minimalism in Interiors",
+    },
+    {
+      href: "/guias/guia-tamanos-sobre-sofa",
+      labelEs: "Guía de tamaños sobre sofá",
+      labelEn: "Wall Art Sizing Guide",
+    },
+  ],
+  "tramo-y-asistencia-rally-historico": [
+    {
+      href: "/servicios/fotografo-rally-motorsport",
+      labelEs: "Fotografía editorial de motorsport",
+      labelEn: "Motorsport & Classic Rally Commissions",
+    },
+    {
+      href: "/portfolio/coches-rally",
+      labelEs: "Serie completa de automovilismo",
+      labelEn: "Complete Classic Rally Series",
+    },
+  ],
+  "geometria-silencio-arquitectura": [
+    {
+      href: "/guias/fotografia-arquitectura-luz-natural-interiores",
+      labelEs: "Guía de láminas de arquitectura",
+      labelEn: "Architectural Prints Guide",
+    },
+    {
+      href: "/portfolio/arquitectura-urbana",
+      labelEs: "Colección Arquitectura y Espacio Urbano",
+      labelEn: "Architecture & Urban Space Collection",
+    },
+  ],
+  "oficios-y-calle-luz-natural": [
+    {
+      href: "/servicios/proyectos-documentales-fotografia-editorial",
+      labelEs: "Proyectos documentales y editorial",
+      labelEn: "Documentary & Editorial Commissions",
+    },
+    {
+      href: "/portfolio/viajes-cultura",
+      labelEs: "Colección Documental y Tradición",
+      labelEn: "Documentary & Tradition Collection",
+    },
+  ],
+};
+
 export default function CuadernoPostContent({
   rawPost,
 }: CuadernoPostContentProps) {
@@ -199,54 +265,15 @@ export default function CuadernoPostContent({
             {t("Guías y Colección Relacionadas", "Related Collector Guides & Prints")}
           </p>
           <div className="mt-3 flex flex-wrap gap-2.5">
-            {rawPost.slug === "observacion-fauna-600mm" && (
-              <>
-                <Link
-                  href="/guias/laminas-fauna-salvaje-salon"
-                  className="inline-flex items-center border border-white/15 bg-[#0B0C0E] px-3.5 py-2 text-xs font-mono text-[#EBE7DF] transition hover:border-[#C5A880]/60 hover:text-[#C5A880]"
-                >
-                  {t("Guía de láminas de fauna para el salón", "Wildlife Print Styling Guide")} →
-                </Link>
-                <Link
-                  href="/servicios/licencias-fotografia-fauna-naturaleza"
-                  className="inline-flex items-center border border-white/15 bg-[#0B0C0E] px-3.5 py-2 text-xs font-mono text-[#EBE7DF] transition hover:border-[#C5A880]/60 hover:text-[#C5A880]"
-                >
-                  {t("Licencias de fauna salvaje", "Wildlife Image Licensing")} →
-                </Link>
-              </>
-            )}
-            {rawPost.slug === "luz-y-bruma-en-tenerife" && (
-              <>
-                <Link
-                  href="/guias/fotografia-volcanica-minimalista"
-                  className="inline-flex items-center border border-white/15 bg-[#0B0C0E] px-3.5 py-2 text-xs font-mono text-[#EBE7DF] transition hover:border-[#C5A880]/60 hover:text-[#C5A880]"
-                >
-                  {t("Fotografía volcánica minimalista", "Volcanic Minimalism in Interiors")} →
-                </Link>
-                <Link
-                  href="/guias/guia-tamanos-sobre-sofa"
-                  className="inline-flex items-center border border-white/15 bg-[#0B0C0E] px-3.5 py-2 text-xs font-mono text-[#EBE7DF] transition hover:border-[#C5A880]/60 hover:text-[#C5A880]"
-                >
-                  {t("Guía de tamaños sobre sofá", "Wall Art Sizing Guide")} →
-                </Link>
-              </>
-            )}
-            {rawPost.slug === "tramo-y-asistencia-rally-historico" && (
-              <>
-                <Link
-                  href="/servicios/fotografo-rally-motorsport"
-                  className="inline-flex items-center border border-white/15 bg-[#0B0C0E] px-3.5 py-2 text-xs font-mono text-[#EBE7DF] transition hover:border-[#C5A880]/60 hover:text-[#C5A880]"
-                >
-                  {t("Fotografía editorial de motorsport", "Motorsport & Classic Rally Commissions")} →
-                </Link>
-                <Link
-                  href="/portfolio/coches-rally"
-                  className="inline-flex items-center border border-white/15 bg-[#0B0C0E] px-3.5 py-2 text-xs font-mono text-[#EBE7DF] transition hover:border-[#C5A880]/60 hover:text-[#C5A880]"
-                >
-                  {t("Serie completa de automovilismo", "Complete Classic Rally Series")} →
-                </Link>
-              </>
-            )}
+            {(RELATED_BY_POST_SLUG[rawPost.slug] ?? []).map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="inline-flex items-center border border-white/15 bg-[#0B0C0E] px-3.5 py-2 text-xs font-mono text-[#EBE7DF] transition hover:border-[#C5A880]/60 hover:text-[#C5A880]"
+              >
+                {t(item.labelEs, item.labelEn)} →
+              </Link>
+            ))}
             <Link
               href="/prints"
               className="inline-flex items-center border border-white/15 bg-[#0B0C0E] px-3.5 py-2 text-xs font-mono text-[#C5A880] transition hover:border-[#C5A880]"

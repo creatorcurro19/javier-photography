@@ -530,7 +530,7 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     });
     expect(badGiftRes.status()).toBe(400);
 
-    // Guías SEO curatoriales ES/EN
+    // Guías SEO curatoriales ES/EN (incluidas nuevas guías de papel Fine Art, regalo y arquitectura)
     const guiasRes = await request.get("/guias");
     expect(guiasRes.status()).toBe(200);
     const guiaDetailEn = await request.get("/en/guias/guia-tamanos-sobre-sofa");
@@ -538,6 +538,39 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     const guiaHtml = await guiaDetailEn.text();
     expect(guiaHtml).toContain('"@type":"FAQPage"');
     expect(guiaHtml).toContain("Print Sizing Guide");
+
+    for (const guideSlug of [
+      "papel-fine-art-edicion-limitada",
+      "regalar-fotografia-de-autor",
+      "fotografia-arquitectura-luz-natural-interiores",
+    ]) {
+      const gEs = await request.get(`/guias/${guideSlug}`);
+      expect(gEs.status()).toBe(200);
+      const gEn = await request.get(`/en/guias/${guideSlug}`);
+      expect(gEn.status()).toBe(200);
+      expect(await gEn.text()).toContain('"@type":"FAQPage"');
+    }
+
+    // Schemas enriquecidos en /prints (AggregateOffer), /licensing (Service + FAQPage) y /llms.txt dinámico
+    expect(printsEsHtml).toContain('"@type":"AggregateOffer"');
+    expect(printsEnHtml).toContain('"@type":"AggregateOffer"');
+
+    const licSeoRes = await request.get("/licensing");
+    expect(licSeoRes.status()).toBe(200);
+    const licSeoHtml = await licSeoRes.text();
+    expect(licSeoHtml).toContain('"@type":"Service"');
+    expect(licSeoHtml).toContain('"@type":"FAQPage"');
+
+    const llmsRes = await request.get("/llms.txt");
+    expect(llmsRes.status()).toBe(200);
+    const llmsTxt = await llmsRes.text();
+    expect(llmsTxt).toContain("111 Works");
+    expect(llmsTxt).toContain("/en/guias/papel-fine-art-edicion-limitada");
+    expect(llmsTxt).toContain("/en/cuaderno/geometria-silencio-arquitectura");
+
+    const llmsFullRes = await request.get("/llms-full.txt");
+    expect(llmsFullRes.status()).toBe(200);
+    expect(await llmsFullRes.text()).toContain("Complete Limited-Edition Print Catalog");
 
     // /api/subscribe responde errores en inglés cuando lang="en"
     const badSubEn = await request.post("/api/subscribe", {

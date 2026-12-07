@@ -55,6 +55,9 @@ export default function Footer() {
                     {t(item.labelEs, item.labelEn)}
                   </Link>
                 ))}
+                <Link href="/selected-work" className="hover:text-[#C5A880] transition">
+                  {t("Obras Seleccionadas", "Selected Works")}
+                </Link>
                 {SITE_SETTINGS.showCuaderno && (
                   <Link href="/cuaderno" className="hover:text-[#C5A880] transition">
                     {t("Cuaderno", "Journal")}
@@ -79,6 +82,9 @@ export default function Footer() {
                 </Link>
                 <Link href="/servicios" className="hover:text-[#C5A880] transition">
                   {t("Encargos y Coberturas", "Commissions")}
+                </Link>
+                <Link href="/servicios/copias-fine-art-coleccionismo" className="hover:text-[#C5A880] transition">
+                  {t("Interiorismo y Colecciones", "Interiors & Collectors")}
                 </Link>
                 <Link href="/licensing" className="hover:text-[#C5A880] transition">
                   {t("Licencias de Imagen", "Image Licensing")}

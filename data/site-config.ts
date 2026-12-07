@@ -206,6 +206,74 @@ export const CUADERNO_POSTS: CuadernoPost[] = [
         "The full series 'Racing Lines & Paddock' brings together sixteen scenes from historic rallying in Tenerife and anchors commission coverage available for privateers, classic teams, and motorsport publications."
       ]
     }
+  },
+  {
+    "slug": "geometria-silencio-arquitectura",
+    "number": "04",
+    "title": "Geometría y silencio en arquitectura",
+    "subtitle": "Luz natural rasante, piedra, cal y simetría arquitectónica entre Extremadura, Cádiz y Marrakech con el 10-18mm y el 18-150mm.",
+    "date": "2026-12-07",
+    "author": "Javier Espinosa Martínez",
+    "categoryLabel": "Arquitectura y Espacio Urbano",
+    "relatedWorkSlug": "columnata-de-la-madrasa",
+    "status": "publicado",
+    "body": [
+      "En fotografía de arquitectura no siempre hace falta esperar a un edificio vacío o recurrir a grandes retoques para ordenar el espacio. Muchas veces basta situarse frente al eje exacto donde la geometría se calma y esperar a que la luz lateral marque el relieve de la piedra, la madera tallada o la cal.",
+      "Trabajar con el ultra gran angular Canon EF-S 10-18mm exige nivelar con precisión el horizonte para que las verticales no caigan y las líneas guíen la vista con limpieza. En «Silencio Tallado» (10mm · f/4.5 · 1/160s · ISO 4000), tomada en el patio de la Madrasa de Marrakech, el reflejo y la repetición de los arcos generan profundidad sin necesidad de corregir artificialmente la escena.",
+      "Cuando busco síntesis gráfica en lugar de amplitud, recurro al rango medio entre 28mm y 50mm. En Villanueva de la Vera, «La Sombra y la Cal» (44mm · f/8.0 · 1/1250s · ISO 200) reduce una fachada tradicional a dos elementos puros —forja negra y muro encalado bajo sol duro—, mientras «Camino de Piedra» (35mm · f/8.0 · 1/1250s · ISO 1000) lee la textura húmeda del granito y el musgo tras la lluvia.",
+      "De noche o en interiores en penumbra —como en «Pasos en la Noche» en El Puerto de Santa María (44mm · f/5.0 · 1/60s · ISO 6400) o bajo la luz verde del monte en «La Memoria del Bosque» (18mm · f/5.6 · 1/15s · ISO 200)— prefiero respetar la atmósfera cálida del alumbrado urbano y los verdes fríos del claro de bosque frente a balances blancos neutros que borrarían el carácter del lugar."
+    ],
+    "cta": {
+      "label": "Consultar reportaje de arquitectura",
+      "href": "/servicios/fotografo-arquitectura-espacio-urbano"
+    },
+    "en": {
+      "title": "Geometry & silence in architecture",
+      "subtitle": "Natural side light, stone, limewash, and quiet architectural symmetry across Spain and Morocco with the 10-18mm and 18-150mm.",
+      "date": "2026-12-07",
+      "categoryLabel": "Architecture & Urban Space",
+      "ctaLabel": "Inquire architectural coverage",
+      "body": [
+        "Architectural photography does not depend on staged lighting or heavy retouching to bring order to a space. Often it simply requires stepping onto the exact axis where geometry settles and waiting for natural side light to trace carved cedar, granite stonework, or sunlit whitewash.",
+        "Shooting with the ultra-wide Canon EF-S 10-18mm demands careful vertical leveling so leading lines hold calm symmetry. In 'Carved Stillness' (10mm · f/4.5 · 1/160s · ISO 4000) inside the courtyard of a historic Marrakech madrasa, repeating arches and stucco detail create quiet depth strictly in ambient daylight.",
+        "When a composition calls for tight graphic restraint rather than sweep, focal lengths between 28mm and 50mm isolate form cleanly. In Villanueva de la Vera, 'Shadow & Whitewash' (44mm · f/8.0 · 1/1250s · ISO 200) distills a village facade down to wrought iron and stark plaster shadow, while 'Stone Lane' (35mm · f/8.0 · 1/1250s · ISO 1000) emphasizes damp granite texture and moss.",
+        "At dusk or inside shadowed interiors—such as 'Night Footsteps' in El Puerto de Santa María (44mm · f/5.0 · 1/60s · ISO 6400) or deep in the Canary laurel forest in 'Memory of the Forest' (18mm · f/5.6 · 1/15s · ISO 200)—keeping the amber warmth of streetlamps or cool forest greens preserves the authentic mood of the space."
+      ]
+    }
+  },
+  {
+    "slug": "oficios-y-calle-luz-natural",
+    "number": "05",
+    "title": "Oficios y mercados en luz natural",
+    "subtitle": "Notas de la serie Custodios: entrar en fraguas, mercados y callejones textiles sin flash ni poses preparadas.",
+    "date": "2026-12-07",
+    "author": "Javier Espinosa Martínez",
+    "categoryLabel": "Documental y Tradición",
+    "relatedWorkSlug": "el-oficio-y-la-chispa",
+    "status": "publicado",
+    "body": [
+      "Documentar un taller tradicional o un mercado vivo consiste ante todo en no estorbar. Desde el momento en que alguien saca un flash o pide repetir un gesto, el ritmo real del oficio se rompe y lo que queda en la tarjeta es una escena artificial.",
+      "Por eso trabajo siempre con equipo ligero y luz existente, esperando junto a entradas de sol estrechas o al resplandor propio del fuego. En «Donde Nace la Chispa» (18mm · f/3.5 · 1/500s · ISO 800), dentro de una fragua en penumbra de Marrakech, la propia lluvia de chispas del metal incandescente expone el rostro del herrero y las herramientas colgadas en la pared.",
+      "En el exterior cubierto de los zocos o en comercios de barrio, los haces laterales de luz natural separan al protagonista del bullicio: «El Hilo de la Luz» (18mm · f/3.6 · 1/400s · ISO 100) aprovecha un único rayo cenital sobre las madejas del callejón textil, igual que «Humo al Anochecer» en la plaza Jemaa el-Fna (86mm · f/11.0 · 1/100s · ISO 100) convierte las columnas de humo a contraluz en capas de profundidad.",
+      "Todas estas escenas conviven con estampas cotidianas de Andalucía —como «Colores de la Esquina» en El Puerto de Santa María (50mm · f/5.6 · 1/640s · ISO 500)— dentro de la serie monográfica «Custodios: Oficios y Costumbres», dedicada a preservar la dignidad y textura visual del trabajo manual antes de que desaparezca."
+    ],
+    "cta": {
+      "label": "Explorar serie Custodios",
+      "href": "/projects/custodios"
+    },
+    "en": {
+      "title": "Traditional crafts in natural light",
+      "subtitle": "Field notes from the Custodians series: photographing forges, neighborhood shops, and textile alleys without flash or staging.",
+      "date": "2026-12-07",
+      "categoryLabel": "Documentary & Tradition",
+      "ctaLabel": "Explore Custodians series",
+      "body": [
+        "Documenting a working forge or a busy neighborhood market starts with staying out of the way. The instant a photographer fires a flash or asks someone to repeat a gesture, the authentic rhythm of daily labor disappears.",
+        "I work strictly with compact optics and existing light—waiting beside narrow doorway beams or the glow of the hearth itself. In 'Where Sparks Fly' (18mm · f/3.5 · 1/500s · ISO 800) inside a darkened Marrakech smithy, the burst of hot iron sparks provides the sole illumination across the craftsman's hands and tools.",
+        "Along covered souk lanes and open squares, natural directional light naturally separates subject from background bustle: 'Thread of Light' (18mm · f/3.6 · 1/400s · ISO 100) catches a single shaft of daylight cutting across dyed skeins, while 'Smoke at Dusk' in Jemaa el-Fna (86mm · f/11.0 · 1/100s · ISO 100) turns rising charcoal smoke into sunlit layers.",
+        "Alongside southern Spanish scenes like 'Colors on the Corner' in El Puerto de Santa María (50mm · f/5.6 · 1/640s · ISO 500), these frames anchor the monographic series 'Custodians: Crafts & Traditions', created to preserve the texture of unhurried manual craft in natural light."
+      ]
+    }
   }
 ];
 

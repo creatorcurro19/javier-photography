@@ -17,9 +17,14 @@ const CATEGORY_CROSS_LINKS: Record<
   }
 > = {
   "fauna-naturaleza": {
-    eyebrowEs: "Guía & Colección Recomendada",
-    eyebrowEn: "Recommended Guide & Store",
+    eyebrowEs: "Cuaderno, Guías y Colección Recomendada",
+    eyebrowEn: "Field Journal, Guides & Collector Store",
     links: [
+      {
+        href: "/cuaderno/observacion-fauna-600mm",
+        labelEs: "Nota de campo: fotografía de fauna a 600mm",
+        labelEn: "Field Note: Wildlife Photography at 600mm",
+      },
       {
         href: "/guias/laminas-fauna-salvaje-salon",
         labelEs: "Cómo elegir láminas de fauna salvaje para tu salón",
@@ -31,16 +36,21 @@ const CATEGORY_CROSS_LINKS: Record<
         labelEn: "Editorial & Conservation Image Licensing",
       },
       {
-        href: "/prints",
-        labelEs: "Comprar láminas",
-        labelEn: "Shop Limited Prints",
+        href: "/servicios/copias-fine-art-coleccionismo",
+        labelEs: "Asesoría para interiorismo y coleccionistas",
+        labelEn: "Interiors & Collector Advisory",
       },
     ],
   },
   "paisajes-documental": {
-    eyebrowEs: "Guías de Coleccionismo",
-    eyebrowEn: "Collector Guides",
+    eyebrowEs: "Cuaderno y Guías de Coleccionismo",
+    eyebrowEn: "Field Journal & Collector Guides",
     links: [
+      {
+        href: "/cuaderno/luz-y-bruma-en-tenerife",
+        labelEs: "Nota de campo: alba y bruma entre el Teide y Anaga",
+        labelEn: "Field Note: Dawn & Mist from Teide to Anaga",
+      },
       {
         href: "/guias/fotografia-volcanica-minimalista",
         labelEs: "Fotografía volcánica minimalista en interiores",
@@ -52,9 +62,9 @@ const CATEGORY_CROSS_LINKS: Record<
         labelEn: "Wall Art Sizing Guide Above Sofa",
       },
       {
-        href: "/prints",
-        labelEs: "Explorar ediciones disponibles",
-        labelEn: "Browse Available Editions",
+        href: "/servicios/copias-fine-art-coleccionismo",
+        labelEs: "Obra gráfica para hoteles y coleccionismo",
+        labelEn: "Fine Art Editions for Interiors",
       },
     ],
   },
@@ -73,16 +83,26 @@ const CATEGORY_CROSS_LINKS: Record<
         labelEn: "Motorsport & Classic Rally Coverage",
       },
       {
-        href: "/prints",
-        labelEs: "Ver láminas de automovilismo",
-        labelEn: "Shop Classic Rally Prints",
+        href: "/projects/trazadas-rally",
+        labelEs: "Serie completa: Trazadas y Paddock",
+        labelEn: "Monograph Series: Racing Lines & Paddock",
       },
     ],
   },
   "arquitectura-urbana": {
-    eyebrowEs: "Espacio, Marco & Encargos",
-    eyebrowEn: "Framing & Architectural Commissions",
+    eyebrowEs: "Cuaderno, Espacio y Encargos",
+    eyebrowEn: "Field Journal, Framing & Architecture Commissions",
     links: [
+      {
+        href: "/cuaderno/geometria-silencio-arquitectura",
+        labelEs: "Nota de campo: geometría y silencio en arquitectura",
+        labelEn: "Field Note: Geometry & Silence in Architecture",
+      },
+      {
+        href: "/guias/fotografia-arquitectura-luz-natural-interiores",
+        labelEs: "Láminas de arquitectura y luz natural en pared",
+        labelEn: "Architectural & Light Studies Print Guide",
+      },
       {
         href: "/guias/como-enmarcar-lamina-fine-art",
         labelEs: "Cómo enmarcar una lámina Fine Art sin reflejos",
@@ -93,31 +113,31 @@ const CATEGORY_CROSS_LINKS: Record<
         labelEs: "Fotografía de arquitectura e interiorismo",
         labelEn: "Architecture & Interior Commissions",
       },
-      {
-        href: "/prints",
-        labelEs: "Tienda de láminas Fine Art",
-        labelEn: "Shop Fine Art Prints",
-      },
     ],
   },
   "viajes-cultura": {
-    eyebrowEs: "Documental & Curaduría",
-    eyebrowEn: "Documentary & Collector Store",
+    eyebrowEs: "Cuaderno, Documental y Curaduría",
+    eyebrowEn: "Field Journal, Documentary & Collector Store",
     links: [
+      {
+        href: "/cuaderno/oficios-y-calle-luz-natural",
+        labelEs: "Nota de campo: oficios y mercados en luz natural",
+        labelEn: "Field Note: Traditional Crafts in Natural Light",
+      },
+      {
+        href: "/projects/custodios",
+        labelEs: "Serie Custodios: Oficios y Costumbres",
+        labelEn: "Custodians: Crafts & Traditions Series",
+      },
       {
         href: "/servicios/proyectos-documentales-fotografia-editorial",
         labelEs: "Reportajes documentales y fotografía editorial",
         labelEn: "Editorial & Documentary Assignments",
       },
       {
-        href: "/guias/guia-tamanos-sobre-sofa",
-        labelEs: "Cómo elegir escala y formato en pared",
-        labelEn: "Choosing Print Proportions & Formats",
-      },
-      {
-        href: "/prints",
-        labelEs: "Ediciones limitadas disponibles",
-        labelEn: "Browse Limited Editions",
+        href: "/guias/papel-fine-art-edicion-limitada",
+        labelEs: "Qué es una edición limitada sobre papel Fine Art",
+        labelEn: "Archival Fine Art Editions Explained",
       },
     ],
   },
