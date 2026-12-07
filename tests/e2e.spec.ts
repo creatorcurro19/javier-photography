@@ -572,6 +572,19 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     expect(llmsFullRes.status()).toBe(200);
     expect(await llmsFullRes.text()).toContain("Complete Limited-Edition Print Catalog");
 
+    const openAiFeedRes = await request.get("/openai-feed.jsonl");
+    expect(openAiFeedRes.status()).toBe(200);
+    const feedLines = (await openAiFeedRes.text()).trim().split("\n");
+    expect(feedLines.length).toBeGreaterThanOrEqual(90);
+    const firstProduct = JSON.parse(feedLines[0]);
+    expect(firstProduct.seller_name).toBe("JARAL");
+    expect(firstProduct.enable_search).toBe(true);
+    expect(firstProduct.price).toContain("USD");
+
+    const robotsAiTxt = await (await request.get("/robots.txt")).text();
+    expect(robotsAiTxt).toContain("OAI-SearchBot");
+    expect(robotsAiTxt).toContain("Allow: /openai-feed.jsonl");
+
     // /api/subscribe responde errores en inglés cuando lang="en"
     const badSubEn = await request.post("/api/subscribe", {
       data: { email: "invalid-email", consent: true, lang: "en" },

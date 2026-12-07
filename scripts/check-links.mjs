@@ -132,6 +132,10 @@ function isValidInternalPath(rawPath) {
     cleanPath === "/sitemap.xml" ||
     cleanPath === "/image-sitemap.xml" ||
     cleanPath === "/feed.xml" ||
+    cleanPath === "/catalog-feed.xml" ||
+    cleanPath === "/catalog-feed.csv" ||
+    cleanPath === "/catalog-feed-es.csv" ||
+    cleanPath === "/openai-feed.jsonl" ||
     cleanPath === "/llms.txt" ||
     cleanPath === "/llms-full.txt" ||
     cleanPath === "/robots.txt" ||

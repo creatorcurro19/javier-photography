@@ -82,6 +82,7 @@ export function buildLlmsSummary(): string {
     `- XML Sitemap (ES + EN hreflang): ${SITE_URL}/sitemap.xml`,
     `- Google Image Sitemap: ${SITE_URL}/image-sitemap.xml`,
     `- Google Shopping / Merchant Feed (USD): ${SITE_URL}/catalog-feed.xml`,
+    `- OpenAI Product Discovery Feed (JSONL): ${SITE_URL}/openai-feed.jsonl`,
     `- Media RSS Feed: ${SITE_URL}/feed.xml`,
   ];
 
