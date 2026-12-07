@@ -25,7 +25,7 @@ export default function WhatsAppButton() {
   return (
     <aside
       aria-label={t("Contacto directo por WhatsApp", "Direct WhatsApp contact")}
-      className="fixed bottom-6 right-6 z-40 print:hidden"
+      className="fixed bottom-[calc(1rem+var(--je-mobile-bar-h,0px)+var(--je-cookie-bar-h,0px))] lg:bottom-[calc(1.5rem+var(--je-cookie-bar-h,0px))] right-6 z-40 print:hidden"
     >
       <a
         href={whatsappUrl}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Photo } from "@/types/photo";
 import { BASE_PRINT_FORMATS } from "@/data/formatos";
 import { PAGOS_ACTIVOS } from "@/data/site-config";
@@ -18,6 +18,28 @@ export default function MobilePhotoActionBar({ photo: rawPhoto }: { photo: Photo
   const saved = savedWorks.includes(rawPhoto.title);
   const [copied, setCopied] = useState(false);
   const [buyModalOpen, setBuyModalOpen] = useState(false);
+  const barRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const el = barRef.current;
+    if (!el) return;
+
+    const syncHeight = () => {
+      const h = window.innerWidth >= 1024 ? 0 : Math.ceil(el.getBoundingClientRect().height);
+      root.style.setProperty("--je-mobile-bar-h", `${h}px`);
+    };
+    syncHeight();
+
+    const ro = new ResizeObserver(syncHeight);
+    ro.observe(el);
+    window.addEventListener("resize", syncHeight);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", syncHeight);
+      root.style.setProperty("--je-mobile-bar-h", "0px");
+    };
+  }, []);
 
   const toggleFavorite = () => {
     toggleSavedWork(rawPhoto.title);
@@ -51,10 +73,11 @@ export default function MobilePhotoActionBar({ photo: rawPhoto }: { photo: Photo
 
   return (
     <aside
+      ref={barRef}
       aria-label={t("Acciones móviles para esta obra", "Mobile actions for this photograph")}
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-[#202226] bg-[#0B0C0E]/95 px-4 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-[0_-15px_40px_rgba(0,0,0,0.8)] backdrop-blur-2xl lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-[#202226] bg-[#0B0C0E]/95 px-3 sm:px-4 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[0_-15px_40px_rgba(0,0,0,0.8)] backdrop-blur-2xl lg:hidden"
     >
-      <div className="mx-auto flex max-w-md items-center justify-between gap-3">
+      <div className="mx-auto flex max-w-md items-center justify-between gap-2 sm:gap-3">
         {/* Favorite Button */}
         <button
           type="button"
@@ -106,13 +129,18 @@ export default function MobilePhotoActionBar({ photo: rawPhoto }: { photo: Photo
           <button
             type="button"
             onClick={() => setBuyModalOpen(true)}
-            className="flex h-11 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-[#C5A880] bg-[#C5A880] px-2.5 sm:px-3 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] sm:tracking-[0.18em] text-[#0B0C0E] transition hover:bg-white hover:border-white shadow"
+            className="flex h-11 min-w-0 flex-1 items-center justify-center gap-1 rounded-lg border border-[#C5A880] bg-[#C5A880] px-2.5 sm:px-3 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] sm:tracking-[0.18em] text-[#0B0C0E] transition hover:bg-white hover:border-white shadow"
           >
-            <span className="whitespace-nowrap">
-              {PAGOS_ACTIVOS
-                ? t("Comprar Lámina", "Collect Print")
-                : t("Solicitar copia", "Request print")}{" "}
-              · {t("Desde", "From")}{" "}
+            <span className="truncate">
+              <span className="hidden sm:inline">
+                {PAGOS_ACTIVOS
+                  ? t("Comprar Lámina · ", "Collect Print · ")
+                  : t("Solicitar copia · ", "Request print · ")}
+              </span>
+              <span className="sm:hidden">
+                {PAGOS_ACTIVOS ? t("Lámina · ", "Print · ") : t("Copia · ", "Print · ")}
+              </span>
+              {t("Desde", "From")}{" "}
               {lang === "en"
                 ? formatUsdShort(
                     photo.pricing?.estudio ?? BASE_PRINT_FORMATS.estudio.defaultPrice,
@@ -125,11 +153,11 @@ export default function MobilePhotoActionBar({ photo: rawPhoto }: { photo: Photo
         ) : (
           <a
             href="#adquirir-copia"
-            className="flex h-11 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-[#C5A880] bg-[#C5A880] px-2.5 sm:px-3 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] sm:tracking-[0.18em] text-[#0B0C0E] transition hover:bg-white hover:border-white shadow"
+            className="flex h-11 min-w-0 flex-1 items-center justify-center gap-1 rounded-lg border border-[#C5A880] bg-[#C5A880] px-2.5 sm:px-3 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] sm:tracking-[0.18em] text-[#0B0C0E] transition hover:bg-white hover:border-white shadow"
           >
-            <span>
+            <span className="truncate">
               {photo.category === "coches-rally"
-                ? t("Solicitud Pilotos & Prensa →", "Drivers & Press Request →")
+                ? t("Pilotos & Prensa →", "Drivers & Press →")
                 : t("Consultar Archivo →", "Inquire Archive →")}
             </span>
           </a>

@@ -38,7 +38,7 @@ export default function SavedCollectionDrawer() {
 
   return (
     <>
-      <div className="fixed right-4 sm:right-5 bottom-20 md:bottom-5 z-40 print:hidden">
+      <div className="fixed right-4 sm:right-5 bottom-[calc(0.75rem+var(--je-mobile-bar-h,0px)+var(--je-cookie-bar-h,0px))] lg:bottom-[calc(1.25rem+var(--je-cookie-bar-h,0px))] z-40 print:hidden">
         {open ? (
           <div className="w-[calc(100vw-2rem)] max-w-sm border border-[#8E8A80]/70 bg-[#0B0C0E]/95 p-5 shadow-[0_25px_70px_rgba(0,0,0,0.85)] backdrop-blur-xl">
             <div className="flex items-center justify-between border-b border-[#202226] pb-3">
