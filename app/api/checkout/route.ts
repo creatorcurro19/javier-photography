@@ -212,21 +212,42 @@ export async function POST(request: Request) {
       );
     }
 
-    if (raw && typeof raw === "object" && (raw as Record<string, unknown>)._gotcha) {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error: isEn ? "Invalid checkout payload." : "Datos de pago no válidos.",
+        },
+        { status: 400 }
+      );
+    }
+
+    if ((raw as Record<string, unknown>)._gotcha) {
       return NextResponse.json({ ok: true, mode: "filtered" });
     }
 
-    const isExpress = Boolean(
-      raw && typeof raw === "object" && (raw as Record<string, unknown>).express === true
-    );
+    const isExpress = Boolean((raw as Record<string, unknown>).express === true);
 
     const stripeKey = process.env.STRIPE_SECRET_KEY;
     const printsPath = localizeHref("/prints", checkoutLang);
     const automaticTaxEnabled = process.env.STRIPE_AUTOMATIC_TAX === "true";
     const adaptivePricingEnabled = process.env.STRIPE_ADAPTIVE_PRICING !== "false";
     const productTaxCode = process.env.STRIPE_PRODUCT_TAX_CODE?.trim() || "";
-    const requestedCurrency =
-      raw && typeof raw === "object" ? (raw as Record<string, unknown>).currency : undefined;
+    const requestedCurrency = (raw as Record<string, unknown>).currency;
+    if (
+      requestedCurrency !== undefined &&
+      requestedCurrency !== null &&
+      requestedCurrency !== "" &&
+      !isSiteCurrency(requestedCurrency)
+    ) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error: isEn ? "Unsupported currency requested." : "Divisa solicitada no admitida.",
+        },
+        { status: 400 }
+      );
+    }
     const currency: SiteCurrency = isSiteCurrency(requestedCurrency)
       ? requestedCurrency
       : isEn

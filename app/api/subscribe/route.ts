@@ -32,13 +32,28 @@ export async function POST(req: Request) {
       );
     }
 
-    if (body?._gotcha) {
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return NextResponse.json(
+        {
+          error: isEn ? "Invalid subscription payload." : "Datos de suscripción no válidos.",
+        },
+        { status: 400 }
+      );
+    }
+
+    if (body._gotcha) {
       return NextResponse.json({ ok: true, provider: "spam-filtered" });
     }
-    const rawEmail = typeof body?.email === "string" ? body.email.trim().toLowerCase() : "";
-    const consent = Boolean(body?.consent);
+    const rawEmailInput = typeof body.email === "string" ? body.email : "";
+    const rawEmail = rawEmailInput.trim().toLowerCase();
+    const consent = Boolean(body.consent);
 
-    if (!rawEmail || rawEmail.length > 160 || !EMAIL_RE.test(rawEmail)) {
+    if (
+      !rawEmail ||
+      rawEmail.length > 160 ||
+      /[\r\n\0]/.test(rawEmailInput) ||
+      !EMAIL_RE.test(rawEmail)
+    ) {
       return NextResponse.json(
         {
           error: isEn

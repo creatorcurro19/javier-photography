@@ -198,7 +198,7 @@ const nextConfig: NextConfig = {
         "permanent": true
     },
     {
-        "source": "/:path((?!en(?:/|$)|api/|images/|_next/).+)",
+        "source": "/:path((?!en(?:/|$)|api/|images/|_next/|_opt/|pinterest-rss/|feed\\.xml|catalog-feed|sitemap\\.xml|image-sitemap\\.xml|robots\\.txt|admin(?:/|$)|manifest\\.webmanifest|opengraph-image).*)",
         "has": [{ "type": "query", "key": "lang", "value": "en" }],
         "destination": "/en/:path",
         "permanent": true

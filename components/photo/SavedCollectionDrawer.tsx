@@ -1,35 +1,23 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useMemo } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "@/components/ui/LocalizedLink";
-import { getSavedWorks } from "@/components/photo/FavoriteButton";
+import { removeSavedWork, useSavedWorks } from "@/components/photo/FavoriteButton";
 import { getAllPhotos } from "@/lib/photos";
 import { useLanguage } from "@/lib/i18n";
 import { getLocalizedPhoto } from "@/lib/i18n-works";
 
-const STORAGE_KEY = "javier_selected_works";
-
 export default function SavedCollectionDrawer() {
   const { lang, t } = useLanguage();
-  const [savedTitles, setSavedTitles] = useState<string[]>(() => getSavedWorks());
+  const savedTitles = useSavedWorks();
   const [open, setOpen] = useState(false);
   const [compareOpen, setCompareOpen] = useState(false);
   const [leftIdx, setLeftIdx] = useState(0);
   const [rightIdx, setRightIdx] = useState(1);
 
   const allPhotos = useMemo(() => getAllPhotos(), []);
-
-  useEffect(() => {
-    const sync = () => setSavedTitles(getSavedWorks());
-    window.addEventListener("javier-selection-updated", sync);
-    window.addEventListener("storage", sync);
-    return () => {
-      window.removeEventListener("javier-selection-updated", sync);
-      window.removeEventListener("storage", sync);
-    };
-  }, []);
 
   const savedPhotos = useMemo(() => {
     return allPhotos.filter((p) => savedTitles.includes(p.title));
@@ -42,10 +30,7 @@ export default function SavedCollectionDrawer() {
   const rightPhoto = getLocalizedPhoto(rawRight, lang);
 
   const removeWork = (canonicalTitle: string) => {
-    const updated = savedTitles.filter((titleItem) => titleItem !== canonicalTitle);
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-    setSavedTitles(updated);
-    window.dispatchEvent(new Event("javier-selection-updated"));
+    const updated = removeSavedWork(canonicalTitle);
     if (updated.length === 0) setOpen(false);
   };
 

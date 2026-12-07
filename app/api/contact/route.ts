@@ -46,7 +46,7 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!body || typeof body !== "object") {
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
       return NextResponse.json(
         {
           ok: false,
@@ -117,7 +117,27 @@ export async function POST(request: Request) {
       }
     }
 
-    if (!nombre || !email || !mensaje) {
+    if (
+      typeof nombre !== "string" ||
+      typeof email !== "string" ||
+      typeof mensaje !== "string" ||
+      (telefono !== undefined && typeof telefono !== "string") ||
+      (motivo !== undefined && typeof motivo !== "string") ||
+      (referencia !== undefined && typeof referencia !== "string")
+    ) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error: isEn ? "Invalid field types in inquiry." : "Tipos de campo no válidos en la consulta.",
+        },
+        { status: 400 }
+      );
+    }
+
+    const rawNombre = nombre.trim();
+    const rawEmail = email.trim();
+    const rawMensaje = mensaje.trim();
+    if (!rawNombre || !rawEmail || !rawMensaje) {
       return NextResponse.json(
         {
           ok: false,
@@ -129,8 +149,29 @@ export async function POST(request: Request) {
       );
     }
 
+    if (
+      rawNombre.length > 200 ||
+      rawEmail.length > 200 ||
+      rawMensaje.length > 10000 ||
+      /[\r\n\0]/.test(rawNombre) ||
+      /[\r\n\0]/.test(rawEmail) ||
+      (typeof telefono === "string" && /[\r\n\0]/.test(telefono)) ||
+      (typeof motivo === "string" && /[\r\n\0]/.test(motivo)) ||
+      (typeof referencia === "string" && /[\r\n\0]/.test(referencia))
+    ) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error: isEn
+            ? "Invalid characters or field length exceeded."
+            : "Caracteres no válidos o longitud máxima superada.",
+        },
+        { status: 400 }
+      );
+    }
+
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(String(email))) {
+    if (!emailRegex.test(rawEmail)) {
       return NextResponse.json(
         {
           ok: false,
@@ -142,12 +183,12 @@ export async function POST(request: Request) {
       );
     }
 
-    const cleanNombre = String(nombre).trim().slice(0, 140);
-    const cleanEmail = String(email).trim().slice(0, 160);
-    const cleanTelefono = telefono ? String(telefono).trim().slice(0, 40) : "";
-    const cleanMotivo = String(motivo || (isEn ? "Inquiry" : "Consulta")).trim().slice(0, 80);
-    const cleanReferencia = referencia ? String(referencia).trim().slice(0, 200) : "";
-    const cleanMensaje = String(mensaje).trim().slice(0, 4000);
+    const cleanNombre = rawNombre.slice(0, 140);
+    const cleanEmail = rawEmail.slice(0, 160);
+    const cleanTelefono = telefono ? telefono.trim().slice(0, 40) : "";
+    const cleanMotivo = (motivo || (isEn ? "Inquiry" : "Consulta")).trim().slice(0, 80);
+    const cleanReferencia = referencia ? referencia.trim().slice(0, 200) : "";
+    const cleanMensaje = rawMensaje.slice(0, 4000);
     const plazos = getPlazos(reqLang);
 
     const subject = `[JARAL · ${cleanMotivo.toUpperCase()}${isEn ? " · EN" : ""}] ${cleanNombre}`;

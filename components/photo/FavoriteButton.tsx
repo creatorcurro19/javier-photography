@@ -1,42 +1,89 @@
 "use client";
 
-import { useState } from "react";
+import { useSyncExternalStore } from "react";
 import Link from "@/components/ui/LocalizedLink";
 import { useLanguage } from "@/lib/i18n";
 
 const STORAGE_KEY = "javier_selected_works";
+const SELECTION_EVENT = "javier-selection-updated";
+const EMPTY_SAVED: string[] = [];
+let savedCache: string[] = EMPTY_SAVED;
+let rawSavedCache = "";
 
 export function getSavedWorks(): string[] {
-  if (typeof window === "undefined") return [];
+  if (typeof window === "undefined") return EMPTY_SAVED;
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : [];
+    if (!raw) return EMPTY_SAVED;
+    if (raw !== rawSavedCache) {
+      const parsed = JSON.parse(raw);
+      rawSavedCache = raw;
+      savedCache = Array.isArray(parsed)
+        ? parsed.filter((item): item is string => typeof item === "string")
+        : EMPTY_SAVED;
+    }
+    return savedCache;
   } catch {
-    return [];
+    return EMPTY_SAVED;
   }
+}
+
+function subscribeSavedWorks(callback: () => void): () => void {
+  if (typeof window === "undefined") return () => {};
+  const onStorage = (e: StorageEvent) => {
+    if (!e.key || e.key === STORAGE_KEY) callback();
+  };
+  window.addEventListener(SELECTION_EVENT, callback);
+  window.addEventListener("storage", onStorage);
+  return () => {
+    window.removeEventListener(SELECTION_EVENT, callback);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+function getSavedWorksServerSnapshot(): string[] {
+  return EMPTY_SAVED;
+}
+
+export function useSavedWorks(): string[] {
+  return useSyncExternalStore(subscribeSavedWorks, getSavedWorks, getSavedWorksServerSnapshot);
+}
+
+function writeSavedWorks(updated: string[]): void {
+  if (typeof window === "undefined") return;
+  const serialized = JSON.stringify(updated);
+  rawSavedCache = serialized;
+  savedCache = updated;
+  window.localStorage.setItem(STORAGE_KEY, serialized);
+  window.dispatchEvent(new Event(SELECTION_EVENT));
+}
+
+export function toggleSavedWork(title: string): boolean {
+  const current = getSavedWorks();
+  const exists = current.includes(title);
+  const updated = exists ? current.filter((item) => item !== title) : [...current, title];
+  writeSavedWorks(updated);
+  return !exists;
+}
+
+export function removeSavedWork(title: string): string[] {
+  const current = getSavedWorks();
+  const updated = current.filter((item) => item !== title);
+  writeSavedWorks(updated);
+  return updated;
 }
 
 export default function FavoriteButton({ title }: { title: string }) {
   const { t } = useLanguage();
-  const [savedList, setSavedList] = useState<string[]>(() => getSavedWorks());
+  const savedList = useSavedWorks();
 
   const isSaved = savedList.includes(title);
-
-  const toggleSave = () => {
-    const current = getSavedWorks();
-    const updated = current.includes(title)
-      ? current.filter((item) => item !== title)
-      : [...current, title];
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-    setSavedList(updated);
-    window.dispatchEvent(new Event("javier-selection-updated"));
-  };
 
   return (
     <div className="flex flex-wrap items-center gap-3">
       <button
         type="button"
-        onClick={toggleSave}
+        onClick={() => toggleSavedWork(title)}
         className={`inline-flex min-h-[36px] items-center gap-2 border px-3 py-1 text-xs transition cursor-pointer ${
           isSaved
             ? "border-[#C5A880] bg-[#C5A880] text-[#0B0C0E] font-medium"

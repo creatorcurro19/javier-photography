@@ -46,6 +46,12 @@ export type ExpressItemsValidationResult =
     }
   | { ok: false; error: string };
 
+const CONTROL_CHARS_RE = /[\r\n\0]/;
+
+function hasControlChars(value: unknown): boolean {
+  return typeof value === "string" && CONTROL_CHARS_RE.test(value);
+}
+
 function str(value: unknown, max: number): string {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
 }
@@ -73,21 +79,30 @@ function normalizeItemsList(
   }
 
   const items: CartItem[] = [];
+  const requestedQtyByPhotoId = new Map<string, number>();
   for (const rawItem of rawItems as Partial<CartItem>[]) {
+    if (!rawItem || typeof rawItem !== "object" || Array.isArray(rawItem)) {
+      return {
+        ok: false,
+        error: isEn
+          ? "One of the selected works or print sizes is not available for direct checkout."
+          : "Una de las obras o formatos seleccionados no está disponible para pedido directo.",
+      };
+    }
     const photo = findPhoto(rawItem);
     const formatId = rawItem?.format?.id as PrintFormat["id"] | undefined;
     const photoFormats = photo ? getFormatsForPhoto(photo) : undefined;
     const format = formatId && photoFormats ? photoFormats[formatId] : undefined;
-    const quantity = Math.floor(Number(rawItem?.quantity));
+    const rawQty = Number(rawItem?.quantity);
 
     if (
       !photo ||
       !photo.prints ||
       !format ||
       format.disabled ||
-      !Number.isFinite(quantity) ||
-      quantity < 1 ||
-      quantity > MAX_QTY_PER_ITEM
+      !Number.isInteger(rawQty) ||
+      rawQty < 1 ||
+      rawQty > MAX_QTY_PER_ITEM
     ) {
       return {
         ok: false,
@@ -96,9 +111,11 @@ function normalizeItemsList(
           : "Una de las obras o formatos seleccionados no está disponible para pedido directo.",
       };
     }
+    const quantity = rawQty;
 
     const availability = getEditionAvailability(photo);
-    if (availability.isSoldOut || quantity > availability.remaining) {
+    const cumulativeQty = (requestedQtyByPhotoId.get(photo.id) ?? 0) + quantity;
+    if (availability.isSoldOut || cumulativeQty > availability.remaining) {
       return {
         ok: false,
         error: isEn
@@ -106,6 +123,7 @@ function normalizeItemsList(
           : `«${photo.title}» solo dispone de ${availability.remaining} ejemplar(es) en esta edición limitada.`,
       };
     }
+    requestedQtyByPhotoId.set(photo.id, cumulativeQty);
 
     // Venta exclusiva de impresión Fine Art sin enmarcar enviada en tubo rígido
     const framed = false;
@@ -130,8 +148,19 @@ function normalizeItemsList(
 }
 
 function normalizeCustomer(raw: unknown, lang: SiteLang): OrderCustomer | null {
-  if (!raw || typeof raw !== "object") return null;
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
   const c = raw as Record<string, unknown>;
+  if (
+    hasControlChars(c.nombre) ||
+    hasControlChars(c.email) ||
+    hasControlChars(c.telefono) ||
+    hasControlChars(c.direccion) ||
+    hasControlChars(c.ciudad) ||
+    hasControlChars(c.codigoPostal) ||
+    hasControlChars(c.pais)
+  ) {
+    return null;
+  }
   const customer: OrderCustomer = {
     nombre: str(c.nombre, 120),
     email: str(c.email, 160).toLowerCase(),

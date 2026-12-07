@@ -73,8 +73,15 @@ export async function POST(request: Request) {
       );
     }
 
-    const amountEur = Math.round(Number(raw?.amountEur));
-    if (!ALLOWED_GIFT_TIERS_EUR.has(amountEur)) {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+      return NextResponse.json(
+        { ok: false, error: isEn ? "Invalid request payload." : "Datos de tarjeta regalo no válidos." },
+        { status: 400 }
+      );
+    }
+
+    const rawAmount = Number(raw.amountEur);
+    if (!Number.isInteger(rawAmount) || !ALLOWED_GIFT_TIERS_EUR.has(rawAmount)) {
       return NextResponse.json(
         {
           ok: false,
@@ -85,15 +92,35 @@ export async function POST(request: Request) {
         { status: 400 }
       );
     }
+    const amountEur = rawAmount;
 
-    const recipientName =
-      typeof raw?.recipientName === "string" ? raw.recipientName.trim().slice(0, 80) : "";
-    const senderName =
-      typeof raw?.senderName === "string" ? raw.senderName.trim().slice(0, 80) : "";
-    const recipientEmail =
-      typeof raw?.recipientEmail === "string" ? raw.recipientEmail.trim().toLowerCase().slice(0, 140) : "";
+    if (
+      raw.currency !== undefined &&
+      raw.currency !== null &&
+      raw.currency !== "" &&
+      !isSiteCurrency(raw.currency)
+    ) {
+      return NextResponse.json(
+        { ok: false, error: isEn ? "Unsupported currency." : "Divisa no admitida." },
+        { status: 400 }
+      );
+    }
+
+    const rawRecipient = typeof raw.recipientName === "string" ? raw.recipientName : "";
+    const rawSender = typeof raw.senderName === "string" ? raw.senderName : "";
+    const rawRecipientEmail = typeof raw.recipientEmail === "string" ? raw.recipientEmail : "";
+    if (/[\r\n\0]/.test(rawRecipient) || /[\r\n\0]/.test(rawSender) || /[\r\n\0]/.test(rawRecipientEmail)) {
+      return NextResponse.json(
+        { ok: false, error: isEn ? "Invalid input characters." : "Caracteres no válidos en el formulario." },
+        { status: 400 }
+      );
+    }
+
+    const recipientName = rawRecipient.trim().slice(0, 80);
+    const senderName = rawSender.trim().slice(0, 80);
+    const recipientEmail = rawRecipientEmail.trim().toLowerCase().slice(0, 140);
     const message =
-      typeof raw?.message === "string" ? raw.message.trim().slice(0, 240) : "";
+      typeof raw.message === "string" ? raw.message.trim().slice(0, 240) : "";
 
     if (!recipientName || !senderName) {
       return NextResponse.json(

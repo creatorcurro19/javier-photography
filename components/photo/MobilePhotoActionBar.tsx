@@ -4,30 +4,23 @@ import { useState } from "react";
 import type { Photo } from "@/types/photo";
 import { BASE_PRINT_FORMATS } from "@/data/formatos";
 import { PAGOS_ACTIVOS } from "@/data/site-config";
-import { getSavedWorks } from "@/components/photo/FavoriteButton";
+import { toggleSavedWork, useSavedWorks } from "@/components/photo/FavoriteButton";
 import AddToCartModal from "@/components/cart/AddToCartModal";
 import { useLanguage } from "@/lib/i18n";
 import { getLocalizedPhoto } from "@/lib/i18n-works";
 import { formatUsdShort, useUsdRate } from "@/lib/currency";
 
-const STORAGE_KEY = "javier_selected_works";
-
 export default function MobilePhotoActionBar({ photo: rawPhoto }: { photo: Photo }) {
   const { lang, t } = useLanguage();
   const usdRate = useUsdRate(lang === "en");
   const photo = getLocalizedPhoto(rawPhoto, lang);
-  const [saved, setSaved] = useState(() => getSavedWorks().includes(rawPhoto.title));
+  const savedWorks = useSavedWorks();
+  const saved = savedWorks.includes(rawPhoto.title);
   const [copied, setCopied] = useState(false);
   const [buyModalOpen, setBuyModalOpen] = useState(false);
 
   const toggleFavorite = () => {
-    const current = getSavedWorks();
-    const updated = current.includes(rawPhoto.title)
-      ? current.filter((tItem) => tItem !== rawPhoto.title)
-      : [...current, rawPhoto.title];
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-    setSaved(updated.includes(rawPhoto.title));
-    window.dispatchEvent(new Event("javier-selection-updated"));
+    toggleSavedWork(rawPhoto.title);
   };
 
   const handleShare = async () => {

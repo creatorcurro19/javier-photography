@@ -805,7 +805,41 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
       expect(hop2.status()).toBe(200);
     }
 
-    // 5. Enlaces parametrizados públicos en /licensing y /servicios incluyen rel="nofollow"
+    // 5. Validación estricta de cantidades fraccionarias, acumulación de stock, feeds y rel="nofollow"
+    const floatQtyRes = await request.post("/api/checkout", {
+      headers: { "x-forwarded-for": "203.0.113.11" },
+      data: {
+        express: true,
+        items: [{ slug: "mirada-del-lince-boreal", format: { id: "estudio" }, quantity: 1.5 }],
+      },
+    });
+    expect(floatQtyRes.status()).toBe(400);
+
+    const dupBypassRes = await request.post("/api/checkout", {
+      headers: { "x-forwarded-for": "203.0.113.12" },
+      data: {
+        express: true,
+        items: [
+          { slug: "mirada-del-lince-boreal", format: { id: "estudio" }, quantity: 8 },
+          { slug: "mirada-del-lince-boreal", format: { id: "galeria" }, quantity: 8 },
+        ],
+      },
+    });
+    expect(dupBypassRes.status()).toBe(400);
+
+    const badCurrencyRes = await request.post("/api/checkout", {
+      headers: { "x-forwarded-for": "203.0.113.13" },
+      data: {
+        express: true,
+        currency: "jpy",
+        items: [{ slug: "mirada-del-lince-boreal", format: { id: "estudio" }, quantity: 1 }],
+      },
+    });
+    expect(badCurrencyRes.status()).toBe(400);
+
+    const rssLangEnRes = await request.get("/pinterest-rss/all?lang=en", { maxRedirects: 0 });
+    expect(rssLangEnRes.status()).toBe(200);
+
     const licRes = await request.get("/licensing");
     expect(licRes.status()).toBe(200);
     const licHtml = await licRes.text();

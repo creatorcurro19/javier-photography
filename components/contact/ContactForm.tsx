@@ -3,8 +3,8 @@
 import Link from "@/components/ui/LocalizedLink";
 import TurnstileWidget from "@/components/ui/TurnstileWidget";
 import { useSearchParams } from "next/navigation";
-import { useState, Suspense, useCallback } from "react";
-import { getSavedWorks } from "@/components/photo/FavoriteButton";
+import { useState, useEffect, Suspense, useCallback } from "react";
+import { useSavedWorks } from "@/components/photo/FavoriteButton";
 import { getPlazos } from "@/data/plazos";
 import { SITE_CONFIG } from "@/data/site-config";
 import { trackEvent } from "@/lib/analytics";
@@ -34,10 +34,9 @@ function SearchParamsReader({ onSync }: SearchParamsSyncProps) {
   const tipo = searchParams.get("tipo") || "";
   const servicio = searchParams.get("servicio") || "";
 
-  // Call parent once synchronously or on mount
-  useState(() => {
+  useEffect(() => {
     onSync({ motivo, obra, formato, uso, territorio, duracion, tipo, servicio });
-  });
+  }, [motivo, obra, formato, uso, territorio, duracion, tipo, servicio, onSync]);
 
   return null;
 }
@@ -45,27 +44,27 @@ function SearchParamsReader({ onSync }: SearchParamsSyncProps) {
 export default function ContactForm() {
   const { lang, t } = useLanguage();
   const plazos = getPlazos(lang);
+  const savedWorks = useSavedWorks();
+  const [referenciaTouched, setReferenciaTouched] = useState(false);
 
-  const [formData, setFormData] = useState(() => {
-    let ref = "";
-    if (typeof window !== "undefined") {
-      const saved = getSavedWorks();
-      if (saved.length > 0) {
-        ref = t(
-          `Selección guardada (${saved.length}): ${saved.join(", ")}`,
-          `Saved selection (${saved.length}): ${saved.join(", ")}`
-        );
-      }
-    }
-    return {
-      nombre: "",
-      email: "",
-      telefono: "",
-      motivo: lang === "en" ? "print" : "encargo",
-      referencia: ref,
-      mensaje: "",
-    };
+  const [formData, setFormData] = useState({
+    nombre: "",
+    email: "",
+    telefono: "",
+    motivo: lang === "en" ? "print" : "encargo",
+    referencia: "",
+    mensaje: "",
   });
+
+  const savedFallbackRef =
+    savedWorks.length > 0
+      ? t(
+          `Selección guardada (${savedWorks.length}): ${savedWorks.join(", ")}`,
+          `Saved selection (${savedWorks.length}): ${savedWorks.join(", ")}`
+        )
+      : "";
+  const effectiveReferencia =
+    formData.referencia || (!referenciaTouched ? savedFallbackRef : "");
 
   const [honeypot, setHoneypot] = useState("");
   const [turnstileToken, setTurnstileToken] = useState("");
@@ -169,15 +168,15 @@ export default function ContactForm() {
     )
   )}&body=${encodeURIComponent(
     t(
-      `Nombre: ${formData.nombre}\nEmail: ${formData.email}\nTeléfono: ${formData.telefono || "No indicado"}\nMotivo: ${formData.motivo}\nReferencia / Obra: ${formData.referencia || "General"}\n\nMensaje:\n${formData.mensaje}`,
-      `Name: ${formData.nombre}\nEmail: ${formData.email}\nPhone: ${formData.telefono || "Not provided"}\nSubject: ${formData.motivo}\nReference / Work: ${formData.referencia || "General"}\n\nMessage:\n${formData.mensaje}`
+      `Nombre: ${formData.nombre}\nEmail: ${formData.email}\nTeléfono: ${formData.telefono || "No indicado"}\nMotivo: ${formData.motivo}\nReferencia / Obra: ${effectiveReferencia || "General"}\n\nMensaje:\n${formData.mensaje}`,
+      `Name: ${formData.nombre}\nEmail: ${formData.email}\nPhone: ${formData.telefono || "Not provided"}\nSubject: ${formData.motivo}\nReference / Work: ${effectiveReferencia || "General"}\n\nMessage:\n${formData.mensaje}`
     )
   )}`;
 
   const handleCopy = () => {
     const textToCopy = t(
-      `Para: ${SITE_CONFIG.contactEmail}\nAsunto: [WEB · ${formData.motivo.toUpperCase()}] Consulta de ${formData.nombre}\n\nNombre: ${formData.nombre}\nEmail: ${formData.email}\nTeléfono: ${formData.telefono || "No indicado"}\nReferencia: ${formData.referencia || "General"}\n\nMensaje:\n${formData.mensaje}`,
-      `To: ${SITE_CONFIG.contactEmail}\nSubject: [WEB · ${formData.motivo.toUpperCase()}] Inquiry from ${formData.nombre}\n\nName: ${formData.nombre}\nEmail: ${formData.email}\nPhone: ${formData.telefono || "Not provided"}\nReference: ${formData.referencia || "General"}\n\nMessage:\n${formData.mensaje}`
+      `Para: ${SITE_CONFIG.contactEmail}\nAsunto: [WEB · ${formData.motivo.toUpperCase()}] Consulta de ${formData.nombre}\n\nNombre: ${formData.nombre}\nEmail: ${formData.email}\nTeléfono: ${formData.telefono || "No indicado"}\nReferencia: ${effectiveReferencia || "General"}\n\nMensaje:\n${formData.mensaje}`,
+      `To: ${SITE_CONFIG.contactEmail}\nSubject: [WEB · ${formData.motivo.toUpperCase()}] Inquiry from ${formData.nombre}\n\nName: ${formData.nombre}\nEmail: ${formData.email}\nPhone: ${formData.telefono || "Not provided"}\nReference: ${effectiveReferencia || "General"}\n\nMessage:\n${formData.mensaje}`
     );
     navigator.clipboard.writeText(textToCopy);
     setCopied(true);
@@ -238,6 +237,7 @@ export default function ContactForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...formData,
+          referencia: effectiveReferencia,
           lang,
           _gotcha: honeypot,
           turnstileToken,
@@ -271,7 +271,7 @@ export default function ContactForm() {
               Email: formData.email,
               Telefono: formData.telefono || "No indicado",
               Motivo: formData.motivo,
-              Referencia: formData.referencia || "General",
+              Referencia: effectiveReferencia || "General",
               Mensaje: formData.mensaje,
             }),
           }
@@ -537,8 +537,11 @@ export default function ContactForm() {
           <input
             id="referencia"
             type="text"
-            value={formData.referencia}
-            onChange={(e) => setFormData({ ...formData, referencia: e.target.value })}
+            value={effectiveReferencia}
+            onChange={(e) => {
+              setReferenciaTouched(true);
+              setFormData({ ...formData, referencia: e.target.value });
+            }}
             placeholder={t(
               "Ej. Mar de Silencio y Arena / Formato Galería 50x70 cm",
               "e.g. Sea of Silence & Sand / Gallery 20×28 in"
