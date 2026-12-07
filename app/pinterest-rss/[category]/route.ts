@@ -210,13 +210,22 @@ export async function GET(
     .map(({ raw, pubTs }) => {
       const photo = getLocalizedPhoto(raw, "en");
       const url = `${SITE_URL}/en/portfolio/${photo.slug}`;
-      const useVerticalPin = !useRawImages && photo.width > photo.height;
-      const imgUrl = useVerticalPin
-        ? `${SITE_URL}/api/pin-image/${photo.slug}?lang=en`
-        : `${SITE_URL}${photo.image}`;
-      const imgType = useVerticalPin ? "image/png" : "image/jpeg";
-      const imgWidth = useVerticalPin ? 1000 : photo.width;
-      const imgHeight = useVerticalPin ? 1500 : photo.height;
+      const isLandscape = photo.width > photo.height;
+      const imgUrl = useRawImages
+        ? `${SITE_URL}${photo.image}`
+        : `${SITE_URL}/api/pin-image/${photo.slug}?lang=en`;
+      const imgType = "image/jpeg";
+      const imgWidth = useRawImages
+        ? photo.width
+        : isLandscape
+          ? 1000
+          : Math.min(1200, photo.width || 1200);
+      const imgHeight = useRawImages
+        ? photo.height
+        : isLandscape
+          ? 1250
+          : Math.round((imgWidth * (photo.height || 1800)) / (photo.width || 1200));
+      const estLength = useRawImages ? "1500000" : "380000";
       const loc = photo.location
         ? `${photo.location}${photo.country && !photo.location.includes(photo.country) ? `, ${photo.country}` : ""}`
         : "Tenerife, Canary Islands";
@@ -235,7 +244,7 @@ export async function GET(
       <guid isPermaLink="true">${escapeXml(url)}</guid>
       <pubDate>${new Date(pubTs).toUTCString()}</pubDate>
       <description><![CDATA[<p><img src="${imgUrl}" alt="${escapeXml(pinTitle)}" /></p><p>${escapeXml(pinDesc)}</p>]]></description>
-      <enclosure url="${escapeXml(imgUrl)}" type="${imgType}" length="1500000" />
+      <enclosure url="${escapeXml(imgUrl)}" type="${imgType}" length="${estLength}" />
       <media:content url="${escapeXml(imgUrl)}" type="${imgType}" medium="image" width="${imgWidth}" height="${imgHeight}">
         <media:title>${escapeXml(pinTitle)}</media:title>
         <media:description>${escapeXml(pinDesc)}</media:description>

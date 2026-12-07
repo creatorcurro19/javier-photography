@@ -270,11 +270,16 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     expect(deletedRedirect.status()).toBe(308);
     expect(deletedRedirect.headers()["location"]).toBe("/en/portfolio/arquitectura-urbana");
 
-    // Generador vertical 2:3 de Pines con passe-partout para Pinterest
+    // Generador 4:5 de Pines optimizado en JPEG (horizontales con paspartú y verticales limpios a 1200px)
     const pinRes = await request.get("/api/pin-image/mar-de-dunas-al-ocaso?lang=en");
     expect(pinRes.status()).toBe(200);
-    expect(pinRes.headers()["content-type"]).toContain("image/png");
+    expect(pinRes.headers()["content-type"]).toContain("image/jpeg");
     expect((await pinRes.body()).byteLength).toBeGreaterThan(20_000);
+
+    const vertPinRes = await request.get("/api/pin-image/dunas-en-el-crepusculo?lang=en");
+    expect(vertPinRes.status()).toBe(200);
+    expect(vertPinRes.headers()["content-type"]).toContain("image/jpeg");
+    expect((await vertPinRes.body()).byteLength).toBeGreaterThan(20_000);
 
     const missingPinRes = await request.get("/api/pin-image/slug-que-no-existe-e2e");
     expect(missingPinRes.status()).toBe(404);
@@ -283,6 +288,7 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     expect(rssRes.status()).toBe(200);
     const rssXml = await rssRes.text();
     expect(rssXml).toContain("/api/pin-image/");
+    expect(rssXml).toContain('type="image/jpeg"');
 
     const event = JSON.stringify({
       type: "checkout.session.completed",

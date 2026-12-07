@@ -25,7 +25,7 @@ export default function ShareButton({
   prints,
   variant = "default",
 }: ShareButtonProps) {
-  const { t, href } = useLanguage();
+  const { lang, t, href } = useLanguage();
   const [status, setStatus] = useState<"idle" | "copied">("idle");
   const timerRef = useRef<number | null>(null);
 
@@ -40,7 +40,7 @@ export default function ShareButton({
     ? `https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(
         canonicalUrl
       )}&media=${encodeURIComponent(
-        `${SITE_CONFIG.siteUrl}${image}`
+        `${SITE_CONFIG.siteUrl}/api/pin-image/${slug}?lang=${lang}`
       )}&description=${encodeURIComponent(
         `${title}${location ? ` (${location})` : ""} — ${
           prints
