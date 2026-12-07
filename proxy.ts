@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 
 const ENGLISH_COUNTRIES = new Set(["US", "CA", "GB", "AU", "NZ", "IE"]);
 const CRAWLER_RE =
-  /bot|crawl|spider|slurp|googlebot|bingbot|yandex|duckduckbot|baiduspider|facebookexternalhit|pinterest|twitterbot|linkedinbot|whatsapp|applebot|lighthouse|pagespeed/i;
+  /bot|crawl|spider|slurp|googlebot|google-inspectiontool|googleother|google-read-aloud|feedfetcher-google|apis-google|mediapartners-google|adsbot|storebot|bingbot|yandex|duckduckbot|baiduspider|facebookexternalhit|pinterest|twitterbot|linkedinbot|whatsapp|applebot|lighthouse|pagespeed|oai-searchbot|chatgpt-user|claudebot|perplexity|semrush|ahrefs|petalbot|bytespider/i;
 
 function prefersEnglish(acceptLanguage: string | null): boolean {
   if (!acceptLanguage) return false;

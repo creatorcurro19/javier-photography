@@ -150,6 +150,7 @@ export default function PrintCTA({
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href={`/contact?motivo=${isMotorsport ? "rally" : "print"}&obra=${encodeURIComponent(photo.title)}`}
+              rel="nofollow"
               className="inline-flex min-h-[44px] items-center justify-center gap-2 border border-[#C5A880] bg-[#C5A880] px-6 py-3 font-mono text-xs uppercase tracking-[0.22em] text-[#0B0C0E] font-semibold transition hover:bg-white hover:border-white shadow"
             >
               <span>
@@ -312,6 +313,7 @@ export default function PrintCTA({
           {edition.isSoldOut ? (
             <Link
               href={`/contact?motivo=print&obra=${encodeURIComponent(photo.title)}`}
+              rel="nofollow"
               className="inline-flex min-h-[46px] items-center justify-center gap-2 border border-white/25 px-7 py-3 text-xs uppercase tracking-[0.18em] text-[#EBE7DF] transition hover:border-[#C5A880] hover:text-white"
             >
               <span>{t("Edición agotada · Consultar prueba de artista →", "Sold Out · Inquire Artist Proof →")}</span>
@@ -344,6 +346,7 @@ export default function PrintCTA({
           ) : (
             <Link
               href={`/contact?motivo=print&obra=${encodeURIComponent(photo.title)}&formato=${encodeURIComponent(`${currentFormat.name} (${currentFormat.dimensions} · ${formatFull(unitPrice)})`)}`}
+              rel="nofollow"
               className="inline-flex min-h-[46px] items-center justify-center gap-2 border border-[#C5A880] bg-[#C5A880] px-7 py-3 text-xs uppercase tracking-[0.18em] text-[#0B0C0E] font-medium transition hover:bg-[#EBE7DF] hover:border-[#EBE7DF]"
             >
               <span>{t("Solicitar esta copia", "Request this print")}</span>

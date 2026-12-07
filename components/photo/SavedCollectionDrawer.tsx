@@ -130,6 +130,7 @@ export default function SavedCollectionDrawer() {
                 href={`/contact?motivo=print&obra=${encodeURIComponent(
                   savedPhotos.map((p) => getLocalizedPhoto(p, lang).title).join(", ")
                 )}`}
+                rel="nofollow"
                 onClick={() => setOpen(false)}
                 className="w-full border border-[#EBE7DF] bg-[#EBE7DF] px-4 py-2.5 text-center font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#0B0C0E] transition hover:bg-transparent hover:text-white"
               >
@@ -269,6 +270,7 @@ export default function SavedCollectionDrawer() {
                   href={`/contact?motivo=print&obra=${encodeURIComponent(
                     `${t("Díptico Fine Art", "Fine Art Diptych")}: ${leftPhoto.title} + ${rightPhoto.title}`
                   )}`}
+                  rel="nofollow"
                   onClick={() => {
                     setCompareOpen(false);
                     setOpen(false);

@@ -434,6 +434,7 @@ export default function DirectPrintsCatalog({
           </Link>
           <Link
             href="/contact?motivo=rally"
+            rel="nofollow"
             className="border border-[#C5A880]/55 px-4 py-2 text-xs text-[#C5A880] transition hover:bg-[#C5A880] hover:text-[#0B0C0E]"
           >
             {t("Solicitar →", "Inquire →")}

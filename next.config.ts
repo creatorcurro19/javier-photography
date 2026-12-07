@@ -1,5 +1,115 @@
 import type { NextConfig } from "next";
 
+const LEGACY_PORTFOLIO_REDIRECTS: ReadonlyArray<readonly [string, string]> = [
+  ["posado-en-la-rama-fn-1", "cotorra-en-reposo"],
+  ["vuelo-rasante-fn-2", "plumaje-esmeralda"],
+  ["garza-blanca-al-sol-fn-3", "garza-blanca-al-sol"],
+  ["mirada-del-lince-boreal-fn-4", "mirada-del-lince-boreal"],
+  ["contemplacion-en-el-limite-fn-5", "vigias-del-risco"],
+  ["perfil-en-el-sotobosque-fn-6", "descenso-en-la-roca"],
+  ["atencion-en-la-maleza-fn-7", "cabras-monteses-en-la-pena"],
+  ["el-paso-del-lobo-fn-8", "el-paso-del-lobo"],
+  ["curva-en-la-cresta-pd-1", "palmeras-en-el-ocaso-atlantico"],
+  ["linea-de-asfalto-en-la-penumbra-pd-2", "cumbre-nevada-al-alba"],
+  ["paso-estrecho-pd-3", "pasarela-junto-al-mar"],
+  ["serenidad-campestre-pd-4", "acantilados-al-atardecer"],
+  ["cielo-y-relieve-pd-5", "ave-del-paraiso-al-sol"],
+  ["ribera-y-silencio-pd-6", "reflejo-solar-en-la-orilla"],
+  ["bruma-en-el-barranco-pd-7", "surcos-del-viento-en-la-arena"],
+  ["horizonte-y-nubosidad-pd-8", "murallas-de-caliza"],
+  ["salida-de-asistencia-cr-1", "parque-de-trabajo"],
+  ["curva-en-apoyo-cr-2", "optica-clasica-en-el-box"],
+  ["aceleracion-plena-cr-3", "preparacion-en-paddock"],
+  ["clasico-a-tres-ruedas-cr-4", "clasico-a-tres-ruedas"],
+  ["paso-en-horquilla-cr-5", "rotulacion-de-competicion"],
+  ["estabilidad-al-limite-cr-6", "clasico-en-exhibicion"],
+  ["trazada-del-golf-mk1-cr-7", "trazada-del-golf-mk1"],
+  ["frenada-en-horquilla-cr-8", "frenada-en-horquilla"],
+  ["firme-secundario-cr-9", "habitaculo-de-pilotaje"],
+  ["encuadre-en-pendiente-cr-10", "notas-sobre-el-capo"],
+  ["verticalidad-y-trazada-cr-11", "leyenda-con-librea-martini"],
+  ["frenada-y-deriva-cr-12", "apoyo-en-el-cruce"],
+  ["trazada-en-el-tramo-humedo-cr-13", "cruzada-sobre-el-asfalto"],
+  ["compresion-a-600mm-cr-14", "rueda-en-el-aire"],
+  ["volumenes-y-sombras-au-1", "farola-y-azulejeria-nocturna"],
+  ["geometria-y-fugas-au-2", "paseo-nocturno-bajo-las-farolas"],
+  ["estructura-y-reticula-au-3", "ventanas-tomadas-por-el-bosque"],
+  ["diagonales-en-la-fachada-au-4", "tunel-de-laurisilva-en-la-bruma"],
+  ["plano-elevado-au-5", "luz-entre-la-niebla-del-monte"],
+  ["esquinas-de-hormigon-au-6", "celosia-de-hierro-y-otono"],
+  ["luces-en-la-penumbra-urbana-au-7", "luna-creciente-sobre-el-paseo"],
+  ["muelle-al-alba-vc-1", "fruteria-de-barrio"],
+  ["gaviotas-en-la-baranda-vc-2", "la-espera-en-la-calleja"],
+  ["noche-en-la-juderia-vc-3", "devocion-ante-el-retablo"],
+  ["calleja-en-pendiente-vc-4", "procesion-y-fuegos-nocturnos"],
+  ["contraluz-en-el-pasaje-vc-5", "humo-y-atardecer-en-la-plaza"],
+  ["cisne-en-el-estanque-fn-11", "cisne-en-el-estanque"],
+  ["carbonero-en-la-niebla-fn-12", "carbonero-en-la-niebla"],
+  ["ciguena-entre-la-hierba-fn-13", "ciguena-entre-la-hierba"],
+  ["artesano-en-el-callejon-textil-vc-9", "artesano-en-el-callejon-textil"],
+  ["color-y-muros-vc-10", "rana-en-la-corriente"],
+  ["almuerzo-en-la-medina-vc-11", "almuerzo-en-la-medina"],
+  ["majestad-en-la-dehesa-fn-9", "majestad-en-la-dehesa"],
+  ["perfil-del-venado-fn-10", "perfil-del-venado"],
+  ["siluetas-en-la-cresta-vc-14", "caminante-a-contraluz"],
+  ["paseo-al-atardecer-vc-15", "secadero-de-pimientos-en-la-vera"],
+  ["columnata-de-la-madrasa-au-8", "columnata-de-la-madrasa"],
+  ["detalle-en-la-tela-vc-17", "macro-de-saltamontes"],
+  ["paso-bajo-los-arcos-vc-18", "farola-y-sombra-en-la-cal"],
+  ["plaza-y-concurrencia-vc-19", "calleja-entre-muros-de-piedra"],
+  ["conversacion-en-la-acera-vc-20", "perspectiva-hacia-el-campanario"],
+  ["luz-en-el-rincon-vc-21", "dintel-de-granito-y-madera"],
+  ["cesteria-tradicional-vc-22", "rincon-de-alfareria-y-piedra"],
+  ["detalle-de-forja-vc-23", "entramados-de-villanueva-de-la-vera"],
+  ["esperando-el-te-vc-24", "tarde-dorada-en-la-vera"],
+  ["retrato-en-la-penumbra-vc-25", "el-puesto-de-especias-en-el-zoco"],
+  ["estratos-volcanicos-junto-al-mar-pd-9", "estratos-volcanicos-junto-al-mar"],
+  ["cruce-de-calles-vc-27", "aleros-convergentes"],
+  ["luz-en-el-umbral-vc-28", "soportal-de-vigas-hacia-la-fiesta"],
+  ["el-reposo-del-anciano-vc-29", "geometria-del-zellij-y-el-arco"],
+  ["vendedora-de-especias-vc-30", "calle-real-engalanada"],
+  ["textura-de-los-sacos-vc-31", "ristras-en-la-fachada-verata"],
+  ["apoyo-del-autobianchi-a112-cr-15", "apoyo-del-autobianchi-a112"],
+  ["mirada-infantil-vc-33", "plaza-de-villanueva-de-la-vera"],
+  ["calor-y-tierra-vc-34", "claroscuro-en-la-calleja"],
+  ["sombra-del-palmeral-vc-35", "silencio-en-el-casco-historico"],
+  ["rostro-al-sol-vc-36", "escalinata-de-la-kasbah"],
+  ["salida-del-zoco-vc-37", "verdor-entre-muros-veratos"],
+  ["calma-en-el-campamento-vc-38", "siluetas-bajo-el-sol-del-desierto"],
+  ["horizonte-calido-vc-39", "horizonte-de-dunas-al-atardecer"],
+  ["dunas-en-el-crepusculo-vc-40", "dunas-en-el-crepusculo"],
+  ["paso-en-la-sombra-vc-41", "caminantes-en-la-inmensidad"],
+  ["olas-de-arena-vc-42", "ocaso-sobre-el-erg"],
+  ["el-oficio-y-la-chispa-vc-44", "el-oficio-y-la-chispa"],
+  ["umbral-de-la-medina-au-8", "umbral-de-la-medina"],
+  ["linterna-y-arco-dorado-au-9", "arquitectura-urbana"],
+  ["linterna-y-arco-dorado", "arquitectura-urbana"],
+  ["arco-polilobulado-en-luz-au-10", "arquitectura-urbana"],
+  ["arco-polilobulado-en-luz", "arquitectura-urbana"],
+  ["vidriera-y-silueta-en-el-patio-au-11", "arquitectura-urbana"],
+  ["vidriera-y-silueta-en-el-patio", "arquitectura-urbana"],
+  ["tornero-de-madera-en-el-zoco-vc-45", "tornero-de-madera-en-el-zoco"],
+  ["contraluz-en-el-callejon-del-zoco-vc-46", "contraluz-en-el-callejon-del-zoco"],
+  ["pliegues-del-alto-atlas-pd-10", "pliegues-del-alto-atlas"],
+  ["oasis-y-cumbres-del-atlas-pd-11", "oasis-y-cumbres-del-atlas"],
+  ["arista-de-arena-y-sombra-pd-12", "arista-de-arena-y-sombra"],
+  ["ciguena-bajo-la-lluvia-fn-14", "ciguena-bajo-la-lluvia"],
+  ["cuervo-canario-ante-las-cumbres-fn-15", "cuervo-canario-ante-las-cumbres"],
+  ["despliegue-de-alas-en-la-cresta-fn-16", "despliegue-de-alas-en-la-cresta"],
+  ["vela-de-cristal-carabela-portuguesa-fn-17", "vela-de-cristal-carabela-portuguesa"],
+  ["cangrejo-moro-en-el-basalto-fn-18", "cangrejo-moro-en-el-basalto"],
+  ["mariposa-monarca-a-contraluz-fn-19", "mariposa-monarca-a-contraluz"],
+  ["gaviota-sobre-azul-cobalto-fn-20", "gaviota-sobre-azul-cobalto"],
+  ["vuelvepiedras-en-la-orilla-volcanica-fn-21", "vuelvepiedras-en-la-orilla-volcanica"],
+  ["gamo-en-el-encinar-fn-22", "fauna-naturaleza"],
+  ["gamo-en-el-encinar", "fauna-naturaleza"],
+  ["garza-blanca-en-la-orilla", "fauna-naturaleza"],
+  ["frontal-clasico-bmw-e30-cr-16", "frontal-clasico-bmw-e30"],
+  ["el-esfuerzo-del-portador-vc-47", "viajes-cultura"],
+  ["el-esfuerzo-del-portador", "viajes-cultura"],
+  ["refugio-en-la-luz-marrakech", "viajes-cultura"],
+];
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
@@ -120,7 +230,7 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/api/:path*",
+        source: "/api/((?!og$|og/|pin-image/).*)",
         headers: [
           {
             key: "X-Robots-Tag",
@@ -128,6 +238,24 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      ...["/cliente", "/en/cliente"].map((source) => ({
+        source,
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, nofollow",
+          },
+        ],
+      })),
+      ...["/links", "/en/links"].map((source) => ({
+        source,
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, follow",
+          },
+        ],
+      })),
       {
         source: "/images/:path*",
         headers: [
@@ -251,516 +379,18 @@ const nextConfig: NextConfig = {
         "destination": "/images/portfolio/paisajes-documental/caminantes-en-la-inmensidad.jpg",
         "permanent": true
     },
-    {
-        "source": "/portfolio/posado-en-la-rama-fn-1",
-        "destination": "/portfolio/cotorra-en-reposo",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/vuelo-rasante-fn-2",
-        "destination": "/portfolio/plumaje-esmeralda",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/garza-blanca-al-sol-fn-3",
-        "destination": "/portfolio/garza-blanca-al-sol",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/mirada-del-lince-boreal-fn-4",
-        "destination": "/portfolio/mirada-del-lince-boreal",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/contemplacion-en-el-limite-fn-5",
-        "destination": "/portfolio/vigias-del-risco",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/perfil-en-el-sotobosque-fn-6",
-        "destination": "/portfolio/descenso-en-la-roca",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/atencion-en-la-maleza-fn-7",
-        "destination": "/portfolio/cabras-monteses-en-la-pena",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/el-paso-del-lobo-fn-8",
-        "destination": "/portfolio/el-paso-del-lobo",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/curva-en-la-cresta-pd-1",
-        "destination": "/portfolio/palmeras-en-el-ocaso-atlantico",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/linea-de-asfalto-en-la-penumbra-pd-2",
-        "destination": "/portfolio/cumbre-nevada-al-alba",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/paso-estrecho-pd-3",
-        "destination": "/portfolio/pasarela-junto-al-mar",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/serenidad-campestre-pd-4",
-        "destination": "/portfolio/acantilados-al-atardecer",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/cielo-y-relieve-pd-5",
-        "destination": "/portfolio/ave-del-paraiso-al-sol",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/ribera-y-silencio-pd-6",
-        "destination": "/portfolio/reflejo-solar-en-la-orilla",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/bruma-en-el-barranco-pd-7",
-        "destination": "/portfolio/surcos-del-viento-en-la-arena",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/horizonte-y-nubosidad-pd-8",
-        "destination": "/portfolio/murallas-de-caliza",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/salida-de-asistencia-cr-1",
-        "destination": "/portfolio/parque-de-trabajo",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/curva-en-apoyo-cr-2",
-        "destination": "/portfolio/optica-clasica-en-el-box",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/aceleracion-plena-cr-3",
-        "destination": "/portfolio/preparacion-en-paddock",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/clasico-a-tres-ruedas-cr-4",
-        "destination": "/portfolio/clasico-a-tres-ruedas",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/paso-en-horquilla-cr-5",
-        "destination": "/portfolio/rotulacion-de-competicion",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/estabilidad-al-limite-cr-6",
-        "destination": "/portfolio/clasico-en-exhibicion",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/trazada-del-golf-mk1-cr-7",
-        "destination": "/portfolio/trazada-del-golf-mk1",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/frenada-en-horquilla-cr-8",
-        "destination": "/portfolio/frenada-en-horquilla",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/firme-secundario-cr-9",
-        "destination": "/portfolio/habitaculo-de-pilotaje",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/encuadre-en-pendiente-cr-10",
-        "destination": "/portfolio/notas-sobre-el-capo",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/verticalidad-y-trazada-cr-11",
-        "destination": "/portfolio/leyenda-con-librea-martini",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/frenada-y-deriva-cr-12",
-        "destination": "/portfolio/apoyo-en-el-cruce",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/trazada-en-el-tramo-humedo-cr-13",
-        "destination": "/portfolio/cruzada-sobre-el-asfalto",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/compresion-a-600mm-cr-14",
-        "destination": "/portfolio/rueda-en-el-aire",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/volumenes-y-sombras-au-1",
-        "destination": "/portfolio/farola-y-azulejeria-nocturna",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/geometria-y-fugas-au-2",
-        "destination": "/portfolio/paseo-nocturno-bajo-las-farolas",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/estructura-y-reticula-au-3",
-        "destination": "/portfolio/ventanas-tomadas-por-el-bosque",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/diagonales-en-la-fachada-au-4",
-        "destination": "/portfolio/tunel-de-laurisilva-en-la-bruma",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/plano-elevado-au-5",
-        "destination": "/portfolio/luz-entre-la-niebla-del-monte",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/esquinas-de-hormigon-au-6",
-        "destination": "/portfolio/celosia-de-hierro-y-otono",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/luces-en-la-penumbra-urbana-au-7",
-        "destination": "/portfolio/luna-creciente-sobre-el-paseo",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/muelle-al-alba-vc-1",
-        "destination": "/portfolio/fruteria-de-barrio",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/gaviotas-en-la-baranda-vc-2",
-        "destination": "/portfolio/la-espera-en-la-calleja",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/noche-en-la-juderia-vc-3",
-        "destination": "/portfolio/devocion-ante-el-retablo",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/calleja-en-pendiente-vc-4",
-        "destination": "/portfolio/procesion-y-fuegos-nocturnos",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/contraluz-en-el-pasaje-vc-5",
-        "destination": "/portfolio/humo-y-atardecer-en-la-plaza",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/cisne-en-el-estanque-fn-11",
-        "destination": "/portfolio/cisne-en-el-estanque",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/carbonero-en-la-niebla-fn-12",
-        "destination": "/portfolio/carbonero-en-la-niebla",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/ciguena-entre-la-hierba-fn-13",
-        "destination": "/portfolio/ciguena-entre-la-hierba",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/artesano-en-el-callejon-textil-vc-9",
-        "destination": "/portfolio/artesano-en-el-callejon-textil",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/color-y-muros-vc-10",
-        "destination": "/portfolio/rana-en-la-corriente",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/almuerzo-en-la-medina-vc-11",
-        "destination": "/portfolio/almuerzo-en-la-medina",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/majestad-en-la-dehesa-fn-9",
-        "destination": "/portfolio/majestad-en-la-dehesa",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/perfil-del-venado-fn-10",
-        "destination": "/portfolio/perfil-del-venado",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/siluetas-en-la-cresta-vc-14",
-        "destination": "/portfolio/caminante-a-contraluz",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/paseo-al-atardecer-vc-15",
-        "destination": "/portfolio/secadero-de-pimientos-en-la-vera",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/columnata-de-la-madrasa-au-8",
-        "destination": "/portfolio/columnata-de-la-madrasa",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/detalle-en-la-tela-vc-17",
-        "destination": "/portfolio/macro-de-saltamontes",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/paso-bajo-los-arcos-vc-18",
-        "destination": "/portfolio/farola-y-sombra-en-la-cal",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/plaza-y-concurrencia-vc-19",
-        "destination": "/portfolio/calleja-entre-muros-de-piedra",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/conversacion-en-la-acera-vc-20",
-        "destination": "/portfolio/perspectiva-hacia-el-campanario",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/luz-en-el-rincon-vc-21",
-        "destination": "/portfolio/dintel-de-granito-y-madera",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/cesteria-tradicional-vc-22",
-        "destination": "/portfolio/rincon-de-alfareria-y-piedra",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/detalle-de-forja-vc-23",
-        "destination": "/portfolio/entramados-de-villanueva-de-la-vera",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/esperando-el-te-vc-24",
-        "destination": "/portfolio/tarde-dorada-en-la-vera",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/retrato-en-la-penumbra-vc-25",
-        "destination": "/portfolio/el-puesto-de-especias-en-el-zoco",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/estratos-volcanicos-junto-al-mar-pd-9",
-        "destination": "/portfolio/estratos-volcanicos-junto-al-mar",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/cruce-de-calles-vc-27",
-        "destination": "/portfolio/aleros-convergentes",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/luz-en-el-umbral-vc-28",
-        "destination": "/portfolio/soportal-de-vigas-hacia-la-fiesta",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/el-reposo-del-anciano-vc-29",
-        "destination": "/portfolio/geometria-del-zellij-y-el-arco",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/vendedora-de-especias-vc-30",
-        "destination": "/portfolio/calle-real-engalanada",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/textura-de-los-sacos-vc-31",
-        "destination": "/portfolio/ristras-en-la-fachada-verata",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/apoyo-del-autobianchi-a112-cr-15",
-        "destination": "/portfolio/apoyo-del-autobianchi-a112",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/mirada-infantil-vc-33",
-        "destination": "/portfolio/plaza-de-villanueva-de-la-vera",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/calor-y-tierra-vc-34",
-        "destination": "/portfolio/claroscuro-en-la-calleja",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/sombra-del-palmeral-vc-35",
-        "destination": "/portfolio/silencio-en-el-casco-historico",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/rostro-al-sol-vc-36",
-        "destination": "/portfolio/escalinata-de-la-kasbah",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/salida-del-zoco-vc-37",
-        "destination": "/portfolio/verdor-entre-muros-veratos",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/calma-en-el-campamento-vc-38",
-        "destination": "/portfolio/siluetas-bajo-el-sol-del-desierto",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/horizonte-calido-vc-39",
-        "destination": "/portfolio/horizonte-de-dunas-al-atardecer",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/dunas-en-el-crepusculo-vc-40",
-        "destination": "/portfolio/dunas-en-el-crepusculo",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/paso-en-la-sombra-vc-41",
-        "destination": "/portfolio/caminantes-en-la-inmensidad",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/olas-de-arena-vc-42",
-        "destination": "/portfolio/ocaso-sobre-el-erg",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/el-oficio-y-la-chispa-vc-44",
-        "destination": "/portfolio/el-oficio-y-la-chispa",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/umbral-de-la-medina-au-8",
-        "destination": "/portfolio/umbral-de-la-medina",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/linterna-y-arco-dorado-au-9",
-        "destination": "/portfolio/arquitectura-urbana",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/linterna-y-arco-dorado",
-        "destination": "/portfolio/arquitectura-urbana",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/arco-polilobulado-en-luz-au-10",
-        "destination": "/portfolio/arquitectura-urbana",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/arco-polilobulado-en-luz",
-        "destination": "/portfolio/arquitectura-urbana",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/vidriera-y-silueta-en-el-patio-au-11",
-        "destination": "/portfolio/vidriera-y-silueta-en-el-patio",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/tornero-de-madera-en-el-zoco-vc-45",
-        "destination": "/portfolio/tornero-de-madera-en-el-zoco",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/contraluz-en-el-callejon-del-zoco-vc-46",
-        "destination": "/portfolio/contraluz-en-el-callejon-del-zoco",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/pliegues-del-alto-atlas-pd-10",
-        "destination": "/portfolio/pliegues-del-alto-atlas",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/oasis-y-cumbres-del-atlas-pd-11",
-        "destination": "/portfolio/oasis-y-cumbres-del-atlas",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/arista-de-arena-y-sombra-pd-12",
-        "destination": "/portfolio/arista-de-arena-y-sombra",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/ciguena-bajo-la-lluvia-fn-14",
-        "destination": "/portfolio/ciguena-bajo-la-lluvia",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/cuervo-canario-ante-las-cumbres-fn-15",
-        "destination": "/portfolio/cuervo-canario-ante-las-cumbres",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/despliegue-de-alas-en-la-cresta-fn-16",
-        "destination": "/portfolio/despliegue-de-alas-en-la-cresta",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/vela-de-cristal-carabela-portuguesa-fn-17",
-        "destination": "/portfolio/vela-de-cristal-carabela-portuguesa",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/cangrejo-moro-en-el-basalto-fn-18",
-        "destination": "/portfolio/cangrejo-moro-en-el-basalto",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/mariposa-monarca-a-contraluz-fn-19",
-        "destination": "/portfolio/mariposa-monarca-a-contraluz",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/gaviota-sobre-azul-cobalto-fn-20",
-        "destination": "/portfolio/gaviota-sobre-azul-cobalto",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/vuelvepiedras-en-la-orilla-volcanica-fn-21",
-        "destination": "/portfolio/vuelvepiedras-en-la-orilla-volcanica",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/gamo-en-el-encinar-fn-22",
-        "destination": "/portfolio/gamo-en-el-encinar",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/frontal-clasico-bmw-e30-cr-16",
-        "destination": "/portfolio/frontal-clasico-bmw-e30",
-        "permanent": true
-    },
-    {
-        "source": "/portfolio/el-esfuerzo-del-portador-vc-47",
-        "destination": "/portfolio/el-esfuerzo-del-portador",
-        "permanent": true
-    },
+    ...LEGACY_PORTFOLIO_REDIRECTS.flatMap(([oldSlug, destSlug]) => [
+      {
+        source: `/portfolio/${oldSlug}`,
+        destination: `/portfolio/${destSlug}`,
+        permanent: true,
+      },
+      {
+        source: `/en/portfolio/${oldSlug}`,
+        destination: `/en/portfolio/${destSlug}`,
+        permanent: true,
+      },
+    ]),
     {
         "source": "/cuaderno/borrador-01-observacion-fauna-600mm",
         "destination": "/cuaderno/observacion-fauna-600mm",

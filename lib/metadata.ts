@@ -130,13 +130,19 @@ export function buildPageMetadata({
 
   const siteName = SITE_CONFIG.brandName;
 
+  const isNoIndex =
+    typeof robots === "object" &&
+    robots !== null &&
+    "index" in robots &&
+    robots.index === false;
+
   return {
     title: {
       absolute: seoTitle,
     },
     description: seoDescription,
     ...(robots ? { robots } : {}),
-    alternates: buildLanguageAlternates(path, lang),
+    ...(!isNoIndex ? { alternates: buildLanguageAlternates(path, lang) } : {}),
     openGraph: {
       title: seoTitle,
       description: seoDescription,
@@ -261,16 +267,6 @@ export function buildPhotoMetadata(
   const basePath = `/portfolio/${photo.slug}`;
   const url = absoluteUrl(localizeHref(basePath, lang));
   const photoImageUrl = absoluteUrl(photo.image);
-  const ogCardUrl = `${SITE_URL}/api/og?title=${encodeURIComponent(
-    photo.title
-  )}&subtitle=${encodeURIComponent(
-    photo.location ||
-      (lang === "en" ? catMeta?.titleEn : catMeta?.title) ||
-      (lang === "en" ? "Fine Art Photography" : "Fotografía de Autor")
-  )}&badge=${encodeURIComponent(
-    (lang === "en" ? catMeta?.codeEn : catMeta?.code) || "FINE ART"
-  )}&lang=${lang}`;
-
   const siteName = SITE_CONFIG.brandName;
   const isEn = lang === "en";
 
@@ -321,13 +317,6 @@ export function buildPhotoMetadata(
           height: photo.height,
           alt: photo.alt || `${photo.title} — ${siteName}`,
           type: "image/jpeg",
-        },
-        {
-          url: ogCardUrl,
-          width: 1200,
-          height: 630,
-          alt: `${photo.title} — ${siteName}`,
-          type: "image/png",
         },
       ],
     },

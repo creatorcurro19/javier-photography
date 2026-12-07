@@ -5,6 +5,9 @@ import { adminViewport, buildRootMetadata, SiteRootShell } from "@/lib/root-layo
 export const viewport = adminViewport;
 export const metadata: Metadata = {
   ...buildRootMetadata("es"),
+  alternates: undefined,
+  openGraph: undefined,
+  twitter: undefined,
   applicationName: "Estudio Javier Espinosa · Admin",
   manifest: "/admin/manifest.webmanifest",
   appleWebApp: {

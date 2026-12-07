@@ -449,6 +449,7 @@ export default function LightboxModal({
               )}
               <Link
                 href={`/contact?motivo=licencia&obra=${encodeURIComponent(photo.title)}`}
+                rel="nofollow"
                 onClick={handleClose}
                 className="border border-white/[0.08] bg-[#151618] px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-[#EBE7DF] transition hover:border-white/30 hover:text-white"
               >

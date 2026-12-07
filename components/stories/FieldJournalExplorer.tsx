@@ -189,6 +189,7 @@ export default function FieldJournalExplorer({ stories }: { stories: Photo[] }) 
                   {photo.prints && (
                     <Link
                       href={`/prints?obra=${encodeURIComponent(photo.title)}`}
+                      rel="nofollow"
                       className="font-mono text-xs uppercase tracking-[0.22em] text-[#8E8A80] transition hover:text-[#EBE7DF]"
                     >
                       {t("Adquirir Copia Fine Art →", "Collect Fine Art Print →")}

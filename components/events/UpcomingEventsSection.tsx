@@ -136,6 +136,7 @@ export default function UpcomingEventsSection({ category }: UpcomingEventsSectio
                 href={`/contact?motivo=Encargo&referencia=${encodeURIComponent(
                   `${title} (${displayDate})`
                 )}`}
+                rel="nofollow"
                 className="shrink-0 self-start sm:self-center border border-[#EBE7DF] bg-[#EBE7DF] px-4 py-2 font-mono text-[10px] uppercase tracking-[0.22em] font-medium text-[#0B0C0E] transition hover:bg-transparent hover:text-white"
               >
                 {t("Reservar en este evento →", "Book for this event →")}

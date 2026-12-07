@@ -155,6 +155,7 @@ export default function LicensingPageContent({
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <Link
               href="/contact?motivo=licencia"
+              rel="nofollow"
               className="inline-flex min-h-[44px] items-center gap-2 border border-[#C5A880] bg-[#C5A880] px-6 py-3 text-xs font-mono uppercase tracking-[0.25em] text-[#0B0C0E] font-semibold transition hover:bg-white hover:border-white"
             >
               <span>
@@ -258,6 +259,7 @@ export default function LicensingPageContent({
                   </p>
                   <Link
                     href={`/contact?motivo=licencia&tipo=${encodeURIComponent(tier.name)}`}
+                    rel="nofollow"
                     className="mt-5 inline-flex w-full items-center justify-center border border-[#202226] bg-[#202226]/60 py-3 text-xs uppercase tracking-[0.3em] text-[#EBE7DF] transition hover:border-[#8E8A80] hover:text-white"
                   >
                     {t("Solicitar cotización", "Request a quote")}
@@ -352,6 +354,7 @@ export default function LicensingPageContent({
                     </Link>
                     <Link
                       href={`/contact?motivo=licencia&obra=${encodeURIComponent(photo.title)}`}
+                      rel="nofollow"
                       className="border border-[#202226] bg-[#202226]/60 px-4 py-2 text-[11px] uppercase tracking-[0.25em] text-[#EBE7DF] transition hover:border-[#8E8A80] hover:text-white"
                     >
                       {t("Solicitar licencia", "Request license")}
@@ -381,6 +384,7 @@ export default function LicensingPageContent({
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
                 href="/contact?motivo=licencia"
+                rel="nofollow"
                 className="inline-flex border border-[#EBE7DF] bg-[#EBE7DF] px-8 py-3.5 text-xs uppercase tracking-[0.3em] text-[#0B0C0E] font-semibold transition hover:bg-transparent hover:text-white"
               >
                 {t("Iniciar solicitud de derechos", "Start rights request")}

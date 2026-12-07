@@ -235,6 +235,7 @@ export default function ServiciosPageContent() {
             </Link>
             <Link
               href="/cliente"
+              rel="nofollow"
               className="inline-flex items-center gap-2 border border-[#C5A880]/40 bg-[#151618] px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.25em] text-[#EBE7DF] transition hover:border-[#C5A880] hover:text-white"
             >
               <span>{t("Portal Privado de Clientes", "Private Client Portal")}</span>
@@ -297,6 +298,7 @@ export default function ServiciosPageContent() {
                   <div className="mt-8 space-y-2.5">
                     <Link
                       href={`/contact?servicio=${s.id}`}
+                      rel="nofollow"
                       className="inline-flex w-full items-center justify-center border border-[#EBE7DF] bg-[#EBE7DF] px-6 py-3 text-xs uppercase tracking-[0.2em] text-[#0B0C0E] font-medium transition hover:bg-transparent hover:text-white"
                     >
                       {t("Solicitar propuesta", "Request Proposal")}

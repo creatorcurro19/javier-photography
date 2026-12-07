@@ -15,7 +15,7 @@ import MarketingPixels from "@/components/analytics/MarketingPixels";
 import JsonLd from "@/components/seo/JsonLd";
 import { LangProvider } from "@/lib/i18n";
 import type { SiteLang } from "@/lib/i18n-helpers";
-import { SITE_URL, buildLanguageAlternates } from "@/lib/metadata";
+import { SITE_URL } from "@/lib/metadata";
 import { generatePersonSchema } from "@/lib/schema";
 
 export const sharedViewport: Viewport = {
@@ -99,7 +99,6 @@ export function buildRootMetadata(lang: SiteLang): Metadata {
     },
 
     alternates: {
-      ...buildLanguageAlternates("/", lang),
       types: {
         "application/rss+xml": `${SITE_URL}/feed.xml`,
       },

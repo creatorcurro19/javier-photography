@@ -53,6 +53,7 @@ export default function FavoriteButton({ title }: { title: string }) {
       {savedList.length > 0 && (
         <Link
           href={`/contact?motivo=print&obra=${encodeURIComponent(savedList.join(", "))}`}
+          rel="nofollow"
           className="text-xs uppercase tracking-[0.2em] text-[#8E8A80] underline underline-offset-4 hover:text-[#EBE7DF] transition"
         >
           {t(

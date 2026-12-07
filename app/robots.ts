@@ -12,8 +12,6 @@ export default function robots(): MetadataRoute.Robots {
     "/api/client-gallery",
     "/api/fx",
     "/api/webhooks/",
-    "/cliente",
-    "/en/cliente",
     "/admin",
   ];
 

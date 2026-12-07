@@ -16,13 +16,17 @@ import {
 } from "@/lib/photos";
 
 const BASE = SITE_URL;
-const CATALOG_LAST_MODIFIED = new Date("2026-12-03T16:50:00.000Z");
+const DEFAULT_CATALOG_LAST_MODIFIED = new Date("2026-12-07T09:00:00.000Z");
 const LEGAL_LAST_MODIFIED = new Date("2026-11-17T00:00:00.000Z");
 
-function getPhotoLastModified(year?: number): Date {
-  if (!year || !Number.isFinite(year)) return CATALOG_LAST_MODIFIED;
+function getPhotoLastModified(createdAt?: string, year?: number): Date {
+  if (createdAt) {
+    const parsed = Date.parse(createdAt);
+    if (Number.isFinite(parsed)) return new Date(parsed);
+  }
+  if (!year || !Number.isFinite(year)) return DEFAULT_CATALOG_LAST_MODIFIED;
   const clamped = Math.min(Math.max(Math.trunc(year), 2020), 2026);
-  if (clamped >= 2026) return CATALOG_LAST_MODIFIED;
+  if (clamped >= 2026) return DEFAULT_CATALOG_LAST_MODIFIED;
   return new Date(Date.UTC(clamped, 11, 31));
 }
 
@@ -69,6 +73,13 @@ function buildBilingualEntry(
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const allPhotos = getAllPhotos();
+  const latestWorkTs = allPhotos.reduce((maxTs, photo) => {
+    const parsed = photo.createdAt ? Date.parse(photo.createdAt) : NaN;
+    return Number.isFinite(parsed) && parsed > maxTs ? parsed : maxTs;
+  }, DEFAULT_CATALOG_LAST_MODIFIED.getTime());
+  const CATALOG_LAST_MODIFIED = new Date(latestWorkTs);
+
   const featuredImages = getFeaturedPhotos().map((p) => `${BASE}${p.image}`);
   const printableImages = getPrintablePhotos().map((p) => `${BASE}${p.image}`);
   const projectCoverImages = getAllProjects().map((p) => `${BASE}${p.coverImage}`);
@@ -193,9 +204,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   });
 
-  const photoRoutes: MetadataRoute.Sitemap = getAllPhotos().flatMap((photo) =>
+  const photoRoutes: MetadataRoute.Sitemap = allPhotos.flatMap((photo) =>
     buildBilingualEntry(`/portfolio/${photo.slug}`, {
-      lastModified: getPhotoLastModified(photo.year),
+      lastModified: getPhotoLastModified(photo.createdAt, photo.year),
       changeFrequency: "monthly",
       priority: photo.featured || photo.prints ? 0.8 : 0.7,
       images: [`${BASE}${photo.image}`],

@@ -296,6 +296,7 @@ export default function AddToCartModal({
                   <span>{t("Pago cifrado Stripe · Apple Pay · Tarjeta", "Stripe SSL · Apple Pay · Google Pay · Card")}</span>
                   <Link
                     href={`/contact?motivo=print&obra=${encodeURIComponent(photo.title)}&formato=${encodeURIComponent(`${currentFormat.name} (${currentFormat.dimensions})`)}`}
+                    rel="nofollow"
                     onClick={onClose}
                     className="text-[#C5A880] underline underline-offset-2 hover:text-white shrink-0"
                   >
@@ -306,6 +307,7 @@ export default function AddToCartModal({
             ) : (
               <Link
                 href={`/contact?motivo=print&obra=${encodeURIComponent(photo.title)}&formato=${encodeURIComponent(`${currentFormat.name} (${currentFormat.dimensions} · ${formatFull(unitPrice)})`)}`}
+                rel="nofollow"
                 onClick={onClose}
                 className="w-full rounded-lg border border-[#C5A880] bg-[#C5A880] py-3 text-center font-mono text-xs uppercase tracking-[0.2em] text-[#0B0C0E] font-semibold transition hover:bg-white hover:border-white"
               >

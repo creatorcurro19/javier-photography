@@ -1,4 +1,5 @@
 import "server-only";
+import { localizeHref } from "@/lib/i18n-helpers";
 import { SITE_URL } from "@/lib/metadata";
 
 const INDEXNOW_KEY = "b8e4f9a2c1d64e7a9b3c5d8e1f2a4b6c";
@@ -17,8 +18,11 @@ export async function notifySearchEngines(relativePaths: string[]): Promise<void
 
     const urlSet = new Set<string>([
       base,
+      `${base}/en`,
       `${base}/portfolio`,
+      `${base}/en/portfolio`,
       `${base}/prints`,
+      `${base}/en/prints`,
       `${base}/sitemap.xml`,
       `${base}/image-sitemap.xml`,
       `${base}/feed.xml`,
@@ -28,6 +32,9 @@ export async function notifySearchEngines(relativePaths: string[]): Promise<void
       if (!rel) continue;
       const normalized = rel.startsWith("/") ? rel : `/${rel}`;
       urlSet.add(`${base}${normalized}`);
+      if (!normalized.startsWith("/en") && !normalized.startsWith("/api")) {
+        urlSet.add(`${base}${localizeHref(normalized, "en")}`);
+      }
     }
 
     const urlList = Array.from(urlSet).slice(0, 500);

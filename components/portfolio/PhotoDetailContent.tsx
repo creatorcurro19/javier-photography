@@ -233,6 +233,7 @@ export default function PhotoDetailContent({
                   {edition.isSoldOut ? (
                     <Link
                       href={`/contact?motivo=print&obra=${encodeURIComponent(photo.title)}`}
+                      rel="nofollow"
                       className="w-full inline-flex min-h-[44px] items-center justify-center border border-white/25 px-4 py-2.5 text-xs uppercase tracking-[0.16em] text-[#EBE7DF] transition hover:border-[#C5A880] hover:text-white"
                     >
                       {t("Edición agotada · Consultar prueba de artista →", "Edition sold out · Inquire Artist Proof →")}
@@ -263,6 +264,7 @@ export default function PhotoDetailContent({
                   ) : (
                     <Link
                       href={`/contact?motivo=print&obra=${encodeURIComponent(photo.title)}&formato=${encodeURIComponent(`${selectedFormat.name} (${selectedFormat.dimensions})`)}`}
+                      rel="nofollow"
                       className="w-full inline-flex min-h-[44px] items-center justify-center border border-[#C5A880] bg-[#C5A880] px-4 py-2.5 text-xs uppercase tracking-[0.16em] font-medium text-[#0B0C0E] transition hover:bg-[#EBE7DF] hover:border-[#EBE7DF]"
                     >
                       {t("Solicitar esta copia →", "Request this print →")}

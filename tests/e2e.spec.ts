@@ -253,6 +253,17 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     );
     expect(ogRes.status()).toBe(200);
     expect(ogRes.headers()["content-type"]).toContain("image/png");
+    expect(ogRes.headers()["x-robots-tag"] ?? "").not.toContain("noindex");
+
+    const healthRobots = await request.get("/api/health");
+    expect(healthRobots.headers()["x-robots-tag"]).toContain("noindex");
+
+    // Redirecciones de obras eliminadas y rutas heredadas apuntan a 200 sin cadenas rotas
+    const deletedRedirect = await request.get("/en/portfolio/vidriera-y-silueta-en-el-patio-au-11", {
+      maxRedirects: 0,
+    });
+    expect(deletedRedirect.status()).toBe(308);
+    expect(deletedRedirect.headers()["location"]).toBe("/en/portfolio/arquitectura-urbana");
 
     // Generador vertical 2:3 de Pines con passe-partout para Pinterest
     const pinRes = await request.get("/api/pin-image/mar-de-dunas-al-ocaso?lang=en");
@@ -418,6 +429,23 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     });
     expect(usRootRes.status()).toBe(307);
     expect(usRootRes.headers()["location"]).toMatch(/\/en$/);
+
+    // Google-InspectionTool / GoogleOther desde EE.UU. NO debe ser redirigido en "/"
+    for (const botUa of [
+      "Mozilla/5.0 (compatible; Google-InspectionTool/1.0;)",
+      "Mozilla/5.0 AppleWebKit/537.36 (compatible; GoogleOther)",
+    ]) {
+      const botRes = await request.get("/", {
+        maxRedirects: 0,
+        headers: {
+          "user-agent": botUa,
+          "x-vercel-ip-country": "US",
+          "accept-language": "en-US,en;q=0.9",
+          "sec-fetch-mode": "navigate",
+        },
+      });
+      expect(botRes.status()).toBe(200);
+    }
 
     // Express checkout (sin formulario previo) valida obras en servidor
     const expressRes = await request.post("/api/checkout", {
