@@ -744,4 +744,73 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     expect(cspHeaders["cross-origin-opener-policy"]).toBe("same-origin");
     expect(cspHeaders["x-permitted-cross-domain-policies"]).toBe("none");
   });
+
+  test("Guardias permanentes anti-regresión SEO e indexación", async ({ request }) => {
+    // 1. Ninguna página noindex debe emitir <link rel="canonical"> ni <link rel="alternate" hrefLang>
+    for (const path of ["/admin", "/cliente", "/en/cliente", "/links", "/en/links"]) {
+      const res = await request.get(path);
+      expect(res.status()).toBe(200);
+      const html = await res.text();
+      expect(html).toContain("noindex");
+      expect(html).not.toMatch(/<link rel="canonical"/i);
+      expect(html).not.toMatch(/<link rel="alternate" hrefLang=/i);
+    }
+
+    // 2. robots.txt permite imágenes públicas/OG/pins y no bloquea /cliente (que usa noindex)
+    const robotsRes = await request.get("/robots.txt");
+    expect(robotsRes.status()).toBe(200);
+    const robotsTxt = await robotsRes.text();
+    expect(robotsTxt).toContain("Allow: /api/og");
+    expect(robotsTxt).toContain("Allow: /api/pin-image/");
+    expect(robotsTxt).not.toContain("Disallow: /cliente");
+    expect(robotsTxt).not.toContain("Disallow: /en/cliente");
+
+    // 3. Google-InspectionTool, GoogleOther y AI search bots reciben 200 en "/" incluso desde US + navigate
+    for (const ua of [
+      "Mozilla/5.0 (compatible; Google-InspectionTool/1.0;)",
+      "Mozilla/5.0 (compatible; GoogleOther)",
+      "FeedFetcher-Google; (+http://www.google.com/feedfetcher.html)",
+      "Mozilla/5.0 (compatible; OAI-SearchBot/1.0)",
+    ]) {
+      const rootBot = await request.get("/", {
+        maxRedirects: 0,
+        headers: {
+          "user-agent": ua,
+          "x-vercel-ip-country": "US",
+          "accept-language": "en-US,en;q=0.9",
+          "sec-fetch-mode": "navigate",
+        },
+      });
+      expect(rootBot.status()).toBe(200);
+    }
+
+    // 4. Todas las redirecciones heredadas/borradas (ES y EN) apuntan sin cadenas a HTTP 200
+    for (const legacyUrl of [
+      "/portfolio/gamo-en-el-encinar-fn-22",
+      "/en/portfolio/gamo-en-el-encinar-fn-22",
+      "/portfolio/gamo-en-el-encinar",
+      "/en/portfolio/gamo-en-el-encinar",
+      "/portfolio/refugio-en-la-luz-marrakech",
+      "/en/portfolio/refugio-en-la-luz-marrakech",
+      "/portfolio/el-esfuerzo-del-portador-vc-47",
+      "/en/portfolio/el-esfuerzo-del-portador-vc-47",
+      "/projects/la-gomera",
+      "/en/projects/la-gomera",
+    ]) {
+      const hop1 = await request.get(legacyUrl, { maxRedirects: 0 });
+      expect(hop1.status()).toBe(308);
+      const loc = hop1.headers()["location"];
+      expect(loc).toBeTruthy();
+      const hop2 = await request.get(loc, { maxRedirects: 0 });
+      expect(hop2.status()).toBe(200);
+    }
+
+    // 5. Enlaces parametrizados públicos en /licensing y /servicios incluyen rel="nofollow"
+    const licRes = await request.get("/licensing");
+    expect(licRes.status()).toBe(200);
+    const licHtml = await licRes.text();
+    const qLinks = [...licHtml.matchAll(/<a\b[^>]*href="\/contact\?[^"]+"[^>]*>/gi)].map((m) => m[0]);
+    expect(qLinks.length).toBeGreaterThan(0);
+    expect(qLinks.every((a) => /\bnofollow\b/i.test(a))).toBe(true);
+  });
 });

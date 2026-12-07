@@ -10,6 +10,21 @@ import {
 } from "@/data/site-config";
 import { CATEGORY_METADATA, PHOTO_CATEGORIES, type Photo, type PhotoCategory, type Project } from "@/types/photo";
 import { embedAuthorMetadataInBase64Jpeg } from "@/lib/server/jpeg-metadata";
+import { updateLegacyRedirects } from "@/lib/server/legacy-redirects";
+
+function syncCatalogRedirects(params: {
+  retiredPortfolioPairs?: readonly [string, string][];
+  retiredProjectPairs?: readonly [string, string][];
+}): GithubFileEntry | null {
+  const res = updateLegacyRedirects({
+    retiredPortfolioPairs: params.retiredPortfolioPairs,
+    retiredProjectPairs: params.retiredProjectPairs,
+    activeWorkSlugs: new Set(inMemoryWorks.map((w) => w.slug)),
+    activeSeriesSlugs: new Set(inMemorySeries.map((s) => s.slug)),
+  });
+  if (!res.changed) return null;
+  return { path: "data/legacy-redirects.json", content: res.jsonContent, encoding: "utf-8" };
+}
 
 const DEFAULT_HERO_SLUGS = [
   "mar-de-dunas-al-ocaso",
@@ -510,18 +525,24 @@ export async function saveWork(
 
   const index = inMemoryWorks.findIndex((w) => w.id === updatedPhoto.id);
   const isNew = index === -1;
+  const retiredPortfolioPairs: [string, string][] = [];
   if (isNew) {
     if (!updatedPhoto.createdAt) {
       updatedPhoto.createdAt = new Date().toISOString();
     }
     inMemoryWorks.unshift(updatedPhoto);
   } else {
+    const previousSlug = inMemoryWorks[index].slug;
+    if (previousSlug && previousSlug !== updatedPhoto.slug) {
+      retiredPortfolioPairs.push([previousSlug, updatedPhoto.slug]);
+    }
     if (!updatedPhoto.createdAt && inMemoryWorks[index].createdAt) {
       updatedPhoto.createdAt = inMemoryWorks[index].createdAt;
     }
     inMemoryWorks[index] = updatedPhoto;
   }
   ensureValidSeriesCovers();
+  const redirectEntry = syncCatalogRedirects({ retiredPortfolioPairs });
 
   const fullSource = generateWorksTsSource();
   let persistedToDisk = false;
@@ -545,6 +566,9 @@ export async function saveWork(
   const filesToCommit: GithubFileEntry[] = [
     { path: "data/works.ts", content: fullSource, encoding: "utf-8" },
   ];
+  if (redirectEntry) {
+    filesToCommit.push(redirectEntry);
+  }
   if (cleanBase64 && repoImagePath) {
     filesToCommit.push({
       path: repoImagePath,
@@ -774,20 +798,30 @@ export async function saveSeriesItem(
     photoIds: incomingSeries.photoIds.filter((id) => inMemoryWorks.some((w) => w.id === id)),
   };
 
+  const retiredProjectPairs: [string, string][] = [];
   if (idx === -1) {
     inMemorySeries.push(cleanSeries);
   } else {
+    const previousSlug = inMemorySeries[idx].slug;
+    if (previousSlug && previousSlug !== cleanSeries.slug) {
+      retiredProjectPairs.push([previousSlug, `/projects/${cleanSeries.slug}`]);
+    }
     inMemorySeries[idx] = cleanSeries;
   }
 
   ensureValidSeriesCovers();
   syncAllPhotosSeriesTags();
+  const redirectEntry = syncCatalogRedirects({ retiredProjectPairs });
 
   const fullSource = generateWorksTsSource();
   const diskRes = writeWorksToLocalDisk(fullSource);
+  const filesToCommit: GithubFileEntry[] = [
+    { path: "data/works.ts", content: fullSource, encoding: "utf-8" },
+    ...(redirectEntry ? [redirectEntry] : []),
+  ];
   const gitResult = await commitFilesToGithub(
     `Editorial: actualización de serie "${cleanSeries.title}"`,
-    [{ path: "data/works.ts", content: fullSource, encoding: "utf-8" }],
+    filesToCommit,
     customGithubToken
   );
 
@@ -827,12 +861,19 @@ export async function deleteSeriesItem(
   }
   const [removed] = inMemorySeries.splice(idx, 1);
   syncAllPhotosSeriesTags();
+  const redirectEntry = syncCatalogRedirects({
+    retiredProjectPairs: [[removed.slug, `/portfolio/${removed.category}`]],
+  });
 
   const fullSource = generateWorksTsSource();
   const diskRes = writeWorksToLocalDisk(fullSource);
+  const filesToCommit: GithubFileEntry[] = [
+    { path: "data/works.ts", content: fullSource, encoding: "utf-8" },
+    ...(redirectEntry ? [redirectEntry] : []),
+  ];
   const gitResult = await commitFilesToGithub(
     `Editorial: eliminación de serie "${removed.title}"`,
-    [{ path: "data/works.ts", content: fullSource, encoding: "utf-8" }],
+    filesToCommit,
     customGithubToken
   );
 
@@ -1128,12 +1169,17 @@ export async function restoreCatalogSnapshot(
     });
   }
   ensureValidSeriesCovers();
+  const redirectEntry = syncCatalogRedirects({});
 
   const fullSource = generateWorksTsSource();
   const diskRes = writeWorksToLocalDisk(fullSource);
+  const filesToCommit: GithubFileEntry[] = [
+    { path: "data/works.ts", content: fullSource, encoding: "utf-8" },
+    ...(redirectEntry ? [redirectEntry] : []),
+  ];
   const gitResult = await commitFilesToGithub(
     `Editorial: deshacer cambio (${label})`,
-    [{ path: "data/works.ts", content: fullSource, encoding: "utf-8" }],
+    filesToCommit,
     customGithubToken
   );
 
@@ -1151,6 +1197,8 @@ export interface DeleteResult {
   persistedToGit: boolean;
   message: string;
   deletedId: string;
+  deletedSlug?: string;
+  deletedCategory?: PhotoCategory;
   error?: string;
 }
 
@@ -1179,13 +1227,20 @@ export async function deleteWork(
     }
   }
   ensureValidSeriesCovers();
+  const redirectEntry = syncCatalogRedirects({
+    retiredPortfolioPairs: [[removed.slug, removed.category]],
+  });
 
   const fullSource = generateWorksTsSource();
   const diskRes = writeWorksToLocalDisk(fullSource);
+  const filesToCommit: GithubFileEntry[] = [
+    { path: "data/works.ts", content: fullSource, encoding: "utf-8" },
+    ...(redirectEntry ? [redirectEntry] : []),
+  ];
 
   const gitResult = await commitFilesToGithub(
     `Editorial: eliminación de obra "${removed.title}" [${removed.id}]`,
-    [{ path: "data/works.ts", content: fullSource, encoding: "utf-8" }],
+    filesToCommit,
     customGithubToken
   );
 
@@ -1204,6 +1259,8 @@ export async function deleteWork(
     persistedToGit: gitResult.ok,
     message,
     deletedId: photoId,
+    deletedSlug: removed.slug,
+    deletedCategory: removed.category,
     error: diskRes.error,
   };
 }
@@ -1240,10 +1297,14 @@ export async function bulkUpdateWorks(
   const targetIds = new Set(params.ids);
   let updatedCount = 0;
   let commitMessage = "";
+  const retiredPortfolioPairs: [string, string][] = [];
 
   if (params.actionType === "delete") {
     const toDelete = inMemoryWorks.filter((w) => targetIds.has(w.id));
     updatedCount = toDelete.length;
+    for (const w of toDelete) {
+      retiredPortfolioPairs.push([w.slug, w.category]);
+    }
     for (let i = inMemoryWorks.length - 1; i >= 0; i--) {
       if (targetIds.has(inMemoryWorks[i].id)) {
         inMemoryWorks.splice(i, 1);
@@ -1328,11 +1389,16 @@ export async function bulkUpdateWorks(
     commitMessage = `Editorial: estado portada ${val ? "activado" : "desactivado"} en ${updatedCount} obras`;
   }
 
+  const redirectEntry = syncCatalogRedirects({ retiredPortfolioPairs });
   const fullSource = generateWorksTsSource();
   const diskRes = writeWorksToLocalDisk(fullSource);
+  const filesToCommit: GithubFileEntry[] = [
+    { path: "data/works.ts", content: fullSource, encoding: "utf-8" },
+    ...(redirectEntry ? [redirectEntry] : []),
+  ];
   const gitResult = await commitFilesToGithub(
     commitMessage || `Editorial: actualización en lote de ${updatedCount} fotografías`,
-    [{ path: "data/works.ts", content: fullSource, encoding: "utf-8" }],
+    filesToCommit,
     customGithubToken
   );
 

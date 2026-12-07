@@ -49,10 +49,21 @@ const worksStart = worksSrc.indexOf("= [", worksSrc.indexOf("export const WORKS"
 const worksEnd = worksSrc.lastIndexOf("];") + 1;
 const worksList = JSON.parse(worksSrc.slice(worksStart, worksEnd));
 
+const legacyRedirectsPath = path.join(ROOT, "data/legacy-redirects.json");
+const legacyRedirects = JSON.parse(fs.readFileSync(legacyRedirectsPath, "utf8"));
+
 const nextCfgSrc = fs.readFileSync(path.join(ROOT, "next.config.ts"), "utf8");
 const redirects = new Set();
 for (const m of nextCfgSrc.matchAll(/"source":\s*"(\/[^"]+)"/g)) {
   redirects.add(m[1]);
+}
+for (const [oldSlug] of legacyRedirects.portfolio ?? []) {
+  redirects.add(`/portfolio/${oldSlug}`);
+  redirects.add(`/en/portfolio/${oldSlug}`);
+}
+for (const [oldSlug] of legacyRedirects.projects ?? []) {
+  redirects.add(`/projects/${oldSlug}`);
+  redirects.add(`/en/projects/${oldSlug}`);
 }
 
 const landingsSrc = fs.readFileSync(path.join(ROOT, "data/service-landings.ts"), "utf8");
@@ -117,6 +128,9 @@ function isValidInternalPath(rawPath) {
     const slug = cleanPath.slice("/cuaderno/".length);
     return cuadernoSlugs.has(slug);
   }
+  if (cleanPath === "/sitemap.xml" || cleanPath === "/robots.txt" || cleanPath === "/manifest.webmanifest") {
+    return true;
+  }
   if (cleanPath.startsWith("/guias/")) {
     const guidesSrc = fs.readFileSync(path.join(ROOT, "data/collector-guides.ts"), "utf8");
     const slug = cleanPath.slice("/guias/".length);
@@ -140,6 +154,115 @@ for (const dir of ["app", "components", "data"]) {
         }
       }
     });
+  }
+}
+
+// 4b. Guardias SEO permanentes: integridad de redirects, robots, proxy y rel="nofollow" en enlaces con query
+const portfolioLegacySrcs = new Set((legacyRedirects.portfolio ?? []).map(([s]) => s));
+for (const [oldSlug, destSlug] of legacyRedirects.portfolio ?? []) {
+  if (workSlugs.has(oldSlug) || categories.has(oldSlug)) {
+    errors.push(`Redirección duplicada/activa en legacy-redirects.json: /portfolio/${oldSlug}`);
+  }
+  if (!categories.has(destSlug) && !workSlugs.has(destSlug)) {
+    errors.push(`Redirección rota (404) en legacy-redirects.json: /portfolio/${oldSlug} → /portfolio/${destSlug}`);
+  }
+  if (portfolioLegacySrcs.has(destSlug)) {
+    errors.push(`Cadena de redirección en legacy-redirects.json: ${oldSlug} → ${destSlug}`);
+  }
+}
+
+const projectLegacySrcs = new Set((legacyRedirects.projects ?? []).map(([s]) => s));
+for (const [oldSlug, destPath] of legacyRedirects.projects ?? []) {
+  if (seriesSlugs.has(oldSlug)) {
+    errors.push(`Redirección de serie activa en legacy-redirects.json: /projects/${oldSlug}`);
+  }
+  if (!isValidInternalPath(destPath)) {
+    errors.push(`Redirección de serie rota en legacy-redirects.json: /projects/${oldSlug} → ${destPath}`);
+  }
+  if (destPath.startsWith("/projects/") && projectLegacySrcs.has(destPath.slice("/projects/".length))) {
+    errors.push(`Cadena de redirección de serie en legacy-redirects.json: ${oldSlug} → ${destPath}`);
+  }
+}
+
+for (const m of nextCfgSrc.matchAll(/"source":\s*"(\/[^"*:(]+)",\s*\n\s*"destination":\s*"(\/[^":]+)"/g)) {
+  const [, src, dest] = m;
+  if (!isValidInternalPath(dest)) {
+    errors.push(`Redirección rota en next.config.ts: ${src} → ${dest}`);
+  }
+  if (redirects.has(dest)) {
+    errors.push(`Cadena de redirección en next.config.ts: ${src} → ${dest}`);
+  }
+}
+
+const proxySrc = fs.readFileSync(path.join(ROOT, "proxy.ts"), "utf8");
+for (const requiredBot of ["googlebot", "google-inspectiontool", "googleother"]) {
+  if (!proxySrc.includes(requiredBot)) {
+    errors.push(`proxy.ts CRAWLER_RE debe incluir "${requiredBot}" para evitar 307 en Google Search Console.`);
+  }
+}
+
+const robotsSrc = fs.readFileSync(path.join(ROOT, "app/robots.ts"), "utf8");
+if (robotsSrc.includes('"/cliente"') || robotsSrc.includes('"/en/cliente"')) {
+  errors.push('app/robots.ts no debe incluir /cliente en disallow (usa noindex, no bloqueo por robots.txt).');
+}
+if (!robotsSrc.includes('"/api/og"') || !robotsSrc.includes('"/api/pin-image/"')) {
+  errors.push('app/robots.ts debe permitir /api/og y /api/pin-image/.');
+}
+if (!nextCfgSrc.includes('"/api/((?!og$|og/|pin-image/).*)"')) {
+  errors.push('next.config.ts no debe aplicar X-Robots-Tag: noindex sobre /api/og ni /api/pin-image/.');
+}
+
+const rootLayoutSrc = fs.readFileSync(path.join(ROOT, "lib/root-layout.tsx"), "utf8");
+if (rootLayoutSrc.includes("buildLanguageAlternates")) {
+  errors.push("lib/root-layout.tsx no debe inyectar buildLanguageAlternates en el layout raíz (rompe canonicals de páginas noindex).");
+}
+const metadataSrc = fs.readFileSync(path.join(ROOT, "lib/metadata.ts"), "utf8");
+if (!metadataSrc.includes("!isNoIndex")) {
+  errors.push("lib/metadata.ts debe omitir alternates en páginas con robots.index === false.");
+}
+
+// Exigir rel="nofollow" en enlaces públicos parametrizados (/contact?..., /prints?...) o hacia /cliente
+function extractJsxTagAttrs(source, startIdx) {
+  let depth = 0;
+  let quote = null;
+  for (let i = startIdx; i < source.length; i++) {
+    const ch = source[i];
+    if (quote) {
+      if (ch === "\\" && i + 1 < source.length) {
+        i++;
+      } else if (ch === quote) {
+        quote = null;
+      }
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === "`") {
+      quote = ch;
+    } else if (ch === "{") {
+      depth++;
+    } else if (ch === "}" && depth > 0) {
+      depth--;
+    } else if (ch === ">" && depth === 0) {
+      return source.slice(startIdx, i);
+    }
+  }
+  return "";
+}
+
+for (const dir of ["app", "components"]) {
+  for (const file of walk(path.join(ROOT, dir))) {
+    const relFile = path.relative(ROOT, file).replace(/\\/g, "/");
+    if (relFile.startsWith("app/admin/") || relFile.startsWith("components/admin/")) continue;
+    const text = fs.readFileSync(file, "utf8");
+    for (const m of text.matchAll(/<(?:Link|a)(?=[\s\n])/g)) {
+      const attrs = extractJsxTagAttrs(text, m.index + m[0].length);
+      const hasQueryCta =
+        /href\s*=\s*(?:"\/(?:contact|prints)\?|\{`\/(?:contact|prints)\?)/.test(attrs) ||
+        /href\s*=\s*"\/(?:en\/)?cliente"/.test(attrs);
+      if (hasQueryCta && !/rel\s*=\s*["'{][^"'}]*nofollow/.test(attrs)) {
+        const line = text.slice(0, m.index).split("\n").length;
+        errors.push(`Falta rel="nofollow" en enlace parametrizado/privado (${relFile}:${line})`);
+      }
+    }
   }
 }
 

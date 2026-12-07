@@ -96,7 +96,11 @@ export async function POST(request: Request) {
           { status: 404 }
         );
       }
-      pingSearchIfPublished(delRes.persistedToGit, ["/"]);
+      pingSearchIfPublished(delRes.persistedToGit, [
+        "/",
+        ...(delRes.deletedSlug ? [`/portfolio/${delRes.deletedSlug}`] : []),
+        ...(delRes.deletedCategory ? [`/portfolio/${delRes.deletedCategory}`] : []),
+      ]);
       return NextResponse.json({
         ok: true,
         message: delRes.message,
