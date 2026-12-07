@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import legacySlotsData from "@/data/pinterest-legacy-slots.json";
 import { getLocalizedPhoto } from "@/lib/i18n-works";
 import { SITE_URL } from "@/lib/metadata";
 import { getAllPhotos, getPhotosByCategory, PHOTO_CATEGORIES } from "@/lib/photos";
@@ -171,8 +172,11 @@ export async function GET(
         : Date.parse(raw.createdAt as string),
     }));
 
+  const feedSlots = (legacySlotsData as Record<string, Record<string, number>>)[normalized] ?? {};
   const legacyEntries = legacyPhotos.map((raw, index) => {
-    const fromEnd = legacyPhotos.length - 1 - index;
+    const pinnedSlot = feedSlots[raw.id];
+    const fromEnd =
+      typeof pinnedSlot === "number" ? pinnedSlot : legacyPhotos.length - 1 - index;
     const pubTs = forceAll
       ? nowMs - 300_000 - (createdEntries.length + fromEnd) * 120_000
       : getScheduledTimestamp({

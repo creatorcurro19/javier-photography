@@ -290,6 +290,13 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     expect(rssXml).toContain("/api/pin-image/");
     expect(rssXml).toContain('type="image/jpeg"');
 
+    const rssAllRes = await request.get("/pinterest-rss/all.xml");
+    expect(rssAllRes.status()).toBe(200);
+    const rssAllXml = await rssAllRes.text();
+    const guids = [...rssAllXml.matchAll(/<guid[^>]*>([^<]+)<\/guid>/g)].map((m) => m[1]);
+    expect(guids.length).toBeGreaterThan(10);
+    expect(new Set(guids).size).toBe(guids.length);
+
     const event = JSON.stringify({
       type: "checkout.session.completed",
       data: {
