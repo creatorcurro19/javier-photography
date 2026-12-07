@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { SITE_URL } from "@/lib/metadata";
 import { isAuthenticatedRequest } from "@/lib/server/admin-auth";
+import { isDistributedKvConfigured } from "@/lib/server/distributed-kv";
 import { isMobilePushConfigured } from "@/lib/server/mobile-push";
 
 /**
@@ -67,6 +68,9 @@ export async function GET(request: Request) {
       ntfyConfigured: mobilePushStatus.ntfyConfigured,
       telegramConfigured: mobilePushStatus.telegramConfigured,
       ready: mobilePushStatus.anyConfigured,
+    },
+    security: {
+      distributedRateLimit: isDistributedKvConfigured(),
     },
     siteUrl: SITE_URL,
   };

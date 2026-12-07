@@ -6,7 +6,7 @@ import {
   relayWithFormSubmit,
   sendWithResend,
 } from "@/lib/server/email";
-import { getClientIp, rateLimit } from "@/lib/server/rate-limit";
+import { getClientIp, rateLimitAsync } from "@/lib/server/rate-limit";
 import { notifyOwnerMobile } from "@/lib/server/mobile-push";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -20,7 +20,7 @@ export async function POST(req: Request) {
     const isEn = reqLang === "en";
 
     const ip = getClientIp(req);
-    const rl = rateLimit(`subscribe:${ip}`, 8, 10 * 60 * 1000);
+    const rl = await rateLimitAsync(`subscribe:${ip}`, 8, 10 * 60 * 1000);
     if (!rl.ok) {
       return NextResponse.json(
         {

@@ -11,7 +11,7 @@ import {
 import { localizeHref, type SiteLang } from "@/lib/i18n-helpers";
 import { SITE_URL } from "@/lib/metadata";
 import { isSameOriginRequest } from "@/lib/server/admin-auth";
-import { getClientIp, rateLimit } from "@/lib/server/rate-limit";
+import { getClientIp, rateLimitAsync } from "@/lib/server/rate-limit";
 
 const ALLOWED_GIFT_TIERS_EUR = new Set([100, 200, 350, 500]);
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -60,7 +60,7 @@ export async function POST(request: Request) {
     }
 
     const ip = getClientIp(request);
-    const rl = rateLimit(`gift-card:${ip}`, 8, 10 * 60 * 1000);
+    const rl = await rateLimitAsync(`gift-card:${ip}`, 8, 10 * 60 * 1000);
     if (!rl.ok) {
       return NextResponse.json(
         {

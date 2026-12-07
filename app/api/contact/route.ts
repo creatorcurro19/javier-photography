@@ -6,7 +6,7 @@ import {
 } from "@/lib/email-templates";
 import { isSameOriginRequest } from "@/lib/server/admin-auth";
 import { DESTINATION_EMAIL, RESEND_OWNER_EMAIL, relayWithFormSubmit, sendWithResend } from "@/lib/server/email";
-import { getClientIp, rateLimit } from "@/lib/server/rate-limit";
+import { getClientIp, rateLimitAsync } from "@/lib/server/rate-limit";
 import { addInboxItem } from "@/lib/server/inbox-store";
 import { notifyOwnerMobile } from "@/lib/server/mobile-push";
 import { buildWhatsAppReplyUrl } from "@/lib/phone";
@@ -33,7 +33,7 @@ export async function POST(request: Request) {
     }
 
     const ip = getClientIp(request);
-    const rl = rateLimit(`contact:${ip}`, 10, 10 * 60 * 1000);
+    const rl = await rateLimitAsync(`contact:${ip}`, 10, 10 * 60 * 1000);
     if (!rl.ok) {
       return NextResponse.json(
         {

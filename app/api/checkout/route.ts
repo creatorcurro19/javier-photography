@@ -14,7 +14,8 @@ import { localizeHref, type SiteLang } from "@/lib/i18n-helpers";
 import { SITE_URL } from "@/lib/metadata";
 import { isSameOriginRequest } from "@/lib/server/admin-auth";
 import { normalizeExpressOrder, normalizeOrder } from "@/lib/server/order";
-import { getClientIp, rateLimit } from "@/lib/server/rate-limit";
+import { getClientIp, rateLimitAsync } from "@/lib/server/rate-limit";
+import { encodeSoldItemsMetadata } from "@/lib/sold-items-metadata";
 import {
   BUNDLE_DISCOUNT_RATE,
   computeBundleSummary,
@@ -199,7 +200,7 @@ export async function POST(request: Request) {
     }
 
     const ip = getClientIp(request);
-    const rl = rateLimit(`checkout:${ip}`, 10, 10 * 60 * 1000);
+    const rl = await rateLimitAsync(`checkout:${ip}`, 10, 10 * 60 * 1000);
     if (!rl.ok) {
       return NextResponse.json(
         {
@@ -341,6 +342,9 @@ export async function POST(request: Request) {
         params.append("metadata[bundleDiscountEur]", String(expressRes.bundleDiscountEur));
       }
       params.append("metadata[itemsSummary]", itemsSummary);
+      for (const [k, v] of Object.entries(encodeSoldItemsMetadata(expressRes.items))) {
+        params.append(`metadata[${k}]`, v);
+      }
 
       appendLineItems(
         params,
@@ -604,6 +608,9 @@ export async function POST(request: Request) {
     }
     params.append("metadata[expectedTotalEur]", String(order.total ?? order.subtotal));
     params.append("metadata[itemsSummary]", itemsSummary);
+    for (const [k, v] of Object.entries(encodeSoldItemsMetadata(order.items))) {
+      params.append(`metadata[${k}]`, v);
+    }
 
     appendLineItems(
       params,

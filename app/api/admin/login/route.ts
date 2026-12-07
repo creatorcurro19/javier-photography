@@ -5,7 +5,7 @@ import {
   getAdminUser,
   isSameOriginRequest,
 } from "@/lib/server/admin-auth";
-import { getClientIp, rateLimit } from "@/lib/server/rate-limit";
+import { getClientIp, rateLimitAsync } from "@/lib/server/rate-limit";
 
 const NO_STORE_HEADERS = { "Cache-Control": "no-store" } as const;
 
@@ -20,8 +20,10 @@ export async function POST(request: Request) {
 
     const ip = getClientIp(request);
     // Límite por IP (8 intentos cada 15 min) y límite global contra ataques distribuidos
-    const rl = rateLimit(`admin-login:${ip}`, 8, 15 * 60 * 1000);
-    const globalRl = rateLimit("admin-login:global", 40, 15 * 60 * 1000);
+    const [rl, globalRl] = await Promise.all([
+      rateLimitAsync(`admin-login:${ip}`, 8, 15 * 60 * 1000),
+      rateLimitAsync("admin-login:global", 40, 15 * 60 * 1000),
+    ]);
     if (!rl.ok || !globalRl.ok) {
       const retryAfter = Math.max(rl.retryAfter || 0, globalRl.retryAfter || 0);
       return NextResponse.json(

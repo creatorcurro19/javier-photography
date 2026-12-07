@@ -6,7 +6,7 @@ import {
 import { PAGOS_ACTIVOS } from "@/data/site-config";
 import { isSameOriginRequest } from "@/lib/server/admin-auth";
 import { normalizeOrder } from "@/lib/server/order";
-import { getClientIp, rateLimit } from "@/lib/server/rate-limit";
+import { getClientIp, rateLimitAsync } from "@/lib/server/rate-limit";
 import { DESTINATION_EMAIL, RESEND_OWNER_EMAIL, relayWithFormSubmit, sendWithResend } from "@/lib/server/email";
 import { addInboxItem } from "@/lib/server/inbox-store";
 import { notifyOwnerMobile } from "@/lib/server/mobile-push";
@@ -34,7 +34,7 @@ export async function POST(request: Request) {
     }
 
     const ip = getClientIp(request);
-    const rl = rateLimit(`order:${ip}`, 6, 10 * 60 * 1000);
+    const rl = await rateLimitAsync(`order:${ip}`, 6, 10 * 60 * 1000);
     if (!rl.ok) {
       return NextResponse.json(
         {

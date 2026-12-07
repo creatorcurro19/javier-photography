@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
 import { resolveClientGallery } from "@/data/client-galleries";
-import { getClientIp, rateLimit } from "@/lib/server/rate-limit";
+import { getClientIp, rateLimitAsync } from "@/lib/server/rate-limit";
 
 export async function POST(request: Request) {
   try {
     const ip = getClientIp(request);
-    const rl = rateLimit(`client-gallery:${ip}`, 12, 10 * 60 * 1000);
+    const rl = await rateLimitAsync(`client-gallery:${ip}`, 12, 10 * 60 * 1000);
     if (!rl.ok) {
       return NextResponse.json(
         {

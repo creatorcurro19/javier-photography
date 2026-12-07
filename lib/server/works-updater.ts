@@ -361,7 +361,7 @@ export async function commitFilesToGithub(
   commitMessage: string,
   files: GithubFileEntry[],
   customGithubToken?: string
-): Promise<{ ok: boolean; commitUrl?: string }> {
+): Promise<{ ok: boolean; commitUrl?: string; conflict?: boolean }> {
   const githubToken = customGithubToken?.trim() || process.env.GITHUB_TOKEN?.trim();
   if (!githubToken) return { ok: false };
 
@@ -462,8 +462,12 @@ export async function commitFilesToGithub(
       }),
     });
     if (!updateRefRes.ok) {
-      console.error("[works-updater] Error actualizando ref/heads/main:", await updateRefRes.text());
-      return { ok: false };
+      const errText = await updateRefRes.text();
+      console.error("[works-updater] Error actualizando ref/heads/main:", errText);
+      return {
+        ok: false,
+        conflict: updateRefRes.status === 409 || updateRefRes.status === 422,
+      };
     }
 
     return { ok: true, commitUrl: newCommitData.html_url };
@@ -1455,4 +1459,201 @@ export async function setPhotoSeries(
     persistedToGit: gitResult.ok,
     message: `Colecciones de "${photo.title}" actualizadas.`,
   };
+}
+
+export interface SoldEditionUpdate {
+  photoId: string;
+  title: string;
+  slug: string;
+  editionSold: number;
+  editionTotal: number;
+  justSoldOut: boolean;
+}
+
+function extractExportedJsonArray(tsSource: string, exportName: string): string | null {
+  const declRe = new RegExp(`export\\s+const\\s+${exportName}\\b[^=]*=\\s*\\[`);
+  const match = declRe.exec(tsSource);
+  if (!match) return null;
+
+  const startIdx = match.index + match[0].length - 1;
+  let depth = 0;
+  let inString = false;
+  let escaped = false;
+
+  for (let i = startIdx; i < tsSource.length; i++) {
+    const ch = tsSource[i];
+    if (inString) {
+      if (escaped) {
+        escaped = false;
+      } else if (ch === "\\") {
+        escaped = true;
+      } else if (ch === '"') {
+        inString = false;
+      }
+      continue;
+    }
+
+    if (ch === '"') {
+      inString = true;
+    } else if (ch === "[") {
+      depth += 1;
+    } else if (ch === "]") {
+      depth -= 1;
+      if (depth === 0) {
+        return tsSource.slice(startIdx, i + 1);
+      }
+    }
+  }
+  return null;
+}
+
+/** Extrae `SERIES` y `WORKS` desde la fuente fresca en GitHub `main` para no pisar ediciones del Admin. */
+export function parseWorksTsSource(
+  tsSource: string
+): { series: Project[]; works: Photo[] } | null {
+  const seriesJson = extractExportedJsonArray(tsSource, "SERIES");
+  const worksJson = extractExportedJsonArray(tsSource, "WORKS");
+  if (!seriesJson || !worksJson) return null;
+
+  try {
+    const series = JSON.parse(seriesJson);
+    const works = JSON.parse(worksJson);
+    if (!Array.isArray(series) || !Array.isArray(works)) return null;
+    return { series: series as Project[], works: works as Photo[] };
+  } catch {
+    return null;
+  }
+}
+
+function applyEditionIncrements(
+  worksList: Photo[],
+  qtyByPhotoId: Map<string, number>
+): SoldEditionUpdate[] {
+  const updates: SoldEditionUpdate[] = [];
+  for (const work of worksList) {
+    const qty = qtyByPhotoId.get(work.id) ?? 0;
+    if (qty <= 0 || !work.pricing) continue;
+    const prevSold = Math.max(0, Math.floor(work.pricing.editionSold ?? 0));
+    const total = Math.max(1, Math.floor(work.pricing.editionTotal ?? 25));
+    const nextSold = prevSold + qty;
+    work.pricing = {
+      ...work.pricing,
+      editionSold: nextSold,
+    };
+    updates.push({
+      photoId: work.id,
+      title: work.title,
+      slug: work.slug,
+      editionSold: nextSold,
+      editionTotal: total,
+      justSoldOut: prevSold < total && nextSold >= total,
+    });
+  }
+  return updates;
+}
+
+async function fetchLatestWorksTsFromGithub(githubToken: string): Promise<string | null> {
+  const repoOwner = process.env.GITHUB_REPO_OWNER || "creatorcurro19";
+  const repoName = process.env.GITHUB_REPO_NAME || "javier-photography";
+  const url = `https://api.github.com/repos/${repoOwner}/${repoName}/contents/data/works.ts?ref=main`;
+
+  try {
+    const res = await fetch(url, {
+      headers: {
+        Authorization: `Bearer ${githubToken}`,
+        Accept: "application/vnd.github.raw+json",
+        "User-Agent": "JavierEspinosa-StripeInventory",
+      },
+      cache: "no-store",
+      signal: AbortSignal.timeout(3000),
+    });
+    if (!res.ok) return null;
+    return await res.text();
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Incrementa automáticamente `editionSold` tras un pago confirmado en Stripe.
+ * Cuando `GITHUB_TOKEN` está configurado, lee el archivo más reciente de `main` y reintenta en caso
+ * de colisión de commit para no sobrescribir nunca cambios recientes hechos desde `/admin`.
+ */
+export async function incrementEditionsSold(
+  orderId: string,
+  items: ReadonlyArray<{ photoId: string; quantity: number }>,
+  options?: { skipDiskWrite?: boolean }
+): Promise<{
+  updatedWorks: SoldEditionUpdate[];
+  persistedToGit: boolean;
+  persistedToDisk: boolean;
+}> {
+  const qtyByPhotoId = new Map<string, number>();
+  let totalUnits = 0;
+  for (const item of items) {
+    const id = typeof item.photoId === "string" ? item.photoId.trim() : "";
+    if (!id || !Number.isInteger(item.quantity) || item.quantity <= 0) continue;
+    qtyByPhotoId.set(id, (qtyByPhotoId.get(id) ?? 0) + item.quantity);
+    totalUnits += item.quantity;
+  }
+
+  if (qtyByPhotoId.size === 0) {
+    return { updatedWorks: [], persistedToGit: false, persistedToDisk: false };
+  }
+
+  let updatedWorks = applyEditionIncrements(inMemoryWorks, qtyByPhotoId);
+  let persistedToDisk = false;
+  let persistedToGit = false;
+
+  const githubToken = process.env.GITHUB_TOKEN?.trim();
+  if (githubToken) {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const freshSource = await fetchLatestWorksTsFromGithub(githubToken);
+      const parsed = freshSource ? parseWorksTsSource(freshSource) : null;
+      if (!parsed) {
+        console.warn(
+          "[works-updater] No se pudo leer data/works.ts fresco desde GitHub main; reintentando sin pisar cambios del Admin."
+        );
+        if (attempt < 2) {
+          await new Promise((r) => setTimeout(r, 250));
+          continue;
+        }
+        break;
+      }
+
+      updatedWorks = applyEditionIncrements(parsed.works, qtyByPhotoId);
+      // Sincroniza también memoria local por si la misma instancia atiende más consultas.
+      const freshMap = new Map(updatedWorks.map((u) => [u.photoId, u.editionSold]));
+      for (const w of inMemoryWorks) {
+        const sold = freshMap.get(w.id);
+        if (typeof sold === "number" && w.pricing) {
+          w.pricing = { ...w.pricing, editionSold: sold };
+        }
+      }
+
+      if (updatedWorks.length === 0) break;
+
+      const nextSource = generateWorksTsSource(parsed.works, parsed.series);
+      if (attempt === 0 && !options?.skipDiskWrite) {
+        persistedToDisk = writeWorksToLocalDisk(nextSource).ok;
+      }
+
+      const gitRes = await commitFilesToGithub(
+        `chore(inventory): pedido ${orderId} (+${totalUnits} ${totalUnits === 1 ? "copia vendida" : "copias vendidas"})`,
+        [{ path: "data/works.ts", content: nextSource, encoding: "utf-8" }],
+        githubToken
+      );
+
+      if (gitRes.ok) {
+        persistedToGit = true;
+        break;
+      }
+      if (!gitRes.conflict) break;
+      await new Promise((r) => setTimeout(r, 250));
+    }
+  } else if (!options?.skipDiskWrite && updatedWorks.length > 0) {
+    persistedToDisk = writeWorksToLocalDisk(generateWorksTsSource()).ok;
+  }
+
+  return { updatedWorks, persistedToGit, persistedToDisk };
 }

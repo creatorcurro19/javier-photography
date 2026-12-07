@@ -21,6 +21,9 @@ interface HealthMobileStatus {
     ready: boolean;
     mode: "live" | "test" | "unconfigured";
   };
+  security: {
+    distributedRateLimit: boolean;
+  };
 }
 
 interface MobileAlertsPanelProps {
@@ -91,6 +94,9 @@ export default function MobileAlertsPanel({
               webhookConfigured: Boolean(data.integrations.stripe?.webhookConfigured),
               ready: Boolean(data.integrations.stripe?.ready),
               mode: data.integrations.stripe?.mode ?? "unconfigured",
+            },
+            security: {
+              distributedRateLimit: Boolean(data.integrations.security?.distributedRateLimit),
             },
           };
           setStatus(next);
@@ -325,6 +331,30 @@ export default function MobileAlertsPanel({
               ) : status ? (
                 <span className="rounded-full bg-amber-500/15 px-2 py-0.5 font-mono text-[10px] text-amber-300">
                   Revisar
+                </span>
+              ) : null}
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-[#252730] bg-[#16171C] p-4">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[#8E8A81]">
+              Protección · Redis
+            </span>
+            <div className="mt-1.5 flex items-center justify-between">
+              <span className="text-sm font-medium text-[#EBE7DF]">
+                {!status
+                  ? "Comprobando…"
+                  : status.security.distributedRateLimit
+                  ? "Distribuido"
+                  : "Memoria local"}
+              </span>
+              {status?.security.distributedRateLimit ? (
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400">
+                  <CheckIcon className="h-4 w-4" />
+                </span>
+              ) : status ? (
+                <span className="rounded-full bg-[#22242B] px-2 py-0.5 font-mono text-[10px] text-[#8E8A81]">
+                  Opcional
                 </span>
               ) : null}
             </div>

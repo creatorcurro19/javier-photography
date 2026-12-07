@@ -1,6 +1,10 @@
 import { createHmac } from "crypto";
 import { test, expect } from "@playwright/test";
 import { E2E_WEBHOOK_SECRET } from "../playwright.config";
+import {
+  decodeSoldItemsMetadata,
+  encodeSoldItemsMetadata,
+} from "../lib/sold-items-metadata";
 
 test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
   test("GET /api/health oculta integraciones al público y las muestra solo autenticado", async ({
@@ -41,6 +45,7 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     expect(typeof body.integrations.mobilePush.ntfyConfigured).toBe("boolean");
     expect(typeof body.integrations.mobilePush.telegramConfigured).toBe("boolean");
     expect(typeof body.integrations.mobilePush.ready).toBe("boolean");
+    expect(typeof body.integrations.security.distributedRateLimit).toBe("boolean");
   });
 
   test("POST /api/checkout recalcula precios en servidor e impide manipulación de importes", async ({
@@ -846,5 +851,42 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     const qLinks = [...licHtml.matchAll(/<a\b[^>]*href="\/contact\?[^"]+"[^>]*>/gi)].map((m) => m[0]);
     expect(qLinks.length).toBeGreaterThan(0);
     expect(qLinks.every((a) => /\bnofollow\b/i.test(a))).toBe(true);
+
+    // 6. Metadatos compactos de tirada para webhook Stripe y límite de intentos (429)
+    const encodedMeta = encodeSoldItemsMetadata([
+      { photoId: "fn-02", quantity: 1 },
+      { photoId: "fn-02", quantity: 2 },
+      { photoId: "pd-01", quantity: 1 },
+      { photoId: "bad-float", quantity: 1.5 },
+      { photoId: "bad-zero", quantity: 0 },
+    ]);
+    expect(encodedMeta.soldItems).toBe("fn-02:3,pd-01:1");
+    expect(decodeSoldItemsMetadata(encodedMeta)).toEqual([
+      { photoId: "fn-02", quantity: 3 },
+      { photoId: "pd-01", quantity: 1 },
+    ]);
+
+    const manyItems = Array.from({ length: 65 }, (_, i) => ({
+      photoId: `obra-larga-catalogo-${i}`,
+      quantity: (i % 3) + 1,
+    }));
+    const chunkedMeta = encodeSoldItemsMetadata(manyItems);
+    expect(chunkedMeta.soldItems.length).toBeLessThanOrEqual(480);
+    expect(chunkedMeta.soldItems2?.length ?? 0).toBeGreaterThan(0);
+    expect(decodeSoldItemsMetadata(chunkedMeta)).toEqual(manyItems);
+
+    for (let i = 0; i < 12; i++) {
+      const tryRes = await request.post("/api/client-gallery", {
+        headers: { "x-forwarded-for": "203.0.113.77" },
+        data: { code: "INVALID-CODE" },
+      });
+      expect(tryRes.status()).toBe(401);
+    }
+    const lockedRes = await request.post("/api/client-gallery", {
+      headers: { "x-forwarded-for": "203.0.113.77" },
+      data: { code: "INVALID-CODE" },
+    });
+    expect(lockedRes.status()).toBe(429);
+    expect(Number(lockedRes.headers()["retry-after"])).toBeGreaterThan(0);
   });
 });

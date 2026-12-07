@@ -6,13 +6,17 @@ import {
 } from "@/lib/email-templates";
 import { buildWhatsAppReplyUrl } from "@/lib/phone";
 import { addInboxItem, updateInboxItem } from "@/lib/server/inbox-store";
+import { kvClaimOnce, kvRelease } from "@/lib/server/distributed-kv";
 import { DESTINATION_EMAIL, RESEND_OWNER_EMAIL, sendWithResend } from "@/lib/server/email";
 import { notifyOwnerMobile } from "@/lib/server/mobile-push";
+import { incrementEditionsSold } from "@/lib/server/works-updater";
+import { decodeSoldItemsMetadata } from "@/lib/sold-items-metadata";
 
 export const runtime = "nodejs";
 
 /** Tolerancia de 5 minutos para evitar ataques de repetición (igual que la librería oficial de Stripe). */
 const SIGNATURE_TOLERANCE_SECONDS = 300;
+const STRIPE_EVENT_DEDUP_TTL_SECONDS = 60 * 60 * 24;
 const MAX_TRACKED_EVENTS = 500;
 const processedEvents = new Set<string>();
 
@@ -22,6 +26,25 @@ function rememberProcessedEvent(eventId: string) {
     const oldest = processedEvents.values().next().value;
     if (oldest) processedEvents.delete(oldest);
   }
+}
+
+async function claimStripeEvent(eventId: string): Promise<boolean> {
+  if (!eventId) return true;
+  if (processedEvents.has(eventId)) return false;
+
+  const kvClaimed = await kvClaimOnce(
+    `je:stripe:evt:${eventId}`,
+    STRIPE_EVENT_DEDUP_TTL_SECONDS
+  );
+  if (kvClaimed === false) return false;
+  rememberProcessedEvent(eventId);
+  return true;
+}
+
+async function releaseStripeEvent(eventId: string): Promise<void> {
+  if (!eventId) return;
+  processedEvents.delete(eventId);
+  await kvRelease(`je:stripe:evt:${eventId}`);
 }
 
 /**
@@ -346,6 +369,26 @@ async function handlePaidSession(session: Record<string, unknown>) {
 
   console.info(`[stripe-webhook] Pago confirmado para pedido ${ctx.orderId}: ${ctx.amountLabel}`);
 
+  // Actualizar stock de ediciones vendidas en el catálogo real (omitiendo simulaciones mock de E2E).
+  const soldItems = decodeSoldItemsMetadata(metadata);
+  let inventoryLine = "";
+  let soldOutAlertLine = "";
+  if (soldItems.length > 0 && !ctx.isMockEvent) {
+    const inv = await incrementEditionsSold(ctx.orderId, soldItems).catch((err) => {
+      console.warn("[stripe-webhook] Error actualizando editionSold:", err);
+      return null;
+    });
+    if (inv && inv.updatedWorks.length > 0) {
+      inventoryLine = inv.updatedWorks
+        .map((w) => `${w.title} (${w.editionSold}/${w.editionTotal})`)
+        .join(", ");
+      const exhausted = inv.updatedWorks.filter((w) => w.justSoldOut);
+      if (exhausted.length > 0) {
+        soldOutAlertLine = `⚠️ EDICIÓN AGOTADA: ${exhausted.map((w) => w.title).join(", ")}`;
+      }
+    }
+  }
+
   const paidNotes = `Pago online completado vía Stripe (${ctx.amountLabel})${ctx.presentmentNote}. Ref pasarela: ${ctx.gatewayRef}`;
   const updated = await updateInboxItem(ctx.orderId, {
     status: "pagado",
@@ -376,11 +419,15 @@ async function handlePaidSession(session: Record<string, unknown>) {
 
   await notifyOwnerMobile({
     kind: "pago",
-    title: `Pago Stripe confirmado · ${ctx.amountLabel}`,
+    title: soldOutAlertLine
+      ? `Pago · ${ctx.amountLabel} · Edición Agotada`
+      : `Pago Stripe confirmado · ${ctx.amountLabel}`,
     message: [
       `Pedido: ${ctx.orderId}`,
       `Cliente: ${ctx.customerName} (${ctx.customerEmail || "Sin email"})`,
       ctx.itemsSummary ? `Obras: ${ctx.itemsSummary}` : "",
+      inventoryLine ? `Tirada actualizada: ${inventoryLine}` : "",
+      soldOutAlertLine,
       `Zona: ${ctx.shippingZone}${ctx.presentmentNote}`,
     ]
       .filter(Boolean)
@@ -397,7 +444,9 @@ async function handlePaidSession(session: Record<string, unknown>) {
     {
       to: [RESEND_OWNER_EMAIL],
       replyTo: ctx.customerEmail || undefined,
-      subject: `[PAGO RECIBIDO · STRIPE] Pedido ${ctx.orderId} — ${ctx.amountLabel}`,
+      subject: soldOutAlertLine
+        ? `[PAGO + EDICIÓN AGOTADA · STRIPE] Pedido ${ctx.orderId} — ${ctx.amountLabel}`
+        : `[PAGO RECIBIDO · STRIPE] Pedido ${ctx.orderId} — ${ctx.amountLabel}`,
       text: [
         `PAGO CONFIRMADO VÍA STRIPE CHECKOUT`,
         `===================================`,
@@ -408,6 +457,8 @@ async function handlePaidSession(session: Record<string, unknown>) {
         `Dirección de Envío: ${ctx.shippingAddress}`,
         `Zona de Envío: ${ctx.shippingZone}`,
         ctx.itemsSummary ? `Obras: ${ctx.itemsSummary}` : "",
+        inventoryLine ? `Estado de Tirada: ${inventoryLine}` : "",
+        soldOutAlertLine,
         `ID de Transacción Stripe: ${ctx.gatewayRef}`,
         ``,
         `El estado del pedido en tu panel de administración ha pasado automáticamente a "Pagado (Stripe)".`,
@@ -488,7 +539,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Payload JSON inválido" }, { status: 400 });
   }
 
-  if (typeof event.id === "string" && event.id && processedEvents.has(event.id)) {
+  const eventId = typeof event.id === "string" ? event.id : "";
+  if (eventId && !(await claimStripeEvent(eventId))) {
     return NextResponse.json({ received: true, duplicate: true });
   }
 
@@ -498,7 +550,6 @@ export async function POST(request: Request) {
     if (event.type === "checkout.session.completed") {
       // Con métodos diferidos la sesión puede completarse antes de liquidarse el cobro.
       if (session.payment_status !== "paid") {
-        if (typeof event.id === "string" && event.id) rememberProcessedEvent(event.id);
         return NextResponse.json({ received: true, ignored: "payment_status != paid" });
       }
       await handlePaidSession(session);
@@ -511,12 +562,11 @@ export async function POST(request: Request) {
       console.info(`[stripe-webhook] Sesión expirada sin pago para ${ctx.orderId}`);
     }
 
-    if (typeof event.id === "string" && event.id) {
-      rememberProcessedEvent(event.id);
-    }
-
     return NextResponse.json({ received: true });
   } catch (error) {
+    if (eventId) {
+      await releaseStripeEvent(eventId).catch(() => null);
+    }
     console.error("[stripe-webhook] Error procesando webhook:", error);
     return NextResponse.json(
       { error: "Error interno procesando evento Stripe" },
