@@ -63,6 +63,7 @@ export default function ServiceLandingContent({
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <Link
                 href={landing.primaryCta.href}
+                rel={landing.primaryCta.href.includes("?") ? "nofollow" : undefined}
                 className="inline-flex items-center gap-2 border border-[#EBE7DF] bg-[#EBE7DF] px-6 py-3 font-mono text-xs uppercase tracking-[0.25em] font-semibold text-[#0B0C0E] transition hover:bg-transparent hover:text-white"
               >
                 <span>{landing.primaryCta.label}</span>
@@ -70,6 +71,7 @@ export default function ServiceLandingContent({
               </Link>
               <Link
                 href={landing.secondaryCta.href}
+                rel={landing.secondaryCta.href.includes("?") ? "nofollow" : undefined}
                 className="inline-flex items-center gap-2 border border-[#C5A880]/40 bg-[#151618] px-5 py-3 font-mono text-xs uppercase tracking-[0.22em] text-[#EBE7DF] transition hover:border-[#C5A880] hover:text-white"
               >
                 <span>{landing.secondaryCta.label}</span>
@@ -279,6 +281,7 @@ export default function ServiceLandingContent({
           <div className="mt-7 flex flex-wrap justify-center gap-4">
             <Link
               href={landing.primaryCta.href}
+              rel={landing.primaryCta.href.includes("?") ? "nofollow" : undefined}
               className="border border-[#EBE7DF] bg-[#EBE7DF] px-8 py-3.5 font-mono text-xs uppercase tracking-[0.25em] font-semibold text-[#0B0C0E] transition hover:bg-transparent hover:text-white"
             >
               {landing.primaryCta.label}

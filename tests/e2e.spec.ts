@@ -851,12 +851,24 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     const rssLangEnRes = await request.get("/pinterest-rss/all?lang=en", { maxRedirects: 0 });
     expect(rssLangEnRes.status()).toBe(200);
 
-    const licRes = await request.get("/licensing");
-    expect(licRes.status()).toBe(200);
-    const licHtml = await licRes.text();
-    const qLinks = [...licHtml.matchAll(/<a\b[^>]*href="\/contact\?[^"]+"[^>]*>/gi)].map((m) => m[0]);
-    expect(qLinks.length).toBeGreaterThan(0);
-    expect(qLinks.every((a) => /\bnofollow\b/i.test(a))).toBe(true);
+    for (const seoRoute of [
+      "/licensing",
+      "/servicios",
+      "/servicios/fotografo-rally-motorsport",
+      "/servicios/copias-fine-art-coleccionismo",
+      "/en/servicios/fotografo-rally-motorsport",
+    ]) {
+      const seoRes = await request.get(seoRoute);
+      expect(seoRes.status()).toBe(200);
+      const seoHtml = await seoRes.text();
+      const qLinks = [
+        ...seoHtml.matchAll(
+          /<a\b[^>]*href="(?:\/en)?\/(?:contact\?[^"]+|prints\?[^"]+|cliente)"[^>]*>/gi
+        ),
+      ].map((m) => m[0]);
+      expect(qLinks.length).toBeGreaterThan(0);
+      expect(qLinks.every((a) => /\bnofollow\b/i.test(a))).toBe(true);
+    }
 
     // 6. Metadatos compactos de tirada para webhook Stripe y límite de intentos (429)
     const encodedMeta = encodeSoldItemsMetadata([

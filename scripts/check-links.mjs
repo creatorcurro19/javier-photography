@@ -248,6 +248,19 @@ function extractJsxTagAttrs(source, startIdx) {
   return "";
 }
 
+const localizedLinkSrc = fs.readFileSync(
+  path.join(ROOT, "components/ui/LocalizedLink.tsx"),
+  "utf8"
+);
+if (
+  !localizedLinkSrc.includes('resolvedHref.includes("?")') ||
+  !localizedLinkSrc.includes('"nofollow"')
+) {
+  errors.push(
+    'components/ui/LocalizedLink.tsx debe aplicar rel="nofollow" automáticamente en enlaces internos con query o hacia /cliente.'
+  );
+}
+
 for (const dir of ["app", "components"]) {
   for (const file of walk(path.join(ROOT, dir))) {
     const relFile = path.relative(ROOT, file).replace(/\\/g, "/");
@@ -257,8 +270,13 @@ for (const dir of ["app", "components"]) {
       const attrs = extractJsxTagAttrs(text, m.index + m[0].length);
       const hasQueryCta =
         /href\s*=\s*(?:"\/(?:contact|prints)\?|\{`\/(?:contact|prints)\?)/.test(attrs) ||
+        /href\s*=\s*\{landing\.(?:primary|secondary)Cta\.href\}/.test(attrs) ||
         /href\s*=\s*"\/(?:en\/)?cliente"/.test(attrs);
-      if (hasQueryCta && !/rel\s*=\s*["'{][^"'}]*nofollow/.test(attrs)) {
+      const hasNoFollow =
+        /rel\s*=\s*(?:"[^"]*\bnofollow\b[^"]*"|'[^']*\bnofollow\b[^']*'|\{[^}]*\bnofollow\b[^}]*\})/i.test(
+          attrs
+        );
+      if (hasQueryCta && !hasNoFollow) {
         const line = text.slice(0, m.index).split("\n").length;
         errors.push(`Falta rel="nofollow" en enlace parametrizado/privado (${relFile}:${line})`);
       }
