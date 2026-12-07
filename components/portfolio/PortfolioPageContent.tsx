@@ -1,30 +1,14 @@
 "use client";
 
-import { useMemo, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "@/components/ui/LocalizedLink";
 import Container from "@/components/ui/Container";
 import CategoryNav from "@/components/portfolio/CategoryNav";
 import ExhibitionGallery from "@/components/portfolio/ExhibitionGallery";
 import { useLanguage } from "@/lib/i18n";
 import { getLocalizedPhoto } from "@/lib/i18n-works";
+import { useClientSearchParam } from "@/lib/url-search";
 import { CATEGORY_METADATA, type Photo, type PhotoCategory } from "@/types/photo";
-
-function subscribeToSearchQuery(callback: () => void) {
-  window.addEventListener("popstate", callback);
-  window.addEventListener("je-search-query-change", callback);
-  return () => {
-    window.removeEventListener("popstate", callback);
-    window.removeEventListener("je-search-query-change", callback);
-  };
-}
-
-function getSearchQuerySnapshot() {
-  return new URLSearchParams(window.location.search).get("q")?.trim() ?? "";
-}
-
-function getServerSearchQuerySnapshot() {
-  return "";
-}
 
 interface CategoryBucket {
   category: PhotoCategory;
@@ -41,11 +25,31 @@ export default function PortfolioPageContent({
   buckets,
 }: PortfolioPageContentProps) {
   const { lang, t } = useLanguage();
-  const searchQuery = useSyncExternalStore(
-    subscribeToSearchQuery,
-    getSearchQuerySnapshot,
-    getServerSearchQuerySnapshot
-  );
+  const urlQuery = useClientSearchParam("q");
+  const [manualQuery, setManualQuery] = useState<string | null>(null);
+  const searchQuery = manualQuery ?? urlQuery;
+
+  // Debounce URL sync so Safari/WebKit never exceeds its history.replaceState rate limit while typing.
+  useEffect(() => {
+    if (manualQuery === null) return;
+    const timer = window.setTimeout(() => {
+      const url = new URL(window.location.href);
+      if (manualQuery.trim()) {
+        url.searchParams.set("q", manualQuery);
+      } else {
+        url.searchParams.delete("q");
+      }
+      const nextUrl = `${url.pathname}${url.search}`;
+      if (`${window.location.pathname}${window.location.search}` === nextUrl) return;
+      try {
+        window.history.replaceState(null, "", nextUrl);
+        window.dispatchEvent(new Event("jaral-url-change"));
+      } catch {
+        // Safari limita replaceState a 100 llamadas / 10s
+      }
+    }, 350);
+    return () => window.clearTimeout(timer);
+  }, [manualQuery]);
 
   const displayedPhotos = useMemo(() => {
     const needle = searchQuery.trim().toLowerCase();
@@ -103,15 +107,7 @@ export default function PortfolioPageContent({
                 type="search"
                 value={searchQuery}
                 onChange={(e) => {
-                  const val = e.target.value;
-                  const url = new URL(window.location.href);
-                  if (val.trim()) {
-                    url.searchParams.set("q", val);
-                  } else {
-                    url.searchParams.delete("q");
-                  }
-                  window.history.replaceState(null, "", url.pathname + url.search);
-                  window.dispatchEvent(new Event("je-search-query-change"));
+                  setManualQuery(e.target.value);
                 }}
                 aria-label={t(
                   "Buscar fotografías por título, lugar o etiqueta",
@@ -127,8 +123,13 @@ export default function PortfolioPageContent({
                 <button
                   type="button"
                   onClick={() => {
-                    window.history.replaceState(null, "", window.location.pathname);
-                    window.dispatchEvent(new Event("je-search-query-change"));
+                    setManualQuery(null);
+                    try {
+                      window.history.replaceState(null, "", window.location.pathname);
+                      window.dispatchEvent(new Event("jaral-url-change"));
+                    } catch {
+                      // Safari rate limit guard
+                    }
                   }}
                   className="absolute right-2 top-1/2 -translate-y-1/2 border border-white/20 px-2.5 py-1 text-[10px] uppercase tracking-wider text-[#C5A880] hover:border-[#C5A880] hover:text-white transition cursor-pointer"
                 >

@@ -45,7 +45,11 @@ export default function AdminPortal({
     if (typeof window !== "undefined") {
       const url = new URL(window.location.href);
       url.searchParams.set("tab", nextTab);
-      window.history.replaceState(null, "", `${url.pathname}${url.search}`);
+      try {
+        window.history.replaceState(null, "", `${url.pathname}${url.search}`);
+      } catch {
+        // Safari rate limit guard
+      }
     }
   }, []);
 

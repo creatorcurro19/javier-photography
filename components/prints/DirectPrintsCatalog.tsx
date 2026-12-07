@@ -238,7 +238,7 @@ export default function DirectPrintsCatalog({
               })}
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
               <label htmlFor="prints-sort" className="text-xs text-[#8E8A80]">
                 {t("Orden:", "Sort:")}
               </label>
@@ -246,7 +246,7 @@ export default function DirectPrintsCatalog({
                 id="prints-sort"
                 value={sortMode}
                 onChange={(e) => setSortMode(e.target.value as SortMode)}
-                className="border-b border-white/20 bg-transparent px-1 py-1 text-xs text-[#EBE7DF] focus:border-[#C5A880] focus:outline-none"
+                className="min-w-0 max-w-full border-b border-white/20 bg-transparent px-1 py-1 text-xs text-[#EBE7DF] focus:border-[#C5A880] focus:outline-none"
               >
                 <option value="curated" className="bg-[#0B0C0E]">
                   {t("Selección Coleccionista", "Collector Favorites")}

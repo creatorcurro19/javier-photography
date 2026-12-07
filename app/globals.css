@@ -12,6 +12,7 @@
 }
 
 :root {
+  color-scheme: dark;
   --background: #0B0C0E;
   --surface: #151618;
   --text: #EBE7DF;
@@ -73,6 +74,18 @@
     text-decoration: none;
   }
 
+  input[type="search"] {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  input[type="search"]::-webkit-search-decoration,
+  input[type="search"]::-webkit-search-cancel-button,
+  input[type="search"]::-webkit-search-results-button,
+  input[type="search"]::-webkit-search-results-decoration {
+    -webkit-appearance: none;
+  }
+
   img {
     display: block;
     -webkit-touch-callout: none !important;
@@ -132,6 +145,10 @@
 
 /* Maquetación de Dossier / Catálogo de Exposición al imprimir o guardar como PDF (⌘P) */
 @media print {
+  :root {
+    color-scheme: light;
+  }
+
   header,
   footer,
   nav,
@@ -197,5 +214,14 @@ html.fine-art-bw img:not([src*="svg"]) {
   .chill-reveal-pending {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* Evita el auto-zoom forzado de Safari en iPhone/iPad al enfocar controles < 16px */
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]),
+  select,
+  textarea {
+    font-size: 16px !important;
   }
 }

@@ -193,14 +193,14 @@ export default function SavedCollectionDrawer() {
                     key={slot}
                     className="flex flex-col justify-between border border-[#202226] bg-[#151618]/60 p-5"
                   >
-                    <div className="flex items-center justify-between gap-2 pb-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pb-4 min-w-0">
                       <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#8E8A80]">
                         {slot}
                       </span>
                       <select
                         value={idx % pool.length}
                         onChange={(e) => setIdx(Number(e.target.value))}
-                        className="border border-[#202226] bg-[#0B0C0E] px-3 py-1 font-mono text-xs text-[#EBE7DF] focus:border-[#8E8A80] focus:outline-none"
+                        className="min-w-0 max-w-full border border-[#202226] bg-[#0B0C0E] px-3 py-1 font-mono text-xs text-[#EBE7DF] focus:border-[#8E8A80] focus:outline-none"
                       >
                         {pool.map((rawP, i) => {
                           const lp = getLocalizedPhoto(rawP, lang);
