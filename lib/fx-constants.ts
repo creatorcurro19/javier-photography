@@ -11,9 +11,9 @@ export interface FxRates {
   gbp: number;
 }
 
-export const FALLBACK_ECB_EUR_USD_RATE = 1.0975;
+export const FALLBACK_ECB_EUR_USD_RATE = 1.09;
 export const FALLBACK_ECB_EUR_GBP_RATE = 0.855;
-export const FALLBACK_ECB_EUR_USD_DATE = "2026-11-26";
+export const FALLBACK_ECB_EUR_USD_DATE = "2026-12-09";
 
 export function getInitialEurUsdRate(): number {
   const override = Number(process.env.NEXT_PUBLIC_EUR_USD_RATE);

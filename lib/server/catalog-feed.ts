@@ -2,7 +2,7 @@ import { DEFAULT_EUR_USD_RATE, eurToUsd } from "@/lib/fx-constants";
 import { localizeHref, type SiteLang } from "@/lib/i18n-helpers";
 import { getLocalizedPhoto } from "@/lib/i18n-works";
 import { SITE_URL } from "@/lib/metadata";
-import { getPrintablePhotos } from "@/lib/photos";
+import { getEditionAvailability, getPrintablePhotos } from "@/lib/photos";
 import { getFormatsForPhoto } from "@/types/cart";
 import { CATEGORY_METADATA } from "@/types/photo";
 
@@ -58,13 +58,12 @@ export function buildPinterestCatalogCsv(lang: SiteLang): string {
         ? Math.min(...availableFormats.map((fmt) => fmt.price))
         : 170;
     const priceMajor = isEn ? eurToUsd(minEur, DEFAULT_EUR_USD_RATE) : minEur;
-    const editionTotal = photo.pricing?.editionTotal ?? 25;
+    const edition = getEditionAvailability(raw);
+    const editionTotal = edition.total;
     const catName = isEn ? catMeta?.titleEn || photo.category : catMeta?.title || photo.category;
     const loc = photo.location
       ? `${photo.location}${photo.country && !photo.location.includes(photo.country) ? `, ${photo.country}` : ""}`
-      : isEn
-        ? "Tenerife, Canary Islands"
-        : "Tenerife, España";
+      : "";
 
     const title = truncateText(
       isEn
@@ -73,10 +72,16 @@ export function buildPinterestCatalogCsv(lang: SiteLang): string {
       150
     );
 
+    const captureMeta = loc
+      ? isEn
+        ? `Captured in ${loc} (${photo.camera}, ${photo.focalLength}).`
+        : `Capturada en ${loc} (${photo.camera}, ${photo.focalLength}).`
+      : `(${photo.camera}, ${photo.focalLength}).`;
+
     const description = truncateText(
       isEn
-        ? `${photo.description} Captured in ${loc} (${photo.camera}, ${photo.focalLength}). Limited edition of ${editionTotal} printed on professional archival Fine Art paper. Shipped unframed in a rigid protective tube worldwide.`
-        : `${photo.description} Capturada en ${loc} (${photo.camera}, ${photo.focalLength}). Edición limitada de ${editionTotal} copias en papel Fine Art profesional de archivo. Envío asegurado en tubo rígido sin marco.`,
+        ? `${photo.description} ${captureMeta} Limited edition of ${editionTotal} printed on professional archival Fine Art paper. Shipped unframed in a rigid protective tube worldwide.`
+        : `${photo.description} ${captureMeta} Edición limitada de ${editionTotal} copias en papel Fine Art profesional de archivo. Envío asegurado en tubo rígido sin marco.`,
       1000
     );
 
@@ -87,7 +92,7 @@ export function buildPinterestCatalogCsv(lang: SiteLang): string {
       `${SITE_URL}${localizeHref(`/portfolio/${photo.slug}`, lang)}`,
       `${SITE_URL}${photo.image}`,
       `${priceMajor}.00 ${currency}`,
-      "in stock",
+      edition.isSoldOut ? "out of stock" : "in stock",
       "new",
       "JARAL",
       "500044",

@@ -46,6 +46,21 @@ export function generateWebSiteSchema(lang: SiteLang = "es") {
   };
 }
 
+export function buildMerchantReturnPolicy(lang: SiteLang) {
+  const isEn = lang === "en";
+  return {
+    "@type": "MerchantReturnPolicy",
+    applicableCountry: isEn ? ["US", "CA", "GB", "ES"] : ["ES", "US", "GB", "CA"],
+    returnPolicyCountry: "ES",
+    returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+    merchantReturnDays: 30,
+    returnMethod: "https://schema.org/ReturnByMail",
+    returnFees: "https://schema.org/ReturnShippingFees",
+    refundType: "https://schema.org/FullRefund",
+    merchantReturnLink: absoluteUrl(localizeHref("/condiciones", lang)),
+  };
+}
+
 export function generateOnlineStoreSchema(lang: SiteLang = "es") {
   const isEn = lang === "en";
   return {
@@ -79,21 +94,14 @@ export function generateOnlineStoreSchema(lang: SiteLang = "es") {
     address: {
       "@type": "PostalAddress",
       addressLocality: "Puerto de la Cruz, Tenerife",
+      postalCode: "38400",
       addressRegion: isEn ? "Canary Islands" : "Canarias",
       addressCountry: "ES",
     },
     areaServed: isEn
       ? ["US", "CA", "GB", "ES", "DE", "FR", "IT", "NL", "AU", "JP"]
       : ["ES", "DE", "FR", "GB", "IT", "PT", "US"],
-    hasMerchantReturnPolicy: {
-      "@type": "MerchantReturnPolicy",
-      applicableCountry: isEn ? ["US", "CA", "GB", "ES"] : ["ES", "US", "GB"],
-      returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-      merchantReturnDays: isEn ? 30 : 14,
-      returnMethod: "https://schema.org/ReturnByMail",
-      returnFees: "https://schema.org/ReturnShippingFees",
-      merchantReturnLink: absoluteUrl(localizeHref("/condiciones", lang)),
-    },
+    hasMerchantReturnPolicy: buildMerchantReturnPolicy(lang),
     sameAs: [
       SITE_CONFIG.social.instagram,
       SITE_CONFIG.social.pinterest,
@@ -419,15 +427,7 @@ export function generatePhotoSchema(rawPhoto: Photo, lang: SiteLang = "es") {
       ];
     };
 
-    const merchantReturnPolicy = {
-      "@type": "MerchantReturnPolicy",
-      applicableCountry: isEn ? ["US", "CA", "GB", "ES"] : ["ES", "US", "GB"],
-      returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-      merchantReturnDays: isEn ? 30 : 14,
-      returnMethod: "https://schema.org/ReturnByMail",
-      returnFees: "https://schema.org/ReturnShippingFees",
-      merchantReturnLink: absoluteUrl(localizeHref("/condiciones", lang)),
-    };
+    const merchantReturnPolicy = buildMerchantReturnPolicy(lang);
 
     const offerUrl = absoluteUrl(`${localizeHref(`/portfolio/${photo.slug}`, lang)}#adquirir-copia`);
     const availableFormats = ([formats.estudio, formats.galeria, formats.coleccion]).filter(

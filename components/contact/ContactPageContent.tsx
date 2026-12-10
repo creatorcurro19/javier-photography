@@ -1,6 +1,7 @@
 "use client";
 
 import Container from "@/components/ui/Container";
+import Link from "@/components/ui/LocalizedLink";
 import ContactForm from "@/components/contact/ContactForm";
 import { getPlazos } from "@/data/plazos";
 import { SITE_CONFIG } from "@/data/site-config";
@@ -18,11 +19,32 @@ export default function ContactPageContent() {
       note: `${t("Atención directa por el autor", "Direct author response")} · ${plazos.respuesta}`,
     },
     {
-      label: t("Lugar de Residencia y Envíos", "Current Base & Studio"),
-      value: lang === "en" ? SITE_CONFIG.locationLabelEn : SITE_CONFIG.locationLabel,
+      label: t("Estudio y Despacho de Envíos", "Studio Base & Dispatch"),
+      value: t(
+        "Puerto de la Cruz, 38400 · Tenerife (España)",
+        "Puerto de la Cruz, 38400 · Tenerife (Canary Islands, Spain)"
+      ),
       note: t(
-        "Natural de Despeñaperros (Jaén) · Vivo en Tenerife y me desplazo por encargo",
-        "From Sierra Morena (Andalusia) · Currently living in Tenerife, available to travel"
+        "Titular: Javier Espinosa Martínez · Ediciones producidas bajo pedido y enviadas en tubo rígido asegurado",
+        "Owner: Javier Espinosa Martínez · Prints made to order & shipped insured worldwide"
+      ),
+    },
+    {
+      label: t("Envíos, Devoluciones y Garantía", "Shipping & 30-Day Returns"),
+      value: t("Devoluciones 30 días · Ver condiciones", "30-day return policy · View terms"),
+      internalHref: "/condiciones",
+      note: t(
+        "Producción 7–10 días hábiles · Reembolso en 5–7 días hábiles · Reposición gratis por daño",
+        "7–10 business days print lead time · 5–7 business days refund · 100% transit damage replacement"
+      ),
+    },
+    {
+      label: t("Identificación Legal y Privacidad", "Legal & Business Identity"),
+      value: t("JARAL · NIF 26505129K · Aviso Legal", "JARAL · Tax ID 26505129K · Legal Notice"),
+      internalHref: "/legal",
+      note: t(
+        "Información fiscal, derechos de autor y RGPD",
+        "LSSI-CE business identity, copyright & GDPR notice"
       ),
     },
   ];
@@ -73,7 +95,14 @@ export default function ContactPageContent() {
                   <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8E8A80]">
                     {item.label}
                   </p>
-                  {item.href ? (
+                  {item.internalHref ? (
+                    <Link
+                      href={item.internalHref}
+                      className="mt-1.5 block font-mono text-sm text-[#EBE7DF] transition hover:text-white hover:underline underline-offset-4"
+                    >
+                      {item.value}
+                    </Link>
+                  ) : item.href ? (
                     <a
                       href={item.href}
                       className="mt-1.5 block font-mono text-sm text-[#EBE7DF] transition hover:text-white hover:underline underline-offset-4"

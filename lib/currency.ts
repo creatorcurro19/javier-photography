@@ -78,11 +78,12 @@ async function fetchLiveFxRates(): Promise<FxRates> {
             rates?: { USD?: number; GBP?: number };
           } | null
         ) => {
-          const usd = Number(data?.rates?.USD ?? data?.rate);
           const gbp = Number(data?.rates?.GBP);
+          // Mantiene USD fijado al tipo de catálogo (DEFAULT_EUR_USD_RATE) para garantizar
+          // coincidencia exacta al dólar entre feeds, HTML SSR, carrito y Stripe Checkout.
           const resolved: FxRates = {
             eur: 1,
-            usd: Number.isFinite(usd) && usd > 0 ? usd : DEFAULT_EUR_USD_RATE,
+            usd: DEFAULT_EUR_USD_RATE,
             gbp: Number.isFinite(gbp) && gbp > 0 ? gbp : FALLBACK_ECB_EUR_GBP_RATE,
           };
           memoryRates = resolved;
@@ -160,8 +161,9 @@ export function useFxRates(enabled = true): FxRates {
   return rates;
 }
 
-export function useUsdRate(enabled = true): number {
-  return useFxRates(enabled).usd;
+export function useUsdRate(_enabled = true): number {
+  void _enabled;
+  return DEFAULT_EUR_USD_RATE;
 }
 
 /**
@@ -176,7 +178,7 @@ export function useCurrency(lang: SiteLang) {
     getCurrencyPreferenceServerSnapshot
   );
   const currency: SiteCurrency = preferred ?? (lang === "en" ? "usd" : "eur");
-  const rates = useFxRates(currency !== "eur");
+  const rates = useFxRates(currency === "gbp");
 
   return {
     currency,

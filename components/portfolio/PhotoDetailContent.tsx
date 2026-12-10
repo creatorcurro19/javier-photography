@@ -119,9 +119,7 @@ export default function PhotoDetailContent({
       : categoryInfo.title
     : rawPhoto.category;
   const formats = getFormatsForPhoto(rawPhoto, lang);
-  const [selectedFormatId, setSelectedFormatId] = useState<PrintFormat["id"]>(() =>
-    formats.galeria.disabled ? "estudio" : "galeria"
-  );
+  const [selectedFormatId, setSelectedFormatId] = useState<PrintFormat["id"]>("estudio");
   const [quickAdded, setQuickAdded] = useState(false);
   const [quickCheckingOut, setQuickCheckingOut] = useState(false);
 

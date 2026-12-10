@@ -79,8 +79,8 @@ export default function LegalPageContent() {
                   </span>
                   <span className="mt-1 block text-[#EBE7DF]">
                     {t(
-                      "Puerto de la Cruz (Santa Cruz de Tenerife, Islas Canarias, España)",
-                      "Puerto de la Cruz (Santa Cruz de Tenerife, Canary Islands, Spain)"
+                      "Puerto de la Cruz, 38400 (Santa Cruz de Tenerife, Islas Canarias, España)",
+                      "Puerto de la Cruz, 38400 (Santa Cruz de Tenerife, Canary Islands, Spain)"
                     )}
                   </span>
                 </div>
@@ -93,6 +93,22 @@ export default function LegalPageContent() {
                   </span>
                 </div>
               </div>
+              <p className="text-xs text-[#A39E93]">
+                {t(
+                  "Consulta también nuestras ",
+                  "See full details on pricing, insured shipping, and 30-day returns in our "
+                )}
+                <Link
+                  href="/condiciones"
+                  className="text-[#EBE7DF] underline decoration-[#C5A880]/50 underline-offset-4 hover:text-[#C5A880]"
+                >
+                  {t(
+                    "Condiciones de Compra, Envíos y Devoluciones (30 días)",
+                    "Purchasing, Shipping & 30-Day Return Policy"
+                  )}
+                </Link>
+                .
+              </p>
             </section>
 
             {/* 2. Propiedad Intelectual y Reserva TDM / IA */}

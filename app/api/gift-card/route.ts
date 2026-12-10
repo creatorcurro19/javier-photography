@@ -1,8 +1,8 @@
 import { createHash, randomBytes } from "crypto";
 import { NextResponse } from "next/server";
 import {
+  DEFAULT_EUR_USD_RATE,
   DEFAULT_FX_RATES,
-  FALLBACK_ECB_EUR_GBP_RATE,
   convertEurAmount,
   isSiteCurrency,
   type FxRates,
@@ -22,14 +22,13 @@ async function getServerFxRates(): Promise<FxRates> {
       signal: AbortSignal.timeout(2500),
     });
     if (res.ok) {
-      const data = (await res.json()) as { rates?: { USD?: number; GBP?: number } };
-      const usd = Number(data?.rates?.USD);
+      const data = (await res.json()) as { rates?: { GBP?: number } };
       const gbp = Number(data?.rates?.GBP);
-      if (Number.isFinite(usd) && usd > 0) {
+      if (Number.isFinite(gbp) && gbp > 0) {
         return {
           eur: 1,
-          usd,
-          gbp: Number.isFinite(gbp) && gbp > 0 ? gbp : FALLBACK_ECB_EUR_GBP_RATE,
+          usd: DEFAULT_EUR_USD_RATE,
+          gbp,
         };
       }
     }
@@ -151,7 +150,7 @@ export async function POST(request: Request) {
       : isEn
       ? "usd"
       : "eur";
-    const fxRates = currency === "eur" ? DEFAULT_FX_RATES : await getServerFxRates();
+    const fxRates = currency === "gbp" ? await getServerFxRates() : DEFAULT_FX_RATES;
     const amountMajor = convertEurAmount(amountEur, currency, fxRates);
     const amountCents = Math.round(amountMajor * 100);
     const giftCode = createGiftCode();

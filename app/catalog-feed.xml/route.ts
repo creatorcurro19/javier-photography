@@ -2,7 +2,7 @@ import { DEFAULT_EUR_USD_RATE, eurToUsd } from "@/lib/fx-constants";
 import { localizeHref, type SiteLang } from "@/lib/i18n-helpers";
 import { getLocalizedPhoto } from "@/lib/i18n-works";
 import { SITE_URL } from "@/lib/metadata";
-import { getPrintablePhotos } from "@/lib/photos";
+import { getEditionAvailability, getPrintablePhotos } from "@/lib/photos";
 import { FREE_INTL_SHIPPING_THRESHOLD_EUR, getFormatsForPhoto } from "@/types/cart";
 import { CATEGORY_METADATA } from "@/types/photo";
 
@@ -50,16 +50,16 @@ export async function GET(request: Request) {
           ? Math.min(...availableFormats.map((fmt) => fmt.price))
           : 170;
       const priceMajor = isEn ? eurToUsd(minEur, DEFAULT_EUR_USD_RATE) : minEur;
-      const editionTotal = photo.pricing?.editionTotal ?? 25;
+      const freeThresholdUsd = eurToUsd(FREE_INTL_SHIPPING_THRESHOLD_EUR, DEFAULT_EUR_USD_RATE);
+      const edition = getEditionAvailability(raw);
+      const editionTotal = edition.total;
 
       const productUrl = `${SITE_URL}${localizeHref(`/portfolio/${photo.slug}`, lang)}`;
       const imageUrl = `${SITE_URL}${photo.image}`;
       const catName = isEn ? catMeta?.titleEn || photo.category : catMeta?.title || photo.category;
       const loc = photo.location
         ? `${photo.location}${photo.country && !photo.location.includes(photo.country) ? `, ${photo.country}` : ""}`
-        : isEn
-          ? "Tenerife, Canary Islands"
-          : "Tenerife, España";
+        : "";
 
       const title = truncateText(
         isEn
@@ -68,10 +68,16 @@ export async function GET(request: Request) {
         150
       );
 
+      const captureMeta = loc
+        ? isEn
+          ? `Captured in ${loc} (${photo.camera}, ${photo.focalLength}).`
+          : `Capturada en ${loc} (${photo.camera}, ${photo.focalLength}).`
+        : `(${photo.camera}, ${photo.focalLength}).`;
+
       const description = truncateText(
         isEn
-          ? `${photo.description} Captured in ${loc} (${photo.camera}, ${photo.focalLength}). Limited edition of ${editionTotal} printed on professional archival Fine Art paper. Shipped unframed in a rigid protective tube worldwide (free US/EU shipping over $240).`
-          : `${photo.description} Capturada en ${loc} (${photo.camera}, ${photo.focalLength}). Edición limitada de ${editionTotal} copias en papel Fine Art profesional de archivo. Envío asegurado en tubo rígido sin marco.`,
+          ? `${photo.description} ${captureMeta} Limited edition of ${editionTotal} printed on professional archival Fine Art paper. Shipped unframed in a rigid protective tube worldwide (free US/EU shipping over $${freeThresholdUsd}).`
+          : `${photo.description} ${captureMeta} Edición limitada de ${editionTotal} copias en papel Fine Art profesional de archivo. Envío asegurado en tubo rígido sin marco.`,
         1000
       );
 
@@ -79,25 +85,37 @@ export async function GET(request: Request) {
       const usShipMajor = freeIntl ? 0 : eurToUsd(29, DEFAULT_EUR_USD_RATE);
       const esShipMajor = freeIntl ? 0 : 18;
       const shippingXml = isEn
-        ? `      <g:shipping>
+        ? `      <g:min_handling_time>7</g:min_handling_time>
+      <g:max_handling_time>10</g:max_handling_time>
+      <g:shipping>
         <g:country>US</g:country>
         <g:service>Insured Rigid Tube Delivery</g:service>
         <g:price>${usShipMajor}.00 USD</g:price>
+        <g:min_transit_time>12</g:min_transit_time>
+        <g:max_transit_time>20</g:max_transit_time>
       </g:shipping>
       <g:shipping>
         <g:country>GB</g:country>
         <g:service>Insured Rigid Tube Delivery</g:service>
         <g:price>${usShipMajor}.00 USD</g:price>
+        <g:min_transit_time>10</g:min_transit_time>
+        <g:max_transit_time>14</g:max_transit_time>
       </g:shipping>
       <g:shipping>
         <g:country>CA</g:country>
         <g:service>Insured Rigid Tube Delivery</g:service>
         <g:price>${usShipMajor}.00 USD</g:price>
+        <g:min_transit_time>12</g:min_transit_time>
+        <g:max_transit_time>20</g:max_transit_time>
       </g:shipping>`
-        : `      <g:shipping>
+        : `      <g:min_handling_time>7</g:min_handling_time>
+      <g:max_handling_time>10</g:max_handling_time>
+      <g:shipping>
         <g:country>ES</g:country>
         <g:service>Envío asegurado en tubo rígido</g:service>
         <g:price>${esShipMajor}.00 EUR</g:price>
+        <g:min_transit_time>6</g:min_transit_time>
+        <g:max_transit_time>10</g:max_transit_time>
       </g:shipping>`;
 
       return `    <item>
@@ -106,7 +124,7 @@ export async function GET(request: Request) {
       <g:description>${escapeXml(description)}</g:description>
       <g:link>${escapeXml(productUrl)}</g:link>
       <g:image_link>${escapeXml(imageUrl)}</g:image_link>
-      <g:availability>in stock</g:availability>
+      <g:availability>${edition.isSoldOut ? "out of stock" : "in stock"}</g:availability>
       <g:condition>new</g:condition>
       <g:price>${priceMajor}.00 ${currency}</g:price>
       <g:brand>JARAL</g:brand>

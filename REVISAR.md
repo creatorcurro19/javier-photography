@@ -17,7 +17,7 @@ Este documento recoge todos los elementos detectados durante la auditoría sobre
 - **Qué se hizo en el código:** Se creó el flag `PAGOS_ACTIVOS` en `data/site-config.ts` (`process.env.NEXT_PUBLIC_STRIPE_ACTIVE === "true"`, actualmente `false`). Con `false`, la web funciona en modo **"Copias Fine Art por encargo"** (`Solicitar esta copia → /contact`) y no menciona Stripe al público.
 - **Qué debes decidir/configurar en Vercel cuando quieras cobrar online:**
   1. Configurar `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` y activar `NEXT_PUBLIC_STRIPE_ACTIVE=true` (solo tras validar el punto fiscal #1).
-  2. Revisar `RESEND_API_KEY` y `RESEND_FROM_EMAIL` en Vercel si aún usas FormSubmit como respaldo (`javierespinosa1995@hotmail.com`).
+  2. `RESEND_API_KEY`, `RESEND_FROM_EMAIL` (`JARAL <studio@jaraleditions.com>`) y `RESEND_TO_EMAIL` (`jaraleditions@gmail.com`) configurados en Vercel; verificar únicamente en **ImprovMX** el reenvío hacia `jaraleditions@gmail.com` y añadir el alias de envío en Gmail (`smtp.resend.com`).
 
 ### 3. Variables de seguridad del panel `/admin`
 - **Qué se hizo en el código:** Se ocultó el enlace público `"Acceso Autor"` del pie de página (`components/layout/Footer.tsx`), `/admin` y `/cliente` tienen `noindex` + `Disallow` en `app/robots.ts`, y `app/admin/page.tsx` ya no serializa obras ni ajustes antes de comprobar la cookie de sesión.

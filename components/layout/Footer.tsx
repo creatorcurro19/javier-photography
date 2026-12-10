@@ -38,10 +38,26 @@ export default function Footer() {
 
             <p className="max-w-sm text-xs font-light leading-relaxed text-[#A39E93]">
               {t(
-                "Nacido en Despeñaperros (Sierra Morena, Jaén), viviendo actualmente en Tenerife. Ediciones limitadas de Javier Espinosa en papel Fine Art profesional de archivo.",
-                "Born in Despeñaperros (Sierra Morena, Andalusia), currently living in Tenerife. Limited-edition prints by Javier Espinosa on archival Fine Art paper."
+                "Nacido en Despeñaperros (Sierra Morena, Jaén), viviendo actualmente en Tenerife. Ediciones limitadas impresas bajo pedido y enviadas aseguradas desde Canarias (devolución en 30 días).",
+                "Born in Despeñaperros (Sierra Morena, Andalusia), currently based in Tenerife. Limited-edition prints produced to order and shipped insured worldwide (30-day returns)."
               )}
             </p>
+            <div className="space-y-1 font-mono text-[11px] text-[#EBE7DF]/80">
+              <p>
+                <a
+                  href={`mailto:${SITE_CONFIG.contactEmail}`}
+                  className="underline decoration-[#C5A880]/45 underline-offset-4 hover:text-[#C5A880] transition"
+                >
+                  {SITE_CONFIG.contactEmail}
+                </a>
+              </p>
+              <p className="text-[#8E8A80]">
+                {t(
+                  "Puerto de la Cruz, 38400 · Tenerife (Islas Canarias, España)",
+                  "Puerto de la Cruz, 38400 · Tenerife (Canary Islands, Spain)"
+                )}
+              </p>
+            </div>
           </div>
 
           <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-6 text-xs">
@@ -100,11 +116,14 @@ export default function Footer() {
                 {t("Soporte y Redes", "Collector Care")}
               </p>
               <div className="flex flex-col gap-2 text-[#EBE7DF]/85">
+                <Link href="/contact" className="hover:text-[#C5A880] transition">
+                  {t("Contacto directo", "Contact & Support")}
+                </Link>
                 <Link href="/condiciones" className="hover:text-[#C5A880] transition">
-                  {t("Envíos y Devoluciones", "Shipping & Returns")}
+                  {t("Envíos y Devoluciones (30 días)", "Shipping & 30-Day Returns")}
                 </Link>
                 <Link href="/legal" className="hover:text-[#C5A880] transition">
-                  {t("Privacidad y Aviso Legal", "Privacy & Legal")}
+                  {t("Privacidad y Aviso Legal", "Privacy & Legal Notice")}
                 </Link>
                 <button
                   type="button"

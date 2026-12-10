@@ -8,11 +8,15 @@ import {
 } from "@/components/ui/AndalusianMotif";
 import { getPlazos } from "@/data/plazos";
 import { SITE_CONFIG } from "@/data/site-config";
+import { DEFAULT_EUR_USD_RATE, eurToUsd } from "@/lib/fx-constants";
 import { useLanguage } from "@/lib/i18n";
+import { FREE_INTL_SHIPPING_THRESHOLD_EUR } from "@/types/cart";
 
 export default function CondicionesPageContent() {
   const { lang, t, href } = useLanguage();
   const plazos = getPlazos(lang);
+  const intlShipUsd = eurToUsd(29, DEFAULT_EUR_USD_RATE);
+  const freeThresholdUsd = eurToUsd(FREE_INTL_SHIPPING_THRESHOLD_EUR, DEFAULT_EUR_USD_RATE);
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-[#0B0C0E] pt-36 pb-28 text-[#EBE7DF]">
@@ -89,15 +93,15 @@ export default function CondicionesPageContent() {
                   ·{" "}
                   <strong className="text-[#EBE7DF]">
                     {t(
-                      "España Peninsular y Baleares: 18 € (Gratis desde 220 €)",
-                      "Mainland Spain & Balearics: €18 (FREE over €220)"
+                      `España Peninsular y Baleares: 18 € (Gratis desde ${FREE_INTL_SHIPPING_THRESHOLD_EUR} €)`,
+                      `Mainland Spain & Balearics: €18 (FREE over €${FREE_INTL_SHIPPING_THRESHOLD_EUR})`
                     )}
                   </strong>{" "}
                   ·{" "}
                   <strong className="text-[#EBE7DF]">
                     {t(
-                      "Europa y EE. UU. / Internacional: 29 € (Gratis desde 220 €)",
-                      "United States, Europe & Worldwide: ~$32 USD / €29 (FREE on orders over $240 USD / €220)"
+                      `Europa y EE. UU. / Internacional: 29 € (Gratis desde ${FREE_INTL_SHIPPING_THRESHOLD_EUR} €)`,
+                      `United States, Europe & Worldwide: $${intlShipUsd} USD / €29 (FREE on orders over $${freeThresholdUsd} USD / €${FREE_INTL_SHIPPING_THRESHOLD_EUR})`
                     )}
                   </strong>
                   .
@@ -113,18 +117,17 @@ export default function CondicionesPageContent() {
               <p>
                 {t(
                   "Los precios de cada obra se muestran en Euros (€) en español y en Dólares estadounidenses (USD) en la tienda internacional (/en).",
-                  "All prints in our English storefront are priced and billed natively in US Dollars (USD) via Stripe with zero foreign transaction fees on US cards."
+                  "All prints in our English storefront are priced and billed natively in US Dollars (USD) via Stripe with zero hidden conversion surcharges."
                 )}
               </p>
               <ul className="list-disc space-y-1.5 pl-5 text-[#A39E93]">
                 <li>
-                  {/* PENDIENTE: confirmar con gestor (IGIC / REPEP / IVA) */}
                   <strong className="text-[#EBE7DF]">
-                    {t("Impuestos aplicables y aduanas:", "Taxes & customs documentation:")}
+                    {t("Precio final en carrito, impuestos y aduanas:", "Transparent checkout total & customs:")}
                   </strong>{" "}
                   {t(
-                    "Los impuestos aplicables se detallan al tramitar el pedido. Los envíos fuera de Canarias (Península, UE y EE. UU.) viajan asegurados y con declaración aduanera de obra Fine Art (código HS 4911.91).",
-                    "Orders shipping to the United States travel tracked and insured from the Canary Islands with complete Fine Art export documentation (HS 4911.91)."
+                    "El precio mostrado para cada obra más el envío aplicable (gratis en Canarias y desde 220 € en todo el mundo) es el importe final cobrado en Stripe, sin recargos adicionales ocultos al pagar. Los envíos fuera de Canarias y la UE viajan asegurados y declarados como obra Fine Art (código HS 4911.91); si el país de destino aplicara aranceles o tasas locales de importación, corren a cargo del destinatario.",
+                    `Printed prices plus disclosed insured shipping (free on orders $${freeThresholdUsd} USD+) equal the exact final amount billed at checkout with zero added checkout fees. Orders shipping outside the EU travel tracked and insured from the Canary Islands declared as original Fine Art (HS 4911.91); any local destination import duties or state sales taxes remain the buyer's responsibility.`
                   )}
                 </li>
                 <li>
@@ -143,13 +146,13 @@ export default function CondicionesPageContent() {
             <section id="desistimiento" className="space-y-3 border-t border-white/[0.08] pt-10">
               <h2 className="font-mono text-xs uppercase tracking-[0.28em] text-[#C5A880]">
                 {t(
-                  "03 / Garantía de Devolución y Daños en Tránsito",
-                  "03 / 30-Day Collector Returns & 100% Transit Damage Guarantee"
+                  "03 / Devoluciones (30 Días), Reembolsos y Daños en Tránsito",
+                  "03 / 30-Day Returns, Refunds & 100% Transit Damage Guarantee"
                 )}
               </h2>
               <p>
                 {t(
-                  "Queremos que colecciones con total tranquilidad. De conformidad con el Real Decreto Legislativo 1/2007 (TRLGDCU) y nuestra garantía de estudio:",
+                  "Queremos que colecciones con total tranquilidad. De conformidad con el Real Decreto Legislativo 1/2007 (TRLGDCU) y nuestra garantía ampliada de estudio:",
                   "We want every collector to hang their print with complete confidence:"
                 )}
               </p>
@@ -157,39 +160,57 @@ export default function CondicionesPageContent() {
                 <li>
                   <strong className="text-[#EBE7DF]">
                     {t(
-                      "Devolución en formatos estándar (14 días legales · 30 días garantía coleccionista EE. UU.):",
-                      "30-Day Collector Return Policy (standard catalog sizes):"
+                      "Plazo de devolución de 30 días naturales (todos los países):",
+                      "30-Day Return & Exchange Window (Worldwide):"
                     )}
                   </strong>{" "}
                   {t(
-                    "El comprador dispone de derecho de desistimiento sobre copias en formatos estándar del catálogo (14 días naturales legales en España/UE y 30 días en envíos internacionales), siempre que la lámina se devuelva en su tubo rígido original sin dobleces ni enmarcado previo.",
-                    "If a standard catalog print isn't the right fit for your space, you have 30 calendar days from delivery to request a return or size exchange, provided the print is returned undamaged inside the original rigid tube."
+                    "Dispones de 30 días naturales desde la recepción del pedido para solicitar una devolución o cambio de tamaño sobre copias en formatos estándar del catálogo (España, UE, Reino Unido, EE. UU. y resto del mundo), siempre que la lámina no haya sido enmarcada ni doblada y regrese en su tubo rígido protector original sin daños.",
+                    "If a standard catalog print isn't the right fit for your space, you have 30 calendar days from delivery to request a return or size exchange (all destinations), provided the print has not been framed or creased and is returned inside its original rigid protective tube."
+                  )}
+                </li>
+                <li>
+                  <strong className="text-[#EBE7DF]">
+                    {t("Cómo solicitarla y portes de devolución:", "How to initiate a return & return shipping costs:")}
+                  </strong>{" "}
+                  {t(
+                    `Escríbenos a ${SITE_CONFIG.contactEmail} indicando tu número de pedido (JE-...) para recibir confirmación e instrucciones de envío hacia Puerto de la Cruz (38400, Tenerife, España). En devoluciones voluntarias por cambio de opinión, no cobramos tasa de reposición (0 €) y el cliente asume únicamente el porte certificado de vuelta. Si la copia llega con defecto de laboratorio o daño en tránsito, JARAL asume el 100 % del retorno y la reposición.`,
+                    `Email ${SITE_CONFIG.contactEmail} with your order number (JE-...) within 30 days to receive return authorization and postal instructions for Puerto de la Cruz (38400, Tenerife, Spain). We charge $0 restocking fees: for voluntary change-of-mind returns, the buyer covers tracked return postage inside the original tube; for damaged deliveries or print defects, JARAL covers 100% of return and replacement shipping.`
+                  )}
+                </li>
+                <li>
+                  <strong className="text-[#EBE7DF]">
+                    {t("Plazo y método de reembolso:", "Refund timing & method:")}
+                  </strong>{" "}
+                  {t(
+                    "Una vez recibido y verificado el tubo de retorno en el estudio, emitimos el reembolso íntegro del importe de la obra al mismo método de pago original utilizado en Stripe en un plazo máximo de 5 a 7 días hábiles.",
+                    "Once the returned print is received and inspected in its original tube, a 100% refund of the artwork price is issued back to your original Stripe payment method within 5–7 business days."
                   )}
                 </li>
                 <li>
                   <strong className="text-[#EBE7DF]">
                     {t(
                       "Excepción legal en encargos personalizados (Art. 103.c TRLGDCU):",
-                      "Statutory exception for bespoke orders (Art. 103.c TRLGDCU):"
+                      "Exception for custom bespoke dimensions (Art. 103.c TRLGDCU):"
                     )}
                   </strong>{" "}
                   {t(
-                    "El derecho de desistimiento no será aplicable a obras producidas bajo especificaciones personalizadas del cliente (medidas especiales fuera de los tres formatos estándar, recortes a medida, dípticos comisariados bajo encargo o sesiones fotográficas por encargo).",
-                    "The right of withdrawal does not apply to works produced to custom customer specifications (non-standard dimensions, custom crops, commissioned diptychs, or bespoke photography commissions)."
+                    "El derecho de desistimiento no será aplicable a obras producidas bajo especificaciones personalizadas fuera de catálogo (medidas especiales a medida, recortes personalizados o sesiones fotográficas por encargo).",
+                    "Voluntary change-of-mind returns do not apply to non-catalog bespoke specifications (custom dimensions, custom crops, or private commission shoots)."
                   )}
                 </li>
                 <li>
                   <strong className="text-[#EBE7DF]">
-                    {t("Garantía por daños en tránsito:", "Transit damage guarantee:")}
+                    {t("Garantía por daños en tránsito:", "100% Transit damage guarantee:")}
                   </strong>{" "}
                   {t(
-                    "Si el tubo rígido llegara con daños visibles de transporte que afecten a la lámina, el comprador deberá comunicarlo en un plazo de 48 horas adjuntando fotografías del embalaje y de la obra a ",
-                    "Should a shipping tube arrive with visible transit damage affecting the print, the buyer must notify within 48 hours enclosing photos of the packaging and artwork to "
+                    "Si el tubo rígido llegara con daños visibles de transporte que afecten a la lámina, comunícalo en 48 horas adjuntando fotografías del embalaje y de la obra a ",
+                    "Should a shipping tube arrive with visible transit damage affecting the print, notify within 48 hours enclosing photos of the packaging and artwork to "
                   )}
                   <span className="font-mono text-[#EBE7DF]">{SITE_CONFIG.contactEmail}</span>{" "}
                   {t(
-                    "para proceder a la reposición sin coste de un nuevo ejemplar.",
-                    "so a replacement print can be dispatched at no extra cost."
+                    "para enviar un nuevo ejemplar sin coste alguno.",
+                    "so a free replacement print is dispatched immediately at zero extra cost."
                   )}
                 </li>
               </ul>

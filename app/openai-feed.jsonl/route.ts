@@ -35,9 +35,12 @@ export async function GET(request: Request) {
     const catName = isEn ? catMeta?.titleEn || photo.category : catMeta?.title || photo.category;
     const loc = photo.location
       ? `${photo.location}${photo.country && !photo.location.includes(photo.country) ? `, ${photo.country}` : ""}`
-      : isEn
-        ? "Tenerife, Canary Islands"
-        : "Tenerife, España";
+      : "";
+    const captureMeta = loc
+      ? isEn
+        ? `Captured in ${loc} (${photo.camera}, ${photo.focalLength}).`
+        : `Capturada en ${loc} (${photo.camera}, ${photo.focalLength}).`
+      : `(${photo.camera}, ${photo.focalLength}).`;
 
     const record = {
       item_id: `JE-${photo.id.toUpperCase()}`,
@@ -45,8 +48,8 @@ export async function GET(request: Request) {
         ? `${photo.title} — Limited Edition Fine Art Print`
         : `${photo.title} — Lámina Fine Art Edición Limitada`,
       description: isEn
-        ? `${photo.description} Captured in ${loc} (${photo.camera}, ${photo.focalLength}). Numbered limited edition of ${edition.total} on professional archival Fine Art paper, shipped worldwide in a rigid protective tube.`
-        : `${photo.description} Capturada en ${loc} (${photo.camera}, ${photo.focalLength}). Edición limitada numerada de ${edition.total} ejemplares en papel Fine Art profesional de archivo, con envío asegurado en tubo rígido.`,
+        ? `${photo.description} ${captureMeta} Numbered limited edition of ${edition.total} on professional archival Fine Art paper, shipped worldwide in a rigid protective tube.`
+        : `${photo.description} ${captureMeta} Edición limitada numerada de ${edition.total} ejemplares en papel Fine Art profesional de archivo, con envío asegurado en tubo rígido.`,
       url: `${SITE_URL}${localizeHref(`/portfolio/${photo.slug}`, lang)}`,
       brand: "JARAL",
       seller_name: "JARAL",

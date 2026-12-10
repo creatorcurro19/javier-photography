@@ -30,9 +30,7 @@ export default function PrintCTA({
   const { currency, formatFull, formatShort, convert } = useCurrency(lang);
   const photo = getLocalizedPhoto(rawPhoto, lang);
   const formats = getFormatsForPhoto(rawPhoto, lang);
-  const [internalFormatId, setInternalFormatId] = useState<PrintFormat["id"]>(() =>
-    formats.galeria.disabled ? "estudio" : "galeria"
-  );
+  const [internalFormatId, setInternalFormatId] = useState<PrintFormat["id"]>("estudio");
   const selectedFormatId = controlledFormatId ?? internalFormatId;
   const setSelectedFormatId = (id: PrintFormat["id"]) => {
     setInternalFormatId(id);

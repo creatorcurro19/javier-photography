@@ -418,18 +418,35 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     expect(workEsHtml).toContain('name="product:price:amount"');
     expect(workEsHtml).toContain('name="product:price:currency" content="EUR"');
     expect(workEsHtml).toContain('name="product:availability" content="in stock"');
+    expect(workEsHtml).toContain('"merchantReturnDays":30');
 
     const workEn = await request.get("/en/portfolio/mirada-del-lince-boreal");
     expect(workEn.status()).toBe(200);
     const workEnHtml = await workEn.text();
     expect(workEnHtml).toContain("USD");
-    expect(workEnHtml).toContain('name="product:price:amount"');
+    expect(workEnHtml).toContain('name="product:price:amount" content="185.00"');
     expect(workEnHtml).toContain('name="product:price:currency" content="USD"');
     expect(workEnHtml).toContain('name="product:availability" content="in stock"');
+    expect(workEnHtml).toContain("$185 USD");
     expect(workEnHtml).toContain("View to scale on wall");
     expect(workEnHtml).toContain("pinterest.com/pin/create/button/");
     expect(workEnHtml).toContain('"priceCurrency":"USD"');
     expect(workEnHtml).toContain('"merchantReturnDays":30');
+
+    // Feed XML debe coincidir exactamente en precio USD con SSR HTML y declarar plazos de envío
+    const feedRes = await request.get("/catalog-feed.xml");
+    expect(feedRes.status()).toBe(200);
+    const feedXml = await feedRes.text();
+    expect(feedXml).toContain("<g:id>JE-FN-04</g:id>");
+    expect(feedXml).toContain("<g:price>185.00 USD</g:price>");
+    expect(feedXml).toContain("<g:min_handling_time>7</g:min_handling_time>");
+    expect(feedXml).toContain("<g:max_transit_time>20</g:max_transit_time>");
+
+    // Condiciones/Legal/Contacto: devoluciones transparentes 30 días sin exponer teléfono personal
+    const condEnHtml = await (await request.get("/en/condiciones")).text();
+    expect(condEnHtml).toContain("5–7 business days");
+    expect(condEnHtml).toContain("30 calendar days");
+    expect(condEnHtml).not.toContain("680");
 
     // Fauna sin clasificar NO debe mostrar "Conditions: Unspecified"
     const faunaUnclassified = await request.get("/en/portfolio/vuelvepiedras-en-la-orilla-volcanica");

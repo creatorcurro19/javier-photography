@@ -30,9 +30,7 @@ export default function AddToCartModal({
   const { currency, formatFull, formatShort, convert } = useCurrency(lang);
   const photo = getLocalizedPhoto(rawPhoto, lang);
   const formats = getFormatsForPhoto(rawPhoto, lang);
-  const [selectedFormatId, setSelectedFormatId] = useState<PrintFormat["id"]>(() =>
-    formats.galeria.disabled ? "estudio" : "galeria"
-  );
+  const [selectedFormatId, setSelectedFormatId] = useState<PrintFormat["id"]>("estudio");
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
   const [checkingOut, setCheckingOut] = useState(false);
