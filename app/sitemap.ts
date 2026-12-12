@@ -19,10 +19,12 @@ const BASE = SITE_URL;
 const DEFAULT_CATALOG_LAST_MODIFIED = new Date("2026-12-07T09:00:00.000Z");
 const LEGAL_LAST_MODIFIED = new Date("2026-11-17T00:00:00.000Z");
 
-function getPhotoLastModified(createdAt?: string, year?: number): Date {
+function getPhotoLastModified(createdAt?: string, year?: number, nowMs = Date.now()): Date {
   if (createdAt) {
     const parsed = Date.parse(createdAt);
-    if (Number.isFinite(parsed)) return new Date(parsed);
+    if (Number.isFinite(parsed)) {
+      return new Date(Math.min(parsed, nowMs));
+    }
   }
   if (!year || !Number.isFinite(year)) return DEFAULT_CATALOG_LAST_MODIFIED;
   const clamped = Math.min(Math.max(Math.trunc(year), 2020), 2026);
@@ -73,10 +75,13 @@ function buildBilingualEntry(
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const nowMs = Date.now();
   const allPhotos = getAllPhotos();
   const latestWorkTs = allPhotos.reduce((maxTs, photo) => {
     const parsed = photo.createdAt ? Date.parse(photo.createdAt) : NaN;
-    return Number.isFinite(parsed) && parsed > maxTs ? parsed : maxTs;
+    if (!Number.isFinite(parsed)) return maxTs;
+    const effectiveTs = Math.min(parsed, nowMs);
+    return effectiveTs > maxTs ? effectiveTs : maxTs;
   }, DEFAULT_CATALOG_LAST_MODIFIED.getTime());
   const CATALOG_LAST_MODIFIED = new Date(latestWorkTs);
 
@@ -206,7 +211,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const photoRoutes: MetadataRoute.Sitemap = allPhotos.flatMap((photo) =>
     buildBilingualEntry(`/portfolio/${photo.slug}`, {
-      lastModified: getPhotoLastModified(photo.createdAt, photo.year),
+      lastModified: getPhotoLastModified(photo.createdAt, photo.year, nowMs),
       changeFrequency: "monthly",
       priority: photo.featured || photo.prints ? 0.8 : 0.7,
       images: [`${BASE}${photo.image}`],

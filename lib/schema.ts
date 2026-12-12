@@ -318,26 +318,31 @@ export function generatePhotoSchema(rawPhoto: Photo, lang: SiteLang = "es") {
     };
   }
 
-  const pricing = photo.pricing;
-  const formats = getFormatsForPhoto(photo, lang);
-  const editionTotal = pricing?.editionTotal ?? 25;
-
-  schema.artform = isEn
-    ? "Limited Edition Fine Art Photography"
-    : "Fotografía Fine Art de Autor / Fine Art Photography";
-  schema.artMedium = pricing?.paper
-    ? translatePaper(pricing.paper, lang)
+  schema.artform = photo.prints
+    ? isEn
+      ? "Limited Edition Fine Art Photography"
+      : "Fotografía Fine Art de Autor / Fine Art Photography"
     : isEn
-      ? "Archival Giclée print on professional archival Fine Art paper"
-      : "Impresión Giclée sobre papel Fine Art profesional de archivo";
-  schema.surface = isEn
-    ? "Professional Archival Fine Art Paper (shipped unframed in rigid protective tube)"
-    : "Papel Fine Art profesional de archivo (entrega en tubo rígido sin marco)";
-  schema.artEdition = isEn
-    ? `Numbered limited edition of ${editionTotal} prints`
-    : `Edición limitada numerada de ${editionTotal} ejemplares`;
+      ? "Documentary & Archival Photography"
+      : "Fotografía Documental y de Archivo";
 
   if (photo.prints) {
+    const pricing = photo.pricing;
+    const formats = getFormatsForPhoto(photo, lang);
+    const editionTotal = pricing?.editionTotal ?? 25;
+
+    schema.artMedium = pricing?.paper
+      ? translatePaper(pricing.paper, lang)
+      : isEn
+        ? "Archival Giclée print on professional archival Fine Art paper"
+        : "Impresión Giclée sobre papel Fine Art profesional de archivo";
+    schema.surface = isEn
+      ? "Professional Archival Fine Art Paper (shipped unframed in rigid protective tube)"
+      : "Papel Fine Art profesional de archivo (entrega en tubo rígido sin marco)";
+    schema.artEdition = isEn
+      ? `Numbered limited edition of ${editionTotal} prints`
+      : `Edición limitada numerada de ${editionTotal} ejemplares`;
+
     const makeDeliveryTime = (minTransit: number, maxTransit: number) => ({
       "@type": "ShippingDeliveryTime",
       handlingTime: {

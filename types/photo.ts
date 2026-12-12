@@ -119,15 +119,18 @@ export const CATEGORY_METADATA: Record<
     seoTitle: "Fauna y Naturaleza | Javier Espinosa",
     seoTitleEn: "Wildlife & Nature Fine Art Prints | Javier Espinosa",
     seoDescription:
-      "Fotografía de fauna, aves y naturaleza a 600mm con luz natural. Lugar y condiciones indicados en cada ficha. Copias Fine Art y licencias.",
+      "Fotografía de fauna y aves a 600mm en Tenerife, España, Alemania y Austria. Lugar y condiciones en cada ficha. Copias Fine Art y licencias.",
     seoDescriptionEn:
-      "Limited edition 600mm wildlife & birdlife Fine Art prints on professional archival Fine Art paper. Numbered editions of 25 shipped insured to the US.",
+      "Limited-edition 600mm wildlife & birdlife Fine Art prints from Tenerife, Spain, Germany & Austria on archival paper, shipped insured to the US.",
     seoKeywords: [
       "fotografía de fauna salvaje",
       "fotógrafo de naturaleza españa",
-      "wildlife photography spain",
+      "wildlife photography spain germany",
       "bird photography 600mm",
       "fauna canaria tenerife",
+      "canario silvestre serinus canaria",
+      "gato montes europeo",
+      "garza real busardo ratonero",
       "fine art wildlife prints",
       "canon eos r7 wildlife",
     ],
@@ -204,12 +207,13 @@ export const CATEGORY_METADATA: Record<
     seoTitle: "Arquitectura y Espacio Urbano | Javier Espinosa",
     seoTitleEn: "Architectural & Urban Fine Art Prints | Javier Espinosa",
     seoDescription:
-      "Fotografía de arquitectura tradicional y espacio urbano en Villanueva de la Vera, Cádiz, Tenerife y Marrakech por Javier Espinosa.",
+      "Fotografía de arquitectura y espacio urbano en Tenerife, Villanueva de la Vera, Cádiz y Marrakech por Javier Espinosa.",
     seoDescriptionEn:
-      "Fine Art architectural and nocturnal urban photography from Marrakech, historic Spanish villages, and Andalusia. Archival Fine Art prints & TIFF licensing.",
+      "Fine Art architectural & twilight street photography from Tenerife, Marrakech, and historic Spanish villages. Archival prints & TIFF licensing.",
     seoKeywords: [
       "fotografía de arquitectura",
       "fotógrafo de arquitectura y patrimonio",
+      "arquitectura tradicional tenerife",
       "architectural photography spain",
       "arquitectura vernácula villanueva de la vera",
       "el puerto de santa maría fotografía nocturna",
@@ -234,7 +238,7 @@ export const CATEGORY_METADATA: Record<
     seoDescription:
       "Fotografía documental sobre oficios manuales, Cruces de Mayo en Los Realejos, vida rural en La Vera y talleres de Marrakech.",
     seoDescriptionEn:
-      "Unposed documentary Fine Art photography of traditional workshops, Marrakech artisans, and Spanish heritage. Limited editions & commercial editorial licensing.",
+      "Unposed documentary Fine Art prints of traditional workshops, Marrakech artisans, and Tenerife heritage. Limited editions & licensing.",
     seoKeywords: [
       "fotografía documental",
       "cruces de mayo los realejos tenerife",

@@ -5,8 +5,8 @@ import Container from "@/components/ui/Container";
 import { useLanguage } from "@/lib/i18n";
 
 export default function NotFoundContent({
-  totalWorks = 111,
-  totalSeries = 9,
+  totalWorks = 129,
+  totalSeries = 8,
 }: {
   totalWorks?: number;
   totalSeries?: number;

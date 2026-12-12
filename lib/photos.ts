@@ -47,12 +47,15 @@ const SIGNATURE_PRINT_SLUGS = [
   "cumbre-nevada-al-alba",
   "despliegue-de-alas-en-la-cresta",
   "el-paso-del-lobo",
-  "luz-en-la-laurisilva",
+  "gato-montes-entre-follaje",
+  "tunel-de-laurisilva-en-la-bruma",
   "cuervo-canario-ante-las-cumbres",
+  "canario-sobre-tallo-verde",
+  "fachada-rosa-al-crepusculo-tenerife",
   "dunas-en-el-crepusculo",
   "el-oficio-y-la-chispa",
   "paseo-nocturno-bajo-las-farolas",
-  "el-aliento-del-monte",
+  "luz-entre-la-niebla-del-monte",
   "descenso-en-la-roca",
 ];
 

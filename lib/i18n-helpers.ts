@@ -70,6 +70,13 @@ export function translateCondiciones(
 
 const LOCATION_EN: Record<string, string> = {
   "Tenerife, Islas Canarias": "Tenerife, Canary Islands",
+  "Tenerife, Islas Canarias (entorno natural abierto)":
+    "Tenerife, Canary Islands (wild open habitat)",
+  "Tenerife, Islas Canarias (entorno arbolado)":
+    "Tenerife, Canary Islands (wooded habitat)",
+  Alemania: "Germany",
+  "Alemania (entorno natural abierto)": "Germany (wild open habitat)",
+  "Desierto del Sahara, Marruecos": "Sahara Desert, Morocco",
   "Humedal Ibérico": "Iberian Wetland",
   "Santuario de Fauna Salvaje, Austria": "Wildlife Sanctuary, Austria",
   "Parque Nacional de Monfragüe, Cáceres": "Monfragüe National Park, Cáceres",
@@ -172,29 +179,46 @@ export function translateMaxFormatReason(
   if (!reason || lang !== "en") return reason;
 
   let m = reason.match(
-    /^Archivo máster de ([\d,]+ MP)(?: con reducción de ruido AI)? \(ISO (\d+)\) apto para ampliación hasta Gran Colección \(([^)]+)\)\.$/
+    /^Archivo máster de ([\d,]+ MP)(?: con reducción de ruido AI)? \(([^)]+)\) apto para ampliación(?: limpia)? hasta Gran Colección \(([^)]+)\)\.$/
   );
   if (m) {
     const aiNote = reason.includes("con reducción de ruido AI") ? " with AI noise reduction" : "";
-    return `${m[1].replace(",", ".")} master file${aiNote} (ISO ${m[2]}) suitable for enlargement up to Grand Collection (${dimsWithInches(m[3])}).`;
+    return `${m[1].replace(",", ".")} master file${aiNote} (${m[2]}) suitable for enlargement up to Grand Collection (${dimsWithInches(m[3])}).`;
   }
 
   m = reason.match(
-    /^Captura nocturna o en penumbra a ISO (\d+): formato máximo recomendado Galería \(([^)]+)\).*$/
+    /^Archivo máster de ([\d,]+ MP)(?: a ISO (\d+))? apto para ampliación(?: limpia)? hasta Gran Colección \(([^)]+)\)\.$/
   );
   if (m) {
-    return `Night or low-light capture at ISO ${m[1]}: maximum recommended format is Gallery (${dimsWithInches(m[2])}) to preserve organic film-like grain texture without over-enlarging.`;
+    const isoPart = m[2] ? ` at ISO ${m[2]}` : "";
+    return `${m[1].replace(",", ".")} master file${isoPart} suitable for enlargement up to Grand Collection (${dimsWithInches(m[3])}).`;
   }
 
-  m = reason.match(/^Captura en sombra densa a ISO (\d+): formato máximo recomendado Galería \(([^)]+)\).*$/);
+  m = reason.match(
+    /^Archivo máster de ([\d,]+ MP) \((?:[^,]+,\s*)?ISO (\d+)\):\s*formato máximo recomendado Galería \(([^)]+)\).*$/
+  );
   if (m) {
-    return `Deep-shade capture at ISO ${m[1]}: maximum recommended format is Gallery (${dimsWithInches(m[2])}) to preserve fine feather detail.`;
+    return `${m[1].replace(",", ".")} master file (ISO ${m[2]}): maximum recommended format is Gallery (${dimsWithInches(m[3])}) for crisp optical print density.`;
+  }
+
+  m = reason.match(
+    /^Captura (?:nocturna o en penumbra|nocturna(?: a 600mm)?|en sombra densa|en luz suave|en penumbra arbolada|al atardecer costero|costera|urbana al crepúsculo|en contraluz arbolado)?\s*(?:\(?\s*a ISO (\d+)|a ISO (\d+)|\(?ISO (\d+)\)?)(?:[^)]*?\(([\d,]+ MP)\))?[^:]*:\s*formato máximo recomendado Galería \(([^)]+)\).*$/i
+  );
+  if (m) {
+    const iso = m[1] || m[2] || m[3] || "";
+    const mpNote = m[4] ? ` (${m[4].replace(",", ".")})` : "";
+    const dims = m[5];
+    return `Low-light or high-shutter capture at ISO ${iso}${mpNote}: maximum recommended format is Gallery (${dimsWithInches(dims)}) to preserve organic texture and crisp detail.`;
   }
 
   if (reason.includes("750D")) {
     m = reason.match(/Galería \(([^)]+)\)/);
     const dims = m ? m[1] : "50 × 70 cm";
     return `Original Canon EOS 750D sensor (24.2 MP): maximum recommended format is Gallery (${dimsWithInches(dims)}) to ensure optical print density ≥ 240 ppi. Larger formats are unavailable for this work.`;
+  }
+
+  if (/Obra exclusiva de archivo documental/i.test(reason)) {
+    return "Documentary portfolio archive edition only (not offered for commercial print sales or licensing).";
   }
 
   return reason;

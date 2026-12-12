@@ -16,11 +16,12 @@ const FEED_BUILD_DATE = "Thu, 03 Dec 2026 16:50:00 GMT";
 function getPhotoPubTs(
   createdAt: string | undefined,
   year: number | undefined,
-  index: number
+  index: number,
+  nowMs: number
 ): number {
   if (createdAt) {
     const parsed = Date.parse(createdAt);
-    if (Number.isFinite(parsed)) return parsed;
+    if (Number.isFinite(parsed)) return Math.min(parsed, nowMs);
   }
   const safeYear = year && Number.isFinite(year) ? Math.min(Math.max(Math.trunc(year), 2020), 2026) : 2025;
   return Date.UTC(safeYear, 10, 27) - index * 3_600_000;
@@ -31,10 +32,11 @@ function getPhotoPubTs(
  * Permite la sindicación y descubrimiento automático en agregadores visuales, lectores RSS y buscadores.
  */
 export async function GET() {
+  const nowMs = Date.now();
   const entries = getAllPhotos()
     .map((photo, index) => ({
       photo,
-      pubTs: getPhotoPubTs(photo.createdAt, photo.year, index),
+      pubTs: getPhotoPubTs(photo.createdAt, photo.year, index, nowMs),
     }))
     .sort((a, b) => b.pubTs - a.pubTs);
 

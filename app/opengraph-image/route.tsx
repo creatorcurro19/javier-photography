@@ -1,13 +1,8 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "JARAL — Fine Art Editions by Javier Espinosa";
-export const size = {
-  width: 1200,
-  height: 630,
-};
-export const contentType = "image/png";
+export const runtime = "nodejs";
 
-export default function OpenGraphImage() {
+export async function GET() {
   return new ImageResponse(
     (
       <div
@@ -213,7 +208,11 @@ export default function OpenGraphImage() {
       </div>
     ),
     {
-      ...size,
+      width: 1200,
+      height: 630,
+      headers: {
+        "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800",
+      },
     }
   );
 }

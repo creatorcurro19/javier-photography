@@ -88,8 +88,8 @@ function getScheduledTimestamp(params: {
 
 /**
  * Feeds RSS 2.0 + Media RSS en inglés optimizados para Pinterest Business Auto-Publish:
- * - /pinterest-rss/all.xml (95 obras Fine Art · sin coches-rally)
- * - /pinterest-rss/prints.xml (95 láminas disponibles para compra directa)
+ * - /pinterest-rss/all.xml (obras Fine Art disponibles · sin coches-rally)
+ * - /pinterest-rss/prints.xml (láminas disponibles para compra directa)
  * - /pinterest-rss/fauna-naturaleza.xml
  * - /pinterest-rss/paisajes-documental.xml
  * - /pinterest-rss/arquitectura-urbana.xml

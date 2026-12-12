@@ -113,9 +113,9 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
     seoTitleEs: "Láminas Fine Art de Fauna Salvaje en 600mm | JARAL",
     seoTitleEn: "Large Wildlife Fine Art Photography Prints (600mm) | JARAL",
     seoDescriptionEs:
-      "Fotografía de fauna salvaje y aves en luz natural a 600mm: lince boreal, lobo, venado y aves atlánticas en papel Fine Art profesional de archivo.",
+      "Fotografía de fauna salvaje y aves en luz natural a 600mm: lince boreal, lobo, gato montés, canario silvestre y rapaces en papel Fine Art de archivo.",
     seoDescriptionEn:
-      "Numbered limited-edition wildlife fine art prints shot in natural light with a 600mm lens: boreal lynx, wolf, red stag, and birds on archival Fine Art paper.",
+      "Limited-edition wildlife Fine Art prints shot in natural light at 600mm: lynx, wolf, wildcat, Atlantic canary, and birds of prey on archival paper.",
     introEs:
       "La fotografía de fauna con teleobjetivo largo (600mm) y fondos desenfocados limpia visualmente la pared y aporta una presencia serena y orgánica a salones contemporáneos y despachos. Todas nuestras capturas se realizan con luz natural, sin flash ni cebos, y detallan con transparencia su contexto documental.",
     introEn:
@@ -126,6 +126,9 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
       preferredSlugs: [
         "mirada-del-lince-boreal",
         "el-paso-del-lobo",
+        "gato-montes-entre-follaje",
+        "canario-sobre-tallo-verde",
+        "busardo-ratonero-en-pradera",
         "cuervo-canario-ante-las-cumbres",
         "despliegue-de-alas-en-la-cresta",
         "majestad-en-la-dehesa",
@@ -182,8 +185,8 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
         "mar-de-dunas-al-ocaso",
         "cumbre-nevada-al-alba",
         "dunas-en-el-crepusculo",
-        "luz-en-la-laurisilva",
-        "el-aliento-del-monte",
+        "tunel-de-laurisilva-en-la-bruma",
+        "luz-entre-la-niebla-del-monte",
         "roques-de-garcia-al-ocaso",
       ],
     },
@@ -238,7 +241,7 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
         "columnata-de-la-madrasa",
         "cumbre-nevada-al-alba",
         "el-oficio-y-la-chispa",
-        "luz-en-la-laurisilva",
+        "tunel-de-laurisilva-en-la-bruma",
       ],
     },
     tips: [
@@ -433,6 +436,7 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
       category: "arquitectura-urbana",
       preferredSlugs: [
         "columnata-de-la-madrasa",
+        "fachada-rosa-al-crepusculo-tenerife",
         "farola-y-sombra-en-la-cal",
         "calleja-entre-muros-de-piedra",
         "paseo-nocturno-bajo-las-farolas",

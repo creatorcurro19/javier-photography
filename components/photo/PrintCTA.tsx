@@ -93,6 +93,7 @@ export default function PrintCTA({
 
   if (!photo.prints) {
     const isMotorsport = photo.category === "coches-rally";
+    const isExhibitionOnly = !photo.licensing && !isMotorsport;
     return (
       <section
         id="adquirir-copia"
@@ -104,12 +105,16 @@ export default function PrintCTA({
           <span className="text-[10px] font-mono uppercase tracking-[0.35em] text-[#C5A880]">
             {isMotorsport
               ? t("Archivo Motorsport · Solicitud para Equipos y Prensa", "Motorsport Archive · Teams & Press Request")
-              : t("Archivo Documental · Consulta Directa", "Documentary Archive · Direct Inquiry")}
+              : isExhibitionOnly
+                ? t("Archivo Documental · Exhibición en Portfolio", "Documentary Archive · Portfolio Exhibition")
+                : t("Archivo Documental · Consulta Directa", "Documentary Archive · Direct Inquiry")}
           </span>
           <span className="font-mono text-[10px] uppercase tracking-wider text-[#A39E93] border border-white/15 px-2 py-0.5">
             {isMotorsport
               ? t("Uso Editorial / Equipos", "Editorial / Team Use")
-              : t("Edición no disponible online", "Private collector inquiry")}
+              : isExhibitionOnly
+                ? t("Solo archivo visual", "Portfolio showcase only")
+                : t("Edición no disponible online", "Private collector inquiry")}
           </span>
         </div>
 
@@ -119,7 +124,9 @@ export default function PrintCTA({
         >
           {isMotorsport
             ? t("Prensa, Pilotos y Escuderías", "Press, Drivers & Rally Teams")
-            : t("Consulta y Copia Privada de Autor", "Private Print & Archive Inquiry")}
+            : isExhibitionOnly
+              ? t("Obra Exclusiva de Archivo Documental", "Documentary Portfolio Archive Work")
+              : t("Consulta y Copia Privada de Autor", "Private Print & Archive Inquiry")}
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-[#8E8A80] font-light">
           {isMotorsport
@@ -127,6 +134,11 @@ export default function PrintCTA({
                 "Para respetar los derechos de imagen de escuderías, patrocinadores y participantes, las imágenes de competición no se comercializan a través de venta abierta al público. Si eres piloto, copiloto, miembro del equipo, organizador o medio acreditado, puedes solicitar archivos máster en alta resolución (TIFF 16-bit / 32,5 MP) o copias de autor para tu escudería o patrocinadores.",
                 "To respect the image rights of teams, sponsors, and competitors, motorsport frames are not sold as open public merchandise. If you are a driver, co-driver, team member, organizer, or accredited media, you may request high-resolution master files (16-bit TIFF / 32.5 MP) or Fine Art prints for your crew or sponsors."
               )
+            : isExhibitionOnly
+              ? t(
+                  "Esta escena forma parte exclusivamente del archivo documental del autor para su exhibición en portfolio y no se ofrece para venta de láminas ni cesión comercial.",
+                  "This photograph is preserved strictly as part of the photographer's documentary archive for portfolio exhibition and is not offered for commercial print sales or licensing."
+                )
               : t(
                   "Esta fotografía forma parte del archivo documental y no cuenta con venta automatizada en cesta. Si deseas adquirir una copia en papel Fine Art profesional o tramitar una cesión particular, contacta directamente con el autor.",
                   "This photograph belongs to the documentary archive and is not listed for automated bag checkout. If you would like to acquire a Fine Art print on archival paper or arrange a private license, contact the studio directly."
@@ -136,32 +148,47 @@ export default function PrintCTA({
         <div className="mt-8 pt-6 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-4">
           <div>
             <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#A39E93] block">
-              {t("Modalidad de Cesión", "Access Type")}
+              {isExhibitionOnly
+                ? t("Colección", "Collection")
+                : t("Modalidad de Cesión", "Access Type")}
             </span>
             <span className="font-serif text-xl text-[#EBE7DF]">
               {isMotorsport
                 ? t("Cesión directa a pilotos y prensa", "Direct licensing for crews & press")
-                : t("Consulta personalizada", "Tailored inquiry")}
+                : isExhibitionOnly
+                  ? t("Explorar obras disponibles en lámina", "Explore available limited editions")
+                  : t("Consulta personalizada", "Tailored inquiry")}
             </span>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
+            {isExhibitionOnly ? (
+              <Link
+                href="/prints"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 border border-[#C5A880] bg-[#C5A880] px-6 py-3 font-mono text-xs uppercase tracking-[0.22em] text-[#0B0C0E] font-semibold transition hover:bg-white hover:border-white shadow"
+              >
+                <span>{t("Ver Láminas Disponibles →", "Shop Limited Prints →")}</span>
+              </Link>
+            ) : (
+              <Link
+                href={`/contact?motivo=${isMotorsport ? "rally" : "print"}&obra=${encodeURIComponent(photo.title)}`}
+                rel="nofollow"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 border border-[#C5A880] bg-[#C5A880] px-6 py-3 font-mono text-xs uppercase tracking-[0.22em] text-[#0B0C0E] font-semibold transition hover:bg-white hover:border-white shadow"
+              >
+                <span>
+                  {isMotorsport
+                    ? t("Solicitar como Piloto / Prensa →", "Request as Driver / Press →")
+                    : t("Contactar con Javier →", "Contact Studio →")}
+                </span>
+              </Link>
+            )}
             <Link
-              href={`/contact?motivo=${isMotorsport ? "rally" : "print"}&obra=${encodeURIComponent(photo.title)}`}
-              rel="nofollow"
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 border border-[#C5A880] bg-[#C5A880] px-6 py-3 font-mono text-xs uppercase tracking-[0.22em] text-[#0B0C0E] font-semibold transition hover:bg-white hover:border-white shadow"
-            >
-              <span>
-                {isMotorsport
-                  ? t("Solicitar como Piloto / Prensa →", "Request as Driver / Press →")
-                  : t("Contactar con Javier →", "Contact Studio →")}
-              </span>
-            </Link>
-            <Link
-              href="/servicios"
+              href={isExhibitionOnly ? `/portfolio/${photo.category}` : "/servicios"}
               className="inline-flex min-h-[44px] items-center justify-center border border-white/20 bg-[#0B0C0E] px-5 py-3 font-mono text-xs uppercase tracking-[0.2em] text-[#EBE7DF] transition hover:border-[#C5A880] hover:text-white"
             >
-              {t("Encargos y Coberturas", "Commissions & Coverage")}
+              {isExhibitionOnly
+                ? t("Volver a la colección", "Back to collection")
+                : t("Encargos y Coberturas", "Commissions & Coverage")}
             </Link>
           </div>
         </div>

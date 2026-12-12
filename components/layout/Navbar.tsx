@@ -13,7 +13,7 @@ import { useLanguage } from "@/lib/i18n";
 import { normalizeRoutePath } from "@/lib/i18n-helpers";
 
 export default function Navbar({
-  totalWorks = 111,
+  totalWorks = 129,
   totalCategories = 5,
 }: {
   totalWorks?: number;
