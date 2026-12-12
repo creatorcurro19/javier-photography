@@ -1043,4 +1043,148 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     story:
       "Captured at 31mm (f/6.3 · 1/500s · ISO 100) in crisp midday Marrakech sunlight, pairing the diagonal geometry of rug and shadow with the quiet curled silhouette.",
   },
+  "fn-28": {
+    title: "Breeze Among the Reeds",
+    alt: "Wild Atlantic canary perched in profile on a pale dry reed stem surrounded by warm golden and green bokeh in Tenerife",
+    description:
+      "Framed in clean profile on a dry stem, the wild Atlantic canary rests inside a warm golden-green veil of reeds.",
+    story:
+      "Observed wild in Tenerife at 600mm (f/6.3 · 1/1250s · ISO 4000), letting the long focal length dissolve the background reeds into soft amber light without disturbing its perch.",
+  },
+  "fn-29": {
+    title: "Silhouette in Deep Green",
+    alt: "Minimalist vertical portrait of a rose-ringed parakeet perched on a curved branch against a deep teal-green background in Tenerife at 600mm",
+    description:
+      "Suspended above the clean arc of a curved branch, the parakeet sets its bright emerald plumage against the dark stillness of distant foliage.",
+    story:
+      "Captured in Tenerife at 600mm (f/6.3 · 1/1250s · ISO 6400) beneath shaded woodland, isolating the clean line of the branch in a minimalist vertical composition.",
+  },
+  "fn-30": {
+    title: "Turn of Amber & Green",
+    alt: "Wild Atlantic canary perched from behind on an angled green stem turning its head right among soft vertical grasses in Tenerife",
+    description:
+      "Perched along an angled green stem, a slight turn of the head reveals the bright yellow crown and calm presence of the wild canary.",
+    story:
+      "Stopping down to f/8.0 at 600mm (1/640s · ISO 4000) in Tenerife kept the streaked plumage crisp while surrounding reeds softened into vertical brushstrokes.",
+  },
+  "fn-31": {
+    title: "Rest on the Dry Palm Arch",
+    alt: "Wild Atlantic canary resting in soft shade atop a curved dry palm frond in the foreground in Tenerife",
+    description:
+      "A pale dry palm arch carries the quiet silhouette of the wild Atlantic canary bathed in soft, glare-free shade.",
+    story:
+      "Shot at 600mm (f/8.0 · 1/640s · ISO 2500) under diffused island shade in Tenerife, balancing the fibrous sweep of the palm frond with fine feather detail.",
+  },
+  "fn-32": {
+    title: "Gold Among Palm Fruit",
+    alt: "Wild Atlantic canary leaning among dark palm date clusters in Tenerife photographed at 600mm",
+    description:
+      "Leaning in among dense dark palm fruit clusters, the bird's warm yellow breast illuminates the frame in natural chiaroscuro.",
+    story:
+      "Deep within the shaded palm crown at 600mm (f/8.0 · 1/800s · ISO 6400), locking the gaze just before the wild canary took flight.",
+  },
+  "fn-33": {
+    title: "Step Across Basalt",
+    alt: "Ruddy turnstone walking left in profile over damp volcanic shore rock with the Atlantic Ocean behind in Tenerife",
+    description:
+      "Stepping across wet black volcanic lava left exposed by the tide, the turnstone moves in calm profile before the open Atlantic.",
+    story:
+      "Shot low along Tenerife's volcanic shoreline at 150mm (f/6.3 · 1/800s · ISO 6400), timing the bird's stride beside glistening shore rock and ocean spray.",
+  },
+  "fn-34": {
+    title: "Lookout of Foam & Lava",
+    alt: "Ruddy turnstone standing facing forward on a dark volcanic basalt crest with blurred white ocean surf behind in Tenerife",
+    description:
+      "Standing alert atop dark coastal basalt, the shorebird holds its ground against the sea breeze and white veil of breaking surf.",
+    story:
+      "Captured along the same Tenerife volcanic coast at 150mm (f/6.3 · 1/800s · ISO 6400), aligning the white Atlantic surf directly behind the bird's crest.",
+  },
+  "fn-35": {
+    title: "Wildcat in Vigil",
+    alt: "European wildcat stretched quietly along a weathered wooden beam surrounded by sunlit green leaves at a wildlife sanctuary in Austria",
+    description:
+      "Stretched silently along weathered timber beneath translucent green leaves, the European wildcat holds an unblinking vigil.",
+    story:
+      "Photographed at a wildlife sanctuary in Austria at 335mm (f/5.6 · 1/1250s · ISO 1250), waiting for filtered sunlight through the canopy to catch its pale amber-green gaze.",
+  },
+  "fn-36": {
+    title: "Statue in the Frost",
+    alt: "Grey heron standing still in a damp frosted winter meadow lit by low golden side sunlight in Germany",
+    description:
+      "Still in the center of a winter pasture, the grey heron catches low golden January sun against damp, frosted meadow blades.",
+    story:
+      "Photographed wild in open countryside in Germany at 361mm (f/5.6 · 1/2500s · ISO 1600), letting low lateral winter light ignite the surrounding frosted grass.",
+  },
+  "fn-37": {
+    title: "Sentry in the Golden Field",
+    alt: "Common buzzard perched upright in the middle of a golden grassy meadow in Germany photographed at 600mm",
+    description:
+      "Upright across the warm winter grass, a wild common buzzard surveys the open German pasture bathed in golden light.",
+    story:
+      "Observed wild in Germany at 600mm (f/13.0 · 1/2000s · ISO 1600), stopping down to retain crisp feather structure alongside sunlit dry meadow stems.",
+  },
+  "fn-38": {
+    title: "Heron in Soft Olive",
+    alt: "Grey heron in clean side profile standing above fresh green grass against a creamy olive bokeh backdrop in Germany at 600mm",
+    description:
+      "Pared back to a clean profile, head, neck, and slate-grey plumage float above fresh green blades and quiet olive bokeh.",
+    story:
+      "Captured wild in Germany at 600mm (f/6.3 · 1/2500s · ISO 800) with a graphic, minimalist eye—leaving only grass beneath the bird's chest and a smooth muted field behind.",
+  },
+  "fn-39": {
+    title: "Blossom & Blue Tit",
+    alt: "Eurasian blue tit perched among dark twigs and pale pink winter blossoms in Germany captured at 600mm",
+    description:
+      "Amid dark twigs dusted with pale pink blossoms, the blue and yellow of an Eurasian blue tit arrive as a quiet spark of early spring.",
+    story:
+      "Photographed wild in Germany at 600mm (f/6.3 · 1/1000s · ISO 1600) in January, catching the brief instant the songbird paused beside a cluster of winter petals.",
+  },
+  "fn-40": {
+    title: "Songbird on Moss",
+    alt: "Song thrush standing upright on a thick green moss-covered branch against a warm amber backdrop in Germany at 600mm",
+    description:
+      "Perched upright on a branch carpeted with bright moss, the song thrush shows its speckled chest against warm woodland amber tones.",
+    story:
+      "Captured wild in German woodland at 600mm (f/6.3 · 1/800s · ISO 2500), pairing damp green moss beneath its feet with softly dissolved warm foliage behind.",
+  },
+  "fn-41": {
+    title: "Balance in Warm Backlight",
+    alt: "Eurasian blue tit facing forward balanced between fine twigs in warm golden backlight in Germany at 600mm",
+    description:
+      "Balanced lightly between two slender twigs, a blue tit glances forward as warm golden backlight outlines its cobalt crown.",
+    story:
+      "Photographed wild in Germany at 600mm (f/6.3 · 1/1250s · ISO 800), using gentle golden backlighting to halo the fine feathers along its wings and cheek.",
+  },
+  "fn-42": {
+    title: "Pair on Emerald Lawn",
+    alt: "Two western jackdaws side by side on vibrant green grass in Germany photographed at 600mm",
+    description:
+      "Side by side across vivid spring grass, two jackdaws pair slate-grey plumage and pale irises against deep emerald turf.",
+    story:
+      "Observed wild in Germany at 600mm (f/6.3 · 1/8000s · ISO 2500), with AI noise reduction applied cleanly to preserve the subtle sheen of their slate plumage.",
+  },
+  "au-13": {
+    title: "Pink Dusk & Tall Palm",
+    alt: "Vertical dusk street view of a traditional Canarian pink facade with white balconies and a tall palm against a rose-violet sky in Tenerife",
+    description:
+      "At dusk in Tenerife, white balconies against pink plaster answer the tall vertical silhouette of a palm and a soft rose-violet sky.",
+    story:
+      "Photographed at blue hour at 50mm (f/5.6 · 1/640s · ISO 6400), when evening quiet deepens the pink stucco and turns palm fronds graphic against the fading light.",
+  },
+  "vc-50": {
+    title: "Golden Afternoon Through Palms",
+    alt: "Late-afternoon golden backlit documentary scene through palms and agave as a child slides down a coastal playground slide in Tenerife",
+    description:
+      "Low afternoon sun threads through palm fronds and agave while childhood play leaves brief silhouettes across Tenerife's coastal light.",
+    story:
+      "Captured at 62mm (f/6.3 · 1/200s · ISO 200) toward the warm glow behind island foliage. Held strictly in the documentary portfolio archive.",
+  },
+  "vc-51": {
+    title: "Bench in Golden Canopy",
+    alt: "Wide vertical frame of a man in a light hat seated seen from behind on a tree-lined walkway bench lit by golden sunlight in Tenerife",
+    description:
+      "Seated from behind beneath a luminous tree canopy, a man in a white hat inhabits the warm golden quiet of an afternoon walkway.",
+    story:
+      "Composed as an open vertical frame at 54mm (f/5.6 · 1/2500s · ISO 6400) in Tenerife so sunlit leaves and golden trunks carry the stillness around the bench.",
+  },
 };

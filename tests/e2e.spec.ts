@@ -632,7 +632,7 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     const llmsRes = await request.get("/llms.txt");
     expect(llmsRes.status()).toBe(200);
     const llmsTxt = await llmsRes.text();
-    expect(llmsTxt).toContain("111 Works");
+    expect(llmsTxt).toContain("129 Works");
     expect(llmsTxt).toContain("/en/guias/papel-fine-art-edicion-limitada");
     expect(llmsTxt).toContain("/en/cuaderno/geometria-silencio-arquitectura");
 

@@ -398,5 +398,68 @@ export const PHOTO_COLOR_PALETTES: Record<string, PhotoColorTone[]> = {
   ],
   "siesta-en-la-medina": [
     "warm"
+  ],
+  "canario-silvestre-entre-canas": [
+    "warm",
+    "green"
+  ],
+  "cotorra-sobre-fondo-profundo": [
+    "green",
+    "dark"
+  ],
+  "canario-sobre-tallo-verde": [
+    "warm",
+    "green"
+  ],
+  "canario-en-hoja-de-palma": [
+    "warm"
+  ],
+  "canario-entre-frutos-de-palmera": [
+    "warm"
+  ],
+  "vuelvepiedras-en-la-lava": [
+    "dark"
+  ],
+  "vuelvepiedras-ante-la-espuma": [
+    "dark"
+  ],
+  "gato-montes-entre-follaje": [
+    "warm",
+    "green"
+  ],
+  "garza-real-luz-rasante": [
+    "warm",
+    "dark"
+  ],
+  "busardo-ratonero-en-pradera": [
+    "warm",
+    "green"
+  ],
+  "garza-real-sobre-pradera-verde": [
+    "warm",
+    "green"
+  ],
+  "herrerillo-comun-entre-flores": [
+    "warm"
+  ],
+  "zorzal-comun-sobre-musgo": [
+    "warm"
+  ],
+  "herrerillo-en-contraluz-dorado": [
+    "warm",
+    "dark"
+  ],
+  "pareja-de-grajillas-en-pradera": [
+    "green"
+  ],
+  "fachada-rosa-al-crepusculo-tenerife": [
+    "dark"
+  ],
+  "tarde-dorada-entre-palmeras-tenerife": [
+    "dark"
+  ],
+  "paseo-dorado-entre-copas-tenerife": [
+    "warm",
+    "dark"
   ]
 };
