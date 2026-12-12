@@ -303,6 +303,44 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     expect(guids.length).toBeGreaterThan(10);
     expect(new Set(guids).size).toBe(guids.length);
 
+    // Anti-duplicación Pinterest: ETag/304, fechas inmutables en todos los feeds y vc-28 congelado
+    const etag = rssAllRes.headers()["etag"] ?? "";
+    expect(etag).toBeTruthy();
+    const notModRes = await request.get("/pinterest-rss/all.xml", {
+      headers: { "If-None-Match": etag },
+    });
+    expect(notModRes.status()).toBe(304);
+
+    for (const feedName of [
+      "all.xml",
+      "prints.xml",
+      "fauna-naturaleza.xml",
+      "paisajes-documental.xml",
+      "arquitectura-urbana.xml",
+      "viajes-cultura.xml",
+      "coches-rally.xml",
+    ]) {
+      const fRes = await request.get(`/pinterest-rss/${feedName}`);
+      expect(fRes.status()).toBe(200);
+      const fXml = await fRes.text();
+      const fGuids = [...fXml.matchAll(/<guid[^>]*>([^<]+)<\/guid>/g)].map((m) => m[1]);
+      expect(new Set(fGuids).size).toBe(fGuids.length);
+      const pubDates = [...fXml.matchAll(/<pubDate>([^<]+)<\/pubDate>/g)].map((m) => m[1]);
+      expect(pubDates.some((d) => /01:00:00 GMT$/.test(d))).toBe(false);
+      if (feedName === "viajes-cultura.xml") {
+        expect(fXml).toMatch(
+          /<guid isPermaLink="true">[^<]*\/soportal-de-vigas-hacia-la-fiesta<\/guid>\s*<pubDate>Mon, 07 Dec 2026 12:00:00 GMT<\/pubDate>/
+        );
+      }
+    }
+
+    const forceAllA = await (await request.get("/pinterest-rss/viajes-cultura.xml?all=1")).text();
+    await new Promise((r) => setTimeout(r, 1100));
+    const forceAllB = await (await request.get("/pinterest-rss/viajes-cultura.xml?all=1")).text();
+    const datesA = [...forceAllA.matchAll(/<pubDate>(.*?)<\/pubDate>/g)].map((m) => m[1]);
+    const datesB = [...forceAllB.matchAll(/<pubDate>(.*?)<\/pubDate>/g)].map((m) => m[1]);
+    expect(datesA).toEqual(datesB);
+
     const event = JSON.stringify({
       type: "checkout.session.completed",
       data: {

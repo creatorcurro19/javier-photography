@@ -302,6 +302,35 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
+// 4. Comprobar integridad inmutable de slots RSS de Pinterest (evita que obras sin createdAt cambien de pubDate)
+const legacySlotsPath = path.join(ROOT, "data/pinterest-legacy-slots.json");
+const legacySlots = JSON.parse(fs.readFileSync(legacySlotsPath, "utf8"));
+const slotErrors = [];
+for (const w of worksList) {
+  const hasCreated = Boolean(w.createdAt && Number.isFinite(Date.parse(w.createdAt)));
+  if (hasCreated) continue;
+  const requiredFeeds = [w.category];
+  if (w.category !== "coches-rally") requiredFeeds.push("all");
+  if (w.prints) requiredFeeds.push("prints");
+  for (const feedName of requiredFeeds) {
+    const slotVal = legacySlots?.[feedName]?.[w.id];
+    if (typeof slotVal !== "number" || !Number.isInteger(slotVal) || slotVal < 0) {
+      slotErrors.push(`Obra "${w.id}" (${w.slug}) sin createdAt ni slot fijo en data/pinterest-legacy-slots.json[${feedName}]`);
+    }
+  }
+}
+for (const [feedName, map] of Object.entries(legacySlots)) {
+  const vals = Object.values(map);
+  if (new Set(vals).size !== vals.length) {
+    slotErrors.push(`Slots duplicados detectados en data/pinterest-legacy-slots.json[${feedName}]`);
+  }
+}
+if (slotErrors.length > 0) {
+  console.error("\n✗ Fallo de integridad RSS Pinterest:\n");
+  for (const e of slotErrors) console.error(`  - ${e}`);
+  process.exit(1);
+}
+
 console.log(`✓ Validación estática de enlaces OK (${staticLinks.size} rutas comprobadas, ${worksList.length} imágenes verificadas).`);
 
 if (LIVE_URL) {

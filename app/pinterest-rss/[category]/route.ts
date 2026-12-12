@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import legacySlotsData from "@/data/pinterest-legacy-slots.json";
 import { getLocalizedPhoto } from "@/lib/i18n-works";
@@ -24,21 +25,20 @@ const PIN_KEYWORDS_BY_CAT: Record<PhotoCategory, string> = {
 
 export const dynamic = "force-dynamic";
 
-const BASELINE_COUNT_BY_CAT: Record<PhotoCategory, number> = {
-  "fauna-naturaleza": 28,
-  "paisajes-documental": 28,
-  "coches-rally": 16,
-  "arquitectura-urbana": 16,
-  "viajes-cultura": 23,
-};
-const TOTAL_BASELINE_COUNT = 95;
-const PRINTS_BASELINE_COUNT = 95;
-
 // Calendario de goteo determinista (desde 3 dic 2026) para publicar bloques diarios
 // suaves (2 obras/día por categoría tras el lote inicial) dentro de la ventana de 24 h.
 const DAY_0_START_UTC = Date.UTC(2026, 11, 3, 16, 40, 0);
 const NEXT_DAY_BASE_UTC = Date.UTC(2026, 11, 3, 21, 0, 0);
 const ONE_DAY_MS = 86_400_000;
+
+// Fecha fija histórica para vc-28 en viajes-cultura (superó el antiguo baseline=23 el 7 dic
+// y ya se publicó en Pinterest; congelarla al 7 dic 12:00 UTC evita que su pubDate derive
+// cada día con el reloj y no vuelve a dispararse como novedad el 13 dic).
+const FIXED_LEGACY_PUB_OVERRIDES: Record<string, Record<string, number>> = {
+  "viajes-cultura": {
+    "vc-28": Date.UTC(2026, 11, 7, 12, 0, 0),
+  },
+};
 
 function parseStartDayUtc(
   raw: string | null
@@ -63,44 +63,27 @@ function parseStartDayUtc(
 
 function getScheduledTimestamp(params: {
   fromEnd: number;
-  baseline: number;
   day0Batch: number;
   batchSize: number;
-  nowMs: number;
   forceAll: boolean;
   day0Start: number;
   nextDayBase: number;
 }): number {
-  const {
-    fromEnd,
-    baseline,
-    day0Batch,
-    batchSize,
-    nowMs,
-    forceAll,
-    day0Start,
-    nextDayBase,
-  } = params;
+  const { fromEnd, day0Batch, batchSize, forceAll, day0Start, nextDayBase } = params;
+  // Ninguna rama depende nunca de Date.now(): cada slot produce siempre la misma fecha UTC
+  // inmutable para evitar re-publicaciones duplicadas en el crawler de Pinterest.
   if (forceAll) {
-    return nowMs - 300_000 - fromEnd * 120_000;
+    return day0Start + fromEnd * 60_000;
   }
-  if (fromEnd < baseline) {
-    if (fromEnd < day0Batch) {
-      const intervalMs = day0Batch > 8 ? 300_000 : 600_000;
-      return day0Start + fromEnd * intervalMs;
-    }
-    const remaining = fromEnd - day0Batch;
-    const day = 1 + Math.floor(remaining / batchSize);
-    const slot = remaining % batchSize;
-    const intervalMs = batchSize > 8 ? 300_000 : 600_000;
-    return nextDayBase + day * ONE_DAY_MS + slot * intervalMs;
+  if (fromEnd < day0Batch) {
+    const intervalMs = day0Batch > 8 ? 300_000 : 600_000;
+    return day0Start + fromEnd * intervalMs;
   }
-  const extraIdx = fromEnd - baseline;
-  const d = new Date(nowMs);
-  const utcDayStart = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
-  const noonUtc = utcDayStart + 43_200_000;
-  const anchor = nowMs >= noonUtc ? noonUtc : utcDayStart + 3_600_000;
-  return Math.min(anchor - extraIdx * 600_000, nowMs - 60_000);
+  const remaining = fromEnd - day0Batch;
+  const day = 1 + Math.floor(remaining / batchSize);
+  const slot = remaining % batchSize;
+  const intervalMs = batchSize > 8 ? 300_000 : 600_000;
+  return nextDayBase + day * ONE_DAY_MS + slot * intervalMs;
 }
 
 /**
@@ -147,53 +130,54 @@ export async function GET(
       : getPhotosByCategory(normalized as PhotoCategory);
 
   const nowMs = Date.now();
-  const baseline = isAll
-    ? TOTAL_BASELINE_COUNT
-    : isPrints
-      ? PRINTS_BASELINE_COUNT
-      : BASELINE_COUNT_BY_CAT[normalized as PhotoCategory];
   const defaultBatch = isAll || isPrints ? 8 : 2;
   const batchSize = hasCustomRate
     ? Math.min(Math.trunc(rateRaw), 50)
     : defaultBatch;
   const day0Batch =
     !startWindow && !hasCustomRate && !isAll && !isPrints ? 4 : batchSize;
+  const day0Start = startWindow?.day0Start ?? DAY_0_START_UTC;
+  const nextDayBase = startWindow?.nextDayBase ?? NEXT_DAY_BASE_UTC;
 
   const legacyPhotos = rawPhotos.filter((raw) => {
     if (!raw.createdAt) return true;
     return !Number.isFinite(Date.parse(raw.createdAt));
   });
+  const feedSlots = (legacySlotsData as Record<string, Record<string, number>>)[normalized] ?? {};
+  const feedOverrides = FIXED_LEGACY_PUB_OVERRIDES[normalized] ?? {};
+  const slotValues = Object.values(feedSlots);
+  let nextMissingSlot = slotValues.length > 0 ? Math.max(...slotValues) + 1 : 0;
+
   const createdEntries = rawPhotos
     .filter((raw) => Boolean(raw.createdAt && Number.isFinite(Date.parse(raw.createdAt))))
     .map((raw, idx) => ({
       raw,
       pubTs: forceAll
-        ? nowMs - 300_000 - idx * 120_000
+        ? day0Start + (legacyPhotos.length + idx) * 60_000
         : Date.parse(raw.createdAt as string),
     }));
 
-  const feedSlots = (legacySlotsData as Record<string, Record<string, number>>)[normalized] ?? {};
-  const legacyEntries = legacyPhotos.map((raw, index) => {
+  const legacyEntries = legacyPhotos.map((raw) => {
     const pinnedSlot = feedSlots[raw.id];
-    const fromEnd =
-      typeof pinnedSlot === "number" ? pinnedSlot : legacyPhotos.length - 1 - index;
-    const pubTs = forceAll
-      ? nowMs - 300_000 - (createdEntries.length + fromEnd) * 120_000
-      : getScheduledTimestamp({
-          fromEnd,
-          baseline,
-          day0Batch,
-          batchSize,
-          nowMs,
-          forceAll: false,
-          day0Start: startWindow?.day0Start ?? DAY_0_START_UTC,
-          nextDayBase: startWindow?.nextDayBase ?? NEXT_DAY_BASE_UTC,
-        });
+    const fromEnd = typeof pinnedSlot === "number" ? pinnedSlot : nextMissingSlot++;
+    const overrideTs =
+      !forceAll && !startWindow && !hasCustomRate ? feedOverrides[raw.id] : undefined;
+    const pubTs =
+      typeof overrideTs === "number"
+        ? overrideTs
+        : getScheduledTimestamp({
+            fromEnd,
+            day0Batch,
+            batchSize,
+            forceAll,
+            day0Start,
+            nextDayBase,
+          });
     return { raw, pubTs };
   });
 
   const releasedEntries = [...createdEntries, ...legacyEntries]
-    .filter((entry) => entry.pubTs <= nowMs)
+    .filter((entry) => forceAll || entry.pubTs <= nowMs)
     .sort((a, b) => b.pubTs - a.pubTs);
 
   const feedTitle = isAll
@@ -207,7 +191,7 @@ export async function GET(
       : `${SITE_URL}/en/portfolio/${normalized}`;
   const selfUrl = `${SITE_URL}/pinterest-rss/${normalized}.xml`;
   const lastBuildDate = new Date(
-    releasedEntries[0]?.pubTs ?? nowMs
+    releasedEntries[0]?.pubTs ?? day0Start
   ).toUTCString();
 
   const itemsXml = releasedEntries
@@ -273,11 +257,20 @@ ${itemsXml}
   </channel>
 </rss>`;
 
-  return new Response(rss, {
-    headers: {
-      "Content-Type": "application/xml; charset=utf-8",
-      "Last-Modified": lastBuildDate,
-      "Cache-Control": "public, max-age=600, s-maxage=600",
-    },
-  });
+  const etag = `"rss-${createHash("sha256").update(rss).digest("base64url").slice(0, 24)}"`;
+  const headers = {
+    "Content-Type": "application/xml; charset=utf-8",
+    ETag: etag,
+    "Last-Modified": lastBuildDate,
+    "Cache-Control": "public, max-age=600, s-maxage=600",
+  };
+  const ifNoneMatch = request.headers.get("if-none-match");
+  if (ifNoneMatch) {
+    const tags = ifNoneMatch.split(",").map((t) => t.trim().replace(/^W\//, ""));
+    if (tags.includes("*") || tags.includes(etag)) {
+      return new Response(null, { status: 304, headers });
+    }
+  }
+
+  return new Response(rss, { headers });
 }
