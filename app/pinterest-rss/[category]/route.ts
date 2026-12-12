@@ -189,7 +189,8 @@ export async function GET(
     isAll || isPrints
       ? `${SITE_URL}/en/prints`
       : `${SITE_URL}/en/portfolio/${normalized}`;
-  const selfUrl = `${SITE_URL}/pinterest-rss/${normalized}.xml`;
+  const queryStr = searchParams.toString();
+  const selfUrl = `${SITE_URL}/pinterest-rss/${normalized}.xml${queryStr ? `?${queryStr}` : ""}`;
   const lastBuildDate = new Date(
     releasedEntries[0]?.pubTs ?? day0Start
   ).toUTCString();
