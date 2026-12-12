@@ -54,8 +54,16 @@ export async function GET(request: Request) {
       brand: "JARAL",
       seller_name: "JARAL",
       seller_url: isEn ? `${SITE_URL}/en` : SITE_URL,
+      seller_privacy_policy: `${SITE_URL}${localizeHref("/legal", lang)}`,
+      seller_tos: `${SITE_URL}${localizeHref("/condiciones", lang)}`,
+      return_policy: `${SITE_URL}${localizeHref("/condiciones", lang)}`,
+      return_window: 30,
       image_url: `${SITE_URL}${photo.image}`,
       condition: "new",
+      material: isEn
+        ? "Professional Archival Fine Art Paper (285–310 gsm)"
+        : "Papel Fine Art Profesional de Archivo (285–310 g/m²)",
+      size: formats.estudio.dimensions,
       category: `Fine Art Prints > ${catName}`,
       availability: edition.isSoldOut ? "out_of_stock" : "in_stock",
       inventory_quantity: edition.remaining,

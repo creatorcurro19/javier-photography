@@ -16,8 +16,8 @@ export function getLicensingMetadata(lang: SiteLang): Metadata {
     lang,
     title:
       lang === "en"
-        ? "Image Licensing · 16-bit TIFF | JARAL"
-        : "Licencias de Imagen Editorial | JARAL",
+        ? "Rights-Managed Image Licensing (16-bit TIFF) | JARAL"
+        : "Licencias de Imagen Editorial y Comercial TIFF | JARAL",
     description:
       lang === "en"
         ? "Rights-Managed editorial, book, and commercial image licensing. 32.5 MP uncompressed 16-bit TIFF and 300 DPI masters available worldwide."

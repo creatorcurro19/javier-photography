@@ -42,7 +42,7 @@ export function PrintsView({ lang }: { lang: SiteLang }) {
         : "Ediciones limitadas y numeradas en papel Fine Art profesional de archivo.",
     path: "/prints",
     lang,
-    items: printable.slice(0, 24).map((raw) => {
+    items: printable.map((raw) => {
       const p = getLocalizedPhoto(raw, lang);
       return {
         name: p.title,

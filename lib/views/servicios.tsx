@@ -20,7 +20,7 @@ export function getServiciosMetadata(lang: SiteLang): Metadata {
     lang,
     title:
       lang === "en"
-        ? "Photographer in Tenerife: Commissions & Licensing | JARAL"
+        ? "Tenerife Photographer · Commissions & Licensing | JARAL"
         : "Fotógrafo en Tenerife: Encargos y Reportajes | JARAL",
     description:
       lang === "en"

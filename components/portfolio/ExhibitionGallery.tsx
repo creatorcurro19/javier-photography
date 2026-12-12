@@ -171,6 +171,52 @@ export default function ExhibitionGallery({
         </div>
       )}
 
+      {photos.length > INITIAL_BATCH && (
+        <details className="mt-12 border-t border-white/[0.08] pt-6">
+          <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-3">
+            <div>
+              <p className="font-serif text-base text-[#EBE7DF]">
+                {t(
+                  `Índice completo de esta colección (${photos.length} obras)`,
+                  `Complete index of this collection (${photos.length} works)`
+                )}
+              </p>
+              <p className="mt-0.5 text-xs font-light text-[#8E8A80]">
+                {t(
+                  "Acceso directo por título, localización y focal a todas las fichas de esta serie.",
+                  "Direct link access by title, location, and focal length to every work in this collection."
+                )}
+              </p>
+            </div>
+            <span className="text-xs text-[#C5A880] underline underline-offset-4 decoration-white/20">
+              {t("Desplegar índice +", "Expand index +")}
+            </span>
+          </summary>
+
+          <ul className="mt-6 grid grid-cols-1 gap-x-6 gap-y-2 border-t border-white/[0.08] pt-6 sm:grid-cols-2 lg:grid-cols-3 text-xs">
+            {photos.map((raw) => {
+              const p = getLocalizedPhoto(raw, lang);
+              return (
+                <li
+                  key={raw.id}
+                  className="flex items-baseline justify-between gap-2 border-b border-white/[0.04] pb-1.5"
+                >
+                  <Link
+                    href={`/portfolio/${raw.slug}`}
+                    className="truncate text-[#D4CEC3] hover:text-[#C5A880] transition"
+                  >
+                    {p.title}
+                  </Link>
+                  <span className="shrink-0 font-mono text-[10px] text-[#8E8A80]">
+                    {p.location?.split(",")[0] ?? ""} · {p.focalLength}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </details>
+      )}
+
       <LightboxModal
         photos={photos}
         currentIndex={selectedIndex}

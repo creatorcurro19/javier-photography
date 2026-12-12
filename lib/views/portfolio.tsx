@@ -33,8 +33,8 @@ export function getPortfolioMetadata(lang: SiteLang): Metadata {
     lang,
     title:
       lang === "en"
-        ? `Photography Archive (${total} Works) | JARAL`
-        : `Colecciones y Archivo (${total} obras) | JARAL`,
+        ? `Fine Art Photography Archive (${total} Works) | JARAL`
+        : `Archivo de Autor: ${total} Obras y Colecciones | JARAL`,
     description:
       lang === "en"
         ? `Explore ${total} Fine Art photographs across ${PHOTO_CATEGORIES.length} themes: wildlife, volcanic landscapes, classic rally, architecture, and crafts. Prints shipped to the US.`
@@ -61,9 +61,30 @@ export function PortfolioView({ lang }: { lang: SiteLang }) {
     lang
   );
 
+  const archiveSchema = generateCollectionListSchema({
+    name:
+      lang === "en"
+        ? `JARAL Complete Photographic Archive (${photos.length} Works)`
+        : `Archivo Fotográfico Completo de JARAL (${photos.length} Obras)`,
+    description:
+      lang === "en"
+        ? `All ${photos.length} Fine Art and documentary photographs by Javier Espinosa across wildlife, volcanic landscapes, classic rally, architecture, and crafts.`
+        : `Las ${photos.length} obras fotográficas de Javier Espinosa Martínez en fauna a 600mm, paisajes de Tenerife y Sahara, rally histórico, arquitectura y documental.`,
+    path: "/portfolio",
+    lang,
+    items: photos.map((raw) => {
+      const p = getLocalizedPhoto(raw, lang);
+      return {
+        name: p.title,
+        path: `/portfolio/${p.slug}`,
+        image: p.image,
+      };
+    }),
+  });
+
   return (
     <>
-      <JsonLd data={breadcrumb} />
+      <JsonLd data={[archiveSchema, breadcrumb]} />
       <PortfolioPageContent photos={photos} buckets={buckets} />
     </>
   );

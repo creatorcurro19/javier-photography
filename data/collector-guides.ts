@@ -421,8 +421,8 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
     badgeEn: "Architectural Photography · Natural Light Studies",
     titleEs: "Láminas de arquitectura, piedra y luz natural para espacios serenos",
     titleEn: "Architectural Geometry & Natural Light Prints for Calm Interiors",
-    seoTitleEs: "Láminas de Arquitectura y Luz Natural | JARAL",
-    seoTitleEn: "Architectural Fine Art Wall Prints | JARAL",
+    seoTitleEs: "Láminas Fine Art de Arquitectura y Piedra | JARAL",
+    seoTitleEn: "Architectural & Heritage Fine Art Wall Prints | JARAL",
     seoDescriptionEs:
       "Fotografía de arquitectura histórica, piedra y cal con luz natural para despachos, hoteles y salones minimalistas. Ediciones numeradas Fine Art.",
     seoDescriptionEn:

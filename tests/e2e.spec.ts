@@ -643,11 +643,24 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     const openAiFeedRes = await request.get("/openai-feed.jsonl");
     expect(openAiFeedRes.status()).toBe(200);
     const feedLines = (await openAiFeedRes.text()).trim().split("\n");
-    expect(feedLines.length).toBeGreaterThanOrEqual(90);
+    expect(feedLines.length).toBeGreaterThanOrEqual(112);
     const firstProduct = JSON.parse(feedLines[0]);
     expect(firstProduct.seller_name).toBe("JARAL");
     expect(firstProduct.enable_search).toBe(true);
     expect(firstProduct.price).toContain("USD");
+    expect(firstProduct.return_window).toBe(30);
+
+    // /opengraph-image y /sitemap.xml sin fechas futuras
+    const ogStaticRes = await request.get("/opengraph-image");
+    expect(ogStaticRes.status()).toBe(200);
+    expect(ogStaticRes.headers()["content-type"]).toContain("image/png");
+
+    const smTxt = await (await request.get("/sitemap.xml")).text();
+    expect(smTxt).not.toContain("<lastmod>2027-");
+
+    const imgSmTxt = await (await request.get("/image-sitemap.xml")).text();
+    expect(imgSmTxt).toContain("/en/prints</loc>");
+    expect(imgSmTxt).toContain("/en/guias/guia-tamanos-sobre-sofa</loc>");
 
     const robotsAiTxt = await (await request.get("/robots.txt")).text();
     expect(robotsAiTxt).toContain("OAI-SearchBot");

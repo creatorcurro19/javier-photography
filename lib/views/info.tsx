@@ -102,8 +102,8 @@ export function getDossierMetadata(lang: SiteLang): Metadata {
     lang,
     title:
       lang === "en"
-        ? "Author & Press Dossier | JARAL"
-        : "Dossier de Autor y Prensa | JARAL",
+        ? "Author & Press Dossier · Curatorial Archive | JARAL"
+        : "Dossier de Autor, Galerías y Prensa | JARAL",
     description:
       lang === "en"
         ? "Printable A4 author dossier featuring selected Fine Art works, gear specifications, edition sizes, and direct contact for galleries and press."

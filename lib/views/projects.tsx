@@ -18,8 +18,8 @@ export function getProjectsMetadata(lang: SiteLang): Metadata {
     lang,
     title:
       lang === "en"
-        ? "Documentary Photo Series | JARAL"
-        : "Series Fotográficas Documentales | JARAL",
+        ? "Documentary Photo Series & Essays | JARAL"
+        : "Series Fotográficas y Ensayos Documentales | JARAL",
     description:
       lang === "en"
         ? "Monographic documentary series from Tenerife volcanic peaks, the Sahara Desert, rural Spanish villages, classic historic rallies, wildlife, and craftsmen."
@@ -78,9 +78,15 @@ export function getProjectDetailMetadata(slug: string, lang: SiteLang): Metadata
   const raw = getProjectBySlug(slug);
   if (!raw) return {};
   const project = getLocalizedProject(raw, lang);
+  const enrichedTitle =
+    project.title.length < 28
+      ? lang === "en"
+        ? `${project.title} — Photo Series | JARAL`
+        : `${project.title} — Serie Documental | JARAL`
+      : `${project.title} | JARAL`;
   return buildPageMetadata({
     lang,
-    title: `${project.title} | JARAL`,
+    title: enrichedTitle,
     description: project.description,
     path: `/projects/${project.slug}`,
     image: project.coverImage,

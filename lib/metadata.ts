@@ -248,14 +248,21 @@ export function buildPhotoMetadata(
             catMeta?.titleEn ?? "Fine Art Photography"
           } · ${photo.focalLength}.`;
   } else {
+    const printCta = photo.prints ? " Edición limitada en papel Fine Art." : "";
     const locAddition =
       locText && !baseDesc.toLowerCase().includes(locText.toLowerCase())
         ? ` ${locText}.`
         : "";
-    const candidate = `${baseWithDot}${locAddition}`;
+    const withLocAndPrint = `${baseWithDot}${locAddition}${printCta}`;
+    const withPrint = `${baseWithDot}${printCta}`;
+    const withLoc = `${baseWithDot}${locAddition}`;
     rawDescription =
-      candidate.length <= MAX_DESC_LEN
-        ? candidate
+      withLocAndPrint.length <= MAX_DESC_LEN
+        ? withLocAndPrint
+        : withPrint.length <= MAX_DESC_LEN
+        ? withPrint
+        : withLoc.length <= MAX_DESC_LEN
+        ? withLoc
         : baseWithDot.length <= MAX_DESC_LEN
         ? baseWithDot
         : `${photo.title}${locText ? ` (${locText})` : ""}. ${

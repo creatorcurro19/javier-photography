@@ -161,13 +161,13 @@ export default function PortfolioPageContent({
           <ExhibitionGallery photos={displayedPhotos} />
         </div>
 
-        {/* Índice Curatorial Completo de las Obras (oculto visualmente con sr-only para conservar SEO SSR al 100%) */}
+        {/* Índice Curatorial Completo de las Obras en HTML SSR para descubrimiento directo */}
         <section
           aria-label={t(
             "Índice completo del archivo catalogado",
             "Complete index of the cataloged archive"
           )}
-          className="sr-only"
+          className="mt-14 border-t border-white/[0.08] pt-8"
         >
           <details className="group">
             <summary className="flex cursor-pointer list-none flex-col justify-between gap-3 sm:flex-row sm:items-center">

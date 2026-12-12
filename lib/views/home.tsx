@@ -13,7 +13,7 @@ import {
   getCollectionsOverviewData,
   getHeroSlidesData,
 } from "@/lib/home-data";
-import { generateOnlineStoreSchema, generateWebSiteSchema } from "@/lib/schema";
+import { generateHomeShowcaseSchema, generateOnlineStoreSchema, generateWebSiteSchema } from "@/lib/schema";
 
 export function getHomeMetadata(lang: SiteLang): Metadata {
   return buildPageMetadata({
@@ -38,7 +38,20 @@ export function HomeView({ lang }: { lang: SiteLang }) {
 
   return (
     <>
-      <JsonLd data={[generateWebSiteSchema(lang), generateOnlineStoreSchema(lang)]} />
+      <JsonLd
+        data={[
+          generateWebSiteSchema(lang),
+          generateOnlineStoreSchema(lang),
+          generateHomeShowcaseSchema(
+            lang,
+            favoriteItems.map((item) => ({
+              title: item.title,
+              slug: item.rawPhoto.slug,
+              image: item.rawPhoto.image,
+            }))
+          ),
+        ]}
+      />
       <Hero slides={heroSlides} />
       <GalleryTrustStrip />
       <CollectorFavorites

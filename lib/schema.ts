@@ -281,6 +281,17 @@ export function generatePhotoSchema(rawPhoto: Photo, lang: SiteLang = "es") {
     },
     dateCreated: `${photo.year}`,
     datePublished: `${photo.year}-01-01`,
+    dateModified: photo.year >= 2026 ? "2026-12-12" : `${photo.year}-12-31`,
+    isPartOf: photo.seriesSlug
+      ? [
+          { "@id": absoluteUrl("/#website") },
+          {
+            "@type": "ImageGallery",
+            name: photo.series ?? photo.seriesSlug,
+            url: absoluteUrl(localizeHref(`/projects/${photo.seriesSlug}`, lang)),
+          },
+        ]
+      : { "@id": absoluteUrl("/#website") },
     isFamilyFriendly: true,
     keywords: photo.keywords.join(", "),
     exifData: [
@@ -479,11 +490,14 @@ export function generatePhotoSchema(rawPhoto: Photo, lang: SiteLang = "es") {
       hasMerchantReturnPolicy: merchantReturnPolicy,
       offers: availableFormats.map((fmt) => ({
         "@type": "Offer",
+        sku: `JE-${photo.id.toUpperCase()}-${fmt.id.toUpperCase()}`,
         name: `${photo.title} — ${fmt.name} (${fmt.dimensions} · Ed. ${editionTotal} · ${tubeTag})`,
         price: String(isEn ? eurToUsd(fmt.price, DEFAULT_EUR_USD_RATE) : fmt.price),
         priceCurrency: offerCurrency,
         priceValidUntil: "2027-12-31",
         availability: availabilityUrl,
+        itemCondition: "https://schema.org/NewCondition",
+        seller: { "@id": absoluteUrl("/#organization") },
         inventoryLevel: {
           "@type": "QuantitativeValue",
           value: edition.remaining,
@@ -522,7 +536,8 @@ export function generateGuideArticleSchema(params: {
     mainEntityOfPage: url,
     inLanguage: lang === "en" ? "en-US" : "es-ES",
     datePublished: "2026-12-03",
-    dateModified: "2026-12-07",
+    dateModified: "2026-12-12",
+    articleSection: lang === "en" ? "Collector Guides" : "Guías de Coleccionismo",
     author: {
       "@type": "Person",
       "@id": absoluteUrl("/#author"),
@@ -561,9 +576,27 @@ export function generatePrintsCatalogOfferSchema(
   const toAmount = (eur: number) =>
     isEn ? `${eurToUsd(eur, DEFAULT_EUR_USD_RATE)}.00` : `${eur}.00`;
 
+  const returnPolicy = buildMerchantReturnPolicy(lang);
+  const makeDeliveryTime = (minTransit: number, maxTransit: number) => ({
+    "@type": "ShippingDeliveryTime",
+    handlingTime: {
+      "@type": "QuantitativeValue",
+      minValue: 7,
+      maxValue: 10,
+      unitCode: "DAY",
+    },
+    transitTime: {
+      "@type": "QuantitativeValue",
+      minValue: minTransit,
+      maxValue: maxTransit,
+      unitCode: "DAY",
+    },
+  });
+
   const formatOffers = (Object.keys(BASE_PRINT_FORMATS) as PrintFormatId[]).map((id) => {
     const spec = BASE_PRINT_FORMATS[id];
     const range = priceRanges[id];
+    const freeIntl = range.min >= FREE_INTL_SHIPPING_THRESHOLD_EUR;
     return {
       "@type": "Offer",
       name: isEn
@@ -573,7 +606,22 @@ export function generatePrintsCatalogOfferSchema(
       priceCurrency: currency,
       priceValidUntil: "2027-12-31",
       availability: "https://schema.org/InStock",
+      itemCondition: "https://schema.org/NewCondition",
       url,
+      hasMerchantReturnPolicy: returnPolicy,
+      shippingDetails: {
+        "@type": "OfferShippingDetails",
+        shippingRate: {
+          "@type": "MonetaryAmount",
+          value: freeIntl ? "0.00" : toAmount(isEn ? 29 : 18),
+          currency,
+        },
+        shippingDestination: {
+          "@type": "DefinedRegion",
+          addressCountry: isEn ? ["US", "CA", "GB", "ES"] : ["ES", "DE", "FR", "GB"],
+        },
+        deliveryTime: isEn ? makeDeliveryTime(12, 20) : makeDeliveryTime(6, 10),
+      },
     };
   });
 
@@ -581,6 +629,8 @@ export function generatePrintsCatalogOfferSchema(
     "@context": "https://schema.org",
     "@type": "Product",
     "@id": `${url}#catalog-product`,
+    sku: "JE-COLLECTION",
+    mpn: "JARAL-COLLECTION",
     name: isEn
       ? "JARAL Numbered Limited Edition Fine Art Prints"
       : "Láminas Fine Art de Edición Limitada JARAL",
@@ -600,6 +650,7 @@ export function generatePrintsCatalogOfferSchema(
       highPrice: toAmount(priceRanges.coleccion.max),
       offerCount: String(printableCount),
       availability: "https://schema.org/InStock",
+      hasMerchantReturnPolicy: returnPolicy,
       url,
       seller: { "@id": absoluteUrl("/#organization") },
       offers: formatOffers,
@@ -682,6 +733,7 @@ export function generateGiftCardProductSchema(lang: SiteLang, tiersEur: number[]
     "@context": "https://schema.org",
     "@type": "Product",
     "@id": `${url}#giftcard`,
+    sku: "JE-GIFTCARD",
     name: isEn ? "JARAL Fine Art Gift Card" : "Tarjeta Regalo Fine Art JARAL",
     description: isEn
       ? "Digital gift card redeemable for 12 months on any numbered limited-edition Fine Art print on professional archival Fine Art paper."
@@ -696,9 +748,29 @@ export function generateGiftCardProductSchema(lang: SiteLang, tiersEur: number[]
       lowPrice: String(toAmount(Math.min(...tiersEur))),
       highPrice: String(toAmount(Math.max(...tiersEur))),
       offerCount: String(tiersEur.length),
+      priceValidUntil: "2027-12-31",
       availability: "https://schema.org/InStock",
+      itemCondition: "https://schema.org/NewCondition",
+      hasMerchantReturnPolicy: buildMerchantReturnPolicy(lang),
+      shippingDetails: {
+        "@type": "OfferShippingDetails",
+        shippingRate: {
+          "@type": "MonetaryAmount",
+          value: "0.00",
+          currency,
+        },
+        shippingDestination: {
+          "@type": "DefinedRegion",
+          addressCountry: isEn ? ["US", "CA", "GB", "ES"] : ["ES", "DE", "FR", "GB", "US"],
+        },
+        deliveryTime: {
+          "@type": "ShippingDeliveryTime",
+          handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 0, unitCode: "DAY" },
+          transitTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 0, unitCode: "DAY" },
+        },
+      },
       url,
-      seller: { "@type": "Organization", name: "JARAL", url: absoluteUrl("/") },
+      seller: { "@id": absoluteUrl("/#organization") },
     },
   };
 }
@@ -743,11 +815,26 @@ export function generateCategoryCollectionSchema(
     description: isEn ? info.descriptionEn : info.description,
     url: catUrl,
     inLanguage: isEn ? "en-US" : "es-ES",
+    isPartOf: { "@id": absoluteUrl("/#website") },
     numberOfItems: photos.length,
     author: {
       "@type": "Person",
       "@id": absoluteUrl("/#author"),
       name: "Javier Espinosa Martínez",
+    },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: photos.length,
+      itemListElement: photos.map((raw, index) => {
+        const p = getLocalizedPhoto(raw, lang);
+        return {
+          "@type": "ListItem",
+          position: index + 1,
+          name: p.title,
+          url: absoluteUrl(localizeHref(`/portfolio/${p.slug}`, lang)),
+          image: absoluteUrl(p.image),
+        };
+      }),
     },
     image: photos.map((raw) => {
       const p = getLocalizedPhoto(raw, lang);
@@ -779,21 +866,40 @@ export function generateProjectSchema(
   const project = getLocalizedProject(rawProject, lang);
   const licenseUrl = absoluteUrl(localizeHref("/licensing", lang));
 
+  const projectUrl = absoluteUrl(localizeHref(`/projects/${project.slug}`, lang));
   return {
     "@context": "https://schema.org",
     "@type": "ImageGallery",
+    "@id": projectUrl,
     name: project.title,
     headline: project.subtitle,
     description: project.description,
-    url: absoluteUrl(localizeHref(`/projects/${project.slug}`, lang)),
+    url: projectUrl,
     inLanguage: lang === "en" ? "en-US" : "es-ES",
     dateCreated: project.year,
+    dateModified: "2026-12-12",
+    isPartOf: { "@id": absoluteUrl("/#website") },
     author: {
       "@type": "Person",
+      "@id": absoluteUrl("/#author"),
       name: "Javier Espinosa Martínez",
       url: absoluteUrl(localizeHref("/about", lang)),
     },
     about: project.discipline,
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: photos.length,
+      itemListElement: photos.map((raw, index) => {
+        const p = getLocalizedPhoto(raw, lang);
+        return {
+          "@type": "ListItem",
+          position: index + 1,
+          name: p.title,
+          url: absoluteUrl(localizeHref(`/portfolio/${p.slug}`, lang)),
+          image: absoluteUrl(p.image),
+        };
+      }),
+    },
     image: photos.map((raw) => {
       const p = getLocalizedPhoto(raw, lang);
       return {
@@ -1014,7 +1120,7 @@ export function generateArticleSchema({
     ...(image ? { image: absoluteUrl(image) } : {}),
     ...(wordCount && wordCount > 0 ? { wordCount } : {}),
     ...(isoDate ? { datePublished: isoDate } : {}),
-    dateModified: isoDate && isoDate > "2026-12-07" ? isoDate : "2026-12-07",
+    dateModified: isoDate && isoDate > "2026-12-12" ? isoDate : "2026-12-12",
     author: {
       "@type": "Person",
       "@id": absoluteUrl("/#author"),
@@ -1056,5 +1162,28 @@ export function generateContactPageSchema(lang: SiteLang) {
     inLanguage: isEn ? "en-US" : "es-ES",
     mainEntity: { "@id": absoluteUrl("/#author") },
     isPartOf: { "@id": absoluteUrl("/#website") },
+  };
+}
+
+export function generateHomeShowcaseSchema(
+  lang: SiteLang,
+  items: Array<{ title: string; slug: string; image: string }>
+) {
+  const isEn = lang === "en";
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": absoluteUrl("/#featured-works"),
+    name: isEn
+      ? "JARAL Featured Fine Art Prints & Collections"
+      : "Obras Destacadas y Láminas Fine Art de JARAL",
+    numberOfItems: items.length,
+    itemListElement: items.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.title,
+      url: absoluteUrl(localizeHref(`/portfolio/${item.slug}`, lang)),
+      image: absoluteUrl(item.image),
+    })),
   };
 }

@@ -4,7 +4,7 @@ import { SERVICE_LANDINGS } from "@/data/service-landings";
 import { SERVICE_LANDINGS_EN } from "@/data/service-landings-en";
 import { CUADERNO_POSTS, SITE_CONFIG } from "@/data/site-config";
 import { DEFAULT_EUR_USD_RATE, eurToUsd } from "@/lib/fx-constants";
-import { getLocalizedPhoto } from "@/lib/i18n-works";
+import { getLocalizedPhoto, getLocalizedProject } from "@/lib/i18n-works";
 import { SITE_URL } from "@/lib/metadata";
 import {
   getAllPhotos,
@@ -90,16 +90,19 @@ export function buildLlmsSummary(): string {
 }
 
 export function buildLlmsFull(): string {
+  const allPhotos = getAllPhotos();
   const printable = getPrintablePhotos();
+  const archiveOnly = allPhotos.filter((p) => !p.prints);
   const series = getAllProjects();
 
   const lines: string[] = [
     buildLlmsSummary().trimEnd(),
     ``,
     `## Monograph Series (${series.length})`,
-    ...series.map(
-      (s) => `- **${s.title}** (${s.location}, ${s.year}): ${s.description} — ${SITE_URL}/projects/${s.slug}`
-    ),
+    ...series.map((s) => {
+      const enSeries = getLocalizedProject(s, "en");
+      return `- **${enSeries.title}** (*${s.title}* · ${enSeries.location}, ${s.year}): ${enSeries.description} — ${SITE_URL}/en/projects/${s.slug} | ${SITE_URL}/projects/${s.slug}`;
+    }),
     ``,
     `## Complete Limited-Edition Print Catalog (${printable.length} Editions)`,
   ];
@@ -110,9 +113,25 @@ export function buildLlmsFull(): string {
     const minUsd = eurToUsd(minEur, DEFAULT_EUR_USD_RATE);
     const ed = getEditionAvailability(raw);
     const loc = en.location ? ` · ${en.location}` : "";
+    const cond =
+      raw.category === "fauna-naturaleza" && raw.condiciones && raw.condiciones !== "sin indicar"
+        ? ` · ${raw.condiciones === "santuario" ? "Sanctuary" : "Wild"}`
+        : "";
     lines.push(
-      `- **${en.title}** / *${raw.title}*${loc} · Ed. ${ed.remaining}/${ed.total} left · From €${minEur} (~$${minUsd} USD) · ${raw.camera} (${raw.focalLength}) — ${SITE_URL}/en/portfolio/${raw.slug} | ${SITE_URL}/portfolio/${raw.slug}`
+      `- **${en.title}** / *${raw.title}*${loc}${cond} · Ed. ${ed.remaining}/${ed.total} left · From €${minEur} (~$${minUsd} USD, max format: ${raw.maxRecommendedFormat}) · ${raw.camera} (${raw.focalLength}) — ${SITE_URL}/en/portfolio/${raw.slug} | ${SITE_URL}/portfolio/${raw.slug}`
     );
+  }
+
+  if (archiveOnly.length > 0) {
+    lines.push(``);
+    lines.push(`## Historic Rally & Documentary Archive Works (${archiveOnly.length} Works)`);
+    for (const raw of archiveOnly) {
+      const en = getLocalizedPhoto(raw, "en");
+      const loc = en.location ? ` · ${en.location}` : "";
+      lines.push(
+        `- **${en.title}** / *${raw.title}*${loc} · ${raw.camera} (${raw.focalLength}) · ${raw.licensing ? "Editorial/Crew Licensing" : "Exhibition Archive Only"} — ${SITE_URL}/en/portfolio/${raw.slug} | ${SITE_URL}/portfolio/${raw.slug}`
+      );
+    }
   }
 
   return `${lines.join("\n")}\n`;

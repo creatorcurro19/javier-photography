@@ -116,8 +116,8 @@ export const CATEGORY_METADATA: Record<
       "Fotografiar animales exige paciencia y distancia. Con el teleobjetivo de 600mm trabajo en distintos entornos: lugar y condiciones se indican en cada ficha.",
     descriptionEn:
       "Photographing wildlife takes patience and distance. Location and conditions are indicated on each work's sheet.",
-    seoTitle: "Fauna y Naturaleza | Javier Espinosa",
-    seoTitleEn: "Wildlife & Nature Fine Art Prints | Javier Espinosa",
+    seoTitle: "Fotografía de Fauna 600mm y Láminas Fine Art | JARAL",
+    seoTitleEn: "Wildlife & Bird Fine Art Prints at 600mm | JARAL",
     seoDescription:
       "Fotografía de fauna y aves a 600mm en Tenerife, España, Alemania y Austria. Lugar y condiciones en cada ficha. Copias Fine Art y licencias.",
     seoDescriptionEn:
@@ -147,8 +147,8 @@ export const CATEGORY_METADATA: Record<
       "Un paisaje no necesita grandes artificios cuando la luz acompaña. Desde el Teide al amanecer o la niebla cerrada en los montes de Anaga hasta las dunas del Sahara y el relieve del Atlas, son lugares donde apetece detenerse a mirar.",
     descriptionEn:
       "A landscape needs very little when the light is right. From Mount Teide at dawn and the mist in Anaga's laurel forests to the dunes of the Sahara and the ridges of the High Atlas—places that invite you to stop and look.",
-    seoTitle: "Paisajes y Territorio | Javier Espinosa",
-    seoTitleEn: "Fine Art Landscape Photography Prints | Javier Espinosa",
+    seoTitle: "Láminas de Paisajes Volcánicos, Teide y Sahara | JARAL",
+    seoTitleEn: "Volcanic & Desert Landscape Fine Art Prints | JARAL",
     seoDescription:
       "Fotografía de paisaje en Tenerife (Teide, Anaga), Sahara, Alto Atlas y Península. Copias en papel Fine Art profesional de archivo.",
     seoDescriptionEn:
@@ -174,8 +174,8 @@ export const CATEGORY_METADATA: Record<
       "En un rally pasan muchas cosas fuera de la trazada. Están los coches clásicos apurando una frenada o levantando rueda en una horquilla, pero también los mecánicos bajo la carpa, las notas sobre el capó y los detalles de carrocerías con décadas de historia.",
     descriptionEn:
       "There is more to a rally than the racing line. There are classic cars braking late into a hairpin or lifting an inside wheel, but also mechanics working under the tent, pacenotes spread across a hood, and the worn details of bodywork with decades of history.",
-    seoTitle: "Coches y Rally Histórico | Javier Espinosa",
-    seoTitleEn: "Historic Rally & Motorsport Art Prints | Javier Espinosa",
+    seoTitle: "Fotografía de Rally Clásico y Motorsport | JARAL",
+    seoTitleEn: "Historic Rally & Classic Car Art Prints | JARAL",
     seoDescription:
       "Fotografía de rally histórico en Tenerife (52º Rallye Orvecame Isla Tenerife Histórico, El Tanque), vehículos clásicos y asistencia.",
     seoDescriptionEn:
@@ -204,8 +204,8 @@ export const CATEGORY_METADATA: Record<
       "Me atraen los edificios que guardan la huella del tiempo: casas de granito y entramado de madera en pueblos antiguos, patios de azulejo y yeso, ruinas tomadas por la vegetación o la luz de una farola sobre una fachada a medianoche.",
     descriptionEn:
       "I am drawn to buildings that show the passage of time: granite and timber houses in old villages, tiled courtyards, ruins slowly reclaimed by vegetation, or the warm glow of a streetlamp against a facade late at night.",
-    seoTitle: "Arquitectura y Espacio Urbano | Javier Espinosa",
-    seoTitleEn: "Architectural & Urban Fine Art Prints | Javier Espinosa",
+    seoTitle: "Fotografía de Arquitectura y Luz Natural | JARAL",
+    seoTitleEn: "Architectural & Urban Fine Art Prints | JARAL",
     seoDescription:
       "Fotografía de arquitectura y espacio urbano en Tenerife, Villanueva de la Vera, Cádiz y Marrakech por Javier Espinosa.",
     seoDescriptionEn:
@@ -233,8 +233,8 @@ export const CATEGORY_METADATA: Record<
       "Talleres donde se sigue trabajando el hierro o la madera a mano, secaderos de pimientos al sol, mercados de barrio y escenas de calle sin posar. Fotografías que buscan registrar cómo son los lugares y quienes los habitan sin interrumpir lo que está pasando.",
     descriptionEn:
       "Workshops where iron and cedar are still shaped by hand, peppers drying in the sun, neighborhood markets, and unposed street scenes. Photographs meant to record places and the people in them without interrupting what is happening.",
-    seoTitle: "Documental y Tradición | Javier Espinosa",
-    seoTitleEn: "Documentary & Craft Fine Art Prints | Javier Espinosa",
+    seoTitle: "Fotografía Documental, Oficios y Cultura | JARAL",
+    seoTitleEn: "Documentary & Heritage Fine Art Prints | JARAL",
     seoDescription:
       "Fotografía documental sobre oficios manuales, Cruces de Mayo en Los Realejos, vida rural en La Vera y talleres de Marrakech.",
     seoDescriptionEn:

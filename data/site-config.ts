@@ -155,7 +155,7 @@ export const CUADERNO_POSTS: CuadernoPost[] = [
     },
     "en": {
       "title": "Dawn light and trade-wind mist: Teide to Anaga",
-      "subtitle": "From pre-sunrise frost on Mount Teide to misty laurel forests in Anaga and the volcanic coast.",
+      "subtitle": "From pre-sunrise frost on Mount Teide to misty laurel forests in Anaga and Tenerife's black Atlantic basalt coast with 18–150mm natural light.",
       "date": "2026-11-28",
       "categoryLabel": "Landscapes & Territory",
       "ctaLabel": "Explore Between Mist & Volcano series",

@@ -112,9 +112,9 @@ export const SERVICE_LANDINGS_EN: Record<string, ServiceLandingTranslation> = {
   "fotografo-arquitectura-espacio-urbano": {
     kicker: "Architecture · Heritage & Urban Geometry",
     title: "Architecture, Heritage & Interior Photography",
-    seoTitle: "Architecture & Heritage Photographer | JARAL",
+    seoTitle: "Architectural, Hotel & Heritage Photographer | JARAL",
     seoDescription:
-      "Natural-light architectural, heritage, and interior space photography for design studios, publishers, and architects.",
+      "Natural-light architectural, heritage, and boutique hotel photography for design studios, publishers, and architects across Europe.",
     subtitle:
       "Considered visual documentation of built architecture, heritage restoration, and interior spaces—respecting geometry, scale, and natural light.",
     intro: [
@@ -255,9 +255,9 @@ export const SERVICE_LANDINGS_EN: Record<string, ServiceLandingTranslation> = {
   "licencias-fotografia-fauna-naturaleza": {
     kicker: "Wildlife & Nature · 600mm Archive",
     title: "Wildlife Photography & Nature Editorial Licensing",
-    seoTitle: "Wildlife & Nature Image Licensing | JARAL",
+    seoTitle: "Wildlife & Bird Image Licensing (600mm) | JARAL",
     seoDescription:
-      "Rights-Managed 16-bit TIFF wildlife and birdlife licensing at 600mm for magazines, publishers, and conservation projects.",
+      "Rights-Managed 16-bit TIFF wildlife & bird licensing at 600mm from Tenerife, Spain, Germany & Austria for publishers and conservation.",
     subtitle:
       "Rights-Managed editorial licensing and field documentation at 600mm, transparently indicating real location and conditions on every work.",
     intro: [
@@ -275,7 +275,7 @@ export const SERVICE_LANDINGS_EN: Record<string, ServiceLandingTranslation> = {
     technicalSpecs: [
       { label: "Optical reach", value: "Sigma 150-600mm f/5-6.3 Contemporary (960mm eq. APS-C)" },
       { label: "Archive resolution", value: "32.5 Megapixels · Genuine RAW capture" },
-      { label: "Documented areas", value: "Monfragüe, Sierra de Gredos, Candelario, Canary Islands" },
+      { label: "Documented areas", value: "Canary Islands, Monfragüe, Gredos, Germany, Austria" },
       { label: "License model", value: "Editorial & Commercial Rights-Managed (RM)" },
     ],
     process: [

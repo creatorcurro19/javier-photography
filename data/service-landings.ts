@@ -62,7 +62,7 @@ export const SERVICE_LANDINGS: ServiceLanding[] = [
     serviceId: "rally-motor",
     kicker: "Motorsport · Rally Histórico & Competición",
     title: "Fotografía de Rally, Motorsport y Automovilismo Clásico",
-    seoTitle: "Fotógrafo de Rally y Motorsport | JARAL",
+    seoTitle: "Fotógrafo de Rally Histórico y Motorsport | JARAL",
     seoDescription:
       "Cobertura fotográfica de rallyes, tramos cronometrados, parques de asistencia y vehículos clásicos en Tenerife y bajo encargo.",
     subtitle: `Cobertura integral de tramo cronometrado, asistencia y paddock para escuderías, pilotos y organizadores desde ${SERVICE_AREA.base} con desplazamientos a toda España.`,
@@ -140,7 +140,7 @@ export const SERVICE_LANDINGS: ServiceLanding[] = [
     serviceId: "arquitectura-territorio",
     kicker: "Arquitectura · Patrimonio & Geometría Urbana",
     title: "Fotografía de Arquitectura, Patrimonio e Interiorismo",
-    seoTitle: "Fotógrafo de Arquitectura | JARAL",
+    seoTitle: "Fotógrafo de Arquitectura, Hoteles y Espacios | JARAL",
     seoDescription:
       "Documentación fotográfica de arquitectura contemporánea, patrimonio histórico, hoteles y espacio urbano por Javier Espinosa Martínez.",
     subtitle:
@@ -216,7 +216,7 @@ export const SERVICE_LANDINGS: ServiceLanding[] = [
     serviceId: "documental-editorial",
     kicker: "Documental · Oficios, Territorio y Editorial",
     title: "Proyectos Documentales y Fotografía Editorial",
-    seoTitle: "Proyectos Documentales | JARAL",
+    seoTitle: "Proyectos Documentales y Fotografía Editorial | JARAL",
     seoDescription:
       "Encargos de fotografía documental, reportajes de oficios tradicionales, memoria rural y cobertura editorial por Javier Espinosa Martínez desde Tenerife.",
     subtitle:
@@ -291,9 +291,9 @@ export const SERVICE_LANDINGS: ServiceLanding[] = [
     serviceId: "licencias-fauna",
     kicker: "Fauna y Naturaleza · Archivo a 600mm",
     title: "Fotografía de Fauna y Licencias Editoriales de Naturaleza",
-    seoTitle: "Fauna y Licencias Editoriales | JARAL",
+    seoTitle: "Licencias Editoriales de Fauna 600mm y Naturaleza | JARAL",
     seoDescription:
-      "Archivo fotográfico y licencias editoriales de fauna, aves y espacios naturales (Tenerife, Monfragüe, Sierra de Gredos) capturados a 600mm con luz natural.",
+      "Archivo fotográfico y licencias editoriales de fauna a 600mm (Tenerife, Monfragüe, Gredos, Alemania y Austria) en luz natural.",
     subtitle:
       "Licencias de reproducción editorial y encargos de documentación ambiental a 600mm, indicando en cada obra el lugar real y las condiciones de la toma.",
     category: "fauna-naturaleza",
@@ -313,7 +313,7 @@ export const SERVICE_LANDINGS: ServiceLanding[] = [
     technicalSpecs: [
       { label: "Alcance óptico", value: "Sigma 150-600mm f/5-6.3 Contemporary (960mm equiv. APS-C)" },
       { label: "Resolución de archivo", value: "32,5 Megapíxeles · RAW sin alteración generativa" },
-      { label: "Enclaves documentados", value: "Monfragüe, Sierra de Gredos, Candelario, Canarias" },
+      { label: "Enclaves documentados", value: "Canarias, Monfragüe, Sierra de Gredos, Alemania, Austria" },
       { label: "Modalidad de cesión", value: "Licencia Editorial y Comercial Rights-Managed" },
     ],
     process: [
@@ -360,7 +360,7 @@ export const SERVICE_LANDINGS: ServiceLanding[] = [
     serviceId: "prints-interiorismo",
     kicker: "Ediciones Limitadas · Papel Fine Art Profesional",
     title: "Obra Gráfica Fine Art para Coleccionismo e Interiorismo",
-    seoTitle: "Copias Fine Art e Interiorismo | JARAL",
+    seoTitle: "Láminas Fine Art para Coleccionismo e Interiorismo | JARAL",
     seoDescription:
       "Impresiones Fine Art de edición limitada en papel Fine Art profesional de archivo para coleccionistas, interioristas y hoteles.",
     subtitle:

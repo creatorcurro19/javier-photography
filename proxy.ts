@@ -40,7 +40,9 @@ export function proxy(request: NextRequest) {
 
     const ua = request.headers.get("user-agent") ?? "";
     if (CRAWLER_RE.test(ua)) {
-      return NextResponse.next();
+      const res = NextResponse.next();
+      res.headers.set("Vary", "Accept-Language, Cookie, x-vercel-ip-country");
+      return res;
     }
 
     const country = (request.headers.get("x-vercel-ip-country") ?? "").toUpperCase();
@@ -62,7 +64,9 @@ export function proxy(request: NextRequest) {
       return res;
     }
 
-    return NextResponse.next();
+    const res = NextResponse.next();
+    res.headers.set("Vary", "Accept-Language, Cookie, x-vercel-ip-country");
+    return res;
   }
 
   return new NextResponse("Forbidden", {
