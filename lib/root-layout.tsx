@@ -16,6 +16,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { LangProvider } from "@/lib/i18n";
 import type { SiteLang } from "@/lib/i18n-helpers";
 import { SITE_URL } from "@/lib/metadata";
+import { getAllPhotos, PHOTO_CATEGORIES } from "@/lib/photos";
 import { generatePersonSchema } from "@/lib/schema";
 
 export const sharedViewport: Viewport = {
@@ -125,6 +126,9 @@ export function SiteRootShell({
   hideChrome?: boolean;
   children: ReactNode;
 }) {
+  const totalWorks = getAllPhotos().length;
+  const totalCategories = PHOTO_CATEGORIES.length;
+
   return (
     <html
       lang={lang}
@@ -145,7 +149,7 @@ export function SiteRootShell({
                   : "Saltar al contenido principal"}
               </a>
               <JsonLd data={generatePersonSchema(lang)} />
-              <Navbar />
+              <Navbar totalWorks={totalWorks} totalCategories={totalCategories} />
               <main id="main-content">{children}</main>
               <SavedCollectionDrawer />
               <CartDrawer />

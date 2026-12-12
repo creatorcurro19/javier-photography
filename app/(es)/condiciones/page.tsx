@@ -1,4 +1,4 @@
-import { CondicionesView, getCondicionesMetadata } from "@/lib/page-views";
+import { CondicionesView, getCondicionesMetadata } from "@/lib/views/legal";
 
 export const metadata = getCondicionesMetadata("es");
 

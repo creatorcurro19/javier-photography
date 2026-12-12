@@ -12,7 +12,13 @@ import { SITE_CONFIG, SITE_SETTINGS } from "@/data/site-config";
 import { useLanguage } from "@/lib/i18n";
 import { normalizeRoutePath } from "@/lib/i18n-helpers";
 
-export default function Navbar() {
+export default function Navbar({
+  totalWorks = 111,
+  totalCategories = 5,
+}: {
+  totalWorks?: number;
+  totalCategories?: number;
+}) {
   const pathname = normalizeRoutePath(usePathname() || "/");
   const { t } = useLanguage();
   const progressRef = useRef<HTMLDivElement | null>(null);
@@ -122,7 +128,7 @@ export default function Navbar() {
           <CurrencyToggle variant="compact" />
           <LanguageToggle />
           <CartButton />
-          <MobileNav />
+          <MobileNav totalWorks={totalWorks} totalCategories={totalCategories} />
         </div>
       </div>
 

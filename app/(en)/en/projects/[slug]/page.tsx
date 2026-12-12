@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import {
   ProjectDetailView,
   getProjectDetailMetadata,
-} from "@/lib/page-views";
+} from "@/lib/views/projects";
 import { getAllProjects } from "@/lib/photos";
 
 type PageProps = {

@@ -5,16 +5,18 @@ import Link from "@/components/ui/LocalizedLink";
 import Container from "@/components/ui/Container";
 import PrintCardAction from "@/components/cart/PrintCardAction";
 import { useLanguage } from "@/lib/i18n";
-import { getLocalizedPhoto } from "@/lib/i18n-works";
-import { getCollectorFavoritePrints, getPrintablePhotos } from "@/lib/photos";
+import type { CollectorFavoriteItem } from "@/lib/home-data";
 
-const ALL_PRINTABLE_COUNT = getPrintablePhotos().length;
-const FAVORITES = getCollectorFavoritePrints(6);
+export default function CollectorFavorites({
+  items,
+  totalPrintableCount,
+}: {
+  items: CollectorFavoriteItem[];
+  totalPrintableCount: number;
+}) {
+  const { t } = useLanguage();
 
-export default function CollectorFavorites() {
-  const { lang, t } = useLanguage();
-
-  if (FAVORITES.length === 0) return null;
+  if (items.length === 0) return null;
 
   return (
     <section
@@ -34,8 +36,8 @@ export default function CollectorFavorites() {
           >
             <span>
               {t(
-                `Ver las ${ALL_PRINTABLE_COUNT} láminas disponibles`,
-                `Browse all ${ALL_PRINTABLE_COUNT} prints`
+                `Ver las ${totalPrintableCount} láminas disponibles`,
+                `Browse all ${totalPrintableCount} prints`
               )}
             </span>
             <span>→</span>
@@ -43,47 +45,43 @@ export default function CollectorFavorites() {
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {FAVORITES.map((rawPhoto) => {
-            const photo = getLocalizedPhoto(rawPhoto, lang);
+          {items.map(({ rawPhoto, title, alt, location }) => (
+            <article key={rawPhoto.id} className="group flex flex-col">
+              <Link
+                href={`/portfolio/${rawPhoto.slug}`}
+                className="relative block aspect-[4/3] w-full overflow-hidden bg-[#121316]"
+              >
+                <Image
+                  src={rawPhoto.image}
+                  alt={alt}
+                  fill
+                  sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 31vw"
+                  quality={85}
+                  className="object-cover transition duration-700 ease-out group-hover:scale-[1.02]"
+                />
+              </Link>
 
-            return (
-              <article key={photo.id} className="group flex flex-col">
-                <Link
-                  href={`/portfolio/${photo.slug}`}
-                  className="relative block aspect-[4/3] w-full overflow-hidden bg-[#121316]"
-                >
-                  <Image
-                    src={photo.image}
-                    alt={photo.alt}
-                    fill
-                    sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 31vw"
-                    quality={85}
-                    className="object-cover transition duration-700 ease-out group-hover:scale-[1.02]"
-                  />
-                </Link>
-
-                <div className="mt-3.5 flex items-baseline justify-between gap-3">
-                  <div className="min-w-0">
-                    <h3 className="truncate font-serif text-lg sm:text-xl font-light text-[#F7F4EE]">
-                      <Link
-                        href={`/portfolio/${photo.slug}`}
-                        className="transition hover:text-[#C5A880]"
-                      >
-                        {photo.title}
-                      </Link>
-                    </h3>
-                    {photo.location && (
-                      <p className="mt-0.5 truncate text-xs text-[#8E8A80]">
-                        {photo.location}
-                      </p>
-                    )}
-                  </div>
-
-                  <PrintCardAction photo={rawPhoto} />
+              <div className="mt-3.5 flex items-baseline justify-between gap-3">
+                <div className="min-w-0">
+                  <h3 className="truncate font-serif text-lg sm:text-xl font-light text-[#F7F4EE]">
+                    <Link
+                      href={`/portfolio/${rawPhoto.slug}`}
+                      className="transition hover:text-[#C5A880]"
+                    >
+                      {title}
+                    </Link>
+                  </h3>
+                  {location && (
+                    <p className="mt-0.5 truncate text-xs text-[#8E8A80]">
+                      {location}
+                    </p>
+                  )}
                 </div>
-              </article>
-            );
-          })}
+
+                <PrintCardAction photo={rawPhoto} />
+              </div>
+            </article>
+          ))}
         </div>
       </Container>
     </section>

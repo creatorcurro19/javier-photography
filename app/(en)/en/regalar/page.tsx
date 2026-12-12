@@ -11,7 +11,7 @@ import {
 
 export const metadata: Metadata = buildPageMetadata({
   lang: "en",
-  title: "Fine Art Digital Gift Card | JARAL",
+  title: "Fine Art Photography Print Gift Card | JARAL",
   description:
     "Gift a limited-edition Fine Art photography print on archival Fine Art paper. Instant Stripe redemption code + printable voucher valid 12 months.",
   path: "/regalar",

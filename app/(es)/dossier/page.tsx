@@ -1,4 +1,4 @@
-import { DossierView, getDossierMetadata } from "@/lib/page-views";
+import { DossierView, getDossierMetadata } from "@/lib/views/info";
 
 export const metadata = getDossierMetadata("es");
 

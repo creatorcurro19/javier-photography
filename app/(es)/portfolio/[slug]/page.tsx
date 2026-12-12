@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import {
   PortfolioSlugView,
   getPortfolioSlugMetadata,
-} from "@/lib/page-views";
+} from "@/lib/views/portfolio";
 import { getAllPhotoSlugs, PHOTO_CATEGORIES } from "@/lib/photos";
 
 type PageProps = {

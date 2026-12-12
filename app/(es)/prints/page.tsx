@@ -1,4 +1,4 @@
-import { PrintsView, getPrintsMetadata } from "@/lib/page-views";
+import { PrintsView, getPrintsMetadata } from "@/lib/views/prints";
 
 export const metadata = getPrintsMetadata("es");
 

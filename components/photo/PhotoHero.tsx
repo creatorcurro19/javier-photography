@@ -133,6 +133,7 @@ export default function PhotoHero({ photo: rawPhoto, categoryPhotos }: PhotoHero
                 width={photo.width}
                 height={photo.height}
                 priority
+                fetchPriority="high"
                 draggable={false}
                 placeholder="blur"
                 blurDataURL={DARK_BLUR_DATA_URL}

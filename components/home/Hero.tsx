@@ -4,137 +4,27 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
 import Link from "@/components/ui/LocalizedLink";
 import { useLanguage } from "@/lib/i18n";
-import { getLocalizedPhoto } from "@/lib/i18n-works";
-
-import {
-  getAllPhotos,
-  getPhotoBySlug,
-  getPhotosByCategory,
-} from "@/lib/photos";
-import { CATEGORY_METADATA, type Photo, type PhotoCategory } from "@/types/photo";
-
-interface HeroSlide {
-  id: string;
-  slug: string;
-  category: PhotoCategory;
-  disciplineEs: string;
-  disciplineEn: string;
-  work?: Photo;
-  fallbackTitleEs: string;
-  fallbackTitleEn: string;
-  image: string;
-  position: string;
-}
-
-const HERO_SLIDE_CONFIG: {
-  id: string;
-  slug: string;
-  category: PhotoCategory;
-  disciplineEs: string;
-  disciplineEn: string;
-  position: string;
-}[] = [
-  {
-    id: "landscapes",
-    slug: "mar-de-dunas-al-ocaso",
-    category: "paisajes-documental",
-    disciplineEs: "TERRITORIO",
-    disciplineEn: "LANDSCAPE",
-    position: "object-[center_48%]",
-  },
-  {
-    id: "peaks",
-    slug: "cumbre-nevada-al-alba",
-    category: "paisajes-documental",
-    disciplineEs: "PAISAJE MINERAL",
-    disciplineEn: "VOLCANIC PEAKS",
-    position: "object-[center_36%]",
-  },
-  {
-    id: "wildlife",
-    slug: "mirada-del-lince-boreal",
-    category: "fauna-naturaleza",
-    disciplineEs: "FAUNA Y NATURALEZA",
-    disciplineEn: "WILDLIFE & NATURE",
-    position: "object-[center_30%]",
-  },
-  {
-    id: "anaga-wildlife",
-    slug: "cuervo-canario-ante-las-cumbres",
-    category: "fauna-naturaleza",
-    disciplineEs: "FAUNA Y TERRITORIO",
-    disciplineEn: "WILDLIFE & TERRITORY",
-    position: "object-[center_45%]",
-  },
-  {
-    id: "documentary",
-    slug: "el-oficio-y-la-chispa",
-    category: "viajes-cultura",
-    disciplineEs: "DOCUMENTAL",
-    disciplineEn: "DOCUMENTARY",
-    position: "object-[center_38%]",
-  },
-];
-
-const HERO_SLIDES: HeroSlide[] = HERO_SLIDE_CONFIG.map((cfg, idx) => {
-  const slot = idx + 1;
-  const allPhotos = getAllPhotos();
-  const customHeroWork = allPhotos.find((p) => p.heroOrder === slot);
-  const catPhotos = getPhotosByCategory(cfg.category);
-  const work =
-    customHeroWork ??
-    getPhotoBySlug(cfg.slug) ??
-    catPhotos.find((p) => p.featured) ??
-    catPhotos[0];
-  const catMeta = customHeroWork ? CATEGORY_METADATA[customHeroWork.category] : undefined;
-  return {
-    id: cfg.id,
-    category: cfg.category,
-    position: cfg.position,
-    disciplineEs: catMeta?.code ?? cfg.disciplineEs,
-    disciplineEn: catMeta?.codeEn ?? cfg.disciplineEn,
-    slug: work?.slug ?? cfg.slug,
-    work,
-    fallbackTitleEs: cfg.disciplineEs,
-    fallbackTitleEn: cfg.disciplineEn,
-    image: work?.image ?? "/images/portfolio/hero/hero.jpg",
-  };
-});
+import type { HeroSlideData } from "@/lib/home-data";
 
 const DARK_BLUR_DATA_URL =
   "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxNicgaGVpZ2h0PScxMCc+PHJlY3Qgd2lkdGg9JzE2JyBoZWlnaHQ9JzEwJyBmaWxsPSclMjMxNTE2MTgnLz48L3N2Zz4=";
 
 const SLIDE_DURATION = 6500;
 
-export default function Hero() {
+export default function Hero({ slides }: { slides: HeroSlideData[] }) {
   const [activeSlide, setActiveSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const parallaxRef = useRef<HTMLDivElement | null>(null);
-  const { lang, t } = useLanguage();
-
-  const resolveSlideMeta = (slide: HeroSlide) => {
-    const localizedWork = slide.work ? getLocalizedPhoto(slide.work, lang) : undefined;
-    const discipline = lang === "en" ? slide.disciplineEn : slide.disciplineEs;
-    const title = localizedWork?.title ?? (lang === "en" ? slide.fallbackTitleEn : slide.fallbackTitleEs);
-    const altTitle = `${title} — ${discipline} ${t("por", "by")} Javier Espinosa Martínez`;
-    const location = localizedWork?.location
-      ? `${localizedWork.location}${
-          localizedWork.country && !localizedWork.location.includes(localizedWork.country)
-            ? ` · ${localizedWork.country}`
-            : ""
-        }`
-      : t("Archivo Fotográfico", "Photographic Archive");
-    return { discipline, title, altTitle, location };
-  };
+  const { t } = useLanguage();
 
   const nextSlide = useCallback(() => {
-    setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
-  }, []);
+    setActiveSlide((prev) => (prev + 1) % slides.length);
+  }, [slides.length]);
 
   const prevSlide = useCallback(() => {
-    setActiveSlide((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
-  }, []);
+    setActiveSlide((prev) => (prev - 1 + slides.length) % slides.length);
+  }, [slides.length]);
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
     setTouchStartX(e.touches[0].clientX);
@@ -208,11 +98,8 @@ export default function Hero() {
     };
   }, []);
 
-  const currentSlide = HERO_SLIDES[activeSlide];
-  const currentMeta = resolveSlideMeta(currentSlide);
-  const isCurrentPortrait = currentSlide.work
-    ? currentSlide.work.height > currentSlide.work.width
-    : false;
+  const currentSlide = slides[activeSlide] ?? slides[0];
+  const isCurrentPortrait = currentSlide?.isPortrait ?? false;
 
   return (
     <section
@@ -233,11 +120,10 @@ export default function Hero() {
         onTouchEnd={handleTouchEnd}
       >
         <div ref={parallaxRef} className="relative h-full w-full will-change-transform">
-        {HERO_SLIDES.map((slide, idx) => {
+        {slides.map((slide, idx) => {
           const isCurrent = idx === activeSlide;
-          const isNext = idx === (activeSlide + 1) % HERO_SLIDES.length;
+          const isNext = idx === (activeSlide + 1) % slides.length;
           if (!isCurrent && !isNext) return null;
-          const slideMeta = resolveSlideMeta(slide);
 
           return (
             <div
@@ -254,13 +140,14 @@ export default function Hero() {
               >
                 <Image
                   src={slide.image}
-                  alt={slideMeta.altTitle}
+                  alt={slide.altTitle}
                   fill
                   priority={idx === 0}
+                  fetchPriority={idx === 0 ? "high" : undefined}
                   loading={idx === 0 ? "eager" : "lazy"}
-                  placeholder="blur"
+                  placeholder={idx === 0 ? "empty" : "blur"}
                   draggable={false}
-                  blurDataURL={DARK_BLUR_DATA_URL}
+                  blurDataURL={idx === 0 ? undefined : DARK_BLUR_DATA_URL}
                   sizes="100vw"
                   quality={90}
                   className={`object-cover ${slide.position} select-none pointer-events-none`}
@@ -286,17 +173,16 @@ export default function Hero() {
       <div className="relative z-20 flex items-center justify-between gap-4 border-b border-white/[0.08] px-5 py-3 md:hidden">
         <Link href={`/portfolio/${currentSlide.slug}`} className="min-w-0 flex-1">
           <p className="truncate font-serif text-sm font-light text-[#F7F4EE]">
-            {currentMeta.title}
+            {currentSlide.title}
           </p>
-          <p className="truncate text-[11px] text-[#8E8A80]">
-            {currentMeta.location}
+          <p className="truncate text-[11px] text-[#9E998F]">
+            {currentSlide.location}
           </p>
         </Link>
 
         <div className="flex items-center gap-0.5 shrink-0" role="tablist" aria-label={t("Elegir portada", "Choose cover frame")}>
-          {HERO_SLIDES.map((slide, idx) => {
+          {slides.map((slide, idx) => {
             const isSelected = idx === activeSlide;
-            const slideTitle = resolveSlideMeta(slide).title;
             return (
               <button
                 key={slide.id}
@@ -304,12 +190,12 @@ export default function Hero() {
                 onClick={() => setActiveSlide(idx)}
                 role="tab"
                 aria-selected={isSelected}
-                aria-label={t(`Ver portada 0${idx + 1}: ${slideTitle}`, `View cover 0${idx + 1}: ${slideTitle}`)}
+                aria-label={t(`Ver portada 0${idx + 1}: ${slide.title}`, `View cover 0${idx + 1}: ${slide.title}`)}
                 className="flex min-h-[40px] min-w-[32px] items-center justify-center p-1 focus:outline-none cursor-pointer"
               >
                 <span
                   className={`font-mono text-[11px] pb-1 transition-colors border-b ${
-                    isSelected ? "border-[#C5A880] text-[#EBE7DF]" : "border-transparent text-[#7C7870]"
+                    isSelected ? "border-[#C5A880] text-[#EBE7DF]" : "border-transparent text-[#9B968D]"
                   }`}
                 >
                   0{idx + 1}
@@ -333,8 +219,8 @@ export default function Hero() {
 
             <p className="mt-3 max-w-md text-xs sm:text-sm font-light leading-relaxed text-[#EBE7DF]/85 [text-shadow:0_1px_12px_rgba(0,0,0,0.8)]">
               {t(
-                "Fotografía de autor y ediciones limitadas de Javier Espinosa en papel Fine Art profesional de archivo.",
-                "Fine Art photography & numbered editions by Javier Espinosa on professional archival paper."
+                "Fotógrafo de naturaleza y autoría en Tenerife: fauna a 600mm, paisaje volcánico y rally clásico en papel Fine Art de archivo.",
+                "Wildlife, Tenerife volcanic landscape & classic rally photography by Javier Espinosa on archival Fine Art paper."
               )}
             </p>
 
@@ -363,30 +249,29 @@ export default function Hero() {
               className="group/title"
             >
               <p className="font-serif text-base font-light text-[#F7F4EE] transition-colors group-hover/title:text-[#C5A880]">
-                {currentMeta.title}
+                {currentSlide.title}
               </p>
               <p className="text-[11px] text-[#A39E93] mt-0.5">
-                {currentMeta.location}
+                {currentSlide.location}
               </p>
             </Link>
 
             <div className="flex items-center gap-3 border-t border-white/15 pt-2.5">
-              {HERO_SLIDES.map((slide, idx) => {
+              {slides.map((slide, idx) => {
                 const isSelected = idx === activeSlide;
-                const slideTitle = resolveSlideMeta(slide).title;
                 return (
                   <button
                     key={slide.id}
                     type="button"
                     onClick={() => setActiveSlide(idx)}
-                    aria-label={t(`Ver portada 0${idx + 1}: ${slideTitle}`, `View cover 0${idx + 1}: ${slideTitle}`)}
+                    aria-label={t(`Ver portada 0${idx + 1}: ${slide.title}`, `View cover 0${idx + 1}: ${slide.title}`)}
                     className="py-1 font-mono text-[11px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C5A880] cursor-pointer"
                   >
                     <span
                       className={`pb-0.5 border-b ${
                         isSelected
                           ? "border-[#C5A880] text-[#F7F4EE]"
-                          : "border-transparent text-[#8E8A80] hover:text-[#EBE7DF]"
+                          : "border-transparent text-[#9B968D] hover:text-[#EBE7DF]"
                       }`}
                     >
                       0{idx + 1}

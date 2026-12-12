@@ -1,4 +1,4 @@
-import { ProjectsView, getProjectsMetadata } from "@/lib/page-views";
+import { ProjectsView, getProjectsMetadata } from "@/lib/views/projects";
 
 export const metadata = getProjectsMetadata("en");
 

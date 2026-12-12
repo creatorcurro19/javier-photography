@@ -3,7 +3,7 @@ import { SERVICE_LANDINGS } from "@/data/service-landings";
 import {
   ServiceLandingView,
   getServiceLandingMetadata,
-} from "@/lib/page-views";
+} from "@/lib/views/servicios";
 
 interface PageProps {
   params: Promise<{ slug: string }>;

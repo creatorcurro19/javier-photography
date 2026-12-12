@@ -2,17 +2,16 @@
 
 import ExhibitionGallery from "@/components/portfolio/ExhibitionGallery";
 import SectionHeader from "@/components/ui/SectionHeader";
-import { getRelatedPhotos } from "@/lib/photos";
 import type { Photo } from "@/types/photo";
 import { useLanguage } from "@/lib/i18n";
 
 type RelatedPhotosProps = {
   photo: Photo;
+  related: Photo[];
 };
 
-export default function RelatedPhotos({ photo }: RelatedPhotosProps) {
+export default function RelatedPhotos({ photo, related }: RelatedPhotosProps) {
   const { t } = useLanguage();
-  const related = getRelatedPhotos(photo);
 
   if (related.length === 0) {
     return null;

@@ -115,9 +115,16 @@ export function generatePersonSchema(lang: SiteLang = "es") {
   const isEn = lang === "en";
   return {
     "@context": "https://schema.org",
-    "@type": ["Person", "Photographer", "VisualArtist"],
+    "@type": "Person",
     "@id": absoluteUrl("/#author"),
     name: "Javier Espinosa Martínez",
+    hasOccupation: {
+      "@type": "Occupation",
+      name: isEn
+        ? "Fine Art, Wildlife & Documentary Photographer"
+        : "Fotógrafo Fine Art, de Naturaleza y Documental",
+      occupationalCategory: "Photographer",
+    },
     alternateName: [
       "JARAL",
       "JARAL Fine Art Editions",
@@ -970,6 +977,7 @@ export function generateArticleSchema({
   articleSection,
   author = "Javier Espinosa Martínez",
   datePublished,
+  wordCount,
   lang = "es",
 }: {
   headline: string;
@@ -979,6 +987,7 @@ export function generateArticleSchema({
   articleSection?: string;
   author?: string;
   datePublished?: string;
+  wordCount?: number;
   lang?: SiteLang;
 }) {
   const pageUrl = absoluteUrl(localizeHref(path, lang));
@@ -998,6 +1007,7 @@ export function generateArticleSchema({
     inLanguage: lang === "en" ? "en-US" : "es-ES",
     ...(articleSection ? { articleSection } : {}),
     ...(image ? { image: absoluteUrl(image) } : {}),
+    ...(wordCount && wordCount > 0 ? { wordCount } : {}),
     ...(isoDate ? { datePublished: isoDate } : {}),
     dateModified: isoDate && isoDate > "2026-12-07" ? isoDate : "2026-12-07",
     author: {

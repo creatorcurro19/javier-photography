@@ -86,6 +86,7 @@ export default function ServiceLandingContent({
                 alt={landing.title}
                 fill
                 priority
+                fetchPriority="high"
                 sizes="(max-width: 1024px) 100vw, 42vw"
                 quality={85}
                 className="object-cover"

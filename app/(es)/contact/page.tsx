@@ -1,4 +1,4 @@
-import { ContactView, getContactMetadata } from "@/lib/page-views";
+import { ContactView, getContactMetadata } from "@/lib/views/info";
 
 export const metadata = getContactMetadata("es");
 

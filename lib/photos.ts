@@ -1,5 +1,6 @@
 import { photos } from "@/data/photos";
 import { PROJECTS } from "@/data/projects";
+import { getEditionAvailability, type EditionAvailability } from "@/lib/edition";
 import {
   PHOTO_CATEGORIES,
   type Photo,
@@ -7,7 +8,7 @@ import {
   type Project,
 } from "@/types/photo";
 
-export { PHOTO_CATEGORIES };
+export { PHOTO_CATEGORIES, getEditionAvailability, type EditionAvailability };
 
 export function isPhotoCategory(value: string): value is PhotoCategory {
   return PHOTO_CATEGORIES.includes(value as PhotoCategory);
@@ -75,28 +76,6 @@ export function getPrintablePhotos(): Photo[] {
 
 export function getCollectorFavoritePrints(limit = 6): Photo[] {
   return getPrintablePhotos().slice(0, limit);
-}
-
-export interface EditionAvailability {
-  total: number;
-  sold: number;
-  remaining: number;
-  isLowStock: boolean;
-  isSoldOut: boolean;
-}
-
-export function getEditionAvailability(photo: Pick<Photo, "pricing">): EditionAvailability {
-  const total = Math.max(1, photo.pricing?.editionTotal ?? 25);
-  const rawSold = photo.pricing?.editionSold ?? 0;
-  const sold = Math.min(total, Math.max(0, Math.floor(rawSold)));
-  const remaining = Math.max(0, total - sold);
-  return {
-    total,
-    sold,
-    remaining,
-    isLowStock: remaining > 0 && remaining <= Math.min(3, Math.ceil(total * 0.25)),
-    isSoldOut: remaining === 0,
-  };
 }
 
 export function getLicensedPhotos(): Photo[] {

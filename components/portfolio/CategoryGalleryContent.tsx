@@ -146,11 +146,13 @@ const CATEGORY_CROSS_LINKS: Record<
 interface CategoryGalleryContentProps {
   category: PhotoCategory;
   photos: Photo[];
+  categoryCounts: { category: PhotoCategory; count: number }[];
 }
 
 export default function CategoryGalleryContent({
   category,
   photos,
+  categoryCounts,
 }: CategoryGalleryContentProps) {
   const { lang, t } = useLanguage();
   const info = CATEGORY_METADATA[category];
@@ -198,7 +200,7 @@ export default function CategoryGalleryContent({
         </header>
 
         <div className="mt-6">
-          <CategoryNav activeCategory={category} />
+          <CategoryNav activeCategory={category} categories={categoryCounts} />
         </div>
 
         <div className="mt-8">

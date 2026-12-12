@@ -1,4 +1,4 @@
-import { AboutView, getAboutMetadata } from "@/lib/page-views";
+import { AboutView, getAboutMetadata } from "@/lib/views/info";
 
 export const metadata = getAboutMetadata("es");
 

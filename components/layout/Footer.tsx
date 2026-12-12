@@ -154,7 +154,7 @@ export default function Footer() {
         </div>
 
         {/* Barra Inferior */}
-        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/[0.08] pt-6 text-[11px] font-mono tracking-wider text-[#8E8A80]/80 sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/[0.08] pt-6 text-[11px] font-mono tracking-wider text-[#9E998F] sm:flex-row sm:items-center">
           <p>
             © {new Date().getFullYear()} JARAL — Javier Espinosa Martínez.{" "}
             {t(

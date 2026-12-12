@@ -22,7 +22,7 @@ export default function LanguageToggle() {
         }
       }}
       hrefLang={nextLang === "en" ? "en-US" : "es-ES"}
-      aria-label={lang === "es" ? "Switch website to English" : "Cambiar idioma a Español"}
+      aria-label={lang === "es" ? "ES / EN — Switch website to English" : "ES / EN — Cambiar idioma a Español"}
       title={lang === "es" ? "Switch to English" : "Cambiar a Español"}
       className="flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 border border-white/[0.12] bg-[#151618] px-2 sm:px-3 py-2 font-mono text-[10px] uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#EBE7DF] transition hover:border-[#C5A880]/60 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C5A880]"
     >

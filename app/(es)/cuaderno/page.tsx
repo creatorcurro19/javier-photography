@@ -1,4 +1,4 @@
-import { CuadernoView, getCuadernoMetadata } from "@/lib/page-views";
+import { CuadernoView, getCuadernoMetadata } from "@/lib/views/cuaderno";
 
 export const metadata = getCuadernoMetadata("es");
 

@@ -4,68 +4,18 @@ import Image from "next/image";
 import Link from "@/components/ui/LocalizedLink";
 import ChillReveal from "@/components/ui/ChillReveal";
 import Container from "@/components/ui/Container";
-import { PHOTO_CATEGORIES, CATEGORY_METADATA, type Photo } from "@/types/photo";
-import { getAllPhotos, getPhotosByCategory } from "@/lib/photos";
+import { CATEGORY_METADATA } from "@/types/photo";
 import { useLanguage } from "@/lib/i18n";
+import type { CollectionOverviewItem } from "@/lib/home-data";
 
-interface CuratedWing {
-  category: (typeof PHOTO_CATEGORIES)[number];
-  aspectClass: string;
-  colSpanClass: string;
-}
-
-const WINGS_CONFIG: CuratedWing[] = [
-  {
-    category: "paisajes-documental",
-    aspectClass: "aspect-[16/10]",
-    colSpanClass: "lg:col-span-6",
-  },
-  {
-    category: "fauna-naturaleza",
-    aspectClass: "aspect-[16/10]",
-    colSpanClass: "lg:col-span-6",
-  },
-  {
-    category: "coches-rally",
-    aspectClass: "aspect-[3/2]",
-    colSpanClass: "lg:col-span-4",
-  },
-  {
-    category: "arquitectura-urbana",
-    aspectClass: "aspect-[3/2]",
-    colSpanClass: "lg:col-span-4",
-  },
-  {
-    category: "viajes-cultura",
-    aspectClass: "aspect-[3/2]",
-    colSpanClass: "lg:col-span-4",
-  },
-];
-
-const HERO_SLUGS = new Set([
-  "mar-de-dunas-al-ocaso",
-  "cumbre-nevada-al-alba",
-  "mirada-del-lince-boreal",
-  "cuervo-canario-ante-las-cumbres",
-  "el-oficio-y-la-chispa",
-]);
-
-function pickWingCover(catPhotos: Photo[]): Photo | undefined {
-  const customCover = catPhotos.find((p) => p.categoryCover);
-  if (customCover) return customCover;
-
-  const horizontal = catPhotos.filter((p) => p.width >= p.height);
-  return (
-    horizontal.find((p) => p.featured && !p.heroOrder && !HERO_SLUGS.has(p.slug)) ??
-    horizontal.find((p) => !p.heroOrder && !HERO_SLUGS.has(p.slug)) ??
-    horizontal[0] ??
-    catPhotos[0]
-  );
-}
-
-export default function CollectionsOverview() {
+export default function CollectionsOverview({
+  collections,
+  totalPhotos,
+}: {
+  collections: CollectionOverviewItem[];
+  totalPhotos: number;
+}) {
   const { lang, t } = useLanguage();
-  const totalPhotos = getAllPhotos().length;
 
   return (
     <section
@@ -89,12 +39,8 @@ export default function CollectionsOverview() {
         </ChillReveal>
 
         <div className="mt-10 grid grid-cols-1 gap-x-7 gap-y-10 lg:grid-cols-12">
-          {WINGS_CONFIG.map((wing, index) => {
+          {collections.map((wing, index) => {
             const info = CATEGORY_METADATA[wing.category];
-            const catPhotos = getPhotosByCategory(wing.category);
-            const count = catPhotos.length;
-            const pickedCover = pickWingCover(catPhotos);
-            const validCover = pickedCover?.image ?? info.coverImage;
             const title = lang === "en" ? info.titleEn : info.title;
 
             return (
@@ -106,11 +52,10 @@ export default function CollectionsOverview() {
                 <Link
                   href={`/portfolio/${wing.category}`}
                   className="group block"
-                  aria-label={t(`${title} (${count} obras)`, `${title} (${count} works)`)}
                 >
                   <div className={`relative w-full overflow-hidden bg-[#121316] ${wing.aspectClass}`}>
                     <Image
-                      src={validCover}
+                      src={wing.coverImage}
                       alt={title}
                       fill
                       sizes={
@@ -128,7 +73,7 @@ export default function CollectionsOverview() {
                       {title}
                     </h3>
                     <span className="shrink-0 font-mono text-[11px] text-[#8E8A80]">
-                      {count} {t("fotos", "works")} →
+                      {wing.count} {t("fotos", "works")} →
                     </span>
                   </div>
                 </Link>

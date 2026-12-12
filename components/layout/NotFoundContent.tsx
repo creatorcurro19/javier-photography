@@ -2,20 +2,25 @@
 
 import Link from "@/components/ui/LocalizedLink";
 import Container from "@/components/ui/Container";
-import { WORKS, SERIES } from "@/data/works";
 import { useLanguage } from "@/lib/i18n";
 
-export default function NotFoundContent() {
+export default function NotFoundContent({
+  totalWorks = 111,
+  totalSeries = 9,
+}: {
+  totalWorks?: number;
+  totalSeries?: number;
+}) {
   const { t } = useLanguage();
 
   const quickLinks = [
     {
       href: "/portfolio",
-      label: t(`Archivo (${WORKS.length} Obras)`, `Archive (${WORKS.length} Works)`),
+      label: t(`Archivo (${totalWorks} Obras)`, `Archive (${totalWorks} Works)`),
     },
     {
       href: "/projects",
-      label: t(`${SERIES.length} Series Monográficas`, `${SERIES.length} Monographic Series`),
+      label: t(`${totalSeries} Series Monográficas`, `${totalSeries} Monographic Series`),
     },
     {
       href: "/prints",

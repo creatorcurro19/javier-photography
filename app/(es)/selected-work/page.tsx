@@ -1,4 +1,4 @@
-import { SelectedWorkView, getSelectedWorkMetadata } from "@/lib/page-views";
+import { SelectedWorkView, getSelectedWorkMetadata } from "@/lib/views/portfolio";
 
 export const metadata = getSelectedWorkMetadata("es");
 

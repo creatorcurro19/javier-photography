@@ -16,7 +16,7 @@ import { useCurrency } from "@/lib/currency";
 import { startExpressStripeCheckout } from "@/lib/express-checkout";
 import { useLanguage } from "@/lib/i18n";
 import { getLocalizedPhoto } from "@/lib/i18n-works";
-import { getEditionAvailability } from "@/lib/photos";
+import { getEditionAvailability } from "@/lib/edition";
 import { FREE_INTL_SHIPPING_THRESHOLD_EUR, type PrintFormat } from "@/types/cart";
 import { CATEGORY_METADATA, type Photo, type PhotoCategory } from "@/types/photo";
 
@@ -94,6 +94,7 @@ const CATEGORY_EDITORIAL_CONTEXT: Record<
 interface PhotoDetailContentProps {
   rawPhoto: Photo;
   categoryPhotos: Photo[];
+  relatedPhotos: Photo[];
   prev?: Photo;
   next?: Photo;
   totalInCat: number;
@@ -102,6 +103,7 @@ interface PhotoDetailContentProps {
 export default function PhotoDetailContent({
   rawPhoto,
   categoryPhotos,
+  relatedPhotos,
   prev,
   next,
   totalInCat,
@@ -489,7 +491,7 @@ export default function PhotoDetailContent({
         })()}
 
         <ChillReveal delayMs={100}>
-          <RelatedPhotos photo={rawPhoto} />
+          <RelatedPhotos photo={rawPhoto} related={relatedPhotos} />
         </ChillReveal>
       </Container>
     </article>

@@ -10,7 +10,7 @@ import { FREE_INTL_SHIPPING_THRESHOLD_EUR, type PrintFormat } from "@/types/cart
 import { useLanguage } from "@/lib/i18n";
 import { getLocalizedPhoto } from "@/lib/i18n-works";
 import { useCurrency } from "@/lib/currency";
-import { getEditionAvailability } from "@/lib/photos";
+import { getEditionAvailability } from "@/lib/edition";
 import { startExpressStripeCheckout } from "@/lib/express-checkout";
 import PrintWallPreview from "@/components/photo/PrintWallPreview";
 

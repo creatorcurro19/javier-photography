@@ -1,4 +1,4 @@
-import { ServiciosView, getServiciosMetadata } from "@/lib/page-views";
+import { ServiciosView, getServiciosMetadata } from "@/lib/views/servicios";
 
 export const metadata = getServiciosMetadata("en");
 

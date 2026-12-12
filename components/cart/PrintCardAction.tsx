@@ -1,10 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import type { Photo } from "@/types/photo";
-import AddToCartModal from "@/components/cart/AddToCartModal";
 import { formatUsdShort, useUsdRate } from "@/lib/currency";
 import { useLanguage } from "@/lib/i18n";
+
+const AddToCartModal = dynamic(() => import("@/components/cart/AddToCartModal"), {
+  ssr: false,
+});
 
 interface PrintCardActionProps {
   photo: Photo;
@@ -33,11 +37,13 @@ export default function PrintCardAction({ photo }: PrintCardActionProps) {
         <span className="whitespace-nowrap">{t("Copia", "Collect")}</span>
       </button>
 
-      <AddToCartModal
-        photo={photo}
-        isOpen={modalOpen}
-        onClose={() => setModalOpen(false)}
-      />
+      {modalOpen && (
+        <AddToCartModal
+          photo={photo}
+          isOpen={modalOpen}
+          onClose={() => setModalOpen(false)}
+        />
+      )}
     </>
   );
 }

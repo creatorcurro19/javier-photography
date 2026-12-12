@@ -86,6 +86,7 @@ export default function GuideDetailContent({
                 alt={isEn ? guide.titleEn : guide.titleEs}
                 fill
                 priority
+                fetchPriority="high"
                 sizes="(max-width: 1024px) 100vw, 42vw"
                 className="object-cover"
               />

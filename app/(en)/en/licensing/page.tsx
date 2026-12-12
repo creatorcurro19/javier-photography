@@ -1,4 +1,4 @@
-import { LicensingView, getLicensingMetadata } from "@/lib/page-views";
+import { LicensingView, getLicensingMetadata } from "@/lib/views/licensing";
 
 export const metadata = getLicensingMetadata("en");
 

@@ -1,4 +1,4 @@
-import { PortfolioView, getPortfolioMetadata } from "@/lib/page-views";
+import { PortfolioView, getPortfolioMetadata } from "@/lib/views/portfolio";
 
 export const metadata = getPortfolioMetadata("es");
 

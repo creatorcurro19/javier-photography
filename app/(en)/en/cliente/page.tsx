@@ -1,4 +1,4 @@
-import { ClienteView, getClienteMetadata } from "@/lib/page-views";
+import { ClienteView, getClienteMetadata } from "@/lib/views/info";
 
 export const metadata = getClienteMetadata("en");
 

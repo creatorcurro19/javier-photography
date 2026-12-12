@@ -149,7 +149,12 @@ export default function PortfolioPageContent({
         </header>
 
         <div className="mt-6">
-          <CategoryNav />
+          <CategoryNav
+            categories={buckets.map((b) => ({
+              category: b.category,
+              count: b.photos.length,
+            }))}
+          />
         </div>
 
         <div className="mt-8">

@@ -3,7 +3,7 @@ import { getAllCuadernoPosts } from "@/data/cuaderno";
 import {
   CuadernoPostView,
   getCuadernoPostMetadata,
-} from "@/lib/page-views";
+} from "@/lib/views/cuaderno";
 
 type PageProps = {
   params: Promise<{ slug: string }>;

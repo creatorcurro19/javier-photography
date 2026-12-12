@@ -7,50 +7,57 @@ import CurrencyToggle from "@/components/layout/CurrencyToggle";
 import { useLanguage } from "@/lib/i18n";
 import { normalizeRoutePath } from "@/lib/i18n-helpers";
 import { SITE_CONFIG, SITE_SETTINGS } from "@/data/site-config";
-import { WORKS } from "@/data/works";
-import { PHOTO_CATEGORIES } from "@/types/photo";
 
-const primaryLinks = [
-  ...SITE_CONFIG.navigation.map((item) => {
-    const notes: Record<string, { noteEs: string; noteEn: string }> = {
-      "/portfolio": {
-        noteEs: `${WORKS.length} fotos (${PHOTO_CATEGORIES.length} colecciones)`,
-        noteEn: `${WORKS.length} works · ${PHOTO_CATEGORIES.length} collections`,
-      },
-      "/prints": {
-        noteEs: "Papel Fine Art · Ed. limitadas",
-        noteEn: "Limited editions · Free US $240+",
-      },
-      "/about": {
-        noteEs: "Autor, equipo y papel Fine Art",
-        noteEn: "Artist, gear & archival craft",
-      },
-      "/contact": {
-        noteEs: "Respuesta en < 24 h",
-        noteEn: "Direct reply within 24h",
-      },
-    };
-    return {
-      href: item.href,
-      es: item.labelEs,
-      en: item.labelEn,
-      ...(notes[item.href] ?? { noteEs: "", noteEn: "" }),
-    };
-  }),
-  ...(SITE_SETTINGS.showCuaderno
-    ? [
-        {
-          href: "/cuaderno",
-          es: "Cuaderno",
-          en: "Journal",
-          noteEs: "Crónicas de campo y técnica",
-          noteEn: "Field notes & craft",
+function buildPrimaryLinks(totalWorks: number, totalCategories: number) {
+  return [
+    ...SITE_CONFIG.navigation.map((item) => {
+      const notes: Record<string, { noteEs: string; noteEn: string }> = {
+        "/portfolio": {
+          noteEs: `${totalWorks} fotos (${totalCategories} colecciones)`,
+          noteEn: `${totalWorks} works · ${totalCategories} collections`,
         },
-      ]
-    : []),
-];
+        "/prints": {
+          noteEs: "Papel Fine Art · Ed. limitadas",
+          noteEn: "Limited editions · Free US $240+",
+        },
+        "/about": {
+          noteEs: "Autor, equipo y papel Fine Art",
+          noteEn: "Artist, gear & archival craft",
+        },
+        "/contact": {
+          noteEs: "Respuesta en < 24 h",
+          noteEn: "Direct reply within 24h",
+        },
+      };
+      return {
+        href: item.href,
+        es: item.labelEs,
+        en: item.labelEn,
+        ...(notes[item.href] ?? { noteEs: "", noteEn: "" }),
+      };
+    }),
+    ...(SITE_SETTINGS.showCuaderno
+      ? [
+          {
+            href: "/cuaderno",
+            es: "Cuaderno",
+            en: "Journal",
+            noteEs: "Crónicas de campo y técnica",
+            noteEn: "Field notes & craft",
+          },
+        ]
+      : []),
+  ];
+}
 
-export default function MobileNav() {
+export default function MobileNav({
+  totalWorks,
+  totalCategories,
+}: {
+  totalWorks: number;
+  totalCategories: number;
+}) {
+  const primaryLinks = buildPrimaryLinks(totalWorks, totalCategories);
   const [open, setOpen] = useState(false);
   const rawPathname = usePathname() || "/";
   const pathname = normalizeRoutePath(rawPathname);

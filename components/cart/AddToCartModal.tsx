@@ -12,7 +12,7 @@ import { useLanguage } from "@/lib/i18n";
 import { getLocalizedPhoto } from "@/lib/i18n-works";
 import { AndalusianStarMark } from "@/components/ui/AndalusianMotif";
 import { useCurrency } from "@/lib/currency";
-import { getEditionAvailability } from "@/lib/photos";
+import { getEditionAvailability } from "@/lib/edition";
 import { startExpressStripeCheckout } from "@/lib/express-checkout";
 
 interface AddToCartModalProps {

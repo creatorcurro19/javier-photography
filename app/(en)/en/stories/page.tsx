@@ -1,4 +1,4 @@
-import { StoriesView, getStoriesMetadata } from "@/lib/page-views";
+import { StoriesView, getStoriesMetadata } from "@/lib/views/cuaderno";
 
 export const metadata = getStoriesMetadata("en");
 

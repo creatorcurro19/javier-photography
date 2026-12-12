@@ -204,11 +204,17 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     expect(homeRes.status()).toBe(200);
     const homeHtml = await homeRes.text();
     expect(homeHtml).toContain("google-site-verification");
-    expect(homeHtml).toContain('"@type":["Person","Photographer"');
+    expect(homeHtml).toContain('"@type":"Person"');
+    expect(homeHtml).toContain('"hasOccupation":{"@type":"Occupation"');
     expect(homeHtml).toContain('"@type":["WebSite","ArtGallery"]');
     expect(homeHtml).toContain('"SearchAction"');
-    // Verifica que el esquema Person no esté duplicado en el HTML de portada
-    expect(homeHtml.split('"@type":["Person","Photographer"').length - 1).toBe(1);
+    // Verifica que el esquema Person principal del autor (#author) no esté duplicado en el HTML de portada
+    expect(
+      homeHtml.match(/"@type":"Person","@id":"https:\/\/[^"]+\/#author"/g)?.length ?? 0
+    ).toBe(1);
+    expect(homeHtml).toMatch(/fetchpriority="high"/i);
+    expect(homeHtml).toContain("Fotografía de Naturaleza y Láminas Fine Art | JARAL");
+    expect(homeHtml).toContain('aria-label="ES / EN — Switch website to English"');
 
     const photoRes = await request.get("/portfolio/vuelvepiedras-en-la-orilla-volcanica");
     expect(photoRes.status()).toBe(200);

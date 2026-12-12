@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useMemo, useSyncExternalStore } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "@/components/ui/LocalizedLink";
 import {
@@ -12,14 +13,17 @@ import {
   getCartSnapshot,
   getCartServerSnapshot,
 } from "@/lib/cart";
-import CheckoutModal from "@/components/cart/CheckoutModal";
+
+const CheckoutModal = dynamic(() => import("@/components/cart/CheckoutModal"), {
+  ssr: false,
+});
 import {
   AndalusianMicroCenefa,
   AndalusianStarMark,
 } from "@/components/ui/AndalusianMotif";
 import { BASE_PRINT_FORMATS, formatPaperDimensions } from "@/data/formatos";
 import { PAGOS_ACTIVOS } from "@/data/site-config";
-import { WORKS_EN } from "@/data/works-en";
+import type { WorkTranslationEn } from "@/data/works-en";
 import { useLanguage } from "@/lib/i18n";
 import { useCurrency } from "@/lib/currency";
 import { startExpressStripeCheckout } from "@/lib/express-checkout";
@@ -37,6 +41,18 @@ export default function CartDrawer() {
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [expressLoading, setExpressLoading] = useState(false);
   const [confirmedOrderId, setConfirmedOrderId] = useState<string | null>(null);
+  const [enWorks, setEnWorks] = useState<Record<string, WorkTranslationEn> | null>(null);
+
+  useEffect(() => {
+    if (!isEn || items.length === 0 || enWorks) return;
+    let active = true;
+    import("@/data/works-en").then((mod) => {
+      if (active) setEnWorks(mod.WORKS_EN);
+    });
+    return () => {
+      active = false;
+    };
+  }, [isEn, items.length, enWorks]);
 
   useEffect(() => {
     const handleOpen = () => setIsOpen(true);
@@ -238,7 +254,7 @@ export default function CartDrawer() {
             <div className="flex-1 overflow-y-auto px-6 py-6 sm:px-8 space-y-5 no-scrollbar">
               {items.map((item) => {
                 const displayTitle = isEn
-                  ? WORKS_EN[item.slug]?.title ?? WORKS_EN[item.photoId]?.title ?? item.title
+                  ? enWorks?.[item.slug]?.title ?? enWorks?.[item.photoId]?.title ?? item.title
                   : item.title;
                 const formatSpec = BASE_PRINT_FORMATS[item.format.id];
                 const displayFormatName = isEn && formatSpec ? formatSpec.nameEn : item.format.name;
@@ -460,15 +476,17 @@ export default function CartDrawer() {
         )}
       </aside>
 
-      {/* Checkout Modal */}
-      <CheckoutModal
-        key={checkoutOpen ? `open-${lang}` : "closed"}
-        items={items}
-        subtotal={subtotal}
-        isOpen={checkoutOpen}
-        onClose={() => setCheckoutOpen(false)}
-        onSuccess={handleCheckoutSuccess}
-      />
+      {/* Checkout Modal (lazy mounted when opened to keep WORKS_EN off initial bundle) */}
+      {checkoutOpen && (
+        <CheckoutModal
+          key={`open-${lang}`}
+          items={items}
+          subtotal={subtotal}
+          isOpen={checkoutOpen}
+          onClose={() => setCheckoutOpen(false)}
+          onSuccess={handleCheckoutSuccess}
+        />
+      )}
     </>
   );
 }

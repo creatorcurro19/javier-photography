@@ -1,17 +1,16 @@
 "use client";
 
 import Link from "@/components/ui/LocalizedLink";
-import { getCategoriesWithCount } from "@/lib/photos";
 import { CATEGORY_METADATA } from "@/types/photo";
 import type { PhotoCategory } from "@/types/photo";
 import { useLanguage } from "@/lib/i18n";
 
 type CategoryNavProps = {
   activeCategory?: PhotoCategory;
+  categories: { category: PhotoCategory; count: number }[];
 };
 
-export default function CategoryNav({ activeCategory }: CategoryNavProps) {
-  const categories = getCategoriesWithCount();
+export default function CategoryNav({ activeCategory, categories }: CategoryNavProps) {
   const { lang, t } = useLanguage();
 
   return (
