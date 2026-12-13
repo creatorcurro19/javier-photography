@@ -290,6 +290,17 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     const missingPinRes = await request.get("/api/pin-image/slug-que-no-existe-e2e");
     expect(missingPinRes.status()).toBe(404);
 
+    for (const upcomingSlug of [
+      "fachada-rosa-al-crepusculo-tenerife",
+      "roques-de-garcia-al-ocaso",
+      "verdor-entre-muros-veratos",
+    ]) {
+      const upRes = await request.get(`/api/pin-image/${upcomingSlug}?lang=en`);
+      expect(upRes.status()).toBe(200);
+      expect(upRes.headers()["content-type"]).toContain("image/jpeg");
+      expect((await upRes.body()).byteLength).toBeGreaterThan(20_000);
+    }
+
     const rssRes = await request.get("/pinterest-rss/paisajes-documental.xml");
     expect(rssRes.status()).toBe(200);
     const rssXml = await rssRes.text();
@@ -302,8 +313,9 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     const guids = [...rssAllXml.matchAll(/<guid[^>]*>([^<]+)<\/guid>/g)].map((m) => m[1]);
     expect(guids.length).toBeGreaterThan(10);
     expect(new Set(guids).size).toBe(guids.length);
+    expect(rssAllXml).not.toContain("tarde-dorada-entre-palmeras-tenerife");
 
-    // Anti-duplicación Pinterest: ETag/304, fechas inmutables en todos los feeds y vc-28 congelado
+    // Anti-duplicación Pinterest: ETag/304, ventana de 7 días sin archivo histórico y cero solapamientos entre tableros
     const etag = rssAllRes.headers()["etag"] ?? "";
     expect(etag).toBeTruthy();
     const notModRes = await request.get("/pinterest-rss/all.xml", {
@@ -311,30 +323,64 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     });
     expect(notModRes.status()).toBe(304);
 
-    for (const feedName of [
-      "all.xml",
-      "prints.xml",
-      "fauna-naturaleza.xml",
-      "paisajes-documental.xml",
-      "arquitectura-urbana.xml",
-      "viajes-cultura.xml",
-      "coches-rally.xml",
-    ]) {
+    const forbiddenByBoardFeed: Record<string, string[]> = {
+      "arquitectura-urbana.xml": [
+        "faroles-dorados-contra-el-cielo",
+        "luna-creciente-sobre-el-paseo",
+        "geometria-del-zellij-y-el-arco",
+        "columnata-de-la-madrasa",
+      ],
+      "viajes-cultura.xml": [
+        "siesta-en-la-medina",
+        "escalinata-de-la-kasbah",
+        "el-oficio-y-la-chispa",
+        "soportal-de-vigas-hacia-la-fiesta",
+        "tarde-dorada-entre-palmeras-tenerife",
+      ],
+      "paisajes-documental.xml": [
+        "horizonte-de-dunas-al-atardecer",
+        "mar-de-dunas-al-ocaso",
+      ],
+      "fauna-naturaleza.xml?start=2026-12-12": [
+        "descenso-en-la-roca",
+        "majestad-en-la-dehesa",
+        "ciguena-entre-la-hierba",
+        "despliegue-de-alas-en-la-cresta",
+        "vuelvepiedras-en-la-orilla-volcanica",
+        "ave-del-paraiso-al-sol",
+      ],
+      "coches-rally.xml": [],
+    };
+
+    const allBoardGuids: string[] = [];
+    for (const [feedName, forbiddenSlugs] of Object.entries(forbiddenByBoardFeed)) {
       const fRes = await request.get(`/pinterest-rss/${feedName}`);
       expect(fRes.status()).toBe(200);
+      const fEtag = fRes.headers()["etag"] ?? "";
+      expect(fEtag).toBeTruthy();
+      const fNotMod = await request.get(`/pinterest-rss/${feedName}`, {
+        headers: { "If-None-Match": fEtag },
+      });
+      expect(fNotMod.status()).toBe(304);
+
       const fXml = await fRes.text();
       const fGuids = [...fXml.matchAll(/<guid[^>]*>([^<]+)<\/guid>/g)].map((m) => m[1]);
+      expect(fGuids.length).toBeGreaterThanOrEqual(1);
+      expect(fGuids.length).toBeLessThanOrEqual(16);
       expect(new Set(fGuids).size).toBe(fGuids.length);
+      allBoardGuids.push(...fGuids);
+
       const pubDates = [...fXml.matchAll(/<pubDate>([^<]+)<\/pubDate>/g)].map((m) => m[1]);
       expect(pubDates.some((d) => /01:00:00 GMT$/.test(d))).toBe(false);
-      if (feedName === "viajes-cultura.xml") {
-        expect(fXml).toMatch(
-          /<guid isPermaLink="true">[^<]*\/soportal-de-vigas-hacia-la-fiesta<\/guid>\s*<pubDate>Mon, 07 Dec 2026 12:00:00 GMT<\/pubDate>/
-        );
+      for (const slug of forbiddenSlugs) {
+        expect(fXml).not.toContain(`/portfolio/${slug}<`);
       }
     }
+    expect(new Set(allBoardGuids).size).toBe(allBoardGuids.length);
 
     const forceAllA = await (await request.get("/pinterest-rss/viajes-cultura.xml?all=1")).text();
+    expect(forceAllA).not.toContain("/portfolio/escalinata-de-la-kasbah<");
+    expect(forceAllA).not.toContain("/portfolio/tarde-dorada-entre-palmeras-tenerife<");
     await new Promise((r) => setTimeout(r, 1100));
     const forceAllB = await (await request.get("/pinterest-rss/viajes-cultura.xml?all=1")).text();
     const datesA = [...forceAllA.matchAll(/<pubDate>(.*?)<\/pubDate>/g)].map((m) => m[1]);

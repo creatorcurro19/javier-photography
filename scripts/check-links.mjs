@@ -325,6 +325,44 @@ for (const [feedName, map] of Object.entries(legacySlots)) {
     slotErrors.push(`Slots duplicados detectados en data/pinterest-legacy-slots.json[${feedName}]`);
   }
 }
+
+// 5b. Integridad del registro anti-duplicados de Pinterest (pinterest-published.json)
+const publishedPath = path.join(ROOT, "data/pinterest-published.json");
+const publishedLedger = JSON.parse(fs.readFileSync(publishedPath, "utf8"));
+const workById = new Map(worksList.map((w) => [w.id, w]));
+
+for (const [id, ownerCat] of Object.entries(publishedLedger.crossBoardOwners ?? {})) {
+  if (!workById.has(id)) {
+    slotErrors.push(`Obra desconocida en pinterest-published.json[crossBoardOwners]: "${id}"`);
+  }
+  const work = workById.get(id);
+  const retiredInCurrentCat = publishedLedger.retiredByCategory?.[work?.category] ?? [];
+  if (work && work.category !== ownerCat && !retiredInCurrentCat.includes(id)) {
+    slotErrors.push(`Obra "${id}" en crossBoardOwners (${ownerCat}) debe estar retirada de ${work.category}`);
+  }
+}
+
+for (const [cat, ids] of Object.entries(publishedLedger.retiredByCategory ?? {})) {
+  if (new Set(ids).size !== ids.length) {
+    slotErrors.push(`IDs duplicados en pinterest-published.json[retiredByCategory][${cat}]`);
+  }
+  for (const id of ids) {
+    if (!workById.has(id)) {
+      slotErrors.push(`ID inexistente "${id}" en pinterest-published.json[retiredByCategory][${cat}]`);
+    }
+  }
+}
+
+for (const [cat, id] of Object.entries(publishedLedger.fallbackAnchorByCategory ?? {})) {
+  const work = workById.get(id);
+  if (!work || work.category !== cat) {
+    slotErrors.push(`Ancla "${id}" en fallbackAnchorByCategory[${cat}] no pertenece a esa categoría`);
+  }
+  if (!publishedLedger.lockedPinSnapshots?.[id]) {
+    slotErrors.push(`Ancla "${id}" en fallbackAnchorByCategory[${cat}] requiere entrada en lockedPinSnapshots`);
+  }
+}
+
 if (slotErrors.length > 0) {
   console.error("\n✗ Fallo de integridad RSS Pinterest:\n");
   for (const e of slotErrors) console.error(`  - ${e}`);

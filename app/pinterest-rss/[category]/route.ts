@@ -1,10 +1,11 @@
 import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import legacySlotsData from "@/data/pinterest-legacy-slots.json";
+import publishedLedgerData from "@/data/pinterest-published.json";
 import { getLocalizedPhoto } from "@/lib/i18n-works";
 import { SITE_URL } from "@/lib/metadata";
 import { getAllPhotos, getPhotosByCategory, PHOTO_CATEGORIES } from "@/lib/photos";
-import { CATEGORY_METADATA, type PhotoCategory } from "@/types/photo";
+import { CATEGORY_METADATA, type Photo, type PhotoCategory } from "@/types/photo";
 
 function escapeXml(value: string): string {
   return value
@@ -30,15 +31,171 @@ export const dynamic = "force-dynamic";
 const DAY_0_START_UTC = Date.UTC(2026, 11, 3, 16, 40, 0);
 const NEXT_DAY_BASE_UTC = Date.UTC(2026, 11, 3, 21, 0, 0);
 const ONE_DAY_MS = 86_400_000;
+const RETENTION_WINDOW_MS = 7 * ONE_DAY_MS;
 
-// Fecha fija histórica para vc-28 en viajes-cultura (superó el antiguo baseline=23 el 7 dic
-// y ya se publicó en Pinterest; congelarla al 7 dic 12:00 UTC evita que su pubDate derive
-// cada día con el reloj y no vuelve a dispararse como novedad el 13 dic).
+type ScheduledEntry = { raw: Photo; pubTs: number };
+
+type LockedPinSnapshot = {
+  slug: string;
+  title: string;
+  description: string;
+  pubDateIso: string;
+  imgWidth: number;
+  imgHeight: number;
+};
+
+type PublishedLedger = {
+  crossBoardOwners?: Record<string, string>;
+  retiredByCategory?: Record<string, string[]>;
+  fallbackAnchorByCategory?: Record<string, string>;
+  lockedPinSnapshots?: Record<string, LockedPinSnapshot>;
+};
+
+const PUBLISHED_LEDGER = publishedLedgerData as PublishedLedger;
+
+// Fechas fijas históricas o diferidas:
+// - vc-28: superó el antiguo baseline=23 el 7 dic (ya fijado en Pinterest, congelado para ?all=1).
+// - vc-37: omitido el 5 dic en Documentary & Travel (0 pines en Pinterest); programado una sola vez
+//   el 15 dic a las 21:00 UTC sin reactivar el archivo antiguo.
 const FIXED_LEGACY_PUB_OVERRIDES: Record<string, Record<string, number>> = {
   "viajes-cultura": {
     "vc-28": Date.UTC(2026, 11, 7, 12, 0, 0),
+    "vc-37": Date.UTC(2026, 11, 15, 21, 0, 0),
   },
 };
+
+/**
+ * Selecciona los ítems activos del canal:
+ * - En tableros por categoría (modo normal), excluye obras ya fijadas o movidas desde otro tablero
+ *   y limita el canal a una ventana deslizante de 7 días para impedir re-ingestas tras futuros deploys.
+ * - Si no hay obras en ventana, mantiene un único Pin moderno ancla (sin servir nunca un RSS vacío).
+ */
+function selectFeedEntries(params: {
+  entries: ScheduledEntry[];
+  normalized: string;
+  isBoardFeed: boolean;
+  forceAll: boolean;
+  nowMs: number;
+}): ScheduledEntry[] {
+  const { entries, normalized, isBoardFeed, forceAll, nowMs } = params;
+  if (forceAll) {
+    return [...entries].sort((a, b) => b.pubTs - a.pubTs);
+  }
+
+  const released = entries
+    .filter((entry) => entry.pubTs <= nowMs)
+    .sort((a, b) => b.pubTs - a.pubTs);
+
+  if (!isBoardFeed) {
+    return released;
+  }
+
+  const retiredIds = new Set(PUBLISHED_LEDGER.retiredByCategory?.[normalized] ?? []);
+  const unretired = released.filter((entry) => !retiredIds.has(entry.raw.id));
+  const minWindowTs = nowMs - RETENTION_WINDOW_MS;
+  const activeWindow = unretired.filter((entry) => entry.pubTs >= minWindowTs);
+  if (activeWindow.length > 0) {
+    return activeWindow;
+  }
+
+  if (unretired.length > 0) {
+    return [unretired[0]];
+  }
+
+  const fallbackId = PUBLISHED_LEDGER.fallbackAnchorByCategory?.[normalized];
+  if (!fallbackId) {
+    return [];
+  }
+  const fallbackEntry = released.find((entry) => entry.raw.id === fallbackId);
+  return fallbackEntry ? [fallbackEntry] : [];
+}
+
+/** Construye un `<item>` RSS 2.0 + Media RSS congelando texto e imagen si existe snapshot verificado. */
+function buildRssItemXml(entry: ScheduledEntry, useRawImages: boolean): string {
+  const { raw, pubTs } = entry;
+  const snapshot = !useRawImages
+    ? PUBLISHED_LEDGER.lockedPinSnapshots?.[raw.id]
+    : undefined;
+
+  if (snapshot) {
+    return buildItemEnvelope({
+      url: `${SITE_URL}/en/portfolio/${snapshot.slug}`,
+      imgUrl: `${SITE_URL}/api/pin-image/${snapshot.slug}?lang=en`,
+      imgType: "image/jpeg",
+      imgWidth: snapshot.imgWidth,
+      imgHeight: snapshot.imgHeight,
+      estLength: "380000",
+      pinTitle: snapshot.title,
+      pinDesc: snapshot.description,
+      pubTs,
+    });
+  }
+
+  const photo = getLocalizedPhoto(raw, "en");
+  const isLandscape = photo.width > photo.height;
+  const imgWidth = useRawImages
+    ? photo.width
+    : isLandscape
+      ? 1000
+      : Math.min(1200, photo.width || 1200);
+  const imgHeight = useRawImages
+    ? photo.height
+    : isLandscape
+      ? 1250
+      : Math.round((imgWidth * (photo.height || 1800)) / (photo.width || 1200));
+  const loc = photo.location
+    ? `${photo.location}${photo.country && !photo.location.includes(photo.country) ? `, ${photo.country}` : ""}`
+    : "Tenerife, Canary Islands";
+  const suffix = PIN_KEYWORDS_BY_CAT[photo.category];
+  const editionTotal = photo.pricing?.editionTotal ?? 25;
+  const pinTitle = photo.prints
+    ? `${photo.title} — ${suffix}`
+    : `${photo.title} — ${CATEGORY_METADATA[photo.category].titleEn} Photography | JARAL`;
+  const pinDesc = photo.prints
+    ? `${photo.description} Photographed in ${loc} (${photo.camera} · ${photo.focalLength}). Limited edition of ${editionTotal} printed on professional archival Fine Art paper. Insured worldwide & US shipping. Use code COLLECTOR10 for 10% off your first print at JARAL.`
+    : `${photo.description} Photographed in ${loc} (${photo.camera} · ${photo.focalLength}). Original motorsport & documentary photography archive by Javier Espinosa (JARAL) — collector print inquiries & editorial licensing available at jaraleditions.com.`;
+
+  return buildItemEnvelope({
+    url: `${SITE_URL}/en/portfolio/${photo.slug}`,
+    imgUrl: useRawImages
+      ? `${SITE_URL}${photo.image}`
+      : `${SITE_URL}/api/pin-image/${photo.slug}?lang=en`,
+    imgType: "image/jpeg",
+    imgWidth,
+    imgHeight,
+    estLength: useRawImages ? "1500000" : "380000",
+    pinTitle,
+    pinDesc,
+    pubTs,
+  });
+}
+
+function buildItemEnvelope(params: {
+  url: string;
+  imgUrl: string;
+  imgType: string;
+  imgWidth: number;
+  imgHeight: number;
+  estLength: string;
+  pinTitle: string;
+  pinDesc: string;
+  pubTs: number;
+}): string {
+  const { url, imgUrl, imgType, imgWidth, imgHeight, estLength, pinTitle, pinDesc, pubTs } =
+    params;
+  return `    <item>
+      <title>${escapeXml(pinTitle)}</title>
+      <link>${escapeXml(url)}</link>
+      <guid isPermaLink="true">${escapeXml(url)}</guid>
+      <pubDate>${new Date(pubTs).toUTCString()}</pubDate>
+      <description><![CDATA[<p><img src="${imgUrl}" alt="${escapeXml(pinTitle)}" /></p><p>${escapeXml(pinDesc)}</p>]]></description>
+      <enclosure url="${escapeXml(imgUrl)}" type="${imgType}" length="${estLength}" />
+      <media:content url="${escapeXml(imgUrl)}" type="${imgType}" medium="image" width="${imgWidth}" height="${imgHeight}">
+        <media:title>${escapeXml(pinTitle)}</media:title>
+        <media:description>${escapeXml(pinDesc)}</media:description>
+      </media:content>
+    </item>`;
+}
 
 function parseStartDayUtc(
   raw: string | null
@@ -123,11 +280,25 @@ export async function GET(
     return NextResponse.json({ error: "Feed category not found." }, { status: 404 });
   }
 
-  const rawPhotos = isAll
+  const rawPhotosPool = isAll
     ? getAllPhotos().filter((p) => p.category !== "coches-rally")
     : isPrints
       ? getAllPhotos().filter((p) => p.prints)
       : getPhotosByCategory(normalized as PhotoCategory);
+
+  const crossBoardOwners = PUBLISHED_LEDGER.crossBoardOwners ?? {};
+  const rawPhotos = rawPhotosPool.filter((p) => {
+    if (!p.prints && !p.licensing) return false;
+    if (
+      !isAll &&
+      !isPrints &&
+      crossBoardOwners[p.id] &&
+      crossBoardOwners[p.id] !== normalized
+    ) {
+      return false;
+    }
+    return true;
+  });
 
   const nowMs = Date.now();
   const defaultBatch = isAll || isPrints ? 8 : 2;
@@ -139,10 +310,12 @@ export async function GET(
   const day0Start = startWindow?.day0Start ?? DAY_0_START_UTC;
   const nextDayBase = startWindow?.nextDayBase ?? NEXT_DAY_BASE_UTC;
 
-  const legacyPhotos = rawPhotos.filter((raw) => {
-    if (!raw.createdAt) return true;
-    return !Number.isFinite(Date.parse(raw.createdAt));
-  });
+  const legacyPhotos = rawPhotos
+    .filter((raw) => {
+      if (!raw.createdAt) return true;
+      return !Number.isFinite(Date.parse(raw.createdAt));
+    })
+    .sort((a, b) => a.id.localeCompare(b.id));
   const feedSlots = (legacySlotsData as Record<string, Record<string, number>>)[normalized] ?? {};
   const feedOverrides = FIXED_LEGACY_PUB_OVERRIDES[normalized] ?? {};
   const slotValues = Object.values(feedSlots);
@@ -176,9 +349,13 @@ export async function GET(
     return { raw, pubTs };
   });
 
-  const releasedEntries = [...createdEntries, ...legacyEntries]
-    .filter((entry) => forceAll || entry.pubTs <= nowMs)
-    .sort((a, b) => b.pubTs - a.pubTs);
+  const releasedEntries = selectFeedEntries({
+    entries: [...createdEntries, ...legacyEntries],
+    normalized,
+    isBoardFeed: !isAll && !isPrints,
+    forceAll,
+    nowMs,
+  });
 
   const feedTitle = isAll
     ? "JARAL — Limited Edition Fine Art Photography Prints"
@@ -196,50 +373,7 @@ export async function GET(
   ).toUTCString();
 
   const itemsXml = releasedEntries
-    .map(({ raw, pubTs }) => {
-      const photo = getLocalizedPhoto(raw, "en");
-      const url = `${SITE_URL}/en/portfolio/${photo.slug}`;
-      const isLandscape = photo.width > photo.height;
-      const imgUrl = useRawImages
-        ? `${SITE_URL}${photo.image}`
-        : `${SITE_URL}/api/pin-image/${photo.slug}?lang=en`;
-      const imgType = "image/jpeg";
-      const imgWidth = useRawImages
-        ? photo.width
-        : isLandscape
-          ? 1000
-          : Math.min(1200, photo.width || 1200);
-      const imgHeight = useRawImages
-        ? photo.height
-        : isLandscape
-          ? 1250
-          : Math.round((imgWidth * (photo.height || 1800)) / (photo.width || 1200));
-      const estLength = useRawImages ? "1500000" : "380000";
-      const loc = photo.location
-        ? `${photo.location}${photo.country && !photo.location.includes(photo.country) ? `, ${photo.country}` : ""}`
-        : "Tenerife, Canary Islands";
-      const suffix = PIN_KEYWORDS_BY_CAT[photo.category];
-      const editionTotal = photo.pricing?.editionTotal ?? 25;
-      const pinTitle = photo.prints
-        ? `${photo.title} — ${suffix}`
-        : `${photo.title} — ${CATEGORY_METADATA[photo.category].titleEn} Photography | JARAL`;
-      const pinDesc = photo.prints
-        ? `${photo.description} Photographed in ${loc} (${photo.camera} · ${photo.focalLength}). Limited edition of ${editionTotal} printed on professional archival Fine Art paper. Insured worldwide & US shipping. Use code COLLECTOR10 for 10% off your first print at JARAL.`
-        : `${photo.description} Photographed in ${loc} (${photo.camera} · ${photo.focalLength}). Original motorsport & documentary photography archive by Javier Espinosa (JARAL) — collector print inquiries & editorial licensing available at jaraleditions.com.`;
-
-      return `    <item>
-      <title>${escapeXml(pinTitle)}</title>
-      <link>${escapeXml(url)}</link>
-      <guid isPermaLink="true">${escapeXml(url)}</guid>
-      <pubDate>${new Date(pubTs).toUTCString()}</pubDate>
-      <description><![CDATA[<p><img src="${imgUrl}" alt="${escapeXml(pinTitle)}" /></p><p>${escapeXml(pinDesc)}</p>]]></description>
-      <enclosure url="${escapeXml(imgUrl)}" type="${imgType}" length="${estLength}" />
-      <media:content url="${escapeXml(imgUrl)}" type="${imgType}" medium="image" width="${imgWidth}" height="${imgHeight}">
-        <media:title>${escapeXml(pinTitle)}</media:title>
-        <media:description>${escapeXml(pinDesc)}</media:description>
-      </media:content>
-    </item>`;
-    })
+    .map((entry) => buildRssItemXml(entry, useRawImages))
     .join("\n");
 
   const rss = `<?xml version="1.0" encoding="UTF-8"?>

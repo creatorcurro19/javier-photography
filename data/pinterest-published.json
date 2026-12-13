@@ -1,0 +1,131 @@
+{
+  "crossBoardOwners": {
+    "vc-36": "arquitectura-urbana"
+  },
+  "retiredByCategory": {
+    "arquitectura-urbana": [
+      "au-12",
+      "au-07",
+      "vc-29",
+      "vc-21",
+      "au-06",
+      "vc-16",
+      "au-02",
+      "au-01",
+      "vc-18",
+      "au-03",
+      "vc-20",
+      "vc-23",
+      "au-08",
+      "vc-27",
+      "vc-19"
+    ],
+    "viajes-cultura": [
+      "vc-49",
+      "vc-36",
+      "vc-05",
+      "vc-14",
+      "vc-44",
+      "vc-25",
+      "vc-34",
+      "vc-31",
+      "vc-03",
+      "vc-11",
+      "vc-04",
+      "vc-46",
+      "vc-35",
+      "vc-45",
+      "vc-02",
+      "vc-09",
+      "vc-33",
+      "vc-30",
+      "vc-24",
+      "vc-28"
+    ],
+    "paisajes-documental": [
+      "vc-40",
+      "pd-21",
+      "vc-39",
+      "pd-15",
+      "pd-13",
+      "au-05",
+      "vc-41",
+      "vc-38",
+      "pd-14",
+      "vc-42",
+      "au-04",
+      "pd-22",
+      "pd-06",
+      "pd-07",
+      "pd-04",
+      "pd-20",
+      "pd-03",
+      "pd-08",
+      "pd-10",
+      "vc-26"
+    ],
+    "fauna-naturaleza": [
+      "vc-06",
+      "pd-05",
+      "fn-06",
+      "vc-12",
+      "vc-08",
+      "fn-16",
+      "fn-21"
+    ]
+  },
+  "fallbackAnchorByCategory": {
+    "arquitectura-urbana": "vc-19",
+    "fauna-naturaleza": "vc-06"
+  },
+  "lockedPinSnapshots": {
+    "vc-19": {
+      "slug": "calleja-entre-muros-de-piedra",
+      "title": "Stone Lane — Architecture & Heritage Fine Art Print · Wall Art",
+      "description": "Centuries-old granite walls and trailing ivy border the lane where village gives way to open countryside. Photographed in Villanueva de la Vera, Cáceres, Spain (Canon EOS R7 · 35mm). Limited edition of 30 printed on professional archival Fine Art paper. Insured worldwide & US shipping. Use code COLLECTOR10 for 10% off your first print at JARAL.",
+      "pubDateIso": "2026-12-09T21:00:00.000Z",
+      "imgWidth": 1200,
+      "imgHeight": 1800
+    },
+    "vc-06": {
+      "slug": "cisne-en-el-estanque",
+      "title": "Pearl of Water — Wildlife Fine Art Print · 600mm Natural Light Wall Art",
+      "description": "One clear drop trembles at the tip of the bill before returning to the dark mirror of the pond. Photographed in Iberian Wetland, Spain (Canon EOS 750D · 403mm). Limited edition of 25 printed on professional archival Fine Art paper. Insured worldwide & US shipping. Use code COLLECTOR10 for 10% off your first print at JARAL.",
+      "pubDateIso": "2026-12-12T00:05:00.000Z",
+      "imgWidth": 1200,
+      "imgHeight": 1800
+    },
+    "au-13": {
+      "slug": "fachada-rosa-al-crepusculo-tenerife",
+      "title": "Pink Dusk & Tall Palm — Architecture & Heritage Fine Art Print · Wall Art",
+      "description": "At dusk in Tenerife, white balconies against pink plaster answer the tall vertical silhouette of a palm and a soft rose-violet sky. Photographed in Tenerife, Canary Islands, Spain (Canon EOS R7 · 50mm). Limited edition of 20 printed on professional archival Fine Art paper. Insured worldwide & US shipping. Use code COLLECTOR10 for 10% off your first print at JARAL.",
+      "pubDateIso": "2026-12-13T21:00:00.000Z",
+      "imgWidth": 1200,
+      "imgHeight": 1800
+    },
+    "vc-37": {
+      "slug": "verdor-entre-muros-veratos",
+      "title": "Green Among Granite — Documentary & Craft Fine Art Photography Print · Wall Art",
+      "description": "In the tightest stone alley, potted greenery tended by neighbors softens rough-hewn granite. Photographed in Villanueva de la Vera, Cáceres, Spain (Canon EOS R7 · 18mm). Limited edition of 30 printed on professional archival Fine Art paper. Insured worldwide & US shipping. Use code COLLECTOR10 for 10% off your first print at JARAL.",
+      "pubDateIso": "2026-12-15T21:00:00.000Z",
+      "imgWidth": 1200,
+      "imgHeight": 1799
+    },
+    "pd-11": {
+      "slug": "oasis-y-cumbres-del-atlas",
+      "title": "At the Foot of Snows — Volcanic & Desert Landscape Fine Art Print · Wall Art",
+      "description": "From red mud walls and palm canopy, the horizon climbs straight to snowcapped Atlas ridges. Photographed in Southern Valley & High Atlas, Morocco (Canon EOS R7 · 50mm). Limited edition of 18 printed on professional archival Fine Art paper. Insured worldwide & US shipping. Use code COLLECTOR10 for 10% off your first print at JARAL.",
+      "pubDateIso": "2026-12-15T21:10:00.000Z",
+      "imgWidth": 1000,
+      "imgHeight": 1250
+    },
+    "fn-42": {
+      "slug": "pareja-de-grajillas-en-pradera",
+      "title": "Pair on Emerald Lawn — Wildlife Fine Art Print · 600mm Natural Light Wall Art",
+      "description": "Side by side across vivid spring grass, two jackdaws pair slate-grey plumage and pale irises against deep emerald turf. Photographed in Germany (Canon EOS R7 · 600mm). Limited edition of 20 printed on professional archival Fine Art paper. Insured worldwide & US shipping. Use code COLLECTOR10 for 10% off your first print at JARAL.",
+      "pubDateIso": "2027-01-02T21:00:00.000Z",
+      "imgWidth": 1000,
+      "imgHeight": 1250
+    }
+  }
+}
