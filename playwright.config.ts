@@ -30,6 +30,13 @@ export default defineConfig({
       KV_REST_API_READ_ONLY_TOKEN: "",
       UPSTASH_REDIS_REST_URL: "",
       UPSTASH_REDIS_REST_TOKEN: "",
+      TELEGRAM_BOT_TOKEN: "",
+      TELEGRAM_CHAT_ID: "",
+      ADMIN_NTFY_TOPIC: "",
+      ADMIN_NTFY_TOKEN: "",
+      RESEND_API_KEY: "",
+      GITHUB_TOKEN: "",
+      STRIPE_SECRET_KEY: "",
     },
   },
 });

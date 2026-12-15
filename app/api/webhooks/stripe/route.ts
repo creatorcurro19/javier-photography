@@ -302,33 +302,35 @@ async function handlePaidSession(session: Record<string, unknown>) {
       }).catch(() => null);
     }
 
-    await notifyOwnerMobile({
-      kind: "pago",
-      title: `Tarjeta Regalo vendida · ${ctx.amountLabel}`,
-      message: `Código: ${giftCode} (${promoActivated ? "activado en Stripe" : "revisar"})\nDe: ${senderName} → Para: ${recipientName}`,
-      priority: 5,
-      tags: ["gift", "white_check_mark"],
-      tab: "inbox",
-    }).catch(() => null);
+    if (!ctx.isMockEvent) {
+      await notifyOwnerMobile({
+        kind: "pago",
+        title: `Tarjeta Regalo vendida · ${ctx.amountLabel}`,
+        message: `Código: ${giftCode} (${promoActivated ? "activado en Stripe" : "revisar"})\nDe: ${senderName} → Para: ${recipientName}`,
+        priority: 5,
+        tags: ["gift", "white_check_mark"],
+        tab: "inbox",
+      }).catch(() => null);
 
-    await sendWithResend(
-      {
-        to: [RESEND_OWNER_EMAIL],
-        replyTo: ctx.customerEmail || undefined,
-        subject: `[TARJETA REGALO VENDIDA] ${giftCode} — ${ctx.amountLabel}`,
-        text: [
-          `TARJETA REGALO FINE ART CONFIRMADA`,
-          `Código: ${giftCode} (Estado cupón Stripe: ${promoActivated ? "ACTIVO 1 uso · 12 meses" : "Verificar manualmente"})`,
-          `Importe: ${ctx.amountLabel}`,
-          `De: ${senderName} (${ctx.customerEmail || "Sin email"})`,
-          `Para: ${recipientName}${recipientEmail ? ` (${recipientEmail})` : ""}`,
-          giftMessage ? `Dedicatoria: ${giftMessage}` : "",
-        ]
-          .filter(Boolean)
-          .join("\n"),
-      },
-      "stripe-gift-owner"
-    ).catch(() => null);
+      await sendWithResend(
+        {
+          to: [RESEND_OWNER_EMAIL],
+          replyTo: ctx.customerEmail || undefined,
+          subject: `[TARJETA REGALO VENDIDA] ${giftCode} — ${ctx.amountLabel}`,
+          text: [
+            `TARJETA REGALO FINE ART CONFIRMADA`,
+            `Código: ${giftCode} (Estado cupón Stripe: ${promoActivated ? "ACTIVO 1 uso · 12 meses" : "Verificar manualmente"})`,
+            `Importe: ${ctx.amountLabel}`,
+            `De: ${senderName} (${ctx.customerEmail || "Sin email"})`,
+            `Para: ${recipientName}${recipientEmail ? ` (${recipientEmail})` : ""}`,
+            giftMessage ? `Dedicatoria: ${giftMessage}` : "",
+          ]
+            .filter(Boolean)
+            .join("\n"),
+        },
+        "stripe-gift-owner"
+      ).catch(() => null);
+    }
 
     const recipients = Array.from(
       new Set([ctx.customerEmail, recipientEmail].filter((e) => Boolean(e)))
@@ -390,13 +392,15 @@ async function handlePaidSession(session: Record<string, unknown>) {
   }
 
   const paidNotes = `Pago online completado vía Stripe (${ctx.amountLabel})${ctx.presentmentNote}. Ref pasarela: ${ctx.gatewayRef}`;
-  const updated = await updateInboxItem(ctx.orderId, {
-    status: "pagado",
-    notes: paidNotes,
-  }).catch((err) => {
-    console.warn("[stripe-webhook] Error actualizando estado en inbox:", err);
-    return null;
-  });
+  const updated = ctx.isMockEvent
+    ? null
+    : await updateInboxItem(ctx.orderId, {
+        status: "pagado",
+        notes: paidNotes,
+      }).catch((err) => {
+        console.warn("[stripe-webhook] Error actualizando estado en inbox:", err);
+        return null;
+      });
 
   // Si la función serverless arrancó en frío o el cliente pagó directo con Stripe sin /api/order previo, crear registro pagado.
   if (!updated && !ctx.isMockEvent) {
@@ -417,60 +421,62 @@ async function handlePaidSession(session: Record<string, unknown>) {
     });
   }
 
-  await notifyOwnerMobile({
-    kind: "pago",
-    title: soldOutAlertLine
-      ? `Pago · ${ctx.amountLabel} · Edición Agotada`
-      : `Pago Stripe confirmado · ${ctx.amountLabel}`,
-    message: [
-      `Pedido: ${ctx.orderId}`,
-      `Cliente: ${ctx.customerName} (${ctx.customerEmail || "Sin email"})`,
-      ctx.itemsSummary ? `Obras: ${ctx.itemsSummary}` : "",
-      inventoryLine ? `Tirada actualizada: ${inventoryLine}` : "",
-      soldOutAlertLine,
-      `Zona: ${ctx.shippingZone}${ctx.presentmentNote}`,
-    ]
-      .filter(Boolean)
-      .join("\n"),
-    priority: 5,
-    tags: ["moneybag", "white_check_mark"],
-    tab: "inbox",
-    whatsappUrl,
-  }).catch((err) => {
-    console.warn("[stripe-webhook] Error enviando aviso móvil:", err);
-  });
-
-  await sendWithResend(
-    {
-      to: [RESEND_OWNER_EMAIL],
-      replyTo: ctx.customerEmail || undefined,
-      subject: soldOutAlertLine
-        ? `[PAGO + EDICIÓN AGOTADA · STRIPE] Pedido ${ctx.orderId} — ${ctx.amountLabel}`
-        : `[PAGO RECIBIDO · STRIPE] Pedido ${ctx.orderId} — ${ctx.amountLabel}`,
-      text: [
-        `PAGO CONFIRMADO VÍA STRIPE CHECKOUT`,
-        `===================================`,
-        `Referencia de Pedido: ${ctx.orderId}`,
-        `Importe Cobrado: ${ctx.amountLabel}${ctx.presentmentNote}`,
+  if (!ctx.isMockEvent) {
+    await notifyOwnerMobile({
+      kind: "pago",
+      title: soldOutAlertLine
+        ? `Pago · ${ctx.amountLabel} · Edición Agotada`
+        : `Pago Stripe confirmado · ${ctx.amountLabel}`,
+      message: [
+        `Pedido: ${ctx.orderId}`,
         `Cliente: ${ctx.customerName} (${ctx.customerEmail || "Sin email"})`,
-        ctx.customerPhone ? `Teléfono: ${ctx.customerPhone}` : "",
-        `Dirección de Envío: ${ctx.shippingAddress}`,
-        `Zona de Envío: ${ctx.shippingZone}`,
         ctx.itemsSummary ? `Obras: ${ctx.itemsSummary}` : "",
-        inventoryLine ? `Estado de Tirada: ${inventoryLine}` : "",
+        inventoryLine ? `Tirada actualizada: ${inventoryLine}` : "",
         soldOutAlertLine,
-        `ID de Transacción Stripe: ${ctx.gatewayRef}`,
-        ``,
-        `El estado del pedido en tu panel de administración ha pasado automáticamente a "Pagado (Stripe)".`,
-        `Ya puedes gestionar la impresión de la lámina en papel Fine Art profesional de archivo y preparar el envío.`,
+        `Zona: ${ctx.shippingZone}${ctx.presentmentNote}`,
       ]
         .filter(Boolean)
         .join("\n"),
-    },
-    "stripe-payment-confirmed"
-  ).catch((err) => {
-    console.warn("[stripe-webhook] Error enviando aviso de pago:", err);
-  });
+      priority: 5,
+      tags: ["moneybag", "white_check_mark"],
+      tab: "inbox",
+      whatsappUrl,
+    }).catch((err) => {
+      console.warn("[stripe-webhook] Error enviando aviso móvil:", err);
+    });
+
+    await sendWithResend(
+      {
+        to: [RESEND_OWNER_EMAIL],
+        replyTo: ctx.customerEmail || undefined,
+        subject: soldOutAlertLine
+          ? `[PAGO + EDICIÓN AGOTADA · STRIPE] Pedido ${ctx.orderId} — ${ctx.amountLabel}`
+          : `[PAGO RECIBIDO · STRIPE] Pedido ${ctx.orderId} — ${ctx.amountLabel}`,
+        text: [
+          `PAGO CONFIRMADO VÍA STRIPE CHECKOUT`,
+          `===================================`,
+          `Referencia de Pedido: ${ctx.orderId}`,
+          `Importe Cobrado: ${ctx.amountLabel}${ctx.presentmentNote}`,
+          `Cliente: ${ctx.customerName} (${ctx.customerEmail || "Sin email"})`,
+          ctx.customerPhone ? `Teléfono: ${ctx.customerPhone}` : "",
+          `Dirección de Envío: ${ctx.shippingAddress}`,
+          `Zona de Envío: ${ctx.shippingZone}`,
+          ctx.itemsSummary ? `Obras: ${ctx.itemsSummary}` : "",
+          inventoryLine ? `Estado de Tirada: ${inventoryLine}` : "",
+          soldOutAlertLine,
+          `ID de Transacción Stripe: ${ctx.gatewayRef}`,
+          ``,
+          `El estado del pedido en tu panel de administración ha pasado automáticamente a "Pagado (Stripe)".`,
+          `Ya puedes gestionar la impresión de la lámina en papel Fine Art profesional de archivo y preparar el envío.`,
+        ]
+          .filter(Boolean)
+          .join("\n"),
+      },
+      "stripe-payment-confirmed"
+    ).catch((err) => {
+      console.warn("[stripe-webhook] Error enviando aviso de pago:", err);
+    });
+  }
 
   if (ctx.customerEmail && !ctx.isMockEvent) {
     await sendWithResend(
@@ -504,6 +510,10 @@ async function handlePaidSession(session: Record<string, unknown>) {
 async function handleAsyncPaymentFailed(session: Record<string, unknown>) {
   const ctx = extractSessionContext(session);
   console.warn(`[stripe-webhook] Pago diferido fallido para pedido ${ctx.orderId} (${ctx.gatewayRef})`);
+
+  if (ctx.isMockEvent) {
+    return;
+  }
 
   await updateInboxItem(ctx.orderId, {
     notes: `AVISO: El cobro diferido en Stripe falló (${ctx.gatewayRef}). No producir ni enviar hasta confirmar pago.`,
