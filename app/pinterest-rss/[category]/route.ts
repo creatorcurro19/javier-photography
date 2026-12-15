@@ -16,6 +16,18 @@ function escapeXml(value: string): string {
     .replace(/'/g, "&apos;");
 }
 
+function escapeCdataHtmlText(value: string): string {
+  return value
+    .replace(/]]>/g, "]]&gt;")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function escapeCdataHtmlAttr(value: string): string {
+  return escapeCdataHtmlText(value).replace(/"/g, "&quot;");
+}
+
 const PIN_KEYWORDS_BY_CAT: Record<PhotoCategory, string> = {
   "fauna-naturaleza": "Wildlife Fine Art Print · 600mm Natural Light Wall Art",
   "paisajes-documental": "Volcanic & Desert Landscape Fine Art Print · Wall Art",
@@ -188,7 +200,7 @@ function buildItemEnvelope(params: {
       <link>${escapeXml(url)}</link>
       <guid isPermaLink="true">${escapeXml(url)}</guid>
       <pubDate>${new Date(pubTs).toUTCString()}</pubDate>
-      <description><![CDATA[<p><img src="${imgUrl}" alt="${escapeXml(pinTitle)}" /></p><p>${escapeXml(pinDesc)}</p>]]></description>
+      <description><![CDATA[<p><img src="${imgUrl}" alt="${escapeCdataHtmlAttr(pinTitle)}" /></p><p>${escapeCdataHtmlText(pinDesc)}</p>]]></description>
       <enclosure url="${escapeXml(imgUrl)}" type="${imgType}" length="${estLength}" />
       <media:content url="${escapeXml(imgUrl)}" type="${imgType}" medium="image" width="${imgWidth}" height="${imgHeight}">
         <media:title>${escapeXml(pinTitle)}</media:title>
