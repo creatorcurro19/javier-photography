@@ -10,6 +10,7 @@ import BulkPricesModal from "./BulkPricesModal";
 import SeriesManagerSection from "./SeriesManagerSection";
 import SiteSettingsSection from "./SiteSettingsSection";
 import CuadernoManagerSection from "./CuadernoManagerSection";
+import AnalyticsSection from "./AnalyticsSection";
 import { type AdminSeries, type BulkWorksParams } from "./categoryEditorConfig";
 import PhotoSeriesAssignModal from "./PhotoSeriesAssignModal";
 import type { CuadernoPost, SiteSettings } from "@/data/site-config";
@@ -33,6 +34,7 @@ import {
   InboxIcon,
   SlidersIcon,
   RefreshIcon,
+  BarChartIcon,
 } from "./AdminIcons";
 import InboxSection from "./InboxSection";
 import MobileAlertsPanel from "./MobileAlertsPanel";
@@ -801,6 +803,7 @@ export default function AdminDashboard({
               { id: "inbox", label: `Pedidos (${inboxItems.filter((i) => i.status === "pendiente").length})` },
               { id: "photos", label: `Obras (${works.length})` },
               { id: "series", label: `Series (${series.length})` },
+              { id: "analytics", label: "Estadísticas" },
               { id: "cuaderno", label: `Cuaderno (${cuadernoPosts.length})` },
               { id: "alerts", label: "Avisos" },
               { id: "settings", label: "Ajustes" },
@@ -846,6 +849,18 @@ export default function AdminDashboard({
           >
             <LayersIcon className="h-4 w-4" />
             <span>Colecciones y Series ({series.length})</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => selectSection("analytics")}
+            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium transition cursor-pointer ${
+              activeSection === "analytics"
+                ? "bg-[#C5A880] text-[#0B0C0E] font-semibold shadow-lg shadow-[#C5A880]/10"
+                : "border border-[#262830] bg-[#141519] text-[#A39E93] hover:text-[#EBE7DF] hover:border-[#3A3D49]"
+            }`}
+          >
+            <BarChartIcon className="h-4 w-4" />
+            <span>Estadísticas</span>
           </button>
           <button
             type="button"
@@ -925,7 +940,7 @@ export default function AdminDashboard({
         {activeSection === "inbox" ? (
           <div className="space-y-5">
             {/* Resumen rápido del Estudio al abrir la App */}
-            <section className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
               <button
                 type="button"
                 onClick={() => selectSection("photos")}
@@ -1001,6 +1016,25 @@ export default function AdminDashboard({
                 </div>
                 <SlidersIcon className="h-5 w-5 flex-shrink-0 text-[#C5A880]/70" />
               </button>
+
+              <button
+                type="button"
+                onClick={() => selectSection("analytics")}
+                className="col-span-2 sm:col-span-1 flex items-center justify-between gap-2 rounded-2xl border border-[#C5A880]/30 bg-[#171612] p-3.5 text-left hover:border-[#C5A880] transition cursor-pointer"
+              >
+                <div className="min-w-0">
+                  <span className="block font-mono text-[10px] uppercase tracking-wider text-[#C5A880]">
+                    Audiencia
+                  </span>
+                  <span className="mt-0.5 block font-serif text-lg text-[#EBE7DF]">
+                    Estadísticas
+                  </span>
+                  <span className="block text-[11px] text-[#C5A880]">
+                    Qué se ve más →
+                  </span>
+                </div>
+                <BarChartIcon className="h-5 w-5 flex-shrink-0 text-[#C5A880]" />
+              </button>
             </section>
 
             <InboxSection
@@ -1024,6 +1058,12 @@ export default function AdminDashboard({
             isSaving={isSaving}
             onSaveSeries={handleSaveSeries}
             onDeleteSeries={handleDeleteSeries}
+          />
+        ) : activeSection === "analytics" ? (
+          <AnalyticsSection
+            onToast={(msg, isError) =>
+              showToast(msg, isError ? "error" : "success")
+            }
           />
         ) : activeSection === "cuaderno" ? (
           <CuadernoManagerSection

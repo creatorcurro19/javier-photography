@@ -14,6 +14,7 @@ const ALLOWED_TABS = new Set<AdminSectionTab>([
   "photos",
   "series",
   "cuaderno",
+  "analytics",
   "inbox",
   "alerts",
   "settings",

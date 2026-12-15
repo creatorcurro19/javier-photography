@@ -80,6 +80,7 @@ export default function ExhibitionGallery({
           return (
             <figure
               key={photo.id}
+              data-track-photo={photo.slug}
               className="mb-10 break-inside-avoid group"
             >
               <Link

@@ -1,0 +1,275 @@
+/**
+ * Instantánea histórica verificada en la API de Vercel Web Analytics (`www.jaraleditions.com`)
+ * desde el lanzamiento (20 nov 2026) hasta el 15 dic 2026, excluyendo `/admin`.
+ *
+ * Se conserva como base histórica permanente porque Vercel Hobby solo retiene 31 días
+ * y distingue explícitamente las jornadas con picos de auditoría/revisión automatizada
+ * (`27 nov`, `2-3 dic`, `13 dic`) para mantener la lectura fiel a la realidad.
+ */
+
+export interface LegacyDailyRow {
+  date: string;
+  visitors: number;
+  pageviews: number;
+  isAuditSpike?: boolean;
+  note?: string;
+}
+
+export const LEGACY_BASELINE_START_DATE = "2026-11-20";
+export const LEGACY_BASELINE_END_DATE = "2026-12-15";
+
+export const LEGACY_DAILY_ROWS: readonly LegacyDailyRow[] = [
+  { date: "2026-11-20", visitors: 2, pageviews: 2 },
+  { date: "2026-11-21", visitors: 6, pageviews: 58 },
+  { date: "2026-11-22", visitors: 0, pageviews: 0 },
+  { date: "2026-11-23", visitors: 1, pageviews: 1 },
+  { date: "2026-11-24", visitors: 0, pageviews: 0 },
+  { date: "2026-11-25", visitors: 1, pageviews: 3 },
+  { date: "2026-11-26", visitors: 3, pageviews: 21 },
+  {
+    date: "2026-11-27",
+    visitors: 13,
+    pageviews: 136,
+    isAuditSpike: true,
+    note: "Revisión técnica inicial (US + pruebas)",
+  },
+  { date: "2026-11-28", visitors: 6, pageviews: 7 },
+  { date: "2026-11-29", visitors: 0, pageviews: 0 },
+  { date: "2026-11-30", visitors: 1, pageviews: 1 },
+  { date: "2026-12-01", visitors: 2, pageviews: 4 },
+  {
+    date: "2026-12-02",
+    visitors: 33,
+    pageviews: 238,
+    isAuditSpike: true,
+    note: "Auditoría visual automatizada (ES/EN)",
+  },
+  {
+    date: "2026-12-03",
+    visitors: 27,
+    pageviews: 172,
+    isAuditSpike: true,
+    note: "Auditoría SEO y catálogo",
+  },
+  { date: "2026-12-04", visitors: 13, pageviews: 18 },
+  { date: "2026-12-05", visitors: 7, pageviews: 14 },
+  { date: "2026-12-06", visitors: 4, pageviews: 5 },
+  { date: "2026-12-07", visitors: 8, pageviews: 16 },
+  { date: "2026-12-08", visitors: 5, pageviews: 13 },
+  { date: "2026-12-09", visitors: 3, pageviews: 8 },
+  { date: "2026-12-10", visitors: 1, pageviews: 1 },
+  { date: "2026-12-11", visitors: 3, pageviews: 6 },
+  { date: "2026-12-12", visitors: 7, pageviews: 7 },
+  {
+    date: "2026-12-13",
+    visitors: 4,
+    pageviews: 26,
+    isAuditSpike: true,
+    note: "Verificación de pines Pinterest/RSS",
+  },
+  { date: "2026-12-14", visitors: 3, pageviews: 3 },
+  { date: "2026-12-15", visitors: 2, pageviews: 2 },
+];
+
+export const LEGACY_COUNTRIES_FULL: ReadonlyArray<[string, number]> = [
+  ["US", 530],
+  ["ES", 179],
+  ["FR", 22],
+  ["PL", 14],
+  ["CA", 7],
+  ["DE", 2],
+  ["SG", 2],
+  ["NL", 2],
+  ["BE", 1],
+  ["GB", 1],
+  ["IE", 1],
+  ["IN", 1],
+];
+
+export const LEGACY_COUNTRIES_CLEAN: ReadonlyArray<[string, number]> = [
+  ["ES", 113],
+  ["US", 55],
+  ["FR", 6],
+  ["PL", 6],
+  ["CA", 4],
+  ["DE", 2],
+  ["SG", 2],
+  ["IE", 1],
+  ["IN", 1],
+];
+
+export const LEGACY_REFERRERS_FULL: ReadonlyArray<[string, number]> = [
+  ["Directo", 742],
+  ["Vercel", 15],
+  ["Google", 3],
+  ["Pinterest", 2],
+];
+
+export const LEGACY_REFERRERS_CLEAN: ReadonlyArray<[string, number]> = [
+  ["Directo", 181],
+  ["Vercel", 5],
+  ["Google", 3],
+  ["Pinterest", 1],
+];
+
+export const LEGACY_DEVICES_FULL: ReadonlyArray<[string, number]> = [
+  ["mobile", 558],
+  ["desktop", 203],
+  ["unknown", 1],
+];
+
+export const LEGACY_DEVICES_CLEAN: ReadonlyArray<[string, number]> = [
+  ["desktop", 106],
+  ["mobile", 84],
+];
+
+/**
+ * Rutas verificadas en Vercel Web Analytics (`sin /admin`) durante 20 nov - 15 dic.
+ * Se mantienen los top exactos agrupados por ruta original para calcular vistas por obra/sección.
+ */
+export const LEGACY_PATHS_FULL: ReadonlyArray<[string, number]> = [
+  ["/", 112],
+  ["/en", 103],
+  ["/prints", 33],
+  ["/about", 21],
+  ["/en/prints", 14],
+  ["/contact", 11],
+  ["/cuaderno", 11],
+  ["/portfolio", 9],
+  ["/en/contact", 7],
+  ["/portfolio/despliegue-de-alas-en-la-cresta", 5],
+  ["/portfolio/viajes-cultura", 5],
+  ["/portfolio/vuelvepiedras-en-la-orilla-volcanica", 5],
+  ["/condiciones", 4],
+  ["/en/portfolio/arista-de-arena-y-sombra", 4],
+  ["/portfolio/cruzada-sobre-el-asfalto", 4],
+  ["/portfolio/cangrejo-moro-en-el-basalto", 4],
+  ["/portfolio/ciguena-bajo-la-lluvia", 4],
+  ["/portfolio/mirada-del-lince-boreal", 4],
+  ["/portfolio/caminante-a-contraluz", 4],
+  ["/dossier", 3],
+  ["/en/about", 3],
+  ["/en/licensing", 3],
+  ["/selected-work", 3],
+  ["/en/portfolio/ciguena-entre-la-hierba", 3],
+  ["/en/portfolio/ventanas-tomadas-por-el-bosque", 3],
+  ["/portfolio/coches-rally", 3],
+  ["/portfolio/cotorra-en-reposo", 3],
+  ["/portfolio/leyenda-con-librea-martini", 3],
+  ["/portfolio/preparacion-en-paddock", 3],
+  ["/portfolio/secadero-de-pimientos-en-la-vera", 3],
+  ["/portfolio/tarde-dorada-en-la-vera", 3],
+  ["/portfolio/caminantes-en-la-inmensidad", 3],
+  ["/portfolio/humo-y-atardecer-en-la-plaza", 3],
+  ["/en/portfolio/mirada-del-lince-boreal", 3],
+  ["/portfolio/acantilados-al-atardecer", 2],
+  ["/portfolio/almuerzo-en-la-medina", 2],
+  ["/portfolio/apoyo-en-el-cruce", 2],
+  ["/portfolio/ave-del-paraiso-al-sol", 2],
+  ["/portfolio/calle-real-engalanada", 2],
+  ["/portfolio/ciguena-entre-la-hierba", 2],
+  ["/portfolio/claroscuro-en-la-calleja", 2],
+  ["/portfolio/contraluz-en-el-callejon-del-zoco", 2],
+  ["/portfolio/cotorra-en-la-palmera", 2],
+  ["/portfolio/cruce-de-huellas-en-el-sahara", 2],
+  ["/portfolio/cuervo-canario-ante-las-cumbres", 2],
+  ["/portfolio/descenso-en-la-roca", 2],
+  ["/portfolio/devocion-ante-el-retablo", 2],
+  ["/portfolio/dintel-de-granito-y-madera", 2],
+  ["/portfolio/farola-y-sombra-en-la-cal", 2],
+  ["/portfolio/garza-blanca-al-sol", 2],
+  ["/portfolio/garza-blanca-en-la-orilla", 2],
+  ["/portfolio/habitaculo-de-pilotaje", 2],
+  ["/portfolio/horizonte-de-dunas-al-atardecer", 2],
+  ["/portfolio/mar-de-dunas-al-ocaso", 2],
+  ["/portfolio/notas-sobre-el-capo", 2],
+  ["/portfolio/oasis-y-cumbres-del-atlas", 2],
+  ["/portfolio/paisajes-documental", 2],
+  ["/en/portfolio/apoyo-en-el-cruce", 2],
+  ["/en/portfolio/arquitectura-urbana", 2],
+  ["/en/portfolio/ave-del-paraiso-al-sol", 2],
+  ["/en/portfolio/caminante-a-contraluz", 2],
+  ["/en/portfolio/ciguena-bajo-la-lluvia", 2],
+  ["/en/portfolio/claroscuro-en-la-calleja", 2],
+  ["/en/portfolio/coches-rally", 2],
+  ["/en/portfolio/columnata-de-la-madrasa", 2],
+  ["/en/portfolio/contraluz-en-el-callejon-del-zoco", 2],
+  ["/en/portfolio/cotorra-en-la-palmera", 2],
+  ["/en/portfolio/cruzada-sobre-el-asfalto", 2],
+  ["/en/portfolio/cuervo-canario-ante-las-cumbres", 2],
+  ["/en/portfolio/cumbre-nevada-al-alba", 2],
+  ["/en/portfolio/curva-y-sombra-en-el-sahara", 2],
+  ["/en/portfolio/dunas-en-el-crepusculo", 2],
+  ["/en/portfolio/el-esfuerzo-del-portador", 2],
+  ["/en/portfolio/el-oficio-y-la-chispa", 2],
+  ["/en/portfolio/el-puesto-de-especias-en-el-zoco", 2],
+  ["/en/portfolio/entramados-de-villanueva-de-la-vera", 2],
+  ["/en/portfolio/esmeralda-en-penumbra", 2],
+  ["/en/portfolio/farola-y-azulejeria-nocturna", 2],
+  ["/en/portfolio/fauna-naturaleza", 2],
+  ["/en/portfolio/frenada-en-horquilla", 2],
+  ["/en/portfolio/gamo-en-el-encinar", 2],
+  ["/en/portfolio/garza-blanca-al-sol", 2],
+  ["/en/portfolio/habitaculo-de-pilotaje", 2],
+  ["/en/portfolio/horizonte-de-dunas-al-atardecer", 2],
+  ["/en/portfolio/la-espera-en-la-calleja", 2],
+  ["/en/portfolio/luna-creciente-sobre-el-paseo", 2],
+  ["/en/portfolio/luz-entre-la-niebla-del-monte", 2],
+  ["/en/portfolio/luz-rasante-sobre-la-arena", 2],
+  ["/en/portfolio/mar-de-dunas-al-ocaso", 2],
+  ["/en/portfolio/mariposa-monarca-a-contraluz", 2],
+  ["/en/portfolio/ocaso-sobre-el-erg", 2],
+  ["/en/portfolio/paisajes-documental", 2],
+  ["/projects/custodios", 2],
+  ["/projects/silencio-del-desierto", 2],
+  ["/guias", 2],
+];
+
+export const LEGACY_PATHS_CLEAN: ReadonlyArray<[string, number]> = [
+  ["/", 65],
+  ["/en", 43],
+  ["/about", 11],
+  ["/prints", 8],
+  ["/cuaderno", 7],
+  ["/contact", 6],
+  ["/portfolio", 4],
+  ["/en/contact", 3],
+  ["/portfolio/leyenda-con-librea-martini", 2],
+  ["/condiciones", 2],
+  ["/dossier", 2],
+  ["/portfolio/caminante-a-contraluz", 2],
+  ["/portfolio/mirada-del-lince-boreal", 2],
+  ["/portfolio/viajes-cultura", 2],
+  ["/portfolio/plenilunio-entre-la-bruma", 1],
+  ["/projects", 1],
+  ["/projects/custodios", 1],
+  ["/en/portfolio/ciguena-entre-la-hierba", 1],
+  ["/en/portfolio/clasico-a-tres-ruedas", 1],
+  ["/en/portfolio/verdor-entre-muros-veratos", 1],
+  ["/portfolio/cotorra-en-la-palmera", 1],
+  ["/portfolio/despliegue-de-alas-en-la-cresta", 1],
+  ["/selected-work", 1],
+  ["/cuaderno/luz-y-bruma-en-tenerife", 1],
+  ["/cuaderno/tramo-y-asistencia-rally-historico", 1],
+  ["/en/about", 1],
+  ["/en/cuaderno/luz-y-bruma-en-tenerife", 1],
+  ["/en/guias/regalar-fotografia-de-autor", 1],
+  ["/en/portfolio/columnata-de-la-madrasa", 1],
+  ["/en/portfolio/luz-entre-la-niebla-del-monte", 1],
+  ["/en/portfolio/secadero-de-pimientos-en-la-vera", 1],
+  ["/en/portfolio/tarde-dorada-en-la-vera", 1],
+  ["/en/portfolio/vuelvepiedras-ante-la-espuma", 1],
+  ["/en/prints", 1],
+  ["/guias", 1],
+  ["/guias/fotografia-arquitectura-luz-natural-interiores", 1],
+  ["/guias/guia-tamanos-sobre-sofa", 1],
+  ["/guias/laminas-fauna-salvaje-salon", 1],
+  ["/guias/papel-fine-art-edicion-limitada", 1],
+  ["/portfolio/coches-rally", 1],
+  ["/portfolio/paisajes-documental", 1],
+  ["/portfolio/secadero-de-pimientos-en-la-vera", 1],
+  ["/portfolio/tarde-dorada-en-la-vera", 1],
+  ["/servicios/fotografo-arquitectura-espacio-urbano", 1],
+  ["/servicios/fotografo-rally-motorsport", 1],
+  ["/en/guias/fotografia-arquitectura-luz-natural-interiores", 1],
+];

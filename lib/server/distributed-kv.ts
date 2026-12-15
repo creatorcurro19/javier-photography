@@ -29,7 +29,8 @@ export function isDistributedKvConfigured(): boolean {
 
 /** Ejecuta un pipeline de comandos Redis REST con timeout corto para nunca bloquear rutas críticas. */
 export async function kvPipeline(
-  commands: Array<Array<string | number>>
+  commands: Array<Array<string | number>>,
+  timeoutMs = 1200
 ): Promise<Array<{ result?: unknown; error?: string }> | null> {
   const creds = getKvCredentials();
   if (!creds) return null;
@@ -43,7 +44,7 @@ export async function kvPipeline(
       },
       body: JSON.stringify(commands),
       cache: "no-store",
-      signal: AbortSignal.timeout(1200),
+      signal: AbortSignal.timeout(timeoutMs),
     });
     if (!res.ok) return null;
     const data = await res.json();

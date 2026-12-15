@@ -46,7 +46,11 @@ export default function CollectorFavorites({
 
         <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {items.map(({ rawPhoto, title, alt, location }) => (
-            <article key={rawPhoto.id} className="group flex flex-col">
+            <article
+              key={rawPhoto.id}
+              data-track-photo={rawPhoto.slug}
+              className="group flex flex-col"
+            >
               <Link
                 href={`/portfolio/${rawPhoto.slug}`}
                 className="relative block aspect-[4/3] w-full overflow-hidden bg-[#121316]"

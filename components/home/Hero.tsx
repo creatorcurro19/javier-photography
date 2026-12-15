@@ -128,6 +128,7 @@ export default function Hero({ slides }: { slides: HeroSlideData[] }) {
           return (
             <div
               key={slide.id}
+              data-track-photo={isCurrent ? slide.slug : undefined}
               className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
                 isCurrent ? "opacity-100 z-0" : "opacity-0 pointer-events-none -z-10"
               }`}

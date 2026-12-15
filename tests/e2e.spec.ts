@@ -1,6 +1,6 @@
 import { createHmac } from "crypto";
 import { test, expect } from "@playwright/test";
-import { E2E_WEBHOOK_SECRET } from "../playwright.config";
+import { E2E_ADMIN_PIN, E2E_WEBHOOK_SECRET } from "../playwright.config";
 import {
   decodeSoldItemsMetadata,
   encodeSoldItemsMetadata,
@@ -20,7 +20,7 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     const loginRes = await request.post("/api/admin/login", {
       data: {
         username: "Javier",
-        pin: process.env.ADMIN_PIN || "88722",
+        pin: E2E_ADMIN_PIN,
       },
     });
     expect(loginRes.status()).toBe(200);
@@ -876,7 +876,7 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
 
     const crossSiteLogin = await request.post("/api/admin/login", {
       headers: { Origin: "https://evil.example" },
-      data: { username: "Javier", pin: process.env.ADMIN_PIN || "88722" },
+      data: { username: "Javier", pin: E2E_ADMIN_PIN },
     });
     expect(crossSiteLogin.status()).toBe(403);
 
@@ -888,7 +888,7 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
 
     // Verificar revocación real de sesión en servidor al cerrar sesión
     const loginRes = await request.post("/api/admin/login", {
-      data: { username: "Javier", pin: process.env.ADMIN_PIN || "88722" },
+      data: { username: "Javier", pin: E2E_ADMIN_PIN },
     });
     expect(loginRes.status()).toBe(200);
     const setCookieHeader = loginRes.headers()["set-cookie"] || "";
@@ -1079,5 +1079,242 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     });
     expect(lockedRes.status()).toBe(429);
     expect(Number(lockedRes.headers()["retry-after"])).toBeGreaterThan(0);
+  });
+
+  test("Contador de impresiones reales, filtros anti-bot/autor, deduplicación y pestaña /admin?tab=analytics", async ({
+    request,
+    playwright,
+  }) => {
+    const anonCtx = await playwright.request.newContext();
+    const realUa =
+      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+
+    try {
+      // 0. Los listados públicos incluyen marcadores data-track-photo para observar impresiones reales
+      const homeHtml = await (await anonCtx.get("/")).text();
+      expect(homeHtml).toContain("data-track-photo=");
+      const faunaHtml = await (await anonCtx.get("/portfolio/fauna-naturaleza")).text();
+      expect(faunaHtml).toContain("data-track-photo=");
+      const printsHtml = await (await anonCtx.get("/prints")).text();
+      expect(printsHtml).toContain("data-track-photo=");
+
+      // 1. Endpoints admin protegidos sin sesión
+      const unauthGet = await anonCtx.get("/api/admin/analytics");
+      expect(unauthGet.status()).toBe(401);
+
+      const unauthPost = await anonCtx.post("/api/admin/analytics", {
+        data: { action: "set-author-ignore", enabled: true },
+      });
+      expect(unauthPost.status()).toBe(401);
+
+      // 2. Filtros de fiabilidad: bots, prefetch de Next.js, rutas privadas y cookie de autor
+      const botRes = await anonCtx.post("/api/metrics/impression", {
+        headers: {
+          "User-Agent": "Googlebot/2.1 (+http://www.google.com/bot.html)",
+          "Content-Type": "application/json",
+        },
+        data: {
+          sessionId: "e2e-bot-session-01",
+          pathname: "/portfolio/mirada-del-lince-boreal",
+          pageView: true,
+        },
+      });
+      expect(botRes.status()).toBe(200);
+      expect(await botRes.json()).toMatchObject({
+        ok: true,
+        recorded: false,
+        skippedReason: "bot",
+      });
+
+      const prefetchRes = await anonCtx.post("/api/metrics/impression", {
+        headers: {
+          "User-Agent": realUa,
+          "next-router-prefetch": "1",
+          "Content-Type": "application/json",
+        },
+        data: {
+          sessionId: "e2e-prefetch-session-01",
+          pathname: "/portfolio/mirada-del-lince-boreal",
+          pageView: true,
+        },
+      });
+      expect(prefetchRes.status()).toBe(200);
+      expect(await prefetchRes.json()).toMatchObject({
+        ok: true,
+        recorded: false,
+        skippedReason: "prefetch",
+      });
+
+      const adminPathRes = await anonCtx.post("/api/metrics/impression", {
+        headers: {
+          "User-Agent": realUa,
+          "Content-Type": "application/json",
+        },
+        data: {
+          sessionId: "e2e-priv-session-01",
+          pathname: "/admin",
+          pageView: true,
+        },
+      });
+      expect(adminPathRes.status()).toBe(200);
+      expect(await adminPathRes.json()).toMatchObject({
+        ok: true,
+        recorded: false,
+        skippedReason: "private-route",
+      });
+
+      const ignoreCookieRes = await anonCtx.post("/api/metrics/impression", {
+        headers: {
+          "User-Agent": realUa,
+          Cookie: "jaral_author_ignore=1",
+          "Content-Type": "application/json",
+        },
+        data: {
+          sessionId: "e2e-author-device-01",
+          pathname: "/portfolio/mirada-del-lince-boreal",
+          pageView: true,
+        },
+      });
+      expect(ignoreCookieRes.status()).toBe(200);
+      expect(await ignoreCookieRes.json()).toMatchObject({
+        ok: true,
+        recorded: false,
+        skippedReason: "author-device",
+      });
+
+      // 3. Visita real + impresiones de galería + intención de print (y deduplicación 30 min)
+      const sessionId = `e2e-real-${Date.now()}`;
+      const realHitRes = await anonCtx.post("/api/metrics/impression", {
+        headers: {
+          "User-Agent": realUa,
+          "x-vercel-ip-country": "ES",
+          "Content-Type": "application/json",
+        },
+        data: {
+          sessionId,
+          pathname: "/portfolio/mirada-del-lince-boreal",
+          referrer: "https://www.google.com/",
+          pageView: true,
+          cardSlugs: ["vuelvepiedras-en-la-orilla-volcanica"],
+          printIntentSlug: "mirada-del-lince-boreal",
+        },
+      });
+      expect(realHitRes.status()).toBe(200);
+      expect(await realHitRes.json()).toMatchObject({
+        ok: true,
+        recorded: true,
+        applied: {
+          pageViews: 1,
+          workViews: 1,
+          cardImpressions: 1,
+          printIntents: 1,
+        },
+      });
+
+      const dupHitRes = await anonCtx.post("/api/metrics/impression", {
+        headers: {
+          "User-Agent": realUa,
+          "Content-Type": "application/json",
+        },
+        data: {
+          sessionId,
+          pathname: "/portfolio/mirada-del-lince-boreal",
+          pageView: true,
+          cardSlugs: ["vuelvepiedras-en-la-orilla-volcanica"],
+          printIntentSlug: "mirada-del-lince-boreal",
+        },
+      });
+      expect(dupHitRes.status()).toBe(200);
+      expect(await dupHitRes.json()).toMatchObject({
+        ok: true,
+        recorded: false,
+        skippedReason: "dedup",
+      });
+    } finally {
+      await anonCtx.dispose();
+    }
+
+    // 4. Sesión autenticada de administrador: rechaza auto-tracking y expone informe completo
+    const loginRes = await request.post("/api/admin/login", {
+      data: { username: "Javier", pin: E2E_ADMIN_PIN },
+    });
+    expect(loginRes.status()).toBe(200);
+
+    const selfTrackRes = await request.post("/api/metrics/impression", {
+      headers: {
+        "User-Agent": realUa,
+        "Content-Type": "application/json",
+      },
+      data: {
+        sessionId: "e2e-admin-self-01",
+        pathname: "/portfolio/mirada-del-lince-boreal",
+        pageView: true,
+      },
+    });
+    expect(selfTrackRes.status()).toBe(200);
+    expect(await selfTrackRes.json()).toMatchObject({
+      ok: true,
+      recorded: false,
+      skippedReason: "author-session",
+    });
+
+    const cleanReportRes = await request.get(
+      "/api/admin/analytics?range=all&baseline=1&clean=1"
+    );
+    expect(cleanReportRes.status()).toBe(200);
+    const cleanBody = await cleanReportRes.json();
+    expect(cleanBody.ok).toBe(true);
+    expect(cleanBody.report.kvConfigured).toBe(false);
+    expect(cleanBody.report.summary.legacyVisitors).toBe(78);
+    expect(cleanBody.report.summary.legacyPageviews).toBe(190);
+    expect(cleanBody.report.summary.livePageviews).toBeGreaterThanOrEqual(1);
+    expect(cleanBody.report.summary.cardImpressions).toBeGreaterThanOrEqual(1);
+    expect(cleanBody.report.summary.workViews).toBeGreaterThanOrEqual(1);
+    expect(cleanBody.report.summary.printIntents).toBeGreaterThanOrEqual(1);
+
+    const linceRow = cleanBody.report.works.find(
+      (w: { slug: string }) => w.slug === "mirada-del-lince-boreal"
+    );
+    expect(linceRow).toBeTruthy();
+    expect(linceRow.workViews).toBeGreaterThanOrEqual(1);
+    expect(linceRow.printIntents).toBeGreaterThanOrEqual(1);
+
+    const vuelveRow = cleanBody.report.works.find(
+      (w: { slug: string }) => w.slug === "vuelvepiedras-en-la-orilla-volcanica"
+    );
+    expect(vuelveRow).toBeTruthy();
+    expect(vuelveRow.cardImpressions).toBeGreaterThanOrEqual(1);
+
+    const fullReportRes = await request.get(
+      "/api/admin/analytics?range=all&baseline=1&clean=0"
+    );
+    expect(fullReportRes.status()).toBe(200);
+    const fullBody = await fullReportRes.json();
+    expect(fullBody.report.summary.legacyVisitors).toBe(155);
+    expect(fullBody.report.summary.legacyPageviews).toBe(762);
+
+    const setIgnoreRes = await request.post("/api/admin/analytics", {
+      data: { action: "set-author-ignore", enabled: true },
+    });
+    expect(setIgnoreRes.status()).toBe(200);
+    expect((await setIgnoreRes.json()).authorIgnoredCookie).toBe(true);
+    expect(setIgnoreRes.headers()["set-cookie"] ?? "").toContain(
+      "jaral_author_ignore=1"
+    );
+
+    const clearIgnoreRes = await request.post("/api/admin/analytics", {
+      data: { action: "set-author-ignore", enabled: false },
+    });
+    expect(clearIgnoreRes.status()).toBe(200);
+    expect((await clearIgnoreRes.json()).authorIgnoredCookie).toBe(false);
+    expect(clearIgnoreRes.headers()["set-cookie"] ?? "").toContain(
+      "jaral_author_ignore=0"
+    );
+
+    // 5. La ruta SSR /admin?tab=analytics responde 200 autenticado y sin errores
+    const adminAnalyticsPage = await request.get("/admin?tab=analytics");
+    expect(adminAnalyticsPage.status()).toBe(200);
+    const adminAnalyticsHtml = await adminAnalyticsPage.text();
+    expect(adminAnalyticsHtml).toContain("Panel de Gestión");
   });
 });

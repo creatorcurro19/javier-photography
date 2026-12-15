@@ -324,6 +324,7 @@ export default function DirectPrintsCatalog({
             return (
               <div
                 key={photo.id}
+                data-track-photo={photo.slug}
                 className="group mb-10 flex break-inside-avoid flex-col"
               >
                 <Link

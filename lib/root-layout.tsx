@@ -12,6 +12,7 @@ import WhatsAppButton from "@/components/ui/WhatsAppButton";
 import PhotoProtection from "@/components/ui/PhotoProtection";
 import CookieBanner from "@/components/ui/CookieBanner";
 import MarketingPixels from "@/components/analytics/MarketingPixels";
+import ImpressionTracker from "@/components/analytics/ImpressionTracker";
 import JsonLd from "@/components/seo/JsonLd";
 import { LangProvider } from "@/lib/i18n";
 import type { SiteLang } from "@/lib/i18n-helpers";
@@ -161,6 +162,7 @@ export function SiteRootShell({
           )}
         </LangProvider>
         <MarketingPixels />
+        {!hideChrome && <ImpressionTracker />}
         {process.env.VERCEL === "1" && (
           <>
             <Analytics />

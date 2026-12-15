@@ -38,6 +38,22 @@ export function trackEvent(name: ConversionEvent, props?: EventProps): void {
 
   if (typeof window === "undefined") return;
 
+  const eventSlug =
+    typeof props?.slug === "string"
+      ? props.slug
+      : typeof props?.obra === "string"
+      ? props.obra
+      : undefined;
+  if (eventSlug && (name === "ver_obra_print" || name === "anadir_cesta")) {
+    try {
+      window.dispatchEvent(
+        new CustomEvent("jaral:print-intent", { detail: { slug: eventSlug } })
+      );
+    } catch {
+      // Ignorar si CustomEvent no está disponible
+    }
+  }
+
   try {
     const value =
       typeof props?.importe === "number"
