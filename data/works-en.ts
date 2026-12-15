@@ -1187,4 +1187,28 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     story:
       "Composed as an open vertical frame at 54mm (f/5.6 · 1/2500s · ISO 6400) in Tenerife so sunlit leaves and golden trunks carry the stillness around the bench.",
   },
+  "fn-43": {
+    title: "Canary in Amber Light",
+    alt: "Wild Atlantic canary perched on a diagonal dried palm frond looking upward against a warm amber bokeh backdrop in Tenerife",
+    description:
+      "Balanced along the diagonal of a dried palm frond, a wild Atlantic canary lifts its gaze toward the last amber light of late afternoon in Tenerife.",
+    story:
+      "Photographed wild at 600mm (f/6.3 · 1/500s · ISO 320), isolating the male's bright yellow plumage against a creamy backdrop of sunlit palms.",
+  },
+  "fn-44": {
+    title: "Blue Tit in Crimson Twigs",
+    alt: "Fluffed-up Eurasian blue tit sheltered among fine burgundy winter twigs in Germany at 600mm",
+    description:
+      "Fluffed against the winter chill, a Eurasian blue tit settles inside a delicate lattice of copper and burgundy dogwood twigs.",
+    story:
+      "Captured wild in January in Germany at 600mm (f/6.3 · 1/640s · ISO 1600), letting out-of-focus red stems frame the cobalt crown at the center.",
+  },
+  "pd-23": {
+    title: "Botanical Chiaroscuro",
+    alt: "Vertical minimalist study of giant variegated green and gold pothos leaves lit sideways against deep black shadow in Tenerife",
+    description:
+      "A sharp shaft of side sunlight carves yellow-marbled veins out of deep tropical shadow, turning giant foliage into a study in relief and stillness.",
+    story:
+      "Exposed in vertical 4:5 at 18mm (f/8.0 · 1/500s · ISO 1600) in Tenerife, metering for the bright variegated leaf so the surrounding shade falls to clean black.",
+  },
 };

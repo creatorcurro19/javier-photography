@@ -461,5 +461,16 @@ export const PHOTO_COLOR_PALETTES: Record<string, PhotoColorTone[]> = {
   "paseo-dorado-entre-copas-tenerife": [
     "warm",
     "dark"
+  ],
+  "canario-silvestre-al-atardecer": [
+    "warm"
+  ],
+  "herrerillo-comun-entre-ramas-rojizas": [
+    "warm",
+    "dark"
+  ],
+  "claroscuro-en-hojas-de-poto": [
+    "green",
+    "dark"
   ]
 };

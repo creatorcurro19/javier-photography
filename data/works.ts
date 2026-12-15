@@ -146,7 +146,8 @@ export const SERIES: Project[] = [
       "fn-39",
       "fn-40",
       "fn-41",
-      "fn-42"
+      "fn-42",
+      "fn-44"
     ]
   },
   {
@@ -244,7 +245,8 @@ export const SERIES: Project[] = [
       "fn-31",
       "fn-32",
       "fn-33",
-      "fn-34"
+      "fn-34",
+      "fn-43"
     ]
   }
 ];
@@ -6835,6 +6837,167 @@ export const WORKS: Photo[] = [
     },
     "maxRecommendedFormat": "galeria",
     "maxFormatReason": "Captura en contraluz arbolado a ISO 6400 (21,7 MP): formato máximo recomendado Galería (50 × 75 cm) para preservar las gradaciones del follaje."
+  },
+  {
+    "id": "fn-43",
+    "slug": "canario-silvestre-al-atardecer",
+    "title": "Canario Dorado",
+    "category": "fauna-naturaleza",
+    "location": "Tenerife, Islas Canarias",
+    "country": "España",
+    "year": 2026,
+    "camera": "Canon EOS R7",
+    "lens": "Sigma 150-600mm f/5-6.3 DG OS HSM Contemporary",
+    "focalLength": "600mm",
+    "aperture": "f/6.3",
+    "shutter": "1/500s",
+    "iso": 320,
+    "featured": true,
+    "prints": true,
+    "licensing": true,
+    "wildlifeCondition": "libre",
+    "realLocation": "Tenerife, Islas Canarias (entorno natural abierto)",
+    "condiciones": "silvestre",
+    "createdAt": "2027-01-02T21:10:00.000Z",
+    "image": "/images/portfolio/fauna-naturaleza/canario-silvestre-al-atardecer.jpg",
+    "width": 3200,
+    "height": 2133,
+    "alt": "Canario silvestre posado sobre una hoja seca de palmera en diagonal mirando hacia arriba frente a un fondo dorado de atardecer en Tenerife",
+    "description": "Sobre la diagonal limpia de una palma seca, un canario silvestre alza la mirada bañado por la última luz ámbar del día en Tenerife.",
+    "story": "Tomada en libertad a 600mm (f/6.3 · 1/500s · ISO 320), aislando el plumaje amarillo del macho contra el desenfoque cremoso de otras hojas bañadas por el sol bajo.",
+    "keywords": [
+      "canario silvestre",
+      "serinus canaria",
+      "tenerife",
+      "luz dorada",
+      "palmera",
+      "600mm",
+      "fauna canaria",
+      "atlantic canary",
+      "minimalist wildlife print"
+    ],
+    "series": "Macaronesia: Fauna y Costa Volcánica",
+    "seriesSlug": "biodiversidad-canaria",
+    "pricing": {
+      "estudio": 145,
+      "galeria": 255,
+      "coleccion": 425,
+      "dimensions": {
+        "estudio": "30 × 45 cm",
+        "galeria": "50 × 75 cm",
+        "coleccion": "70 × 105 cm"
+      },
+      "paper": "Papel Fine Art profesional de archivo",
+      "editionTotal": 20,
+      "score": 89
+    },
+    "maxRecommendedFormat": "coleccion",
+    "maxFormatReason": "Archivo máster de 32,3 MP (6960 × 4640 px, ISO 320): apto para ampliación hasta Gran Colección (70 × 105 cm) con nitidez limpia."
+  },
+  {
+    "id": "fn-44",
+    "slug": "herrerillo-comun-entre-ramas-rojizas",
+    "title": "Refugio de Invierno",
+    "category": "fauna-naturaleza",
+    "location": "Alemania",
+    "country": "Alemania",
+    "year": 2025,
+    "camera": "Canon EOS 750D",
+    "lens": "Sigma 150-600mm f/5-6.3 DG OS HSM Contemporary",
+    "focalLength": "600mm",
+    "aperture": "f/6.3",
+    "shutter": "1/640s",
+    "iso": 1600,
+    "featured": false,
+    "prints": true,
+    "licensing": true,
+    "wildlifeCondition": "libre",
+    "realLocation": "Alemania (entorno natural abierto)",
+    "condiciones": "silvestre",
+    "createdAt": "2027-01-03T21:00:00.000Z",
+    "image": "/images/portfolio/fauna-naturaleza/herrerillo-comun-entre-ramas-rojizas.jpg",
+    "width": 3200,
+    "height": 2134,
+    "alt": "Herrerillo común esponjado posado entre finas ramas rojizas de arbusto invernal en Alemania a 600mm",
+    "description": "Esponjado contra el frío, un herrerillo común se resguarda dentro de una trama delicada de ramas invernales color burdeos y cobre.",
+    "story": "Fotografiado en Alemania en pleno enero a 600mm (f/6.3 · 1/640s · ISO 1600), aprovechando el desenfoque de las varillas rojizas en primer plano para enmarcar el azul cobalto de la cabeza.",
+    "keywords": [
+      "herrerillo comun",
+      "cyanistes caeruleus",
+      "alemania",
+      "invierno",
+      "ramas rojas",
+      "600mm",
+      "eurasian blue tit",
+      "winter bird print"
+    ],
+    "series": "Miradas de Fauna: Observación a 600mm",
+    "seriesSlug": "miradas-en-libertad",
+    "pricing": {
+      "estudio": 130,
+      "galeria": 230,
+      "coleccion": 380,
+      "dimensions": {
+        "estudio": "30 × 45 cm",
+        "galeria": "50 × 75 cm",
+        "coleccion": "70 × 105 cm"
+      },
+      "paper": "Papel Fine Art profesional de archivo",
+      "editionTotal": 20,
+      "score": 85
+    },
+    "maxRecommendedFormat": "galeria",
+    "maxFormatReason": "Archivo máster de 16,5 MP (4978 × 3319 px, ISO 1600): formato máximo recomendado Galería (50 × 75 cm) para conservar la textura fina del plumaje."
+  },
+  {
+    "id": "pd-23",
+    "slug": "claroscuro-en-hojas-de-poto",
+    "title": "Claroscuro Botánico",
+    "category": "paisajes-documental",
+    "location": "Tenerife, Islas Canarias",
+    "country": "España",
+    "year": 2026,
+    "camera": "Canon EOS R7",
+    "lens": "Canon RF-S 18-150mm f/3.5-6.3 IS STM",
+    "focalLength": "18mm",
+    "aperture": "f/8.0",
+    "shutter": "1/500s",
+    "iso": 1600,
+    "featured": false,
+    "prints": true,
+    "licensing": true,
+    "createdAt": "2026-12-16T21:00:00.000Z",
+    "image": "/images/portfolio/paisajes-documental/claroscuro-en-hojas-de-poto.jpg",
+    "width": 2560,
+    "height": 3200,
+    "alt": "Estudio vertical minimalista de grandes hojas verdes y amarillas de poto gigante iluminadas de sesgo sobre fondo negro profundo en Tenerife",
+    "description": "Un rayo de sol lateral recorta las vetas amarillas y verdes del follaje tropical contra la sombra cerrada, convirtiendo las hojas en un estudio de relieve y color.",
+    "story": "Registrada en vertical a 18mm (f/8.0 · 1/500s · ISO 1600) exponiendo para las luces altas sobre la hoja jaspeada para hundir el fondo en negro limpio y resaltar cada nervadura.",
+    "keywords": [
+      "botanica",
+      "hojas",
+      "claroscuro",
+      "tenerife",
+      "minimalismo",
+      "decoracion interior",
+      "botanical fine art",
+      "tropical leaf study"
+    ],
+    "pricing": {
+      "estudio": 120,
+      "galeria": 215,
+      "coleccion": 355,
+      "dimensions": {
+        "estudio": "30 × 45 cm",
+        "galeria": "50 × 70 cm",
+        "coleccion": "60 × 90 cm"
+      },
+      "paper": "Papel Fine Art profesional de archivo",
+      "editionTotal": 20,
+      "score": 84
+    },
+    "maxRecommendedFormat": "galeria",
+    "maxFormatReason": "Archivo máster vertical de 15,2 MP (3490 × 4363 px, ISO 1600): formato máximo recomendado Galería (50 × 70 cm) para mantener nitidez limpia en las nervaduras."
   }
 ];
 
