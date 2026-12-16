@@ -34,7 +34,9 @@ interface CuratedWallSetsSectionProps {
 interface ResolvedFormatOption {
   id: PrintFormatId;
   shortLabel: string;
+  compactDimensionsLabel: string;
   dimensionsLabel: string;
+  hasMixedDimensions: boolean;
   disabled: boolean;
   disabledReason?: string;
   canonicalFormats: Record<string, PrintFormat>;
@@ -82,11 +84,24 @@ function CuratedWallSetCard({
       const bundle = computeBundleSummary(
         localizedFormats.map((fmt) => ({ quantity: 1, totalPrice: fmt.price }))
       );
+      const uniqueDims = Array.from(
+        new Set(localizedFormats.map((fmt) => fmt.dimensions))
+      );
+      const compactUniqueDims = Array.from(
+        new Set(localizedFormats.map((fmt) => fmt.dimensions.split(" (")[0]))
+      );
+      const dimensionsLabel = uniqueDims.join(" · ") || baseSpec.dimensions;
+      const compactDimensionsLabel =
+        compactUniqueDims.length > 1
+          ? `${compactUniqueDims.map((d) => d.replace(/ cm$/, "")).join(" / ")} cm`
+          : compactUniqueDims[0] ?? baseSpec.dimensions;
 
       byId[fmtId] = {
         id: fmtId,
         shortLabel: isEn ? baseSpec.shortNameEn : baseSpec.shortName,
-        dimensionsLabel: localizedFormats[0]?.dimensions ?? baseSpec.dimensions,
+        compactDimensionsLabel,
+        dimensionsLabel,
+        hasMixedDimensions: uniqueDims.length > 1,
         disabled,
         disabledReason,
         canonicalFormats,
@@ -271,14 +286,17 @@ function CuratedWallSetCard({
                       {opt.shortLabel}
                     </span>
                     <span className="mt-0.5 block font-mono text-[9px] text-[#8E8A80]">
-                      {opt.dimensionsLabel.split(" (")[0]}
+                      {opt.compactDimensionsLabel}
                     </span>
                   </button>
                 );
               })}
             </div>
             <p className="mt-1.5 font-mono text-[10px] text-[#A39E93]">
-              {t("Cada lámina:", "Each print:")} {activeFormat.dimensionsLabel}
+              {activeFormat.hasMixedDimensions
+                ? t("Medidas en el set:", "Print sizes in set:")
+                : t("Cada lámina:", "Each print:")}{" "}
+              {activeFormat.dimensionsLabel}
             </p>
             {firstDisabledReason && (
               <p className="mt-1 text-[10px] font-light leading-snug text-[#8E8A80]">

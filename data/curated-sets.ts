@@ -33,13 +33,13 @@ export const CURATED_WALL_SETS: CuratedWallSet[] = [
     subtitleEs: "Erg Chebbi al alba · Tres láminas verticales en armonía",
     subtitleEn: "Erg Chebbi at dawn · Three vertical desert studies",
     descriptionEs:
-      "Trío de dunas saharianas en ocres cálidos y sombra limpia pensado para presidir un sofá amplio, cabecero o salón en ritmo continuo.",
+      "Trío de textura eólica en la arena, cresta dunar y cruce de huellas en el Erg Chebbi para presidir un sofá amplio, cabecero o salón.",
     descriptionEn:
-      "Cohesive vertical triptych of Sahara sand architecture in warm ochre and clean shadow, composed to anchor a wide sofa, headboard, or living-room wall.",
+      "Cohesive vertical triptych pairing wind-sculpted sand ripples, sculptural dune curves, and desert crossroads to anchor a wide sofa, headboard, or living-room wall.",
     roomNoteEs: "Pared recomendada: 180–260 cm sobre sofá o consola",
     roomNoteEn: "Recommended wall: 70–102 in above sofa or console",
     defaultFormat: "galeria",
-    photoIds: ["pd-20", "pd-21", "pd-22"],
+    photoIds: ["pd-07", "pd-21", "pd-22"],
   },
   {
     id: "canarios-tenerife-diptico",
@@ -64,16 +64,16 @@ export const CURATED_WALL_SETS: CuratedWallSet[] = [
     kind: "triptych",
     titleEs: "Geometría y Piedra en Marrakech · Tríptico",
     titleEn: "Marrakech Geometry & Shadow · Triptych",
-    subtitleEs: "Arquitectura marroquí · Tres verticales cálidas de medina",
-    subtitleEn: "Moroccan architecture · Three warm vertical courtyard studies",
+    subtitleEs: "Arquitectura marroquí · Tres verticales cálidas de medina y kasbah",
+    subtitleEn: "Moroccan architecture · Three warm vertical stone & kasbah studies",
     descriptionEs:
-      "Tres estudios verticales de columnata, zellij y arcos de adobe en luz oblicua. Composiciones serenas para pasillos, recibidores o salones cálidos.",
+      "Tres estudios verticales de la arquitectura marroquí bajo luz cálida: escalinata de la kasbah, zellij tallado y arco de la medina en tonos tierra.",
     descriptionEn:
-      "Vertical study in carved stucco, zellij geometry, and sunlit medina arches—proportioned for gallery hallways, entryways, and earth-toned interiors.",
+      "Vertical architectural triptych pairing sunlit kasbah stone steps, carved zellij geometry, and a historic medina archway—proportioned for hallways, entryways, and earth-toned interiors.",
     roomNoteEs: "Pared recomendada: 170–240 cm con 5–8 cm entre marcos",
     roomNoteEn: "Recommended wall: 67–95 in with 2–3 in spacing between frames",
     defaultFormat: "galeria",
-    photoIds: ["vc-16", "vc-29", "au-08"],
+    photoIds: ["vc-36", "vc-29", "au-08"],
   },
 ];
 

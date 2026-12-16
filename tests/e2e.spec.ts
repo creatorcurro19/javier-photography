@@ -1366,21 +1366,27 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     expect(noSetRes.status()).toBe(200);
     expect(await noSetRes.text()).not.toContain("data-curated-set=");
 
-    // 3. Flujo real en navegador sobre /prints: restricción de Marrakech y 1-click set en Sáhara
+    // 3. Flujo real en navegador sobre /prints: Gran Colección en Marrakech y 1-click set en Sáhara
     await page.goto("/prints", { waitUntil: "domcontentloaded" });
 
     const marrakechCard = page.locator(
       '[data-curated-set="marrakech-arquitectura-trio"]'
     );
     await expect(marrakechCard).toBeVisible();
-    await expect(
-      marrakechCard.getByRole("button", { name: /Gran Colección/i })
-    ).toBeDisabled();
+    await expect(marrakechCard).toContainText("La Escala del Tiempo");
+    const marrakechGrandBtn = marrakechCard.getByRole("button", {
+      name: /Gran Colección/i,
+    });
+    await expect(marrakechGrandBtn).toBeEnabled();
+    await marrakechGrandBtn.click();
+    // 420 + 420 + 395 = 1235 -> -15% = 1050 €
+    await expect(marrakechCard).toContainText(/1\.?050/);
 
     const saharaCard = page.locator(
       '[data-curated-set="silencio-del-desierto-trio"]'
     );
     await expect(saharaCard).toBeVisible();
+    await expect(saharaCard).toContainText("Caligrafía del Viento");
     await saharaCard.getByRole("button", { name: /Estudio/i }).click();
     // 145 + 145 + 150 = 440 -> -15% = 374 €
     await expect(saharaCard).toContainText("374");
@@ -1397,7 +1403,7 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     );
     expect(cartStorage).toHaveLength(3);
     expect(cartStorage.map((i: { slug: string }) => i.slug)).toEqual([
-      "sombras-del-erg-en-vertical",
+      "surcos-del-viento-en-la-arena",
       "curva-y-sombra-en-el-sahara",
       "cruce-de-huellas-en-el-sahara",
     ]);
