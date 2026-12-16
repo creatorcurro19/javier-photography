@@ -16,10 +16,10 @@ export default function GalleryTrustStrip() {
   return (
     <section
       aria-label={t("Especificaciones de impresión", "Print specifications")}
-      className="border-y border-white/[0.08] bg-[#0B0C0E] py-3.5"
+      className="border-y border-[#DDD6C8] bg-[#FAF7F2] py-3.5"
     >
       <Container>
-        <ul className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-xs text-[#8E8A80]">
+        <ul className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-xs text-[#5E5A51]">
           {items.map((item) => (
             <li key={item}>{item}</li>
           ))}

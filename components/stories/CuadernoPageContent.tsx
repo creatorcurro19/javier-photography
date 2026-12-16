@@ -3,11 +3,7 @@
 import Image from "next/image";
 import Link from "@/components/ui/LocalizedLink";
 import Container from "@/components/ui/Container";
-import {
-  AndalusianCenefa,
-  AndalusianPageBackdrop,
-  AndalusianStarMark,
-} from "@/components/ui/AndalusianMotif";
+import { AndalusianCenefa, AndalusianStarMark } from "@/components/ui/AndalusianMotif";
 import FieldJournalExplorer from "@/components/stories/FieldJournalExplorer";
 import { getLocalizedCuadernoPost, type CuadernoPost } from "@/data/site-config";
 import { useLanguage } from "@/lib/i18n";
@@ -29,24 +25,19 @@ export default function CuadernoPageContent({
   const publishedCount = posts.filter((p) => p.status === "publicado").length;
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#0B0C0E] pb-28 pt-36 text-[#EBE7DF]">
-      <AndalusianPageBackdrop variant="laceria" />
-
+    <div className="relative min-h-screen overflow-hidden bg-[#F4F0E8] pb-28 pt-32 text-[#161614]">
       <Container className="relative z-10">
         <header className="max-w-3xl">
-          <div className="flex items-center gap-2.5">
-            <AndalusianStarMark className="h-3.5 w-3.5 text-[#C5A880]" />
-            <p className="font-mono text-xs uppercase tracking-[0.4em] text-[#C5A880]">
-              {t(
-                "Cuaderno de Campo · Artículos de Autor",
-                "Field Journal · Author Articles"
-              )}
+          <div className="flex items-center gap-2 text-[#8C5A3C]">
+            <AndalusianStarMark className="h-3.5 w-3.5" />
+            <p className="text-xs font-medium">
+              {t("Cuaderno de campo · Artículos de autor", "Field journal · Author articles")}
             </p>
           </div>
-          <h1 className="mt-4 font-serif text-4xl font-light tracking-wide text-[#EBE7DF] sm:text-5xl lg:text-6xl">
-            {t("Cuaderno de Campo", "Field Journal")}
+          <h1 className="mt-3 font-serif text-4xl font-normal text-[#161614] sm:text-5xl lg:text-6xl">
+            {t("Cuaderno de campo", "Field Journal")}
           </h1>
-          <p className="mt-6 text-base leading-relaxed text-[#A39E93] sm:text-lg font-light">
+          <p className="mt-5 text-base leading-relaxed text-[#5E5A51] sm:text-lg font-light">
             {t(
               "Artículos técnicos y crónicas de campo sobre cómo nacen las fotografías del archivo: la espera paciente con el teleobjetivo de 600mm, la luz del alba entre el Teide y Anaga, o el pulso del rally clásico.",
               "Technical articles and field chronicles behind the archive's photographs: patient waiting at 600mm, dawn light between Mount Teide and Anaga, and the pulse of classic rallying."
@@ -54,23 +45,22 @@ export default function CuadernoPageContent({
           </p>
         </header>
 
-        <AndalusianCenefa variant="estrella" className="mt-10 text-[#C5A880]/38" />
+        <AndalusianCenefa className="mt-10 text-[#DDD6C8]" />
 
-        {/* Artículos del Cuaderno (/cuaderno/[slug]) */}
-        <section aria-label={t("Artículos del Cuaderno", "Journal Articles")} className="mt-14">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-4">
-            <h2 className="font-mono text-xs uppercase tracking-[0.3em] text-[#C5A880]">
+        <section aria-label={t("Artículos del Cuaderno", "Journal Articles")} className="mt-12">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DDD6C8] pb-4">
+            <h2 className="text-xs font-medium text-[#8C5A3C]">
               {publishedCount === posts.length
                 ? t(
-                    `Artículos de Autor · ${posts.length} Entradas`,
-                    `Author Articles · ${posts.length} Entries`
+                    `Artículos de autor · ${posts.length} entradas`,
+                    `Author articles · ${posts.length} entries`
                   )
                 : t(
-                    `Artículos del Cuaderno · ${publishedCount} Publicados`,
-                    `Journal Articles · ${publishedCount} Published`
+                    `Artículos del cuaderno · ${publishedCount} publicados`,
+                    `Journal articles · ${publishedCount} published`
                   )}
             </h2>
-            <span className="font-mono text-[11px] text-[#A39E93]">
+            <span className="text-xs text-[#6B665D]">
               {t("Autor: Javier Espinosa Martínez", "Author: Javier Espinosa Martínez")}
             </span>
           </div>
@@ -92,23 +82,25 @@ export default function CuadernoPageContent({
                     {relatedWork && (
                       <Link
                         href={`/cuaderno/${post.slug}`}
-                        className="relative block w-full overflow-hidden bg-[#121316]"
+                        className="block w-full bg-white border border-[#DFD8CA] p-2.5 shadow-sm"
                       >
-                        <Image
-                          src={relatedWork.image}
-                          alt={relatedWork.alt}
-                          width={rawPost.relatedWork?.width ?? 1600}
-                          height={rawPost.relatedWork?.height ?? 1067}
-                          sizes="(max-width: 1024px) 100vw, 33vw"
-                          quality={85}
-                          className="block h-auto w-full transition duration-700 hover:scale-[1.02]"
-                        />
+                        <div className="relative w-full overflow-hidden bg-[#EAE4D8]">
+                          <Image
+                            src={relatedWork.image}
+                            alt={relatedWork.alt}
+                            width={rawPost.relatedWork?.width ?? 1600}
+                            height={rawPost.relatedWork?.height ?? 1067}
+                            sizes="(max-width: 1024px) 100vw, 33vw"
+                            quality={85}
+                            className="block h-auto w-full transition duration-700 hover:scale-[1.02]"
+                          />
+                        </div>
                       </Link>
                     )}
 
                     <div className="pt-4">
-                      <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] text-[#8E8A80]">
-                        <span className="text-[#C5A880]">
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-[#6B665D]">
+                        <span className="font-medium text-[#8C5A3C]">
                           {isPublished
                             ? `${t("Entrada", "Entry")} ${post.number} · ${post.categoryLabel}`
                             : `${t("Borrador", "Draft")} ${post.number} · ${post.categoryLabel}`}
@@ -117,25 +109,25 @@ export default function CuadernoPageContent({
                         <span>{post.date}</span>
                       </div>
 
-                      <h3 className="mt-3 font-serif text-xl font-light text-[#EBE7DF]">
+                      <h3 className="mt-2.5 font-serif text-2xl font-normal text-[#161614]">
                         <Link
                           href={`/cuaderno/${post.slug}`}
-                          className="hover:underline underline-offset-4"
+                          className="hover:text-[#8C5A3C] transition"
                         >
                           {post.title}
                         </Link>
                       </h3>
 
-                      <p className="mt-2 text-xs font-light leading-relaxed text-[#A39E93]">
+                      <p className="mt-2 text-xs sm:text-sm font-light leading-relaxed text-[#5E5A51]">
                         {post.subtitle}
                       </p>
 
                       {relatedWork && (
-                        <p className="mt-3 border-t border-white/[0.06] pt-3 font-mono text-[10px] text-[#8E8A80]">
+                        <p className="mt-3 border-t border-[#E7E0D3] pt-3 text-xs text-[#6B665D]">
                           {t("Obra relacionada:", "Related work:")}{" "}
                           <Link
                             href={`/portfolio/${relatedWork.slug}`}
-                            className="text-[#EBE7DF] underline underline-offset-4 hover:text-[#C5A880]"
+                            className="font-medium text-[#161614] underline underline-offset-4 decoration-[#D5CDBA] hover:text-[#8C5A3C]"
                           >
                             {relatedWork.title} ({relatedWork.focalLength})
                           </Link>
@@ -144,14 +136,14 @@ export default function CuadernoPageContent({
                     </div>
                   </div>
 
-                  <div className="mt-4 border-t border-white/[0.08] pt-3 flex items-center justify-between">
+                  <div className="mt-4 border-t border-[#DDD6C8] pt-3 flex items-center justify-between">
                     <Link
                       href={`/cuaderno/${post.slug}`}
-                      className="inline-flex min-h-[40px] items-center text-xs text-[#C5A880] underline underline-offset-4 decoration-white/20 hover:text-white transition"
+                      className="inline-flex min-h-[40px] items-center text-xs font-medium text-[#8C5A3C] underline underline-offset-4 decoration-[#D5CDBA] hover:text-[#161614] transition"
                     >
                       {isPublished
                         ? t("Leer artículo →", "Read article →")
-                        : t("Abrir Borrador →", "Open Draft →")}
+                        : t("Abrir borrador →", "Open draft →")}
                     </Link>
                   </div>
                 </article>
@@ -160,12 +152,11 @@ export default function CuadernoPageContent({
           </div>
         </section>
 
-        {/* Notas breves vinculadas a las obras del archivo */}
         <section
           aria-label={t("Notas de campo por obra", "Field notes per work")}
-          className="mt-24 border-t border-white/[0.08] pt-16"
+          className="mt-20 border-t border-[#DDD6C8] pt-14"
         >
-          <h2 className="font-serif text-2xl sm:text-3xl font-light text-[#EBE7DF]">
+          <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#161614]">
             {t(
               `Notas de campo del archivo (${stories.length} obras comentadas)`,
               `Archive field notes (${stories.length} annotated works)`

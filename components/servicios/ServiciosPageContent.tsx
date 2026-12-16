@@ -204,21 +204,21 @@ export default function ServiciosPageContent() {
   ];
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#0B0C0E] pt-36 pb-28 text-[#EBE7DF]">
+    <div className="relative min-h-screen overflow-hidden bg-[#F4F0E8] pt-36 pb-28 text-[#161614]">
       <AndalusianPageBackdrop variant="sebka" />
       <Container className="relative z-10">
         {/* Header */}
         <header className="max-w-3xl">
           <div className="flex items-center gap-2.5">
-            <AndalusianStarMark className="h-3.5 w-3.5 text-[#C5A880]/75" />
-            <p className="text-xs font-mono uppercase tracking-[0.4em] text-[#C5A880]/85">
+            <AndalusianStarMark className="h-3.5 w-3.5 text-[#8C5A3C]" />
+            <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#8C5A3C]">
               {t("Comercialización y Encargos", "Commissions & Services")}
             </p>
           </div>
-          <h1 className="mt-4 text-4xl sm:text-5xl md:text-6xl font-light tracking-tight text-[#EBE7DF]">
+          <h1 className="mt-4 font-serif text-4xl sm:text-5xl md:text-6xl font-normal tracking-tight text-[#161614]">
             {t("Encargos y Proyectos Fotográficos", "Photography Commissions & Projects")}
           </h1>
-          <p className="mt-6 text-lg font-light leading-relaxed text-[#EBE7DF]/80">
+          <p className="mt-6 text-lg leading-relaxed text-[#4E4A42]">
             {t(
               "Realizo encargos fotográficos para quienes buscan imágenes con personalidad propia y sin poses forzadas: desde la cobertura de un rally de clásicos o la documentación de una obra de arquitectura hasta reportajes editoriales y selección de copias para interiorismo.",
               "Available for photography commissions built around authenticity and natural light: from historic rally coverage and architectural documentation to editorial essays and curated Fine Art prints for interiors."
@@ -228,7 +228,7 @@ export default function ServiciosPageContent() {
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <Link
               href="/dossier"
-              className="inline-flex items-center gap-2 border border-[#EBE7DF] bg-[#EBE7DF] px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.25em] font-medium text-[#0B0C0E] transition hover:bg-transparent hover:text-white"
+              className="inline-flex items-center gap-2 bg-[#161614] px-5 py-2.5 text-sm font-medium text-[#FAF7F2] transition hover:bg-[#8C5A3C]"
             >
               <span>{t("Dossier de Autor (PDF)", "Author Dossier (PDF)")}</span>
               <span>→</span>
@@ -236,7 +236,7 @@ export default function ServiciosPageContent() {
             <Link
               href="/cliente"
               rel="nofollow"
-              className="inline-flex items-center gap-2 border border-[#C5A880]/40 bg-[#151618] px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.25em] text-[#EBE7DF] transition hover:border-[#C5A880] hover:text-white"
+              className="inline-flex items-center gap-2 border border-[#D5CDBA] bg-[#FAF7F2] px-5 py-2.5 text-sm font-medium text-[#161614] transition hover:border-[#161614]"
             >
               <span>{t("Portal Privado de Clientes", "Private Client Portal")}</span>
               <span>→</span>
@@ -246,7 +246,7 @@ export default function ServiciosPageContent() {
 
         <AndalusianCenefa
           variant="sebka"
-          className="mt-10 text-[#C5A880]/38"
+          className="mt-10 text-[#8C5A3C]"
         />
 
         {/* Interactive Commission Brief Builder */}
@@ -256,41 +256,41 @@ export default function ServiciosPageContent() {
         <UpcomingEventsSection />
 
         {/* Services Grid — abierto con filetes finos, sin cajas redondeadas */}
-        <div className="mt-20 space-y-16 border-t border-white/[0.08] pt-12">
+        <div className="mt-20 space-y-16 border-t border-[#DDD6C8] pt-12">
           {servicios.map((s) => (
             <section
               key={s.id}
-              className="border-b border-white/[0.08] pb-14 last:border-b-0"
+              className="border-b border-[#DDD6C8] pb-14 last:border-b-0"
             >
               <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8">
                 <div className="lg:max-w-xl">
-                  <span className="text-xs font-mono text-[#C5A880]">
+                  <span className="text-xs font-medium uppercase tracking-[0.12em] text-[#8C5A3C]">
                     {s.kicker}
                   </span>
-                  <h2 className="mt-2 font-serif text-3xl font-light text-[#EBE7DF] md:text-4xl">
+                  <h2 className="mt-2 font-serif text-3xl font-normal text-[#161614] md:text-4xl">
                     {s.title}
                   </h2>
-                  <p className="mt-4 text-base font-light leading-relaxed text-[#EBE7DF]/80">
+                  <p className="mt-4 text-base leading-relaxed text-[#4E4A42]">
                     {s.description}
                   </p>
 
-                  <p className="mt-5 border-l border-[#C5A880]/40 pl-4 text-xs text-[#A39E93]">
-                    <span className="text-[#EBE7DF]">
+                  <p className="mt-5 border-l-2 border-[#8C5A3C] pl-4 text-xs text-[#6B665D]">
+                    <span className="font-medium text-[#161614]">
                       {t("Pensado para:", "Ideal for:")}
                     </span>{" "}
                     {s.ideal}
                   </p>
                 </div>
 
-                <div className="lg:max-w-md w-full border-t border-white/[0.08] pt-6 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">
-                  <h3 className="text-xs uppercase tracking-[0.18em] text-[#A39E93]">
+                <div className="lg:max-w-md w-full border-t border-[#DDD6C8] pt-6 lg:border-t-0 lg:border-l lg:border-[#DDD6C8] lg:pl-8 lg:pt-0">
+                  <h3 className="text-xs font-medium uppercase tracking-[0.12em] text-[#6B665D]">
                     {t("Qué incluye", "Scope & deliverables")}
                   </h3>
-                  <ul className="mt-4 space-y-3 text-sm text-[#EBE7DF]/80">
+                  <ul className="mt-4 space-y-3 text-sm text-[#4E4A42]">
                     {s.features.map((f, i) => (
                       <li key={i} className="flex items-start gap-2.5">
-                        <span className="text-[#8E8A80] mt-0.5">—</span>
-                        <span className="font-light">{f}</span>
+                        <span className="text-[#8C5A3C] mt-0.5">—</span>
+                        <span>{f}</span>
                       </li>
                     ))}
                   </ul>
@@ -299,13 +299,13 @@ export default function ServiciosPageContent() {
                     <Link
                       href={`/contact?servicio=${s.id}`}
                       rel="nofollow"
-                      className="inline-flex w-full items-center justify-center border border-[#EBE7DF] bg-[#EBE7DF] px-6 py-3 text-xs uppercase tracking-[0.2em] text-[#0B0C0E] font-medium transition hover:bg-transparent hover:text-white"
+                      className="inline-flex w-full items-center justify-center bg-[#161614] px-6 py-3 text-sm font-medium text-[#FAF7F2] transition hover:bg-[#8C5A3C]"
                     >
                       {t("Solicitar propuesta", "Request Proposal")}
                     </Link>
                     <Link
                       href={`/servicios/${s.landingSlug}`}
-                      className="inline-flex w-full items-center justify-center border border-white/20 px-6 py-2.5 text-xs text-[#C5A880] transition hover:border-[#C5A880] hover:text-white"
+                      className="inline-flex w-full items-center justify-center border border-[#D5CDBA] bg-[#FAF7F2] px-6 py-2.5 text-xs font-medium text-[#8C5A3C] transition hover:border-[#161614] hover:text-[#161614]"
                     >
                       {t(
                         "Ver ficha técnica y detalles →",
@@ -320,7 +320,7 @@ export default function ServiciosPageContent() {
         </div>
 
         {/* Methodology */}
-        <section className="mt-24 border-t border-white/[0.08] pt-16">
+        <section className="mt-24 border-t border-[#DDD6C8] pt-16">
           <SectionHeader
             label={t("Proceso de trabajo", "Workflow & Methodology")}
             title={t("Cómo trabajamos cada encargo", "How Every Commission Unfolds")}
@@ -331,11 +331,11 @@ export default function ServiciosPageContent() {
           />
 
           <div className="mt-12 grid grid-cols-1 md:grid-cols-4 gap-8">
-            <div className="border-t border-white/[0.12] pt-4">
-              <h3 className="font-serif text-lg text-[#EBE7DF]">
+            <div className="border-t border-[#DDD6C8] pt-4">
+              <h3 className="font-serif text-lg font-normal text-[#161614]">
                 {t("Planificación previa", "Briefing & Planning")}
               </h3>
-              <p className="mt-2 text-xs font-light leading-relaxed text-[#A39E93]">
+              <p className="mt-2 text-sm leading-relaxed text-[#5E5A51]">
                 {t(
                   "Definición de objetivos, horarios de luz, localizaciones y estilo visual antes de salir al campo.",
                   "Defining goals, daylight windows, locations, and visual direction prior to going on location."
@@ -343,11 +343,11 @@ export default function ServiciosPageContent() {
               </p>
             </div>
 
-            <div className="border-t border-white/[0.12] pt-4">
-              <h3 className="font-serif text-lg text-[#EBE7DF]">
+            <div className="border-t border-[#DDD6C8] pt-4">
+              <h3 className="font-serif text-lg font-normal text-[#161614]">
                 {t("Producción en campo", "On-Location Production")}
               </h3>
-              <p className="mt-2 text-xs font-light leading-relaxed text-[#A39E93]">
+              <p className="mt-2 text-sm leading-relaxed text-[#5E5A51]">
                 {t(
                   "Jornada de disparo con equipo Canon EOS R7, ópticas profesionales y luz natural.",
                   "Field production with Canon EOS R7 systems, pro glass, and natural light."
@@ -355,11 +355,11 @@ export default function ServiciosPageContent() {
               </p>
             </div>
 
-            <div className="border-t border-white/[0.12] pt-4">
-              <h3 className="font-serif text-lg text-[#EBE7DF]">
+            <div className="border-t border-[#DDD6C8] pt-4">
+              <h3 className="font-serif text-lg font-normal text-[#161614]">
                 {t("Edición de autor", "Author Color Grading")}
               </h3>
-              <p className="mt-2 text-xs font-light leading-relaxed text-[#A39E93]">
+              <p className="mt-2 text-sm leading-relaxed text-[#5E5A51]">
                 {t(
                   "Selección cuidadosa, calibración de color en Lightroom Classic y corrección óptica individual.",
                   "Digital editing in Lightroom Classic, calibrated color grading, and individual optical correction."
@@ -367,11 +367,11 @@ export default function ServiciosPageContent() {
               </p>
             </div>
 
-            <div className="border-t border-white/[0.12] pt-4">
-              <h3 className="font-serif text-lg text-[#EBE7DF]">
+            <div className="border-t border-[#DDD6C8] pt-4">
+              <h3 className="font-serif text-lg font-normal text-[#161614]">
                 {t("Entrega y licencia", "Delivery & Licensing")}
               </h3>
-              <p className="mt-2 text-xs font-light leading-relaxed text-[#A39E93]">
+              <p className="mt-2 text-sm leading-relaxed text-[#5E5A51]">
                 {t(
                   "Galería privada con archivos maestros en alta resolución y formatos web con cesión clara.",
                   "Private gallery for downloading full-resolution masters and web-ready derivatives."
@@ -382,11 +382,11 @@ export default function ServiciosPageContent() {
         </section>
 
         {/* CTA Banner abierto */}
-        <section className="mt-20 border-y border-white/[0.1] py-14 text-center">
-          <h2 className="font-serif text-3xl font-light text-[#EBE7DF] md:text-4xl">
+        <section className="mt-20 border-y border-[#DDD6C8] py-14 text-center">
+          <h2 className="font-serif text-3xl font-normal text-[#161614] md:text-4xl">
             {t("Conversemos sobre tu proyecto", "Let's discuss your project")}
           </h2>
-          <p className="mt-4 max-w-xl mx-auto text-sm font-light text-[#A39E93]">
+          <p className="mt-4 max-w-xl mx-auto text-sm text-[#5E5A51]">
             {t(
               "Cuéntame las fechas, la localización y el objetivo de tu encargo.",
               "Tell me your planned dates, location, and project brief."
@@ -396,7 +396,7 @@ export default function ServiciosPageContent() {
           <div className="mt-8 flex justify-center gap-4">
             <Link
               href="/contact"
-              className="border border-[#EBE7DF] bg-[#EBE7DF] px-8 py-3 text-xs uppercase tracking-[0.2em] text-[#0B0C0E] font-medium transition hover:bg-transparent hover:text-white"
+              className="bg-[#161614] px-8 py-3 text-sm font-medium text-[#FAF7F2] transition hover:bg-[#8C5A3C]"
             >
               {t("Iniciar conversación", "Start a Conversation")}
             </Link>
@@ -404,15 +404,15 @@ export default function ServiciosPageContent() {
         </section>
 
         {/* FAQ de Clientes y Encargos */}
-        <section aria-labelledby="servicios-faq" className="mt-24 border-t border-[#202226] pt-16">
+        <section aria-labelledby="servicios-faq" className="mt-24 border-t border-[#DDD6C8] pt-16">
           <div className="max-w-2xl">
-            <p className="text-xs uppercase tracking-[0.35em] text-[#8E8A80]">
+            <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#8C5A3C]">
               {t(
                 "Preguntas Frecuentes sobre Coberturas y Encargos",
                 "Frequently Asked Questions on Coverage & Commissions"
               )}
             </p>
-            <h2 id="servicios-faq" className="mt-2 font-serif text-3xl font-light text-[#EBE7DF]">
+            <h2 id="servicios-faq" className="mt-2 font-serif text-3xl font-normal text-[#161614]">
               {t(
                 "Metodología de trabajo, entregas y licencias",
                 "Workflow, deliverables & licensing"
@@ -424,13 +424,13 @@ export default function ServiciosPageContent() {
             {faqItems.map((item) => (
               <details
                 key={item.q}
-                className="group rounded-lg border border-[#202226] bg-[#202226]/30 p-6 transition hover:border-[#8E8A80]/50"
+                className="group border border-[#DDD6C8] bg-[#FAF7F2] p-6 transition hover:border-[#161614]"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-lg text-[#EBE7DF]">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-lg font-normal text-[#161614]">
                   <span>{item.q}</span>
-                  <span className="text-xs text-[#8E8A80] transition group-open:rotate-45">+</span>
+                  <span className="text-sm text-[#8C5A3C] transition group-open:rotate-45">+</span>
                 </summary>
-                <p className="mt-4 text-xs leading-relaxed text-[#EBE7DF]/80 font-light">
+                <p className="mt-4 text-sm leading-relaxed text-[#5E5A51]">
                   {item.a}
                 </p>
               </details>

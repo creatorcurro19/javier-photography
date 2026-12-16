@@ -103,7 +103,7 @@ export default function Hero({ slides }: { slides: HeroSlideData[] }) {
 
   return (
     <section
-      className="relative w-full bg-[#0B0C0E] overflow-hidden select-none md:min-h-screen md:min-h-svh md:flex md:flex-col md:justify-end"
+      className="relative w-full bg-[#121210] overflow-hidden select-none md:min-h-screen md:min-h-svh md:flex md:flex-col md:justify-end"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       aria-label={t(
@@ -159,24 +159,24 @@ export default function Hero({ slides }: { slides: HeroSlideData[] }) {
         })}
         </div>
 
-        {/* Degradado discreto en el borde inferior e izquierdo para dejar respirar la fotografía */}
+        {/* Degradado discreto en basalto cálido para dejar respirar la fotografía */}
         <div
-          className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#0B0C0E]/85 via-transparent to-[#0B0C0E]/20 md:from-[#0B0C0E]/92 md:via-[#0B0C0E]/15 md:to-[#0B0C0E]/30"
+          className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#121210]/90 via-transparent to-[#121210]/20 md:from-[#121210]/95 md:via-[#121210]/20 md:to-[#121210]/30"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none hidden md:block absolute inset-y-0 left-0 z-10 w-[55%] bg-gradient-to-r from-[#0B0C0E]/65 via-[#0B0C0E]/20 to-transparent"
+          className="pointer-events-none hidden md:block absolute inset-y-0 left-0 z-10 w-[55%] bg-gradient-to-r from-[#121210]/70 via-[#121210]/22 to-transparent"
           aria-hidden="true"
         />
       </div>
 
-      {/* EN MÓVIL: pie limpio fuera de la fotografía (sin recuadros flotantes ni blur encima) */}
+      {/* EN MÓVIL: pie limpio fuera de la fotografía */}
       <div className="relative z-20 flex items-center justify-between gap-4 border-b border-white/[0.08] px-5 py-3 md:hidden">
         <Link href={`/portfolio/${currentSlide.slug}`} className="min-w-0 flex-1">
-          <p className="truncate font-serif text-sm font-light text-[#F7F4EE]">
+          <p className="truncate font-serif text-sm font-normal text-[#FAF7F2]">
             {currentSlide.title}
           </p>
-          <p className="truncate text-[11px] text-[#9E998F]">
+          <p className="truncate text-[11px] text-[#A9A296]">
             {currentSlide.location}
           </p>
         </Link>
@@ -195,8 +195,8 @@ export default function Hero({ slides }: { slides: HeroSlideData[] }) {
                 className="flex min-h-[40px] min-w-[32px] items-center justify-center p-1 focus:outline-none cursor-pointer"
               >
                 <span
-                  className={`font-mono text-[11px] pb-1 transition-colors border-b ${
-                    isSelected ? "border-[#C5A880] text-[#EBE7DF]" : "border-transparent text-[#9B968D]"
+                  className={`text-xs pb-1 transition-colors border-b ${
+                    isSelected ? "border-[#8C5A3C] text-[#F4F0E8] font-medium" : "border-transparent text-[#8F897D]"
                   }`}
                 >
                   0{idx + 1}
@@ -207,35 +207,38 @@ export default function Hero({ slides }: { slides: HeroSlideData[] }) {
         </div>
       </div>
 
-      {/* Propuesta sobria y asimétrica abajo-izquierda (sin cajas centradas de plantilla) */}
-      <div className="relative z-20 mx-auto w-full max-w-7xl px-5 pt-6 pb-8 text-[#F7F4EE] sm:px-8 md:px-12 lg:px-16 md:pt-0 md:pb-10">
+      {/* Propuesta editorial humana abajo-izquierda */}
+      <div className="relative z-20 mx-auto w-full max-w-7xl px-5 pt-6 pb-9 text-[#FAF7F2] sm:px-8 md:px-12 lg:px-16 md:pt-0 md:pb-12">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div className="max-w-xl text-left">
-            <h1 className="font-serif text-3xl sm:text-5xl md:text-[52px] font-light tracking-tight text-[#F7F4EE] leading-[1.06] [text-shadow:0_2px_20px_rgba(0,0,0,0.7)]">
+            <p className="mb-2.5 text-xs text-[#E2DAD0]/85 [text-shadow:0_1px_10px_rgba(0,0,0,0.65)]">
+              {t("Tenerife · Fotografía de Javier Espinosa", "Tenerife · Photography by Javier Espinosa")}
+            </p>
+            <h1 className="font-serif text-3xl sm:text-5xl md:text-[56px] font-normal tracking-tight text-[#FAF7F2] leading-[1.04] [text-shadow:0_2px_20px_rgba(0,0,0,0.65)]">
               {t(
                 "Luz real y naturaleza, en papel de museo",
                 "Untamed Light, Crafted for Your Walls"
               )}
             </h1>
 
-            <p className="mt-3 max-w-md text-xs sm:text-sm font-light leading-relaxed text-[#EBE7DF]/85 [text-shadow:0_1px_12px_rgba(0,0,0,0.8)]">
+            <p className="mt-3.5 max-w-md text-xs sm:text-sm font-light leading-relaxed text-[#F4F0E8]/88 [text-shadow:0_1px_12px_rgba(0,0,0,0.75)]">
               {t(
-                "Fotógrafo de naturaleza y autoría en Tenerife: fauna a 600mm, paisaje volcánico y rally clásico en papel Fine Art de archivo.",
-                "Wildlife, Tenerife volcanic landscape & classic rally photography by Javier Espinosa on archival Fine Art paper."
+                "Fauna silvestre a 600mm, paisaje volcánico y rally clásico impresos bajo pedido en papel Fine Art de archivo.",
+                "Wildlife at 600mm, Tenerife volcanic landscapes & classic rally photography on archival Fine Art paper."
               )}
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center gap-5">
+            <div className="mt-7 flex flex-wrap items-center gap-6">
               <Link
                 href="/prints"
-                className="inline-flex min-h-[44px] items-center gap-2 border border-[#C5A880] bg-[#C5A880] px-6 py-2.5 text-xs uppercase tracking-[0.2em] text-[#0B0C0E] font-medium transition hover:bg-[#EBE7DF] hover:border-[#EBE7DF]"
+                className="inline-flex min-h-[44px] items-center gap-2 bg-[#F4F0E8] px-6 py-2.5 text-xs sm:text-[13px] font-medium text-[#161614] transition hover:bg-white"
               >
                 <span>{t("Ver láminas", "Shop prints")}</span>
                 <span>→</span>
               </Link>
               <Link
                 href="/portfolio"
-                className="inline-flex min-h-[44px] items-center gap-1.5 text-xs uppercase tracking-[0.2em] text-[#EBE7DF] underline underline-offset-4 decoration-white/30 transition hover:text-[#C5A880] hover:decoration-[#C5A880]"
+                className="inline-flex min-h-[44px] items-center gap-1.5 text-xs sm:text-[13px] text-[#F4F0E8] underline underline-offset-4 decoration-[#F4F0E8]/40 transition hover:text-white hover:decoration-white"
               >
                 <span>{t("Explorar archivo", "Explore archive")}</span>
                 <span>→</span>
@@ -249,10 +252,10 @@ export default function Hero({ slides }: { slides: HeroSlideData[] }) {
               href={`/portfolio/${currentSlide.slug}`}
               className="group/title"
             >
-              <p className="font-serif text-base font-light text-[#F7F4EE] transition-colors group-hover/title:text-[#C5A880]">
+              <p className="font-serif text-lg font-normal text-[#FAF7F2] transition-colors group-hover/title:text-[#E2B99C]">
                 {currentSlide.title}
               </p>
-              <p className="text-[11px] text-[#A39E93] mt-0.5">
+              <p className="text-xs text-[#B5AEA1] mt-0.5">
                 {currentSlide.location}
               </p>
             </Link>
@@ -266,13 +269,13 @@ export default function Hero({ slides }: { slides: HeroSlideData[] }) {
                     type="button"
                     onClick={() => setActiveSlide(idx)}
                     aria-label={t(`Ver portada 0${idx + 1}: ${slide.title}`, `View cover 0${idx + 1}: ${slide.title}`)}
-                    className="py-1 font-mono text-[11px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C5A880] cursor-pointer"
+                    className="py-1 text-xs transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#F4F0E8] cursor-pointer"
                   >
                     <span
                       className={`pb-0.5 border-b ${
                         isSelected
-                          ? "border-[#C5A880] text-[#F7F4EE]"
-                          : "border-transparent text-[#9B968D] hover:text-[#EBE7DF]"
+                          ? "border-[#8C5A3C] text-[#FAF7F2] font-medium"
+                          : "border-transparent text-[#8F897D] hover:text-[#F4F0E8]"
                       }`}
                     >
                       0{idx + 1}
@@ -283,7 +286,7 @@ export default function Hero({ slides }: { slides: HeroSlideData[] }) {
               <a
                 href="#colecciones"
                 aria-label={t("Bajar a colecciones", "Scroll to collections")}
-                className="ml-3 pl-3 border-l border-white/15 font-mono text-[11px] text-[#A39E93] hover:text-[#C5A880] transition"
+                className="ml-3 pl-3 border-l border-white/15 text-xs text-[#B5AEA1] hover:text-white transition"
               >
                 ↓
               </a>

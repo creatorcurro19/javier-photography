@@ -111,16 +111,16 @@ export default function GiftCardPageContent() {
 
   if (regaloStatus === "confirmado" && confirmedCode) {
     return (
-      <div className="min-h-screen bg-[#0B0C0E] pt-28 pb-20 text-[#EBE7DF] print:bg-white print:pt-8 print:text-neutral-900">
+      <div className="min-h-screen bg-[#F4F0E8] pt-28 pb-20 text-[#161614] print:bg-white print:pt-8 print:text-neutral-900">
         <Container className="max-w-2xl">
           <div className="text-center print:hidden">
-            <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#C5A880]">
+            <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#8C5A3C]">
               ✓ {t("Tarjeta Regalo Activada", "Gift Card Activated")}
             </p>
-            <h1 className="mt-2 font-serif text-3xl sm:text-4xl font-light text-[#F7F4EE]">
+            <h1 className="mt-2 font-serif text-3xl sm:text-4xl font-normal text-[#161614]">
               {t("Tu Tarjeta Regalo está lista", "Your Fine Art Gift Voucher is Ready")}
             </h1>
-            <p className="mt-2 text-sm text-[#A39E93] font-light">
+            <p className="mt-2 text-sm text-[#5E5A51]">
               {t(
                 "También hemos enviado el código activo por correo electrónico. Puedes imprimir o guardar este vale regalo en PDF para entregarlo en mano.",
                 "We have also emailed the active code. You can print or save this gift voucher as a PDF to present in person."
@@ -129,32 +129,32 @@ export default function GiftCardPageContent() {
           </div>
 
           {/* Vale regalo imprimible */}
-          <article className="mt-8 relative overflow-hidden rounded-xl border border-[#C5A880]/55 bg-[#121317] p-8 sm:p-12 text-center shadow-2xl print:border-neutral-800 print:bg-white print:shadow-none">
-            <div className="pointer-events-none absolute inset-3 border border-[#C5A880]/20 print:border-neutral-300" />
+          <article className="mt-8 relative overflow-hidden border border-[#DFD8CA] bg-white p-8 sm:p-12 text-center shadow-sm print:border-neutral-800 print:bg-white print:shadow-none">
+            <div className="pointer-events-none absolute inset-3 border border-[#DFD8CA] print:border-neutral-300" />
             <div className="relative z-10 flex flex-col items-center">
-              <JaralEmblem className="h-12 w-12 rounded-xl ring-1 ring-[#C5A880]/45" />
-              <p className="mt-4 font-serif text-2xl tracking-[0.34em] text-[#F7F4EE] print:text-neutral-900">
+              <JaralEmblem className="h-12 w-12 text-[#161614]" />
+              <p className="mt-4 font-serif text-2xl tracking-[0.16em] text-[#161614] print:text-neutral-900">
                 JARAL
               </p>
-              <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.28em] text-[#C5A880] print:text-neutral-600">
+              <p className="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-[#8C5A3C] print:text-neutral-600">
                 {t("Vale Regalo Fine Art", "Fine Art Gift Voucher")}
               </p>
 
-              <p className="mt-7 font-serif text-4xl sm:text-5xl font-light text-[#F7F4EE] print:text-neutral-900">
+              <p className="mt-7 font-serif text-4xl sm:text-5xl font-normal text-[#161614] print:text-neutral-900">
                 {confirmedAmt} {confirmedCur}
               </p>
 
-              <div className="mt-6 space-y-1 text-sm text-[#D4CEC3] print:text-neutral-800">
+              <div className="mt-6 space-y-1 text-sm text-[#4E4A42] print:text-neutral-800">
                 <p>
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#A39E93] print:text-neutral-500">
+                  <span className="text-xs uppercase tracking-[0.1em] text-[#8A8378] print:text-neutral-500">
                     {t("Para:", "For:")}{" "}
                   </span>
-                  <strong className="font-serif text-lg font-normal text-[#F7F4EE] print:text-neutral-900">
+                  <strong className="font-serif text-lg font-normal text-[#161614] print:text-neutral-900">
                     {confirmedTo}
                   </strong>
                 </p>
                 <p>
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#A39E93] print:text-neutral-500">
+                  <span className="text-xs uppercase tracking-[0.1em] text-[#8A8378] print:text-neutral-500">
                     {t("De parte de:", "From:")}{" "}
                   </span>
                   <span>{confirmedFrom}</span>
@@ -162,21 +162,21 @@ export default function GiftCardPageContent() {
               </div>
 
               {confirmedMsg && (
-                <blockquote className="mt-5 max-w-md border-l-2 border-[#C5A880] pl-4 text-left font-serif italic text-sm text-[#EBE7DF]/90 print:text-neutral-700">
+                <blockquote className="mt-5 max-w-md border-l-2 border-[#8C5A3C] pl-4 text-left font-serif italic text-sm text-[#34312C] print:text-neutral-700">
                   «{confirmedMsg}»
                 </blockquote>
               )}
 
-              <div className="mt-7 rounded-lg border border-[#C5A880]/45 bg-[#0B0C0E] px-6 py-4 print:border-neutral-400 print:bg-neutral-50">
-                <p className="font-mono text-[9px] uppercase tracking-[0.25em] text-[#C5A880] print:text-neutral-600">
+              <div className="mt-7 border border-[#DFD8CA] bg-[#FAF7F2] px-6 py-4 print:border-neutral-400 print:bg-neutral-50">
+                <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#8C5A3C] print:text-neutral-600">
                   {t("Código de Canje (Stripe Checkout)", "Redemption Code (Stripe Checkout)")}
                 </p>
-                <p className="mt-1.5 font-mono text-xl sm:text-2xl font-semibold tracking-[0.22em] text-[#F7F4EE] print:text-neutral-900">
+                <p className="mt-1.5 font-mono text-xl sm:text-2xl font-semibold tracking-[0.18em] text-[#161614] print:text-neutral-900">
                   {confirmedCode}
                 </p>
               </div>
 
-              <p className="mt-6 max-w-md font-mono text-[10px] leading-relaxed text-[#8E8A80] print:text-neutral-600">
+              <p className="mt-6 max-w-md text-xs leading-relaxed text-[#6B665D] print:text-neutral-600">
                 {t(
                   "Canjeable en www.jaraleditions.com/prints durante 12 meses en cualquier lámina Fine Art de edición limitada.",
                   "Redeemable at www.jaraleditions.com/en/prints for 12 months toward any limited-edition Fine Art print."
@@ -189,13 +189,13 @@ export default function GiftCardPageContent() {
             <button
               type="button"
               onClick={() => window.print()}
-              className="rounded-lg border border-[#C5A880] bg-[#C5A880] px-7 py-3 font-mono text-xs uppercase tracking-[0.2em] font-semibold text-[#0B0C0E] transition hover:bg-white hover:border-white cursor-pointer"
+              className="bg-[#161614] px-7 py-3 text-sm font-medium text-[#FAF7F2] transition hover:bg-[#8C5A3C] cursor-pointer"
             >
               {t("Imprimir / Guardar PDF", "Print / Save PDF")}
             </button>
             <Link
               href="/prints"
-              className="rounded-lg border border-white/20 bg-[#151618] px-6 py-3 font-mono text-xs uppercase tracking-[0.2em] text-[#EBE7DF] transition hover:border-[#C5A880] hover:text-white"
+              className="border border-[#D5CDBA] bg-[#FAF7F2] px-6 py-3 text-sm font-medium text-[#161614] transition hover:border-[#161614]"
             >
               {t("Explorar Láminas →", "Browse Prints →")}
             </Link>
@@ -206,16 +206,16 @@ export default function GiftCardPageContent() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0B0C0E] pt-28 pb-20 text-[#EBE7DF]">
+    <div className="min-h-screen bg-[#F4F0E8] pt-28 pb-20 text-[#161614]">
       <Container>
         <div className="max-w-2xl">
-          <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#C5A880]">
+          <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#8C5A3C]">
             {t("JARAL · Regalar Arte de Autor", "JARAL · Gift Fine Art")}
           </p>
-          <h1 className="mt-2 font-serif text-3xl sm:text-5xl font-light text-[#F7F4EE]">
+          <h1 className="mt-2 font-serif text-3xl sm:text-5xl font-normal text-[#161614]">
             {t("Tarjeta Regalo Fine Art", "Fine Art Digital Gift Card")}
           </h1>
-          <p className="mt-3 text-sm sm:text-base font-light leading-relaxed text-[#A39E93]">
+          <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#5E5A51]">
             {t(
               "¿Quieres regalar una fotografía de edición limitada pero prefieres que la otra persona elija su obra y tamaño exactos? Recibirás un código único activo al instante y un vale imprimible válido 12 meses.",
               "Want to gift a limited-edition photograph while letting them choose their favorite frame and wall size? Receive an instant active code plus a printable gift voucher valid for 12 months."
@@ -224,7 +224,7 @@ export default function GiftCardPageContent() {
         </div>
 
         {regaloStatus === "cancelado" && (
-          <div className="mt-6 rounded-lg border border-amber-500/35 bg-amber-500/10 p-4 font-mono text-xs text-amber-200">
+          <div className="mt-6 border border-[#8C5A3C]/40 bg-[#FAF7F2] p-4 text-xs font-medium text-[#8C5A3C]">
             {t(
               "El pago no se completó. Puedes ajustar el importe o intentarlo de nuevo cuando quieras.",
               "Payment was cancelled. You can adjust the details or try again anytime."
@@ -235,54 +235,54 @@ export default function GiftCardPageContent() {
         <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
           {/* Vista previa interactiva en vivo */}
           <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-4">
-            <div className="relative overflow-hidden rounded-xl border border-[#C5A880]/45 bg-gradient-to-br from-[#16171C] via-[#101115] to-[#0B0C0E] p-7 sm:p-8 shadow-2xl">
-              <div className="pointer-events-none absolute inset-2.5 rounded-lg border border-[#C5A880]/15" />
+            <div className="relative overflow-hidden border border-[#DFD8CA] bg-white p-7 sm:p-8 shadow-sm">
+              <div className="pointer-events-none absolute inset-2.5 border border-[#EEEAE0]" />
               <div className="relative z-10 space-y-6">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">
-                    <JaralEmblem className="h-9 w-9 rounded-lg ring-1 ring-[#C5A880]/40" />
+                    <JaralEmblem className="h-9 w-9 text-[#161614]" />
                     <div>
-                      <p className="font-serif text-base tracking-[0.3em] text-[#F7F4EE] leading-none">
+                      <p className="font-serif text-base tracking-[0.16em] text-[#161614] leading-none">
                         JARAL
                       </p>
-                      <p className="mt-1 font-mono text-[8px] uppercase tracking-[0.22em] text-[#C5A880]">
+                      <p className="mt-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[#8C5A3C]">
                         {t("Tarjeta Regalo", "Gift Card")}
                       </p>
                     </div>
                   </div>
-                  <span className="font-serif text-2xl sm:text-3xl font-light text-[#C5A880]">
+                  <span className="font-serif text-2xl sm:text-3xl font-normal text-[#8C5A3C]">
                     {formatShort(amountEur)}
                   </span>
                 </div>
 
-                <div className="border-y border-white/[0.08] py-4 space-y-1.5">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8E8A80]">
+                <div className="border-y border-[#EEEAE0] py-4 space-y-1.5">
+                  <p className="text-xs text-[#8A8378]">
                     {t("Para:", "For:")}{" "}
-                    <span className="font-serif text-base normal-case tracking-normal text-[#F7F4EE]">
+                    <span className="font-serif text-base text-[#161614]">
                       {recipientName.trim() || t("Nombre del destinatario", "Recipient name")}
                     </span>
                   </p>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8E8A80]">
+                  <p className="text-xs text-[#8A8378]">
                     {t("De:", "From:")}{" "}
-                    <span className="text-[#D4CEC3]">
+                    <span className="font-medium text-[#4E4A42]">
                       {senderName.trim() || t("Tu nombre", "Your name")}
                     </span>
                   </p>
                   {message.trim() && (
-                    <p className="pt-2 font-serif italic text-xs leading-relaxed text-[#E5D3B3]">
+                    <p className="pt-2 font-serif italic text-xs leading-relaxed text-[#5E5A51]">
                       «{message.trim()}»
                     </p>
                   )}
                 </div>
 
-                <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.18em] text-[#8E8A80]">
+                <div className="flex items-center justify-between text-[11px] font-medium text-[#6B665D]">
                   <span>{t("Papel Fine Art", "Archival Fine Art Paper")}</span>
-                  <span className="text-[#C5A880]">{t("Válida 12 meses", "Valid 12 months")}</span>
+                  <span className="text-[#8C5A3C]">{t("Válida 12 meses", "Valid 12 months")}</span>
                 </div>
               </div>
             </div>
 
-            <div className="border-t border-white/[0.08] pt-4 space-y-1.5 font-mono text-[10px] text-[#A39E93]">
+            <div className="border-t border-[#DDD6C8] pt-4 space-y-1.5 text-xs text-[#5E5A51]">
               <p>
                 {t(
                   "Código único activado al instante en Stripe Checkout",
@@ -307,10 +307,10 @@ export default function GiftCardPageContent() {
           {/* Formulario de configuración */}
           <form
             onSubmit={handleSubmit}
-            className="lg:col-span-7 rounded-xl border border-white/[0.08] bg-[#141519] p-6 sm:p-8 space-y-6"
+            className="lg:col-span-7 border border-[#DDD6C8] bg-[#FAF7F2] p-6 sm:p-8 space-y-6"
           >
             <div>
-              <label className="block font-mono text-[10px] uppercase tracking-[0.24em] text-[#C5A880]">
+              <label className="block text-xs font-medium uppercase tracking-[0.12em] text-[#8C5A3C]">
                 {t("1. Elige el importe del regalo", "1. Choose gift value")}
               </label>
               <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -321,16 +321,16 @@ export default function GiftCardPageContent() {
                       key={tier.amountEur}
                       type="button"
                       onClick={() => setAmountEur(tier.amountEur)}
-                      className={`rounded-lg border p-4 text-left transition cursor-pointer ${
+                      className={`border p-4 text-left transition cursor-pointer ${
                         selected
-                          ? "border-[#C5A880] bg-[#C5A880]/15 ring-1 ring-[#C5A880]/60"
-                          : "border-white/[0.08] bg-[#0B0C0E]/60 hover:border-white/30"
+                          ? "border-[#161614] bg-white shadow-sm ring-1 ring-[#161614]"
+                          : "border-[#D5CDBA] bg-white/70 hover:border-[#8C5A3C]"
                       }`}
                     >
-                      <span className="block font-serif text-2xl font-light text-[#F7F4EE]">
+                      <span className="block font-serif text-2xl font-normal text-[#161614]">
                         {formatFull(tier.amountEur)}
                       </span>
-                      <span className="mt-1 block font-mono text-[10px] text-[#A39E93]">
+                      <span className="mt-1 block text-xs text-[#6B665D]">
                         {isEn ? tier.noteEn : tier.noteEs}
                       </span>
                     </button>
@@ -343,7 +343,7 @@ export default function GiftCardPageContent() {
               <div>
                 <label
                   htmlFor="gift-recipient"
-                  className="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#A39E93]"
+                  className="block text-xs font-medium uppercase tracking-[0.1em] text-[#5E5A51]"
                 >
                   {t("Para (nombre) *", "Recipient name *")}
                 </label>
@@ -355,14 +355,14 @@ export default function GiftCardPageContent() {
                   value={recipientName}
                   onChange={(e) => setRecipientName(e.target.value)}
                   placeholder={t("Ej. Laura Martínez", "e.g. Sarah Collins")}
-                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0B0C0E] px-3.5 py-2.5 text-sm text-[#EBE7DF] placeholder-[#8E8A80]/60 focus:border-[#C5A880] focus:outline-none"
+                  className="mt-1.5 w-full border border-[#D5CDBA] bg-white px-3.5 py-2.5 text-sm text-[#161614] placeholder-[#8A8378] focus:border-[#8C5A3C] focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="gift-sender"
-                  className="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#A39E93]"
+                  className="block text-xs font-medium uppercase tracking-[0.1em] text-[#5E5A51]"
                 >
                   {t("De parte de (tu nombre) *", "From (your name) *")}
                 </label>
@@ -374,7 +374,7 @@ export default function GiftCardPageContent() {
                   value={senderName}
                   onChange={(e) => setSenderName(e.target.value)}
                   placeholder={t("Ej. Carlos", "e.g. Alex")}
-                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0B0C0E] px-3.5 py-2.5 text-sm text-[#EBE7DF] placeholder-[#8E8A80]/60 focus:border-[#C5A880] focus:outline-none"
+                  className="mt-1.5 w-full border border-[#D5CDBA] bg-white px-3.5 py-2.5 text-sm text-[#161614] placeholder-[#8A8378] focus:border-[#8C5A3C] focus:outline-none"
                 />
               </div>
             </div>
@@ -382,7 +382,7 @@ export default function GiftCardPageContent() {
             <div>
               <label
                 htmlFor="gift-recipient-email"
-                className="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#A39E93]"
+                className="block text-xs font-medium uppercase tracking-[0.1em] text-[#5E5A51]"
               >
                 {t(
                   "Email del destinatario (opcional — déjalo vacío si prefieres entregársela tú)",
@@ -396,14 +396,14 @@ export default function GiftCardPageContent() {
                 value={recipientEmail}
                 onChange={(e) => setRecipientEmail(e.target.value)}
                 placeholder="destinatario@correo.com"
-                className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0B0C0E] px-3.5 py-2.5 text-sm text-[#EBE7DF] placeholder-[#8E8A80]/60 focus:border-[#C5A880] focus:outline-none"
+                className="mt-1.5 w-full border border-[#D5CDBA] bg-white px-3.5 py-2.5 text-sm text-[#161614] placeholder-[#8A8378] focus:border-[#8C5A3C] focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor="gift-message"
-                className="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#A39E93]"
+                className="block text-xs font-medium uppercase tracking-[0.1em] text-[#5E5A51]"
               >
                 {t("Dedicatoria personal (opcional)", "Personal dedication (optional)")}
               </label>
@@ -417,16 +417,16 @@ export default function GiftCardPageContent() {
                   "Ej. Para que elijas la fotografía que quieras colgar en tu nueva casa.",
                   "e.g. Pick your favorite piece for your new home!"
                 )}
-                className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0B0C0E] px-3.5 py-2.5 text-sm text-[#EBE7DF] placeholder-[#8E8A80]/60 focus:border-[#C5A880] focus:outline-none"
+                className="mt-1.5 w-full border border-[#D5CDBA] bg-white px-3.5 py-2.5 text-sm text-[#161614] placeholder-[#8A8378] focus:border-[#8C5A3C] focus:outline-none"
               />
             </div>
 
-            {error && <p className="font-mono text-xs text-red-300">{error}</p>}
+            {error && <p className="text-xs font-medium text-red-700">{error}</p>}
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full min-h-[48px] rounded-lg border border-[#C5A880] bg-[#C5A880] px-6 py-3 font-mono text-xs uppercase tracking-[0.2em] font-semibold text-[#0B0C0E] transition hover:bg-white hover:border-white disabled:opacity-60 cursor-pointer"
+              className="w-full min-h-[48px] bg-[#161614] px-6 py-3 text-sm font-medium text-[#FAF7F2] transition hover:bg-[#8C5A3C] disabled:opacity-60 cursor-pointer"
             >
               {loading
                 ? t("Abriendo Stripe...", "Opening Secure Checkout...")
@@ -439,41 +439,41 @@ export default function GiftCardPageContent() {
         </div>
 
         {/* Cómo funciona (3 pasos claros + autoridad documental para SEO y conversión) */}
-        <section className="mt-16 border-t border-white/[0.08] pt-12">
-          <h2 className="font-serif text-2xl sm:text-3xl font-light text-[#F7F4EE]">
+        <section className="mt-16 border-t border-[#DDD6C8] pt-12">
+          <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#161614]">
             {t(
               "Cómo funciona en tres pasos",
               "Gift limited-edition Fine Art photography in three simple steps"
             )}
           </h2>
           <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3">
-            <div className="border-t border-white/[0.12] pt-4 space-y-2">
-              <h3 className="font-serif text-lg text-[#F7F4EE]">
+            <div className="border-t border-[#DDD6C8] pt-4 space-y-2">
+              <h3 className="font-serif text-lg font-normal text-[#161614]">
                 {t("Configura importe y dedicatoria", "Choose value & dedication")}
               </h3>
-              <p className="text-xs font-light leading-relaxed text-[#A39E93]">
+              <p className="text-sm leading-relaxed text-[#5E5A51]">
                 {t(
                   "Elige entre 100 €, 200 €, 350 € o 500 € (también en USD o GBP), personaliza el mensaje y decide si quieres enviarla directo a su email o entregar el vale en mano.",
                   "Pick 100, 200, 350, or 500 EUR equivalents in EUR, USD, or GBP, add your note, and choose direct recipient email delivery or printable hand delivery."
                 )}
               </p>
             </div>
-            <div className="border-t border-white/[0.12] pt-4 space-y-2">
-              <h3 className="font-serif text-lg text-[#F7F4EE]">
+            <div className="border-t border-[#DDD6C8] pt-4 space-y-2">
+              <h3 className="font-serif text-lg font-normal text-[#161614]">
                 {t("Activación inmediata en Stripe", "Instant Stripe code & PDF")}
               </h3>
-              <p className="text-xs font-light leading-relaxed text-[#A39E93]">
+              <p className="text-sm leading-relaxed text-[#5E5A51]">
                 {t(
                   "Al confirmarse el pago se genera automáticamente el código único JARAL-GIFT-XXXXXX con validez de 12 meses y el vale listo para imprimir.",
                   "Right after payment completes, your unique 12-month JARAL-GIFT-XXXXXX redemption code activates automatically alongside a printable gallery PDF voucher."
                 )}
               </p>
             </div>
-            <div className="border-t border-white/[0.12] pt-4 space-y-2">
-              <h3 className="font-serif text-lg text-[#F7F4EE]">
+            <div className="border-t border-[#DDD6C8] pt-4 space-y-2">
+              <h3 className="font-serif text-lg font-normal text-[#161614]">
                 {t("Prueba en pared y envío en tubo rígido", "Preview on wall & insured dispatch")}
               </h3>
-              <p className="text-xs font-light leading-relaxed text-[#A39E93]">
+              <p className="text-sm leading-relaxed text-[#5E5A51]">
                 {t(
                   `El destinatario explora las ${PRINT_EDITIONS_COUNT} láminas, las prueba en una foto de su propia pared y recibe su copia en papel Fine Art profesional de archivo.`,
                   `Your recipient explores all ${PRINT_EDITIONS_COUNT} limited editions, previews artwork on a photo of their own room, and receives their print on professional archival Fine Art paper in a rigid tube.`
@@ -484,14 +484,14 @@ export default function GiftCardPageContent() {
         </section>
 
         {/* Preguntas frecuentes de Tarjeta Regalo (sincronizadas con FAQPage Schema) */}
-        <section className="mt-14 border-t border-white/[0.08] pt-12">
+        <section className="mt-14 border-t border-[#DDD6C8] pt-12">
           <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-            <h2 className="font-serif text-2xl font-light text-[#F7F4EE]">
+            <h2 className="font-serif text-2xl font-normal text-[#161614]">
               {t("Validez, envíos y canje", "Validity, Shipping & Redemption")}
             </h2>
             <Link
               href="/prints"
-              className="text-xs text-[#C5A880] underline underline-offset-4 decoration-white/25 hover:text-white transition"
+              className="text-xs font-medium text-[#8C5A3C] underline underline-offset-4 decoration-[#D5CDBA] hover:text-[#161614] transition"
             >
               {t(
                 `Ver las ${PRINT_EDITIONS_COUNT} láminas de edición limitada →`,
@@ -505,12 +505,12 @@ export default function GiftCardPageContent() {
               <details
                 key={faq.q}
                 open
-                className="border-b border-white/[0.08] py-4"
+                className="border-b border-[#DDD6C8] py-4"
               >
-                <summary className="cursor-pointer list-none font-serif text-base text-[#F7F4EE]">
+                <summary className="cursor-pointer list-none font-serif text-base font-normal text-[#161614]">
                   {faq.q}
                 </summary>
-                <p className="mt-2 text-xs font-light leading-relaxed text-[#A39E93]">
+                <p className="mt-2 text-xs leading-relaxed text-[#5E5A51]">
                   {faq.a}
                 </p>
               </details>

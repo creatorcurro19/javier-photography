@@ -71,16 +71,12 @@ export default function PaymentFeedback() {
     return (
       <aside
         aria-label={t("Confirmación de pago de adquisición Fine Art", "Fine Art print payment confirmation")}
-        className="fixed inset-0 z-[140] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fadeIn"
+        className="fixed inset-0 z-[140] flex items-center justify-center p-4 bg-[#121210]/75 backdrop-blur-md animate-fadeIn"
       >
-        <div className="relative w-full max-w-xl border border-[#C5A880]/40 bg-[#0B0C0E] p-6 sm:p-10 text-center shadow-2xl">
-          {/* Doble marco dorado sutil */}
-          <div className="absolute inset-2 pointer-events-none border border-[#C5A880]/15" />
-
-          {/* Emblema superior */}
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-[#C5A880]/40 bg-[#C5A880]/10 text-[#C5A880]">
+        <div className="relative w-full max-w-xl border border-[#DDD6C8] bg-[#F4F0E8] p-6 sm:p-10 text-center text-[#161614] shadow-2xl">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#8C5A3C]/35 bg-[#8C5A3C]/10 text-[#8C5A3C]">
             <svg
-              className="h-8 w-8"
+              className="h-7 w-7"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -90,47 +86,47 @@ export default function PaymentFeedback() {
             </svg>
           </div>
 
-          <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.3em] text-[#C5A880]">
-            {t("Adquisición de Obra Fine Art", "Fine Art Print Acquisition")}
+          <p className="mt-5 text-xs font-medium text-[#8C5A3C]">
+            {t("Adquisición de obra Fine Art", "Fine Art print acquisition")}
           </p>
 
-          <h2 className="mt-2 font-serif text-2xl sm:text-3xl font-light text-[#F7F4EE]">
-            {t("¡Pago Confirmado con Éxito!", "Payment Successfully Confirmed!")}
+          <h2 className="mt-2 font-serif text-2xl sm:text-3xl font-normal text-[#161614]">
+            {t("¡Pago confirmado con éxito!", "Payment successfully confirmed!")}
           </h2>
 
           {ref && (
-            <div className="mt-4 inline-block border border-white/10 bg-white/[0.04] px-4 py-1.5 font-mono text-xs text-[#EBE7DF]">
-              {t("Referencia:", "Reference:")} <span className="font-semibold text-[#C5A880]">{ref}</span>
+            <div className="mt-4 inline-block border border-[#DDD6C8] bg-[#FAF7F2] px-4 py-1.5 text-xs text-[#161614]">
+              {t("Referencia:", "Reference:")} <span className="font-semibold text-[#8C5A3C]">{ref}</span>
             </div>
           )}
 
-          <div className="mt-6 space-y-3 text-left text-xs sm:text-sm text-[#A39E93] leading-relaxed border-t border-white/10 pt-5">
+          <div className="mt-6 space-y-3 text-left text-xs sm:text-sm text-[#5E5A51] leading-relaxed border-t border-[#DDD6C8] pt-5">
             <p>
               {t(
                 "Hemos recibido tu abono de forma segura. Javier Espinosa Martínez ha recibido los detalles del encargo.",
                 "We have safely received your payment. Javier Espinosa Martínez has received your print order details."
               )}
             </p>
-            <div className="space-y-1.5 bg-[#15161B] p-3.5 border border-white/[0.06] text-xs">
-              <p className="text-[#C5A880] font-mono uppercase tracking-wider text-[10px]">
-                {t("Próximos Pasos:", "Next Steps:")}
+            <div className="space-y-1.5 bg-[#FAF7F2] p-3.5 border border-[#DDD6C8] text-xs">
+              <p className="text-[#8C5A3C] font-medium">
+                {t("Próximos pasos:", "Next steps:")}
               </p>
               <p>
-                1. <strong>{t("Impresión profesional:", "Fine Art Printing:")}</strong>{" "}
+                1. <strong className="text-[#161614]">{t("Impresión profesional:", "Fine Art Printing:")}</strong>{" "}
                 {t(
                   "Copia producida bajo demanda en papel Fine Art profesional de archivo.",
                   "Printed to order on professional archival Fine Art paper."
                 )}
               </p>
               <p>
-                2. <strong>{t("Control y embalaje:", "Inspection & Packaging:")}</strong>{" "}
+                2. <strong className="text-[#161614]">{t("Control y embalaje:", "Inspection & Packaging:")}</strong>{" "}
                 {t(
                   "Revisión individual de color y numeración de edición limitada.",
                   "Color inspection and limited-edition numbering."
                 )}
               </p>
               <p>
-                3. <strong>{t("Envío Asegurado:", "Insured Dispatch:")}</strong>{" "}
+                3. <strong className="text-[#161614]">{t("Envío asegurado:", "Insured Dispatch:")}</strong>{" "}
                 {t(
                   "Protección en papel seda libre de ácido y tubo rígido de alta densidad (3-4 mm). Recibirás el localizador en tu correo.",
                   "Wrapped in acid-free tissue inside a high-density 3–4 mm rigid tube. Tracking details will arrive by email."
@@ -143,16 +139,16 @@ export default function PaymentFeedback() {
             <button
               type="button"
               onClick={() => window.print()}
-              className="border border-white/25 bg-transparent px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] text-[#EBE7DF] transition hover:border-[#C5A880] hover:text-white cursor-pointer"
+              className="border border-[#D5CDBA] bg-[#FAF7F2] px-6 py-3 text-xs font-medium text-[#161614] transition hover:border-[#161614] cursor-pointer"
             >
-              {t("Guardar Resguardo (PDF)", "Save Receipt (PDF)")}
+              {t("Guardar resguardo (PDF)", "Save receipt (PDF)")}
             </button>
             <button
               type="button"
               onClick={handleDismiss}
-              className="border border-[#C5A880] bg-[#C5A880] px-8 py-3 font-mono text-xs uppercase tracking-[0.2em] font-medium text-[#0B0C0E] transition hover:bg-transparent hover:text-[#F7F4EE] cursor-pointer"
+              className="bg-[#161614] px-8 py-3 text-xs font-medium text-[#FAF7F2] transition hover:bg-[#8C5A3C] cursor-pointer"
             >
-              {t("Explorar Catálogo de Obras", "Explore Print Catalog")}
+              {t("Explorar catálogo de obras", "Explore print catalog")}
             </button>
           </div>
         </div>
@@ -164,16 +160,16 @@ export default function PaymentFeedback() {
   return (
     <aside
       aria-label={t("Aviso de pago cancelado", "Cancelled payment notice")}
-      className="relative z-30 mb-8 border border-amber-500/30 bg-amber-500/10 p-4 sm:p-5 text-amber-200"
+      className="relative z-30 mb-8 border border-[#8C5A3C]/40 bg-[#FAF7F2] p-4 sm:p-5 text-[#161614]"
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-start gap-3">
-          <span className="text-xl">⚠️</span>
+          <span className="text-lg text-[#8C5A3C]">!</span>
           <div>
-            <p className="font-medium text-sm text-[#F7F4EE]">
+            <p className="font-medium text-sm text-[#161614]">
               {t("El proceso de pago no fue completado", "The payment process was not completed")}
             </p>
-            <p className="text-xs text-[#A39E93] mt-0.5">
+            <p className="text-xs text-[#5E5A51] mt-0.5">
               {t(
                 "Tus obras seleccionadas se mantienen en tu cesta por si deseas reintentarlo con otra tarjeta o tramitar la reserva por transferencia bancaria.",
                 "Your selected prints remain saved in your bag in case you want to retry or reserve by bank transfer."
@@ -184,7 +180,7 @@ export default function PaymentFeedback() {
         <button
           type="button"
           onClick={handleDismiss}
-          className="self-end sm:self-auto px-3 py-1 text-xs font-mono uppercase tracking-wider border border-white/20 text-[#EBE7DF] hover:bg-white/10 transition cursor-pointer"
+          className="self-end sm:self-auto px-3 py-1.5 text-xs font-medium border border-[#D5CDBA] bg-white text-[#161614] hover:border-[#161614] transition cursor-pointer"
         >
           {t("Entendido", "Got it")}
         </button>

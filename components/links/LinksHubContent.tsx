@@ -92,18 +92,18 @@ export default function LinksHubContent() {
   };
 
   return (
-    <section className="min-h-screen bg-[#0B0C0E] px-4 pt-28 pb-20 text-[#EBE7DF] sm:px-6 sm:pt-32">
+    <section className="min-h-screen bg-[#F4F0E8] px-4 pt-28 pb-20 text-[#161614] sm:px-6 sm:pt-32">
       <div className="mx-auto max-w-lg">
         {/* Cabecera de marca */}
         <div className="flex flex-col items-center text-center">
-          <JaralEmblem className="h-12 w-12" />
-          <h1 className="mt-4 font-serif text-3xl font-light tracking-[0.26em] text-[#F7F4EE]">
+          <JaralEmblem className="h-12 w-12 text-[#161614]" />
+          <h1 className="mt-4 font-serif text-3xl font-normal tracking-[0.16em] text-[#161614]">
             JARAL
           </h1>
-          <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.28em] text-[#C5A880]">
+          <p className="mt-1.5 text-xs font-medium uppercase tracking-[0.14em] text-[#8C5A3C]">
             {t("Ediciones Fine Art · por Javier Espinosa", "Fine Art Editions · by Javier Espinosa")}
           </p>
-          <p className="mt-3 max-w-sm text-xs font-light leading-relaxed text-[#A39E93]">
+          <p className="mt-3 max-w-sm text-xs leading-relaxed text-[#5E5A51]">
             {t(
               "Ediciones limitadas numeradas sobre papel Fine Art profesional de archivo. Envío asegurado a todo el mundo.",
               "Numbered limited editions on professional archival Fine Art paper. Insured US & worldwide delivery."
@@ -112,19 +112,19 @@ export default function LinksHubContent() {
         </div>
 
         {/* Tarjeta código de bienvenida 10% */}
-        <div className="mt-6 flex items-center justify-between gap-3 border border-[#C5A880]/35 bg-[#131418] px-4 py-3">
+        <div className="mt-6 flex items-center justify-between gap-3 border border-[#DFD8CA] bg-white px-4 py-3 shadow-sm">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#C5A880]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#8C5A3C]">
               {t("10% dto. en tu primera lámina", "10% off your first print")}
             </p>
-            <p className="mt-0.5 font-mono text-sm tracking-[0.18em] text-[#F7F4EE]">
+            <p className="mt-0.5 font-mono text-sm font-medium tracking-[0.14em] text-[#161614]">
               {promoCode}
             </p>
           </div>
           <button
             type="button"
             onClick={handleCopyCode}
-            className="border border-[#C5A880]/60 px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#C5A880] transition hover:bg-[#C5A880] hover:text-[#0B0C0E] cursor-pointer"
+            className="border border-[#D5CDBA] bg-[#FAF7F2] px-3.5 py-2 text-xs font-medium text-[#161614] transition hover:border-[#161614] hover:bg-[#161614] hover:text-[#FAF7F2] cursor-pointer"
           >
             {copied ? t("Copiado ✓", "Copied ✓") : t("Copiar código", "Copy code")}
           </button>
@@ -138,11 +138,11 @@ export default function LinksHubContent() {
               href={item.href}
               className={`group flex items-center gap-3.5 border p-2.5 transition ${
                 item.highlight
-                  ? "border-[#C5A880]/60 bg-[#15161B] hover:border-[#C5A880] hover:bg-[#191B21]"
-                  : "border-white/10 bg-[#111216] hover:border-[#C5A880]/45 hover:bg-[#15161B]"
+                  ? "border-[#161614] bg-white shadow-sm hover:border-[#8C5A3C]"
+                  : "border-[#DFD8CA] bg-[#FAF7F2] hover:border-[#161614] hover:bg-white"
               }`}
             >
-              <div className="relative h-16 w-16 shrink-0 overflow-hidden bg-[#1A1B20]">
+              <div className="relative h-16 w-16 shrink-0 overflow-hidden bg-[#F4F0E8]">
                 <Image
                   src={item.image}
                   alt={t(item.titleEs, item.titleEn)}
@@ -152,19 +152,19 @@ export default function LinksHubContent() {
                 />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#C5A880]/90">
+                <p className="text-[11px] font-medium text-[#8C5A3C]">
                   {t(item.badgeEs, item.badgeEn)}
                 </p>
-                <p className="mt-0.5 truncate font-serif text-lg font-light text-[#F7F4EE] group-hover:text-white">
+                <p className="mt-0.5 truncate font-serif text-lg font-normal text-[#161614] group-hover:text-[#8C5A3C] transition">
                   {t(item.titleEs, item.titleEn)}
                 </p>
-                <p className="truncate text-[11px] font-light text-[#A39E93]">
+                <p className="truncate text-xs text-[#6B665D]">
                   {t(item.subtitleEs, item.subtitleEn)}
                 </p>
               </div>
               <span
                 aria-hidden="true"
-                className="pr-1.5 font-mono text-xs text-[#C5A880]/70 transition group-hover:translate-x-0.5 group-hover:text-[#C5A880]"
+                className="pr-1.5 text-sm text-[#8C5A3C] transition group-hover:translate-x-0.5"
               >
                 →
               </span>
@@ -173,13 +173,13 @@ export default function LinksHubContent() {
         </div>
 
         {/* Contacto directo */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-white/10 pt-6 font-mono text-[11px] text-[#A39E93]">
-          <Link href="/contact" className="hover:text-[#C5A880] transition">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-[#DDD6C8] pt-6 text-xs text-[#5E5A51]">
+          <Link href="/contact" className="hover:text-[#161614] transition">
             {t("Contacto directo", "Studio Contact")}
           </Link>
           <a
             href={`mailto:${SITE_CONFIG.contactEmail}`}
-            className="hover:text-[#C5A880] transition"
+            className="hover:text-[#161614] transition"
           >
             {SITE_CONFIG.contactEmail}
           </a>
@@ -187,7 +187,7 @@ export default function LinksHubContent() {
             href={SITE_CONFIG.social.instagram}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#C5A880] hover:text-white transition"
+            className="font-medium text-[#8C5A3C] hover:text-[#161614] transition"
           >
             Instagram ↗
           </a>
@@ -195,7 +195,7 @@ export default function LinksHubContent() {
             href={SITE_CONFIG.social.pinterest}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#C5A880] hover:text-white transition"
+            className="font-medium text-[#8C5A3C] hover:text-[#161614] transition"
           >
             Pinterest ↗
           </a>

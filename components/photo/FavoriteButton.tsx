@@ -84,15 +84,15 @@ export default function FavoriteButton({ title }: { title: string }) {
       <button
         type="button"
         onClick={() => toggleSavedWork(title)}
-        className={`inline-flex min-h-[36px] items-center gap-2 border px-3 py-1 text-xs transition cursor-pointer ${
+        className={`inline-flex min-h-[36px] items-center gap-2 border px-3 py-1 text-xs font-medium transition cursor-pointer ${
           isSaved
-            ? "border-[#C5A880] bg-[#C5A880] text-[#0B0C0E] font-medium"
-            : "border-white/15 text-[#EBE7DF] hover:border-[#C5A880] hover:text-white"
+            ? "border-[#161614] bg-[#161614] text-[#FAF7F2]"
+            : "border-[#D5CDBA] bg-[#FAF7F2] text-[#161614] hover:border-[#161614]"
         }`}
       >
         <span>
           {isSaved
-            ? t("En tu selección", "Saved to list")
+            ? t("En tu selección ✓", "Saved to list ✓")
             : t("Guardar en selección", "Save to list")}
         </span>
       </button>
@@ -101,7 +101,7 @@ export default function FavoriteButton({ title }: { title: string }) {
         <Link
           href={`/contact?motivo=print&obra=${encodeURIComponent(savedList.join(", "))}`}
           rel="nofollow"
-          className="text-xs uppercase tracking-[0.2em] text-[#8E8A80] underline underline-offset-4 hover:text-[#EBE7DF] transition"
+          className="text-xs font-medium text-[#8C5A3C] underline underline-offset-4 hover:text-[#161614] transition"
         >
           {t(
             `Consultar por tu selección (${savedList.length}) →`,

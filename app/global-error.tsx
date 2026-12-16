@@ -12,15 +12,15 @@ export default function GlobalError({
 
   return (
     <html lang={lang}>
-      <body className="flex min-h-screen items-center justify-center bg-[#0B0C0E] px-6 text-[#EBE7DF] antialiased">
+      <body className="flex min-h-screen items-center justify-center bg-[#F4F0E8] px-6 text-[#161614] antialiased">
         <div className="max-w-lg text-center">
-          <p className="font-mono text-xs uppercase tracking-[0.35em] text-[#C5A880]">
-            {t("Javier Espinosa · Fotografía de Autor", "Javier Espinosa · Author Photography")}
+          <p className="text-xs font-medium text-[#8C5A3C]">
+            {t("JARAL · Javier Espinosa", "JARAL · Javier Espinosa")}
           </p>
-          <h1 className="mt-4 font-serif text-3xl font-light text-[#F7F4EE] sm:text-4xl">
+          <h1 className="mt-3 font-serif text-3xl font-normal text-[#161614] sm:text-4xl">
             {t("Interrupción momentánea en la galería", "Temporary interruption in the gallery")}
           </h1>
-          <p className="mt-4 text-sm font-light leading-relaxed text-[#8E8A80]">
+          <p className="mt-4 text-sm font-light leading-relaxed text-[#5E5A51]">
             {t(
               "Por favor, recarga la vista para continuar explorando el catálogo.",
               "Please reload the view to continue browsing the catalog."
@@ -30,7 +30,7 @@ export default function GlobalError({
             <button
               type="button"
               onClick={() => reset()}
-              className="border border-[#EBE7DF] bg-[#EBE7DF] px-8 py-3.5 font-mono text-xs uppercase tracking-[0.28em] font-medium text-[#0B0C0E] transition hover:bg-transparent hover:text-white"
+              className="bg-[#161614] px-7 py-3 text-xs font-medium text-[#FAF7F2] transition hover:bg-[#8C5A3C] cursor-pointer"
             >
               {t("Recargar galería", "Reload gallery")}
             </button>

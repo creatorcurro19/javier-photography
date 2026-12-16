@@ -3,12 +3,7 @@
 import Link from "@/components/ui/LocalizedLink";
 import Container from "@/components/ui/Container";
 import FieldJournalExplorer from "@/components/stories/FieldJournalExplorer";
-import {
-  AndalusianCenefa,
-  AndalusianCornerOrnaments,
-  AndalusianPageBackdrop,
-  AndalusianStarMark,
-} from "@/components/ui/AndalusianMotif";
+import { AndalusianCenefa, AndalusianStarMark } from "@/components/ui/AndalusianMotif";
 import { useLanguage } from "@/lib/i18n";
 import type { Photo } from "@/types/photo";
 
@@ -24,24 +19,19 @@ export default function StoriesPageContent({
   const { t } = useLanguage();
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#0B0C0E] pt-36 pb-28 text-[#EBE7DF]">
-      <AndalusianPageBackdrop variant="sebka" />
+    <div className="relative min-h-screen overflow-hidden bg-[#F4F0E8] pt-32 pb-28 text-[#161614]">
       <Container className="relative z-10">
-        {/* Header */}
         <div className="max-w-3xl">
-          <div className="flex items-center gap-2.5">
-            <AndalusianStarMark className="h-3.5 w-3.5 text-[#C5A880]/75" />
-            <p className="font-mono text-xs uppercase tracking-[0.4em] text-[#C5A880]/85">
-              {t(
-                "JARAL · Notas de Campo",
-                "JARAL · Field Notes"
-              )}
+          <div className="flex items-center gap-2 text-[#8C5A3C]">
+            <AndalusianStarMark className="h-3.5 w-3.5" />
+            <p className="text-xs font-medium">
+              {t("JARAL · Notas de campo", "JARAL · Field notes")}
             </p>
           </div>
-          <h1 className="mt-4 font-serif text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight text-[#EBE7DF]">
+          <h1 className="mt-3 font-serif text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-[#161614]">
             {t("Cuaderno de campo", "Field journal")}
           </h1>
-          <p className="mt-6 text-base sm:text-lg leading-relaxed text-[#8E8A80] font-light">
+          <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#5E5A51] font-light">
             {t(
               "Detrás de algunas fotografías hay horas de espera en el monte, una luz que duró pocos minutos o una escena encontrada casi por casualidad. Aquí recojo breves apuntes sobre dónde y cómo se tomaron varias imágenes del archivo, junto con sus datos técnicos reales.",
               "Behind certain photographs lie hours waiting in the mountains, fleeting light that lasted only minutes, or scenes stumbled upon unexpectedly. Here I share short field notes on where and how select archive photographs were made, alongside their camera data."
@@ -49,29 +39,23 @@ export default function StoriesPageContent({
           </p>
         </div>
 
-        <AndalusianCenefa
-          variant="sebka"
-          className="mt-10 text-[#C5A880]/38"
-        />
+        <AndalusianCenefa className="mt-10 text-[#DDD6C8]" />
 
-        {/* Interactive Explorer */}
         <div className="mt-10">
           <FieldJournalExplorer stories={stories} />
         </div>
 
-        {/* Archive CTA */}
-        <div className="relative mt-20 border border-[#C5A880]/25 bg-[#151618]/95 p-8 text-center sm:p-14">
-          <AndalusianCornerOrnaments className="text-[#C5A880]/50" />
-          <p className="font-mono text-xs uppercase tracking-[0.35em] text-[#8E8A80]">
-            {t("Archivo Completo", "Complete Archive")}
+        <div className="relative mt-20 border border-[#DDD6C8] bg-[#FAF7F2] p-8 text-center sm:p-14">
+          <p className="text-xs font-medium text-[#8C5A3C]">
+            {t("Archivo completo", "Complete archive")}
           </p>
-          <h2 className="mt-2 font-serif text-3xl font-light text-[#EBE7DF]">
+          <h2 className="mt-2 font-serif text-3xl font-normal text-[#161614]">
             {t(
               `Explorar las ${totalWorksCount} obras del catálogo`,
               `Explore all ${totalWorksCount} cataloged works`
             )}
           </h2>
-          <p className="mx-auto mt-4 max-w-lg text-sm text-[#8E8A80] font-light">
+          <p className="mx-auto mt-4 max-w-lg text-sm text-[#5E5A51] font-light">
             {t(
               "Recorre las 5 salas de exposición organizadas por disciplinas temáticas, focales ópticas y visor de alta resolución.",
               "Browse all 5 exhibition collections organized by subject, focal length, and high-resolution viewing."
@@ -80,9 +64,9 @@ export default function StoriesPageContent({
           <div className="mt-8">
             <Link
               href="/portfolio"
-              className="inline-flex border border-[#EBE7DF] bg-[#EBE7DF] px-8 py-3.5 font-mono text-xs uppercase tracking-[0.28em] text-[#0B0C0E] font-medium transition-all duration-300 hover:bg-transparent hover:text-white"
+              className="inline-flex bg-[#161614] px-8 py-3.5 text-xs font-medium text-[#FAF7F2] transition hover:bg-[#8C5A3C]"
             >
-              {t("Ir al Catálogo Completo", "Go to Full Archive")}
+              {t("Ir al catálogo completo", "Go to full archive")}
             </Link>
           </div>
         </div>

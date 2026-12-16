@@ -20,18 +20,23 @@ export default function CollectionsOverview({
   return (
     <section
       id="colecciones"
-      className="relative overflow-hidden bg-[#0B0C0E] py-14 sm:py-20 border-t border-white/[0.08] scroll-mt-20"
+      className="relative overflow-hidden bg-[#FAF7F2] py-16 sm:py-22 border-t border-[#DDD6C8] text-[#161614] scroll-mt-20"
       aria-label={t("Colecciones de fotografía", "Photography collections")}
     >
       <Container className="relative z-10">
-        <ChillReveal className="flex flex-col justify-between gap-4 pb-5 border-b border-white/[0.08] sm:flex-row sm:items-end">
-          <h2 className="font-serif text-2xl sm:text-4xl font-light text-[#EBE7DF] tracking-tight">
-            {t("Colecciones", "Collections")}
-          </h2>
+        <ChillReveal className="flex flex-col justify-between gap-4 pb-5 border-b border-[#DDD6C8] sm:flex-row sm:items-end">
+          <div>
+            <p className="text-xs font-medium text-[#8C5A3C] mb-1.5">
+              {t("Archivo fotográfico", "Photographic archive")}
+            </p>
+            <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#161614] tracking-tight">
+              {t("Colecciones", "Collections")}
+            </h2>
+          </div>
 
           <Link
             href="/portfolio"
-            className="inline-flex min-h-[40px] items-center gap-1.5 text-xs text-[#A39E93] underline underline-offset-4 decoration-white/25 transition hover:text-[#EBE7DF] hover:decoration-[#C5A880]"
+            className="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-medium text-[#161614] underline underline-offset-4 decoration-[#B5AEA1] transition hover:text-[#8C5A3C] hover:decoration-[#8C5A3C]"
           >
             <span>{t(`Ver todo el archivo (${totalPhotos})`, `Full archive (${totalPhotos})`)}</span>
             <span>→</span>
@@ -53,7 +58,7 @@ export default function CollectionsOverview({
                   href={`/portfolio/${wing.category}`}
                   className="group block"
                 >
-                  <div className={`relative w-full overflow-hidden bg-[#121316] ${wing.aspectClass}`}>
+                  <div className={`relative w-full overflow-hidden border border-[#DDD6C8] bg-[#EAE4D8] ${wing.aspectClass}`}>
                     <Image
                       src={wing.coverImage}
                       alt={title}
@@ -69,10 +74,10 @@ export default function CollectionsOverview({
                   </div>
 
                   <div className="mt-3 flex items-baseline justify-between gap-3">
-                    <h3 className="font-serif text-lg sm:text-xl font-light text-[#F7F4EE] transition-colors group-hover:text-[#C5A880]">
+                    <h3 className="font-serif text-xl font-normal text-[#161614] transition-colors group-hover:text-[#8C5A3C]">
                       {title}
                     </h3>
-                    <span className="shrink-0 font-mono text-[11px] text-[#8E8A80]">
+                    <span className="shrink-0 text-xs text-[#6B665D]">
                       {wing.count} {t("fotos", "works")} →
                     </span>
                   </div>

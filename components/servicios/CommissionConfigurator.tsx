@@ -130,17 +130,17 @@ export default function CommissionConfigurator() {
   };
 
   return (
-    <section className="mt-20 border border-[#202226] bg-[#151618]/50 p-6 sm:p-10 lg:p-12">
-      <div className="flex flex-col justify-between gap-4 border-b border-[#202226] pb-6 sm:flex-row sm:items-end">
+    <section className="mt-16 border border-[#DDD6C8] bg-[#FAF7F2] p-6 sm:p-10 lg:p-12">
+      <div className="flex flex-col justify-between gap-4 border-b border-[#DDD6C8] pb-6 sm:flex-row sm:items-end">
         <div>
-          <p className="font-mono text-xs uppercase tracking-[0.35em] text-[#8E8A80]">
+          <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#8C5A3C]">
             {t("Planificador Interactivo de Proyecto", "Interactive Assignment Brief Builder")}
           </p>
-          <h2 className="mt-2 font-serif text-3xl font-light text-[#EBE7DF] sm:text-4xl">
+          <h2 className="mt-2 font-serif text-3xl font-normal text-[#161614] sm:text-4xl">
             {t("Configura el alcance de tu encargo", "Configure your commission scope")}
           </h2>
         </div>
-        <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-neutral-400">
+        <span className="text-xs font-medium text-[#6B665D]">
           {t("Prepara tu solicitud en 3 pasos →", "Prepare your brief in 3 steps →")}
         </span>
       </div>
@@ -150,7 +150,7 @@ export default function CommissionConfigurator() {
         <div className="space-y-8 lg:col-span-7">
           {/* Step 1 */}
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#8E8A80]">
+            <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#6B665D]">
               {t("01 · Selecciona la Disciplina del Encargo", "01 · Select Commission Discipline")}
             </p>
             <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -161,16 +161,16 @@ export default function CommissionConfigurator() {
                     key={scope.id}
                     type="button"
                     onClick={() => setSelectedScope(scope.id)}
-                    className={`border p-4 text-left transition-all ${
+                    className={`border p-4 text-left transition-all cursor-pointer ${
                       active
-                        ? "border-[#8E8A80] bg-[#202226]/90 text-white"
-                        : "border-[#202226] bg-[#0B0C0E]/70 text-[#EBE7DF]/75 hover:border-[#8E8A80]/50"
+                        ? "border-[#161614] bg-white text-[#161614] shadow-sm"
+                        : "border-[#D5CDBA] bg-[#FAF7F2] text-[#5E5A51] hover:border-[#8C5A3C]"
                     }`}
                   >
-                    <p className="font-serif text-lg text-[#EBE7DF]">
+                    <p className="font-serif text-lg font-normal text-[#161614]">
                       {lang === "en" ? scope.labelEn : scope.labelEs}
                     </p>
-                    <p className="mt-1 line-clamp-1 font-mono text-[10px] text-neutral-400">
+                    <p className={`mt-1 line-clamp-1 text-xs ${active ? "text-[#8C5A3C] font-medium" : "text-[#6B665D]"}`}>
                       {scope.getTurnaround(lang)}
                     </p>
                   </button>
@@ -181,7 +181,7 @@ export default function CommissionConfigurator() {
 
           {/* Step 2 */}
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#8E8A80]">
+            <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#6B665D]">
               {t("02 · Duración o Escala de Producción", "02 · Production Duration & Scale")}
             </p>
             <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
@@ -192,16 +192,16 @@ export default function CommissionConfigurator() {
                     key={dur.id}
                     type="button"
                     onClick={() => setSelectedDuration(dur.id)}
-                    className={`border p-3.5 text-left transition-all ${
+                    className={`border p-3.5 text-left transition-all cursor-pointer ${
                       active
-                        ? "border-[#8E8A80] bg-[#202226]/90 text-white"
-                        : "border-[#202226] bg-[#0B0C0E]/70 text-[#EBE7DF]/75 hover:border-[#8E8A80]/50"
+                        ? "border-[#161614] bg-white text-[#161614] shadow-sm"
+                        : "border-[#D5CDBA] bg-[#FAF7F2] text-[#5E5A51] hover:border-[#8C5A3C]"
                     }`}
                   >
-                    <p className="font-serif text-base text-[#EBE7DF]">
+                    <p className="font-serif text-base font-normal text-[#161614]">
                       {lang === "en" ? dur.en : dur.es}
                     </p>
-                    <p className="mt-0.5 font-mono text-[10px] text-neutral-400">
+                    <p className="mt-0.5 text-xs text-[#6B665D]">
                       {lang === "en" ? dur.detailEn : dur.detailEs}
                     </p>
                   </button>
@@ -212,7 +212,7 @@ export default function CommissionConfigurator() {
 
           {/* Step 3 */}
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#8E8A80]">
+            <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#6B665D]">
               {t("03 · Entregables y Licencias Requeridas", "03 · Deliverables & Licensing Scope")}
             </p>
             <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -223,22 +223,22 @@ export default function CommissionConfigurator() {
                     key={item.id}
                     type="button"
                     onClick={() => toggleDeliverable(item.id)}
-                    className={`flex items-center gap-3 border px-3.5 py-2.5 text-left text-xs transition ${
+                    className={`flex items-center gap-3 border px-3.5 py-2.5 text-left text-xs transition cursor-pointer ${
                       checked
-                        ? "border-[#8E8A80]/80 bg-[#8E8A80]/15 text-[#EBE7DF]"
-                        : "border-[#202226] bg-[#0B0C0E]/60 text-neutral-400 hover:border-[#8E8A80]/40"
+                        ? "border-[#8C5A3C] bg-white text-[#161614] font-medium"
+                        : "border-[#D5CDBA] bg-[#FAF7F2] text-[#5E5A51] hover:border-[#161614]"
                     }`}
                   >
                     <span
                       className={`flex h-4 w-4 shrink-0 items-center justify-center border text-[10px] ${
                         checked
-                          ? "border-[#8E8A80] bg-[#8E8A80] text-[#0B0C0E]"
-                          : "border-[#202226]"
+                          ? "border-[#8C5A3C] bg-[#8C5A3C] text-white"
+                          : "border-[#D5CDBA] bg-white"
                       }`}
                     >
                       {checked ? "✓" : ""}
                     </span>
-                    <span className="font-light">{lang === "en" ? item.en : item.es}</span>
+                    <span>{lang === "en" ? item.en : item.es}</span>
                   </button>
                 );
               })}
@@ -247,62 +247,62 @@ export default function CommissionConfigurator() {
         </div>
 
         {/* Right: Live Technical Specification Sheet (5 cols) */}
-        <div className="flex flex-col justify-between border border-[#202226] bg-[#0B0C0E] p-6 sm:p-8 lg:col-span-5">
+        <div className="flex flex-col justify-between border border-[#DFD8CA] bg-white p-6 sm:p-8 lg:col-span-5">
           <div>
-            <div className="flex items-center justify-between border-b border-[#202226] pb-3 font-mono text-[10px] uppercase tracking-[0.26em] text-[#8E8A80]">
+            <div className="flex items-center justify-between border-b border-[#DDD6C8] pb-3 text-xs font-medium uppercase tracking-[0.12em] text-[#8C5A3C]">
               <span>{t("Ficha de Producción", "Production Spec Sheet")}</span>
               <span>EOS R7 SYSTEM</span>
             </div>
 
-            <h3 className="mt-5 font-serif text-2xl text-[#EBE7DF]">
+            <h3 className="mt-5 font-serif text-2xl font-normal text-[#161614]">
               {lang === "en" ? currentScope.labelEn : currentScope.labelEs}
             </h3>
-            <p className="mt-2 text-xs font-light leading-relaxed text-[#EBE7DF]/75">
+            <p className="mt-2 text-sm leading-relaxed text-[#5E5A51]">
               {lang === "en" ? currentScope.summaryEn : currentScope.summaryEs}
             </p>
 
-            <div className="mt-6 space-y-3 border-t border-[#202226] pt-5 font-mono text-xs">
+            <div className="mt-6 space-y-3 border-t border-[#DDD6C8] pt-5 text-xs">
               <div>
-                <span className="block text-[9px] uppercase tracking-[0.22em] text-[#8E8A80]">
+                <span className="block text-xs font-medium uppercase tracking-[0.1em] text-[#8A8378]">
                   {t("Despliegue Óptico Previsto", "Planned Optical Kit")}
                 </span>
-                <span className="text-[#EBE7DF]">
+                <span className="mt-0.5 block font-medium text-[#161614]">
                   {lang === "en" ? currentScope.opticalKitEn : currentScope.opticalKitEs}
                 </span>
               </div>
               <div>
-                <span className="block text-[9px] uppercase tracking-[0.22em] text-[#8E8A80]">
+                <span className="block text-xs font-medium uppercase tracking-[0.1em] text-[#8A8378]">
                   {t("Escala Temporal", "Time Scale")}
                 </span>
-                <span className="text-[#EBE7DF]">
+                <span className="mt-0.5 block font-medium text-[#161614]">
                   {lang === "en" ? currentDurationObj.en : currentDurationObj.es}
                 </span>
               </div>
               <div>
-                <span className="block text-[9px] uppercase tracking-[0.22em] text-[#8E8A80]">
+                <span className="block text-xs font-medium uppercase tracking-[0.1em] text-[#8A8378]">
                   {t("Plazo de Entrega", "Delivery Timeline")}
                 </span>
-                <span className="text-[#EBE7DF]">{currentScope.getTurnaround(lang)}</span>
+                <span className="mt-0.5 block font-medium text-[#161614]">{currentScope.getTurnaround(lang)}</span>
               </div>
               <div>
-                <span className="block text-[9px] uppercase tracking-[0.22em] text-[#8E8A80]">
+                <span className="block text-xs font-medium uppercase tracking-[0.1em] text-[#8A8378]">
                   {t(
                     `Entregables Seleccionados (${selectedDeliverables.length})`,
                     `Selected Deliverables (${selectedDeliverables.length})`
                   )}
                 </span>
-                <span className="text-[11px] text-neutral-300">
+                <span className="mt-0.5 block text-[#4E4A42]">
                   {deliverableLabels.join(" · ") || t("A definir en consulta", "To be defined upon inquiry")}
                 </span>
               </div>
             </div>
           </div>
 
-          <div className="mt-8 border-t border-[#202226] pt-5">
+          <div className="mt-8 border-t border-[#DDD6C8] pt-5">
             <button
               type="button"
               onClick={handleLaunchBrief}
-              className="w-full border border-[#EBE7DF] bg-[#EBE7DF] px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.25em] text-[#0B0C0E] transition hover:bg-transparent hover:text-white"
+              className="w-full bg-[#161614] px-6 py-3.5 text-sm font-medium text-[#FAF7F2] transition hover:bg-[#8C5A3C] cursor-pointer"
             >
               {t("Solicitar Presupuesto con esta Ficha →", "Request Quote from this Brief →")}
             </button>

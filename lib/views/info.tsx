@@ -39,7 +39,7 @@ export function getAboutMetadata(lang: SiteLang): Metadata {
 
 export function AboutView({ lang }: { lang: SiteLang }) {
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#0B0C0E] pt-32 pb-28 text-[#EBE7DF]">
+    <div className="relative min-h-screen overflow-hidden bg-[#F4F0E8] pt-32 pb-28 text-[#161614]">
       <JsonLd
         data={[
           generateAboutPageSchema(lang),
@@ -156,7 +156,7 @@ export function getClienteMetadata(lang: SiteLang): Metadata {
 
 export function ClienteView() {
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#0B0C0E] pt-36 pb-28 text-[#EBE7DF]">
+    <div className="relative min-h-screen overflow-hidden bg-[#F4F0E8] pt-36 pb-28 text-[#161614]">
       <AndalusianPageBackdrop variant="laceria" />
       <Container className="relative z-10">
         <ClientPortal />

@@ -79,8 +79,8 @@ export default function PhotoHero({ photo: rawPhoto, categoryPhotos }: PhotoHero
 
   return (
     <>
-      <figure className="relative w-full bg-[#0B0C0E] py-2 transition-colors duration-500">
-        <div className="relative mx-auto flex max-h-[78vh] w-full items-center justify-center">
+      <figure className="relative w-full bg-white border border-[#DFD8CA] p-3 sm:p-5 shadow-[0_12px_32px_rgba(22,22,20,0.06)] transition-colors duration-500">
+        <div className="relative mx-auto flex max-h-[78vh] w-full flex-col items-center justify-center">
           <div
             role="button"
             tabIndex={0}
@@ -107,7 +107,7 @@ export default function PhotoHero({ photo: rawPhoto, categoryPhotos }: PhotoHero
                 if (!loupeEnabled) openFullscreenViewer(false);
               }
             }}
-            className={`group relative mx-auto flex max-h-[78vh] w-full items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-white ${
+            className={`group relative mx-auto flex max-h-[72vh] w-full items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8C5A3C] ${
               loupeEnabled ? "cursor-crosshair" : "cursor-zoom-in"
             }`}
           >
@@ -125,7 +125,7 @@ export default function PhotoHero({ photo: rawPhoto, categoryPhotos }: PhotoHero
               onPointerLeave={() => {
                 if (loupeEnabled) setLoupePos(null);
               }}
-              className="relative inline-flex max-h-[76vh] items-center justify-center touch-none"
+              className="relative inline-flex max-h-[70vh] items-center justify-center touch-none"
             >
               <Image
                 src={photo.image}
@@ -139,10 +139,10 @@ export default function PhotoHero({ photo: rawPhoto, categoryPhotos }: PhotoHero
                 blurDataURL={DARK_BLUR_DATA_URL}
                 sizes="(max-width: 640px) 96vw, (max-width: 1200px) 60vw, 900px"
                 quality={90}
-                className="max-h-[76vh] w-auto max-w-full rounded-sm object-contain shadow-2xl transition duration-500 group-hover:brightness-105 pointer-events-none select-none"
+                className="max-h-[70vh] w-auto max-w-full object-contain shadow-sm transition duration-500 group-hover:brightness-[1.02] pointer-events-none select-none"
               />
 
-              {/* Lupa óptica de detalle 1:1 (alta resolución estática 1920px WebP) */}
+              {/* Lupa óptica de detalle 1:1 */}
               {loupeEnabled && loupePos && (
                 <div
                   aria-hidden="true"
@@ -162,9 +162,9 @@ export default function PhotoHero({ photo: rawPhoto, categoryPhotos }: PhotoHero
                     backgroundSize: `${loupePos.imgW * LOUPE_ZOOM}px ${loupePos.imgH * LOUPE_ZOOM}px`,
                     backgroundPosition: `${LOUPE_SIZE / 2 - loupePos.x * LOUPE_ZOOM}px ${LOUPE_SIZE / 2 - loupePos.y * LOUPE_ZOOM}px`,
                   }}
-                  className="pointer-events-none absolute z-20 rounded-full border-2 border-[#C5A880] shadow-[0_14px_40px_rgba(0,0,0,0.85),inset_0_0_0_1px_rgba(255,255,255,0.2)]"
+                  className="pointer-events-none absolute z-20 rounded-full border-2 border-[#FAF7F2] shadow-[0_14px_40px_rgba(0,0,0,0.45),inset_0_0_0_1px_rgba(22,22,20,0.3)]"
                 >
-                  <span className="absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#0B0C0E]/85 px-2 py-0.5 font-mono text-[8px] uppercase tracking-[0.16em] text-[#C5A880]">
+                  <span className="absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#161614]/88 px-2 py-0.5 text-[9px] font-medium text-[#FAF7F2]">
                     1:1 · {photo.focalLength || "32.5 MP"}
                   </span>
                 </div>
@@ -172,7 +172,7 @@ export default function PhotoHero({ photo: rawPhoto, categoryPhotos }: PhotoHero
 
               {loupeEnabled && !loupePos && (
                 <div className="pointer-events-none absolute inset-x-0 top-3 flex justify-center">
-                  <span className="border border-[#C5A880]/40 bg-[#0B0C0E]/88 px-3.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#E5D3B3]">
+                  <span className="border border-[#DDD6C8] bg-[#FAF7F2]/95 px-3.5 py-1 text-xs font-medium text-[#161614] shadow-sm">
                     {t(
                       "Pasa el cursor o desliza sobre la foto para ver el detalle",
                       "Hover or drag over the artwork to inspect fine detail"
@@ -183,7 +183,7 @@ export default function PhotoHero({ photo: rawPhoto, categoryPhotos }: PhotoHero
             </div>
           </div>
 
-          <div className="mt-2.5 flex flex-wrap items-center justify-end gap-2">
+          <div className="mt-3 flex w-full flex-wrap items-center justify-end gap-2">
             <button
               type="button"
               onClick={() => {
@@ -192,10 +192,10 @@ export default function PhotoHero({ photo: rawPhoto, categoryPhotos }: PhotoHero
               }}
               aria-pressed={loupeEnabled}
               aria-label={t("Activar lupa de detalle de impresión", "Toggle 1:1 print detail loupe")}
-              className={`inline-flex min-h-[38px] items-center gap-1.5 border px-3 py-1 text-[11px] font-mono tracking-wider transition cursor-pointer ${
+              className={`inline-flex min-h-[38px] items-center gap-1.5 border px-3 py-1 text-xs font-medium transition cursor-pointer ${
                 loupeEnabled
-                  ? "border-[#C5A880] bg-[#C5A880] text-[#0B0C0E] font-medium"
-                  : "border-white/20 text-[#A39E93] hover:border-[#C5A880] hover:text-white"
+                  ? "border-[#161614] bg-[#161614] text-[#FAF7F2]"
+                  : "border-[#D5CDBA] bg-[#FAF7F2] text-[#161614] hover:border-[#161614]"
               }`}
             >
               <span>{loupeEnabled ? t("Cerrar lupa", "Close loupe") : t("Lupa 1:1", "1:1 Loupe")}</span>
@@ -205,7 +205,7 @@ export default function PhotoHero({ photo: rawPhoto, categoryPhotos }: PhotoHero
               type="button"
               onClick={() => openFullscreenViewer(true)}
               aria-label={t("Abrir fotografía a pantalla completa", "Open photograph in fullscreen")}
-              className="inline-flex min-h-[38px] items-center gap-2 border border-white/20 px-3 py-1 text-[11px] font-mono tracking-wider text-[#EBE7DF] transition hover:border-[#C5A880] hover:bg-[#C5A880] hover:text-[#0B0C0E] cursor-pointer"
+              className="inline-flex min-h-[38px] items-center gap-2 border border-[#D5CDBA] bg-[#FAF7F2] px-3 py-1 text-xs font-medium text-[#161614] transition hover:border-[#161614] cursor-pointer"
             >
               <span>{t("Pantalla completa", "Fullscreen")}</span>
             </button>

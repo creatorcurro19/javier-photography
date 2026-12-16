@@ -20,46 +20,42 @@ export default function ErrorBoundary({
   }, [error]);
 
   return (
-    <div className="flex min-h-[85vh] items-center justify-center bg-[#0B0C0E] pt-24 pb-20 text-[#EBE7DF]">
+    <div className="flex min-h-[85vh] items-center justify-center bg-[#F4F0E8] pt-24 pb-20 text-[#161614]">
       <Container className="max-w-2xl text-center">
-        <div className="inline-flex items-center gap-2.5">
-          <AndalusianStarMark className="h-3.5 w-3.5 text-[#C5A880]" />
-          <p className="font-mono text-xs uppercase tracking-[0.4em] text-[#C5A880]">
+        <div className="inline-flex items-center gap-2.5 text-[#8C5A3C]">
+          <AndalusianStarMark className="h-3.5 w-3.5" />
+          <p className="text-xs font-medium">
             {t(
-              "Interrupción Temporal · Sala de Exposición",
-              "Temporary Interruption · Exhibition Gallery"
+              "Interrupción temporal · Sala de exposición",
+              "Temporary interruption · Exhibition gallery"
             )}
           </p>
-          <AndalusianStarMark className="h-3.5 w-3.5 text-[#C5A880]" />
         </div>
 
-        <h1 className="mt-4 font-serif text-4xl font-light tracking-wide text-[#EBE7DF] sm:text-5xl">
-          {t(
-            "No se pudo revelar este fotograma",
-            "Unable to load this frame"
-          )}
+        <h1 className="mt-4 font-serif text-4xl font-normal text-[#161614] sm:text-5xl">
+          {t("No se pudo cargar esta página", "Unable to load this frame")}
         </h1>
 
-        <p className="mt-6 text-base font-light leading-relaxed text-[#8E8A80]">
+        <p className="mt-5 text-base font-light leading-relaxed text-[#5E5A51]">
           {t(
             "Ha ocurrido un problema momentáneo al cargar la vista. Puedes volver a intentarlo o regresar al catálogo principal de obras.",
             "A temporary issue occurred while loading this view. You can try again or return to the main archive."
           )}
         </p>
 
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+        <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
           <button
             type="button"
             onClick={() => reset()}
-            className="border border-[#EBE7DF] bg-[#EBE7DF] px-8 py-3.5 font-mono text-xs uppercase tracking-[0.28em] font-medium text-[#0B0C0E] transition hover:bg-transparent hover:text-white"
+            className="bg-[#161614] px-7 py-3.5 text-xs font-medium text-[#FAF7F2] transition hover:bg-[#8C5A3C] cursor-pointer"
           >
             {t("Reintentar carga", "Retry")}
           </button>
           <Link
             href="/portfolio"
-            className="border border-white/15 bg-[#151618] px-8 py-3.5 font-mono text-xs uppercase tracking-[0.28em] text-[#EBE7DF] transition hover:border-[#C5A880] hover:text-white"
+            className="border border-[#D5CDBA] bg-[#FAF7F2] px-7 py-3.5 text-xs font-medium text-[#161614] transition hover:border-[#161614]"
           >
-            {t("Ir al Archivo Completo", "Go to Full Archive")}
+            {t("Ir al archivo completo", "Go to full archive")}
           </Link>
         </div>
       </Container>

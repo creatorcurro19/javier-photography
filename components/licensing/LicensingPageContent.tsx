@@ -135,18 +135,18 @@ export default function LicensingPageContent({
   ];
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#0B0C0E] pt-36 pb-28 text-[#EBE7DF]">
+    <div className="relative min-h-screen overflow-hidden bg-[#F4F0E8] pt-36 pb-28 text-[#161614]">
       <AndalusianPageBackdrop variant="laceria" />
       <Container className="relative z-10">
         {/* Header */}
         <div className="max-w-3xl">
-          <p className="text-xs uppercase tracking-[0.4em] text-[#C5A880]/85 font-mono">
+          <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#8C5A3C]">
             {t("Cesión de Derechos & Uso Profesional", "Rights Clearance & Commercial Usage")}
           </p>
-          <h1 className="mt-4 font-serif text-4xl font-light tracking-wide text-[#EBE7DF] sm:text-5xl lg:text-6xl">
+          <h1 className="mt-4 font-serif text-4xl font-normal tracking-tight text-[#161614] sm:text-5xl lg:text-6xl">
             {t("Licencias de Imagen", "Image Licensing")}
           </h1>
-          <p className="mt-6 text-base leading-relaxed text-[#EBE7DF]/80 sm:text-lg font-light">
+          <p className="mt-6 text-base leading-relaxed text-[#4E4A42] sm:text-lg">
             {t(
               "Todas las fotografías del archivo están disponibles bajo licencia para revistas, libros, prensa, proyectos culturales o campañas comerciales. Los archivos se entregan a resolución completa (32,5 MP) con revelado cuidado y datos de catalogación listos para publicación.",
               "Every photograph in the archive is available for Rights-Managed licensing across magazines, books, cultural institutions, and commercial campaigns. Masters are delivered at full 32.5 MP resolution with color grading and press-ready IPTC cataloging."
@@ -157,7 +157,7 @@ export default function LicensingPageContent({
             <Link
               href="/contact?motivo=licencia"
               rel="nofollow"
-              className="inline-flex min-h-[44px] items-center gap-2 border border-[#C5A880] bg-[#C5A880] px-6 py-3 text-xs font-mono uppercase tracking-[0.25em] text-[#0B0C0E] font-semibold transition hover:bg-white hover:border-white"
+              className="inline-flex min-h-[44px] items-center gap-2 bg-[#161614] px-6 py-3 text-sm font-medium text-[#FAF7F2] transition hover:bg-[#8C5A3C]"
             >
               <span>
                 {t(
@@ -171,7 +171,7 @@ export default function LicensingPageContent({
               href={SITE_CONFIG.social.getty}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-2 border border-[#202226] bg-[#202226]/60 px-6 py-3 text-xs font-mono uppercase tracking-[0.25em] text-[#EBE7DF] transition hover:border-[#A39E93] hover:text-white"
+              className="inline-flex min-h-[44px] items-center gap-2 border border-[#D5CDBA] bg-[#FAF7F2] px-6 py-3 text-sm font-medium text-[#161614] transition hover:border-[#161614]"
             >
               <span>
                 {t("Canal Secundario: Getty Images / iStock", "Secondary Channel: Getty Images / iStock")}
@@ -183,26 +183,26 @@ export default function LicensingPageContent({
 
         <AndalusianCenefa
           variant="estrella"
-          className="mt-12 text-[#C5A880]/38"
+          className="mt-12 text-[#8C5A3C]"
         />
 
         {/* Interactive Commercial Licensing Configurator */}
         <LicenseConfigurator />
 
         {/* Technical Specs Banner — limpio con reglas */}
-        <div className="mt-16 border-t border-white/[0.1] pt-10">
+        <div className="mt-16 border-t border-[#DDD6C8] pt-10">
           <div>
-            <h2 className="font-serif text-2xl font-light text-[#EBE7DF]">
+            <h2 className="font-serif text-2xl font-normal text-[#161614]">
               {t("Especificaciones técnicas de entrega directa", "Direct Delivery Technical Specifications")}
             </h2>
           </div>
           <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {technicalSpecs.map((spec) => (
-              <div key={spec.label} className="border-t border-white/[0.08] pt-3">
-                <p className="text-[10px] uppercase tracking-[0.18em] text-[#8E8A80] font-mono">
+              <div key={spec.label} className="border-t border-[#DDD6C8] pt-3">
+                <p className="text-xs font-medium uppercase tracking-[0.1em] text-[#8A8378]">
                   {spec.label}
                 </p>
-                <p className="mt-1 font-mono text-xs text-[#EBE7DF]">
+                <p className="mt-1 text-sm font-medium text-[#161614]">
                   {spec.value}
                 </p>
               </div>
@@ -211,9 +211,9 @@ export default function LicensingPageContent({
         </div>
 
         {/* Licensing Tiers */}
-        <div className="mt-20 border-t border-white/[0.1] pt-10">
+        <div className="mt-20 border-t border-[#DDD6C8] pt-10">
           <div>
-            <h2 className="font-serif text-2xl sm:text-3xl font-light text-[#EBE7DF]">
+            <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#161614]">
               {t(
                 "Modalidades de licencia y alcance",
                 "Terms tailored to distribution channels and campaign scope"
@@ -225,35 +225,35 @@ export default function LicensingPageContent({
             {tiers.map((tier) => (
               <div
                 key={tier.name}
-                className="flex flex-col justify-between border-t border-white/[0.12] pt-6"
+                className="flex flex-col justify-between border-t border-[#DDD6C8] pt-6"
               >
                 <div>
                   <div className="flex items-start sm:items-center justify-between gap-3">
-                    <span className="min-w-0 text-[10px] uppercase tracking-[0.22em] sm:tracking-[0.3em] leading-snug text-[#A39E93] font-mono">
+                    <span className="min-w-0 text-xs font-medium uppercase tracking-[0.1em] leading-snug text-[#6B665D]">
                       {tier.scope}
                     </span>
-                    <span className="shrink-0 whitespace-nowrap border border-[#C5A880]/35 bg-[#0B0C0E] px-2.5 py-1 font-mono text-[10px] font-semibold text-[#C5A880]">
+                    <span className="shrink-0 whitespace-nowrap border border-[#DDD6C8] bg-[#FAF7F2] px-2.5 py-1 text-xs font-semibold text-[#8C5A3C]">
                       {tier.priceFrom}
                     </span>
                   </div>
-                  <h3 className="mt-2 font-serif text-2xl text-[#EBE7DF]">{tier.name}</h3>
-                  <p className="mt-4 text-xs leading-relaxed text-[#EBE7DF]/80 font-light">
-                    <strong className="text-[#EBE7DF]">
+                  <h3 className="mt-2 font-serif text-2xl font-normal text-[#161614]">{tier.name}</h3>
+                  <p className="mt-4 text-sm leading-relaxed text-[#4E4A42]">
+                    <strong className="font-semibold text-[#161614]">
                       {t("Aplicaciones:", "Applications:")}
                     </strong>{" "}
                     {tier.uses}
                   </p>
-                  <p className="mt-3 text-xs leading-relaxed text-neutral-400 font-light">
-                    <strong className="text-[#EBE7DF]">
+                  <p className="mt-3 text-sm leading-relaxed text-[#5E5A51]">
+                    <strong className="font-semibold text-[#161614]">
                       {t("Formato:", "Deliverables:")}
                     </strong>{" "}
                     {tier.specs}
                   </p>
                 </div>
 
-                <div className="mt-8 border-t border-[#202226] pt-6">
-                  <p className="text-[11px] text-neutral-400">
-                    <strong className="text-[#EBE7DF]">
+                <div className="mt-8 border-t border-[#DDD6C8] pt-6">
+                  <p className="text-xs text-[#5E5A51]">
+                    <strong className="font-semibold text-[#161614]">
                       {t("Tarificación:", "Fee Structure:")}
                     </strong>{" "}
                     {tier.pricing}
@@ -261,7 +261,7 @@ export default function LicensingPageContent({
                   <Link
                     href={`/contact?motivo=licencia&tipo=${encodeURIComponent(tier.name)}`}
                     rel="nofollow"
-                    className="mt-5 inline-flex w-full items-center justify-center border border-[#202226] bg-[#202226]/60 py-3 text-xs uppercase tracking-[0.3em] text-[#EBE7DF] transition hover:border-[#8E8A80] hover:text-white"
+                    className="mt-5 inline-flex w-full items-center justify-center border border-[#D5CDBA] bg-[#FAF7F2] py-3 text-sm font-medium text-[#161614] transition hover:border-[#161614]"
                   >
                     {t("Solicitar cotización", "Request a quote")}
                   </Link>
@@ -273,19 +273,19 @@ export default function LicensingPageContent({
 
         {/* Licensed Works Catalog */}
         <div className="mt-24">
-          <div className="flex flex-col justify-between gap-4 border-b border-[#202226] pb-6 sm:flex-row sm:items-end">
+          <div className="flex flex-col justify-between gap-4 border-b border-[#DDD6C8] pb-6 sm:flex-row sm:items-end">
             <div>
-              <p className="text-xs uppercase tracking-[0.35em] text-[#8E8A80] font-mono">
+              <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#8C5A3C]">
                 {t("Obras Destacadas para Licencia", "Featured Works Available to License")}
               </p>
-              <h2 className="mt-2 font-serif text-3xl font-light text-[#EBE7DF]">
+              <h2 className="mt-2 font-serif text-3xl font-normal text-[#161614]">
                 {t(
                   `Selección destacada del banco de imágenes (${totalLicensedCount} obras en archivo)`,
                   `Curated highlights from the image archive (${totalLicensedCount} cataloged works)`
                 )}
               </h2>
             </div>
-            <p className="text-xs text-[#8E8A80] font-mono">
+            <p className="text-xs text-[#6B665D]">
               {t(
                 "Cesión gestionada directamente o mediante agencia asociada.",
                 "Managed directly with the author or via partner stock agency."
@@ -304,10 +304,10 @@ export default function LicensingPageContent({
               return (
                 <div
                   key={photo.id}
-                  className="group mb-8 flex break-inside-avoid flex-col justify-between rounded-lg border border-[#202226] bg-[#202226]/40 transition hover:border-[#8E8A80]/60 overflow-hidden"
+                  className="group mb-8 flex break-inside-avoid flex-col justify-between border border-[#DFD8CA] bg-white p-2.5 shadow-sm transition hover:border-[#161614] overflow-hidden"
                 >
                   <div>
-                    <div className="relative w-full overflow-hidden rounded-t-lg bg-[#202226]">
+                    <div className="relative w-full overflow-hidden bg-[#F4F0E8]">
                       <Image
                         src={photo.image}
                         alt={photo.alt}
@@ -318,45 +318,45 @@ export default function LicensingPageContent({
                         className="h-auto w-full transition duration-500 group-hover:scale-[1.02]"
                       />
                       <div className="absolute left-3 top-3">
-                        <span className="bg-[#0B0C0E]/90 border border-[#202226] px-2.5 py-1 text-[9px] uppercase tracking-[0.25em] text-[#EBE7DF] backdrop-blur-sm font-mono">
+                        <span className="bg-[#121210]/85 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.1em] text-[#FAF7F2] backdrop-blur-sm">
                           {badgeLabel}
                         </span>
                       </div>
                     </div>
 
-                    <div className="p-6 sm:p-7">
-                      <p className="text-[10px] uppercase tracking-[0.3em] text-[#8E8A80] font-mono">
+                    <div className="p-4 sm:p-5">
+                      <p className="text-xs text-[#8A8378]">
                         {photo.location ? `${photo.location} · ` : ""}
                         {photo.year} · {t("Archivo Master 32,5 MP", "32.5 MP Master File")}
                       </p>
-                      <h3 className="mt-2 font-serif text-xl font-light text-[#EBE7DF]">
+                      <h3 className="mt-1.5 font-serif text-xl font-normal text-[#161614]">
                         {photo.title}
                       </h3>
-                      <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#EBE7DF]/80 font-light">
+                      <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#5E5A51]">
                         {photo.description}
                       </p>
-                      <div className="mt-4 flex flex-wrap gap-2 text-[10px] text-[#8E8A80]">
-                        <span className="border border-[#202226] bg-[#0B0C0E] px-2 py-0.5 font-mono">
+                      <div className="mt-4 flex flex-wrap gap-2 text-xs text-[#6B665D]">
+                        <span className="border border-[#DDD6C8] bg-[#FAF7F2] px-2 py-0.5">
                           {photo.camera}
                         </span>
-                        <span className="border border-[#202226] bg-[#0B0C0E] px-2 py-0.5 font-mono">
+                        <span className="border border-[#DDD6C8] bg-[#FAF7F2] px-2 py-0.5">
                           {photo.lens}
                         </span>
                       </div>
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between border-t border-[#202226] p-6 pt-4 bg-[#202226]/20">
+                  <div className="flex items-center justify-between border-t border-[#EEEAE0] bg-[#FAF7F2] px-4 py-3">
                     <Link
                       href={`/portfolio/${photo.slug}`}
-                      className="text-xs uppercase tracking-[0.25em] text-[#8E8A80] hover:text-[#EBE7DF] transition"
+                      className="text-xs font-medium text-[#6B665D] hover:text-[#161614] transition"
                     >
                       {t("Ver ficha", "View sheet")}
                     </Link>
                     <Link
                       href={`/contact?motivo=licencia&obra=${encodeURIComponent(photo.title)}`}
                       rel="nofollow"
-                      className="border border-[#202226] bg-[#202226]/60 px-4 py-2 text-[11px] uppercase tracking-[0.25em] text-[#EBE7DF] transition hover:border-[#8E8A80] hover:text-white"
+                      className="bg-[#161614] px-3.5 py-2 text-xs font-medium text-[#FAF7F2] transition hover:bg-[#8C5A3C]"
                     >
                       {t("Solicitar licencia", "Request license")}
                     </Link>
@@ -370,25 +370,25 @@ export default function LicensingPageContent({
         {/* FAQs de Licencias y Cesión */}
         <section
           aria-labelledby="licensing-faqs"
-          className="mt-20 border-t border-white/[0.1] pt-12"
+          className="mt-20 border-t border-[#DDD6C8] pt-12"
         >
-          <p className="font-mono text-[10px] uppercase tracking-[0.35em] text-[#8E8A80]">
+          <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#8C5A3C]">
             {t("Preguntas Frecuentes", "Frequently Asked Questions")}
           </p>
-          <h2 id="licensing-faqs" className="mt-2 font-serif text-3xl font-light text-[#EBE7DF]">
+          <h2 id="licensing-faqs" className="mt-2 font-serif text-3xl font-normal text-[#161614]">
             {t("Dudas habituales sobre licencias de imagen", "Common Questions on Image Licensing")}
           </h2>
           <div className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-2">
             {getLicensingFaqs(lang).map((item) => (
               <details
                 key={item.q}
-                className="group border border-[#202226] bg-[#151618]/40 p-6 transition hover:border-[#8E8A80]/50"
+                className="group border border-[#DDD6C8] bg-[#FAF7F2] p-6 transition hover:border-[#161614]"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-lg text-[#EBE7DF]">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-lg font-normal text-[#161614]">
                   <span>{item.q}</span>
-                  <span className="text-xs text-[#C5A880] transition group-open:rotate-45">+</span>
+                  <span className="text-sm text-[#8C5A3C] transition group-open:rotate-45">+</span>
                 </summary>
-                <p className="mt-4 text-xs font-light leading-relaxed text-[#EBE7DF]/80">
+                <p className="mt-4 text-sm leading-relaxed text-[#5E5A51]">
                   {item.a}
                 </p>
               </details>
@@ -397,15 +397,15 @@ export default function LicensingPageContent({
         </section>
 
         {/* Agency Note & Direct CTA */}
-        <div className="mt-20 border-t border-white/[0.1] pt-12">
+        <div className="mt-20 border-t border-[#DDD6C8] pt-12">
           <div className="max-w-2xl">
-            <h2 className="font-serif text-2xl text-[#EBE7DF] sm:text-3xl font-light">
+            <h2 className="font-serif text-2xl text-[#161614] sm:text-3xl font-normal">
               {t(
                 "¿Representa a una agencia editorial o gabinete de prensa?",
                 "Representing a publishing group or press office?"
               )}
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-[#EBE7DF]/80 font-light">
+            <p className="mt-4 text-sm leading-relaxed text-[#5E5A51]">
               {t(
                 "Facilitamos acuerdos marco anuales para grupos editoriales y departamentos de comunicación, así como paquetes de imágenes con derechos mundiales para campañas globales.",
                 "We arrange annual master agreements for editorial groups and communications teams, as well as multi-image bundles with worldwide rights for international campaigns."
@@ -415,7 +415,7 @@ export default function LicensingPageContent({
               <Link
                 href="/contact?motivo=licencia"
                 rel="nofollow"
-                className="inline-flex border border-[#EBE7DF] bg-[#EBE7DF] px-8 py-3.5 text-xs uppercase tracking-[0.3em] text-[#0B0C0E] font-semibold transition hover:bg-transparent hover:text-white"
+                className="inline-flex bg-[#161614] px-8 py-3.5 text-sm font-medium text-[#FAF7F2] transition hover:bg-[#8C5A3C]"
               >
                 {t("Iniciar solicitud de derechos", "Start rights request")}
               </Link>
@@ -423,7 +423,7 @@ export default function LicensingPageContent({
                 href={`mailto:${SITE_CONFIG.contactEmail}?subject=${encodeURIComponent(
                   t("Solicitud de Licencia de Imagen", "Image Licensing Inquiry")
                 )}`}
-                className="inline-flex border border-[#202226] bg-[#202226]/60 px-8 py-3.5 text-xs uppercase tracking-[0.3em] text-[#EBE7DF] transition hover:border-[#8E8A80] hover:text-white"
+                className="inline-flex border border-[#D5CDBA] bg-[#FAF7F2] px-8 py-3.5 text-sm font-medium text-[#161614] transition hover:border-[#161614]"
               >
                 {t("Enviar briefing por email", "Email project brief")}
               </a>

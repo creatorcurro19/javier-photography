@@ -4,41 +4,41 @@ import { useState, type ReactNode } from "react";
 import { useLanguage } from "@/lib/i18n";
 
 export default function ProjectEssayContainer({ children }: { children: ReactNode }) {
-  const [paperMode, setPaperMode] = useState(false);
+  const [darkRoomMode, setDarkRoomMode] = useState(false);
   const { t } = useLanguage();
 
   return (
     <article
-      className={`min-h-screen pt-32 pb-28 transition-colors duration-500 ${
-        paperMode
-          ? "bg-[#EFECE4] text-[#18191A] [&_*]:border-[#D5CFC2] [&_h1]:text-[#0B0C0E] [&_h2]:text-[#5C4E3C] [&_p]:text-[#2A2C2E] [&_span]:text-[#5C4E3C] [&_a]:text-[#18191A]"
-          : "bg-[#0B0C0E] text-[#EBE7DF]"
+      className={`min-h-screen pt-28 sm:pt-32 pb-28 transition-colors duration-500 ${
+        darkRoomMode
+          ? "bg-[#121210] text-[#F4F0E8] [&_*]:border-[#2C2A24] [&_h1]:text-[#FAF7F2] [&_h2]:text-[#FAF7F2] [&_h3]:text-[#FAF7F2] [&_p]:text-[#CFC9BE] [&_span]:text-[#B5AEA1] [&_a]:text-[#F4F0E8]"
+          : "bg-[#F4F0E8] text-[#161614]"
       }`}
     >
-      {/* Selector flotante discreto de ambiente de lectura (Sala Oscura vs Papel Museo) */}
-      <div className="fixed bottom-6 right-6 z-40 print:hidden">
+      {/* Selector discreto de ambiente de lectura (Papel Museo por defecto / Sala Oscura) */}
+      <div className="fixed bottom-6 left-6 z-40 print:hidden">
         <button
           type="button"
-          onClick={() => setPaperMode((prev) => !prev)}
-          className={`flex items-center gap-2 rounded-full border px-4 py-2 font-mono text-[10px] uppercase tracking-[0.2em] shadow-2xl backdrop-blur-md transition ${
-            paperMode
-              ? "border-black/20 bg-[#0B0C0E] text-[#EBE7DF]"
-              : "border-white/[0.1] bg-[#151618]/90 text-[#EBE7DF] hover:border-white/30"
+          onClick={() => setDarkRoomMode((prev) => !prev)}
+          className={`flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium shadow-lg backdrop-blur-md transition cursor-pointer ${
+            darkRoomMode
+              ? "border-white/20 bg-[#1B1A17] text-[#F4F0E8]"
+              : "border-[#DDD6C8] bg-[#FAF7F2]/95 text-[#161614] hover:border-[#161614]"
           }`}
           title={t(
-            "Alternar modo de lectura entre Sala Oscura y Papel Museo",
-            "Toggle reading mode between Dark Room and Museum Paper"
+            "Alternar entre lectura sobre Papel Museo y Sala Oscura",
+            "Toggle reading mode between Museum Paper and Dark Room"
           )}
         >
           <span
             className={`h-2.5 w-2.5 rounded-full ${
-              paperMode ? "bg-[#0B0C0E] ring-1 ring-[#EBE7DF]" : "bg-[#EFECE4]"
+              darkRoomMode ? "bg-[#F4F0E8]" : "bg-[#121210]"
             }`}
           />
           <span>
-            {paperMode
-              ? t("Modo Sala Oscura", "Dark Room Mode")
-              : t("Modo Papel Museo", "Museum Paper Mode")}
+            {darkRoomMode
+              ? t("Papel museo", "Museum paper")
+              : t("Sala oscura", "Dark room")}
           </span>
         </button>
       </div>

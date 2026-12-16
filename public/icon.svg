@@ -1,57 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" shape-rendering="geometricPrecision">
-  <defs>
-    <radialGradient id="bgGrad" cx="50%" cy="42%" r="68%">
-      <stop offset="0%" stop-color="#191A1E"/>
-      <stop offset="65%" stop-color="#101114"/>
-      <stop offset="100%" stop-color="#08090B"/>
-    </radialGradient>
-
-    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#EAD3B1"/>
-      <stop offset="50%" stop-color="#C5A880"/>
-      <stop offset="100%" stop-color="#8F7350"/>
-    </linearGradient>
-
-    <linearGradient id="ivoryGrad" gradientUnits="userSpaceOnUse" x1="256" y1="156" x2="256" y2="358">
-      <stop offset="0%" stop-color="#FAF7F2"/>
-      <stop offset="100%" stop-color="#DFD8CC"/>
-    </linearGradient>
-
-    <clipPath id="iconClip">
-      <rect width="512" height="512" rx="112"/>
-    </clipPath>
-  </defs>
-
-  <g clip-path="url(#iconClip)">
-    <!-- Deep Obsidian Canvas -->
-    <rect width="512" height="512" fill="url(#bgGrad)"/>
-
-    <!-- Outer Framing Rim -->
-    <rect x="16" y="16" width="480" height="480" rx="96" fill="none" stroke="url(#goldGrad)" stroke-width="3" stroke-opacity="0.48"/>
-
-    <!-- Andalusian 8-Pointed Star (Estrella Nazari) -->
-    <g fill="none" stroke="url(#goldGrad)">
-      <rect x="96" y="96" width="320" height="320" stroke-width="7" stroke-opacity="0.9"/>
-      <rect x="96" y="96" width="320" height="320" stroke-width="7" stroke-opacity="0.9" transform="rotate(45 256 256)"/>
-      <rect x="114" y="114" width="284" height="284" stroke-width="2.5" stroke-opacity="0.45"/>
-      <rect x="114" y="114" width="284" height="284" stroke-width="2.5" stroke-opacity="0.45" transform="rotate(45 256 256)"/>
-    </g>
-
-    <!-- Inner Medallion -->
-    <circle cx="256" cy="256" r="152" fill="#0B0C0F" stroke="url(#goldGrad)" stroke-width="3" stroke-opacity="0.72"/>
-
-    <!-- Cardinal Gold Rosette Dots -->
-    <g fill="url(#goldGrad)">
-      <circle cx="256" cy="54" r="6.5"/>
-      <circle cx="256" cy="458" r="6.5"/>
-      <circle cx="54" cy="256" r="6.5"/>
-      <circle cx="458" cy="256" r="6.5"/>
-    </g>
-
-    <!-- Crisp Vector Architectural Serif J (Zero SVG filters -> pure vector AA at all DPRs) -->
-    <path
-      d="M 224 162 H 330 V 176 H 314 C 304 176 298 182 298 192 V 290 C 298 336 271 360 230 360 C 198 360 176 343 176 320 C 176 306 185 296 198 296 C 210 296 218 304 218 315 C 218 322 214 328 209 332 C 214 338 222 342 232 342 C 254 342 266 325 266 291 V 192 C 266 182 260 176 250 176 H 224 Z"
-      fill="url(#ivoryGrad)"
-    />
+  <rect width="512" height="512" rx="96" fill="#121210"/>
+  <g fill="#F4F0E8" transform="translate(56 56) scale(4)">
+    <path d="M50 38 C43.5 29.5 39 20.5 42.5 12 C45.5 8.8 54.5 8.8 57.5 12 C61 20.5 56.5 29.5 50 38 Z"/>
+    <path d="M50 38 C43.5 29.5 39 20.5 42.5 12 C45.5 8.8 54.5 8.8 57.5 12 C61 20.5 56.5 29.5 50 38 Z" transform="rotate(72 50 50)"/>
+    <path d="M50 38 C43.5 29.5 39 20.5 42.5 12 C45.5 8.8 54.5 8.8 57.5 12 C61 20.5 56.5 29.5 50 38 Z" transform="rotate(144 50 50)"/>
+    <path d="M50 38 C43.5 29.5 39 20.5 42.5 12 C45.5 8.8 54.5 8.8 57.5 12 C61 20.5 56.5 29.5 50 38 Z" transform="rotate(216 50 50)"/>
+    <path d="M50 38 C43.5 29.5 39 20.5 42.5 12 C45.5 8.8 54.5 8.8 57.5 12 C61 20.5 56.5 29.5 50 38 Z" transform="rotate(288 50 50)"/>
+    <circle cx="50" cy="50" r="4.3"/>
   </g>
 </svg>

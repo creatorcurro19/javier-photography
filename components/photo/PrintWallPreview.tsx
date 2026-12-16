@@ -127,7 +127,7 @@ export default function PrintWallPreview({
       : "shadow-[0_14px_30px_rgba(0,0,0,0.32)] ring-1 ring-black/10";
 
   return (
-    <div className="mt-5 rounded-xl border border-white/[0.08] bg-[#0E0F12]/90 overflow-hidden">
+    <div className="mt-5 border border-[#DDD6C8] bg-[#FAF7F2] text-[#161614] overflow-hidden">
       <input
         ref={fileInputRef}
         type="file"
@@ -137,31 +137,31 @@ export default function PrintWallPreview({
         aria-label={t("Subir foto de tu propia pared", "Upload a photo of your own wall")}
       />
 
-      <div className="flex flex-wrap items-center justify-between gap-2.5 px-4 py-3 border-b border-white/[0.06]">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 px-4 py-3 border-b border-[#DDD6C8]">
         <button
           type="button"
           onClick={() => setOpen((prev) => !prev)}
           aria-expanded={open}
-          className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#C5A880] hover:text-white transition cursor-pointer"
+          className="inline-flex items-center gap-2 text-xs font-medium text-[#8C5A3C] hover:text-[#161614] transition cursor-pointer"
         >
-          <span className="inline-block h-2 w-2 rounded-full bg-[#C5A880]" />
+          <span className="inline-block h-2 w-2 rounded-full bg-[#8C5A3C]" />
           <span>{t("Ver en pared a escala", "View to scale on wall")}</span>
-          <span className="text-[#8E8A80]">{open ? "▾" : "▸"}</span>
+          <span className="text-[#6B665D]">{open ? "▾" : "▸"}</span>
         </button>
 
         {open && (
-          <div className="flex flex-wrap items-center gap-2 font-mono text-[10px]">
+          <div className="flex flex-wrap items-center gap-2 text-xs">
             {/* Selector de visualización con/sin marco */}
-            <div className="flex items-center gap-1 rounded-md border border-white/[0.08] bg-[#141519] p-0.5">
+            <div className="flex items-center gap-1 border border-[#DDD6C8] bg-[#F4F0E8] p-0.5">
               {frameOptions.map((opt) => (
                 <button
                   key={opt.id}
                   type="button"
                   onClick={() => setFrameStyle(opt.id)}
-                  className={`rounded px-2 py-1 transition cursor-pointer ${
+                  className={`px-2.5 py-1 text-[11px] font-medium transition cursor-pointer ${
                     frameStyle === opt.id
-                      ? "bg-[#C5A880] text-[#0B0C0E] font-semibold"
-                      : "text-[#A39E93] hover:text-white"
+                      ? "bg-[#161614] text-[#FAF7F2]"
+                      : "text-[#5E5A51] hover:text-[#161614]"
                   }`}
                 >
                   {t(opt.labelEs, opt.labelEn)}
@@ -183,16 +183,16 @@ export default function PrintWallPreview({
                       setRoomId(room.id);
                       trackWallMetric({ kind: "room_switch", roomId: room.id });
                     }}
-                    className={`inline-flex items-center gap-1.5 rounded-md px-2 py-1 transition cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium transition cursor-pointer ${
                       isSelected
-                        ? "bg-[#C5A880] text-[#0B0C0E] font-semibold"
-                        : "border border-white/10 text-[#A39E93] hover:border-white/30 hover:text-white"
+                        ? "bg-[#161614] text-[#FAF7F2]"
+                        : "border border-[#DDD6C8] bg-white text-[#5E5A51] hover:border-[#161614] hover:text-[#161614]"
                     }`}
                   >
                     <span
                       aria-hidden="true"
                       style={{ backgroundColor: room.swatchColor }}
-                      className="h-2 w-2 rounded-full ring-1 ring-black/25"
+                      className="h-2 w-2 rounded-full ring-1 ring-black/20"
                     />
                     <span>{lang === "en" ? room.labelEn : room.labelEs}</span>
                   </button>
@@ -201,10 +201,10 @@ export default function PrintWallPreview({
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className={`rounded-md px-2.5 py-1 transition cursor-pointer ${
+                className={`px-2.5 py-1 text-[11px] font-medium transition cursor-pointer ${
                   customWallUrl
-                    ? "border border-[#C5A880] bg-[#C5A880]/20 text-[#F7F4EE] font-semibold"
-                    : "border border-[#C5A880]/45 bg-[#15161B] text-[#E5D3B3] hover:bg-[#C5A880] hover:text-[#0B0C0E]"
+                    ? "border border-[#161614] bg-[#161614] text-[#FAF7F2]"
+                    : "border border-[#8C5A3C]/45 bg-[#8C5A3C]/10 text-[#8C5A3C] hover:bg-[#8C5A3C] hover:text-[#FAF7F2]"
                 }`}
               >
                 {customWallUrl
@@ -221,8 +221,8 @@ export default function PrintWallPreview({
           {/* Escena de pared a proporción física real o foto real del salón del cliente */}
           <div
             ref={stageRef}
-            className={`relative mx-auto w-full aspect-[3/2] overflow-hidden rounded-lg border transition-colors duration-300 ${
-              customWallUrl ? "border-[#C5A880]/40 bg-[#0B0C0E]" : "border-white/12 bg-[#111215]"
+            className={`relative mx-auto w-full aspect-[3/2] overflow-hidden border transition-colors duration-300 ${
+              customWallUrl ? "border-[#8C5A3C]/50 bg-[#EAE4D8]" : "border-[#DDD6C8] bg-[#EAE4D8]"
             }`}
           >
             {customWallUrl ? (
@@ -236,12 +236,12 @@ export default function PrintWallPreview({
                 />
 
                 {/* Aviso discreto de privacidad + botón de arrastre */}
-                <div className="pointer-events-none absolute left-3 top-3 z-10 rounded border border-white/15 bg-[#0B0C0E]/80 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.15em] text-[#EBE7DF] backdrop-blur-sm">
+                <div className="pointer-events-none absolute left-3 top-3 z-10 border border-[#DDD6C8] bg-[#FAF7F2]/92 px-2.5 py-1 text-[11px] font-medium text-[#161614] backdrop-blur-sm">
                   {t("Arrastra la obra sobre tu pared · Foto 100% privada", "Drag print onto your wall · Private local preview")}
                 </div>
 
                 {frameStyle !== "unframed" && (
-                  <div className="pointer-events-none absolute right-3 top-3 z-10 rounded border border-black/10 bg-[#0B0C0E]/80 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-[#E5D3B3] backdrop-blur-sm">
+                  <div className="pointer-events-none absolute right-3 top-3 z-10 border border-[#DDD6C8] bg-[#FAF7F2]/92 px-2.5 py-1 text-[11px] text-[#8C5A3C] backdrop-blur-sm">
                     {t("Marco orientativo · Entrega sin marco", "Frame preview · Ships unframed")}
                   </div>
                 )}
@@ -274,9 +274,9 @@ export default function PrintWallPreview({
                 >
                   <div
                     style={{ padding: `${Math.max(4, matPaddingPct * 2.2)}%` }}
-                    className="relative h-full w-full bg-[#F6F3EC] shadow-[inset_0_0_0_1px_rgba(0,0,0,0.08)]"
+                    className="relative h-full w-full bg-[#FAF7F2] shadow-[inset_0_0_0_1px_rgba(0,0,0,0.08)]"
                   >
-                    <div className="relative h-full w-full overflow-hidden bg-[#111215] ring-1 ring-black/10">
+                    <div className="relative h-full w-full overflow-hidden bg-[#EAE4D8] ring-1 ring-black/10">
                       <Image
                         src={photo.image}
                         alt={photo.alt}
@@ -312,7 +312,7 @@ export default function PrintWallPreview({
 
                 {/* Etiqueta discreta si hay marco orientativo activo */}
                 {frameStyle !== "unframed" && (
-                  <div className="pointer-events-none absolute right-3 top-3 z-10 rounded border border-black/10 bg-[#0B0C0E]/80 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-[#E5D3B3] backdrop-blur-sm">
+                  <div className="pointer-events-none absolute right-3 top-3 z-10 border border-[#DDD6C8] bg-[#FAF7F2]/92 px-2.5 py-1 text-[11px] text-[#8C5A3C] backdrop-blur-sm">
                     {t("Marco orientativo · Entrega sin marco", "Frame preview · Ships unframed")}
                   </div>
                 )}
@@ -336,9 +336,9 @@ export default function PrintWallPreview({
                       style={{
                         padding: `${matPaddingPct}%`,
                       }}
-                      className="relative h-full w-full bg-[#F6F3EC] shadow-[inset_0_0_0_1px_rgba(0,0,0,0.08)]"
+                      className="relative h-full w-full bg-[#FAF7F2] shadow-[inset_0_0_0_1px_rgba(0,0,0,0.08)]"
                     >
-                      <div className="relative h-full w-full overflow-hidden bg-[#111215] ring-1 ring-black/10">
+                      <div className="relative h-full w-full overflow-hidden bg-[#EAE4D8] ring-1 ring-black/10">
                         <Image
                           src={photo.image}
                           alt={photo.alt}
@@ -353,7 +353,7 @@ export default function PrintWallPreview({
 
                 {/* Pie de referencia de escala de la estancia */}
                 <div className="pointer-events-none absolute bottom-2.5 left-3 right-3 z-10 flex items-center justify-between gap-2">
-                  <span className="rounded bg-[#0B0C0E]/75 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-[#EBE7DF] backdrop-blur-sm">
+                  <span className="border border-[#DDD6C8]/80 bg-[#FAF7F2]/88 px-2.5 py-1 text-[11px] font-medium text-[#161614] backdrop-blur-sm">
                     {lang === "en" ? activeRoom.furnitureRefEn : activeRoom.furnitureRefEs}
                   </span>
                 </div>
@@ -363,9 +363,9 @@ export default function PrintWallPreview({
 
           {/* Control de escala cuando el usuario subió su propia habitación */}
           {customWallUrl && (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#C5A880]/25 bg-[#141519] px-3.5 py-2.5 font-mono text-[10px]">
-              <label className="flex flex-1 min-w-[200px] items-center gap-3 text-[#D4CEC3]">
-                <span className="uppercase tracking-wider text-[#C5A880] shrink-0">
+            <div className="flex flex-wrap items-center justify-between gap-3 border border-[#DDD6C8] bg-white px-3.5 py-2.5 text-xs">
+              <label className="flex flex-1 min-w-[200px] items-center gap-3 text-[#5E5A51]">
+                <span className="font-medium text-[#8C5A3C] shrink-0">
                   {t("Tamaño en tu foto:", "Scale on photo:")}
                 </span>
                 <input
@@ -374,14 +374,14 @@ export default function PrintWallPreview({
                   max={68}
                   value={customScale}
                   onChange={(e) => setCustomScale(Number(e.target.value))}
-                  className="flex-1 accent-[#C5A880] cursor-pointer"
+                  className="flex-1 accent-[#8C5A3C] cursor-pointer"
                 />
-                <span className="w-8 text-right text-[#A39E93]">{customScale}%</span>
+                <span className="w-8 text-right text-[#6B665D]">{customScale}%</span>
               </label>
               <button
                 type="button"
                 onClick={handleClearCustomWall}
-                className="rounded border border-white/15 px-2.5 py-1 uppercase tracking-wider text-[#A39E93] hover:border-red-400/50 hover:text-red-300 transition cursor-pointer"
+                className="border border-[#DDD6C8] px-2.5 py-1 text-xs text-[#5E5A51] hover:border-red-500 hover:text-red-700 transition cursor-pointer"
               >
                 {t("Quitar mi foto", "Remove photo")}
               </button>
@@ -401,12 +401,12 @@ export default function PrintWallPreview({
                     type="button"
                     disabled={isDisabled}
                     onClick={() => !isDisabled && onSelectFormat(fmtId)}
-                    className={`rounded-md px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider transition ${
+                    className={`px-2.5 py-1 text-[11px] font-medium transition ${
                       isDisabled
-                        ? "cursor-not-allowed border border-white/5 text-white/25"
+                        ? "cursor-not-allowed border border-[#E7E0D3] text-[#A9A296]"
                         : isSelected
-                        ? "bg-[#C5A880] text-[#0B0C0E] font-semibold cursor-pointer"
-                        : "border border-white/10 bg-[#15161B] text-[#A39E93] hover:text-white cursor-pointer"
+                        ? "bg-[#161614] text-[#FAF7F2] cursor-pointer"
+                        : "border border-[#DDD6C8] bg-white text-[#5E5A51] hover:border-[#161614] hover:text-[#161614] cursor-pointer"
                     }`}
                   >
                     {lang === "en"
@@ -418,7 +418,7 @@ export default function PrintWallPreview({
             </div>
 
             <div className="flex flex-wrap items-center gap-2 sm:justify-end">
-              <span className="font-mono text-[10px] text-[#8E8A80]">
+              <span className="text-[11px] text-[#6B665D]">
                 {frameStyle === "unframed"
                   ? t(
                       `Escala orientativa · ${currentFormat.dimensions} (margen ${spec.marginCm} cm) sin enmarcar`,
@@ -473,7 +473,7 @@ export default function PrintWallPreview({
                     setShareState("idle");
                   }
                 }}
-                className="inline-flex shrink-0 items-center rounded border border-white/15 bg-[#15161B] px-2.5 py-1 font-mono text-[10px] text-[#D4CEC3] transition hover:border-[#C5A880]/60 hover:text-white cursor-pointer disabled:opacity-50"
+                className="inline-flex shrink-0 items-center border border-[#D5CDBA] bg-white px-2.5 py-1 text-[11px] font-medium text-[#161614] transition hover:border-[#161614] cursor-pointer disabled:opacity-50"
               >
                 {shareState === "busy"
                   ? t("Preparando...", "Preparing...")

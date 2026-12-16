@@ -189,8 +189,8 @@ export async function POST(request: Request) {
       "branding_settings[display_name]",
       isEn ? "JARAL · Fine Art Editions" : "JARAL · Ediciones Fine Art"
     );
-    params.append("branding_settings[background_color]", "#0B0C0E");
-    params.append("branding_settings[button_color]", "#C5A880");
+    params.append("branding_settings[background_color]", "#F4F0E8");
+    params.append("branding_settings[button_color]", "#161614");
     params.append("branding_settings[border_style]", "rectangular");
     params.append("branding_settings[font_family]", "inter");
     params.append("branding_settings[icon][type]", "url");

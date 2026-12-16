@@ -10,10 +10,8 @@ export async function GET(req: NextRequest) {
     const title = (searchParams.get("title") || "JARAL").slice(0, 90);
     const badge = (
       searchParams.get("badge") ||
-      (isEn ? "FINE ART EDITIONS" : "EDICIONES FINE ART")
-    )
-      .toUpperCase()
-      .slice(0, 36);
+      (isEn ? "Fine Art Editions" : "Ediciones Fine Art")
+    ).slice(0, 36);
     const subtitle = (
       searchParams.get("subtitle") ||
       (isEn ? "Fine Art Editions by Javier Espinosa" : "Ediciones Fine Art de Javier Espinosa")
@@ -21,11 +19,11 @@ export async function GET(req: NextRequest) {
     const meta = (
       searchParams.get("meta") ||
       (isEn
-        ? "Archival Fine Art Paper · Javier Espinosa"
+        ? "Archival Cotton Paper · Javier Espinosa"
         : "Papel Fine Art de Archivo · Javier Espinosa")
     ).slice(0, 90);
-    const roleLabel = isEn ? "BY JAVIER ESPINOSA" : "POR JAVIER ESPINOSA";
-    const originRight = isEn ? "WORLDWIDE & US SHIPPING" : "ESPAÑA";
+    const roleLabel = isEn ? "Javier Espinosa · Tenerife" : "Javier Espinosa · Tenerife";
+    const originRight = isEn ? "Worldwide & US Shipping" : "Envío asegurado";
 
     return new ImageResponse(
       (
@@ -36,40 +34,25 @@ export async function GET(req: NextRequest) {
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
-            backgroundColor: "#0B0C0E",
-            backgroundImage:
-              "radial-gradient(circle at 50% 38%, #16181D 0%, #0B0C0E 72%)",
-            color: "#F7F4EE",
-            padding: "52px 64px",
+            backgroundColor: "#F4F0E8",
+            color: "#161614",
+            padding: "56px 68px",
             position: "relative",
             fontFamily: "serif",
           }}
         >
-          {/* Doble marco perimetral dorado (top/right/bottom/left explícitos para Satori) */}
           <div
             style={{
               position: "absolute",
-              top: "22px",
-              right: "22px",
-              bottom: "22px",
-              left: "22px",
-              border: "1.5px solid rgba(197, 168, 128, 0.45)",
-              display: "flex",
-            }}
-          />
-          <div
-            style={{
-              position: "absolute",
-              top: "30px",
-              right: "30px",
-              bottom: "30px",
-              left: "30px",
-              border: "1px solid rgba(197, 168, 128, 0.2)",
+              top: "24px",
+              right: "24px",
+              bottom: "24px",
+              left: "24px",
+              border: "1px solid #DDD6C8",
               display: "flex",
             }}
           />
 
-          {/* Cabecera de la tarjeta: Monograma + Badge de Disciplina */}
           <div
             style={{
               display: "flex",
@@ -78,90 +61,52 @@ export async function GET(req: NextRequest) {
               width: "100%",
             }}
           >
-            {/* Monograma JE */}
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "16px",
-              }}
-            >
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  width: "52px",
-                  height: "52px",
-                  position: "relative",
-                }}
-              >
-                <svg
-                  width="52"
-                  height="52"
-                  viewBox="0 0 120 120"
-                  style={{ position: "absolute", top: 0, left: 0 }}
-                >
-                  <rect
-                    x="22"
-                    y="22"
-                    width="76"
-                    height="76"
-                    fill="none"
-                    stroke="#C5A880"
-                    strokeWidth="2.5"
-                  />
-                  <rect
-                    x="22"
-                    y="22"
-                    width="76"
-                    height="76"
-                    fill="none"
-                    stroke="#C5A880"
-                    strokeWidth="2.5"
-                    transform="rotate(45 60 60)"
-                  />
-                  <circle
-                    cx="60"
-                    cy="60"
-                    r="36"
-                    fill="#0B0C0E"
-                    stroke="#C5A880"
-                    strokeWidth="1.5"
-                  />
-                </svg>
-                <span
-                  style={{
-                    fontSize: "20px",
-                    color: "#F7F4EE",
-                    fontWeight: 600,
-                    fontFamily: "serif",
-                  }}
-                >
-                  J
-                </span>
-              </div>
+            <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+              <svg width="44" height="44" viewBox="0 0 100 100">
+                <path
+                  d="M50 38 C43.5 29.5 39 20.5 42.5 12 C45.5 8.8 54.5 8.8 57.5 12 C61 20.5 56.5 29.5 50 38 Z"
+                  fill="#161614"
+                />
+                <path
+                  d="M50 38 C43.5 29.5 39 20.5 42.5 12 C45.5 8.8 54.5 8.8 57.5 12 C61 20.5 56.5 29.5 50 38 Z"
+                  fill="#161614"
+                  transform="rotate(72 50 50)"
+                />
+                <path
+                  d="M50 38 C43.5 29.5 39 20.5 42.5 12 C45.5 8.8 54.5 8.8 57.5 12 C61 20.5 56.5 29.5 50 38 Z"
+                  fill="#161614"
+                  transform="rotate(144 50 50)"
+                />
+                <path
+                  d="M50 38 C43.5 29.5 39 20.5 42.5 12 C45.5 8.8 54.5 8.8 57.5 12 C61 20.5 56.5 29.5 50 38 Z"
+                  fill="#161614"
+                  transform="rotate(216 50 50)"
+                />
+                <path
+                  d="M50 38 C43.5 29.5 39 20.5 42.5 12 C45.5 8.8 54.5 8.8 57.5 12 C61 20.5 56.5 29.5 50 38 Z"
+                  fill="#161614"
+                  transform="rotate(288 50 50)"
+                />
+                <circle cx="50" cy="50" r="4.3" fill="#8C5A3C" />
+              </svg>
 
               <div style={{ display: "flex", flexDirection: "column" }}>
                 <span
                   style={{
-                    fontSize: "16px",
-                    letterSpacing: "6px",
-                    textTransform: "uppercase",
-                    color: "#F7F4EE",
+                    fontSize: "20px",
+                    letterSpacing: "4px",
+                    color: "#161614",
                     fontFamily: "serif",
-                    fontWeight: 500,
+                    fontWeight: 600,
                   }}
                 >
                   JARAL
                 </span>
                 <span
                   style={{
-                    fontSize: "10px",
-                    letterSpacing: "2px",
-                    textTransform: "uppercase",
-                    color: "#C5A880",
-                    fontFamily: "monospace",
+                    fontSize: "12px",
+                    color: "#6B665D",
+                    fontFamily: "sans-serif",
                     marginTop: "2px",
                   }}
                 >
@@ -170,26 +115,23 @@ export async function GET(req: NextRequest) {
               </div>
             </div>
 
-            {/* Badge de categoría / disciplina */}
             <div
               style={{
                 display: "flex",
                 alignItems: "center",
-                border: "1px solid rgba(197, 168, 128, 0.4)",
-                backgroundColor: "rgba(197, 168, 128, 0.08)",
-                padding: "8px 18px",
-                fontSize: "11px",
-                letterSpacing: "3px",
-                color: "#E5D3B3",
-                fontFamily: "monospace",
-                textTransform: "uppercase",
+                border: "1px solid #DDD6C8",
+                backgroundColor: "#FAF7F2",
+                padding: "8px 16px",
+                fontSize: "13px",
+                color: "#8C5A3C",
+                fontFamily: "sans-serif",
+                fontWeight: 500,
               }}
             >
               {badge}
             </div>
           </div>
 
-          {/* Bloque Central: Título y Subtítulo editorial */}
           <div
             style={{
               display: "flex",
@@ -202,10 +144,10 @@ export async function GET(req: NextRequest) {
           >
             <h1
               style={{
-                fontSize: title.length > 40 ? "46px" : "56px",
-                lineHeight: "1.15",
-                fontWeight: 300,
-                color: "#FFFFFF",
+                fontSize: title.length > 40 ? "48px" : "58px",
+                lineHeight: "1.12",
+                fontWeight: 400,
+                color: "#161614",
                 margin: 0,
                 letterSpacing: "-0.5px",
                 fontFamily: "serif",
@@ -217,14 +159,12 @@ export async function GET(req: NextRequest) {
             {subtitle && (
               <p
                 style={{
-                  fontSize: "20px",
-                  color: "#C5A880",
+                  fontSize: "22px",
+                  color: "#5E5A51",
                   fontStyle: "italic",
                   marginTop: "16px",
                   lineHeight: "1.4",
                   display: "flex",
-                  alignItems: "center",
-                  gap: "12px",
                 }}
               >
                 <span>{subtitle}</span>
@@ -232,31 +172,25 @@ export async function GET(req: NextRequest) {
             )}
           </div>
 
-          {/* Pie de la tarjeta con especificaciones técnicas */}
           <div
             style={{
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
               width: "100%",
-              borderTop: "1px solid rgba(197, 168, 128, 0.25)",
+              borderTop: "1px solid #DDD6C8",
               paddingTop: "20px",
-              fontFamily: "monospace",
-              fontSize: "11px",
-              letterSpacing: "2.5px",
-              textTransform: "uppercase",
-              color: "#8E8A80",
+              fontFamily: "sans-serif",
+              fontSize: "14px",
+              color: "#6B665D",
             }}
           >
             <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-              <svg width="10" height="10" viewBox="0 0 10 10">
-                <polygon points="5,0 10,5 5,10 0,5" fill="#C5A880" />
-              </svg>
               <span>{meta}</span>
             </div>
 
-            <div style={{ display: "flex", alignItems: "center", gap: "8px", color: "#C5A880" }}>
-              <span>TENERIFE</span>
+            <div style={{ display: "flex", alignItems: "center", gap: "8px", color: "#8C5A3C", fontWeight: 500 }}>
+              <span>Tenerife</span>
               <span>·</span>
               <span>{originRight}</span>
             </div>

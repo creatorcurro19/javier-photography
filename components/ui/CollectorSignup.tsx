@@ -118,21 +118,24 @@ export default function CollectorSignup({ compact = false }: CollectorSignupProp
       aria-label={t("Círculo de Coleccionistas", "Collector's Circle")}
       className={
         compact
-          ? "border-t border-white/[0.06] bg-[#0B0C0E] py-12"
-          : "border-t border-white/[0.06] bg-[#0B0C0E] py-16 sm:py-20"
+          ? "border-t border-[#DDD6C8] bg-[#FAF7F2] py-12 text-[#161614]"
+          : "border-t border-[#DDD6C8] bg-[#FAF7F2] py-16 sm:py-20 text-[#161614]"
       }
     >
       <Container>
-        <div className="border-t border-white/[0.1] pt-12">
+        <div className="pt-2">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-6">
-              <h2 className="font-serif text-2xl sm:text-3xl font-light text-[#F7F4EE] tracking-tight">
+              <p className="mb-1.5 text-xs font-medium text-[#8C5A3C]">
+                {t("Avisos de estudio", "Studio dispatches")}
+              </p>
+              <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#161614] tracking-tight">
                 {t(
                   "Nuevas ediciones, 3 fondos 4K y 10 % en tu primera copia",
                   "New editions, 3 free 4K wallpapers & 10% off"
                 )}
               </h2>
-              <p className="mt-2.5 max-w-md text-xs sm:text-sm font-light leading-relaxed text-[#A39E93]">
+              <p className="mt-2.5 max-w-md text-xs sm:text-sm font-light leading-relaxed text-[#5E5A51]">
                 {isEn
                   ? "Receive quiet notes when new numbered drops open, plus an instant 10% welcome code and 3 curated 4K wallpapers."
                   : "Aviso solo cuando sale obra nueva o tirada especial, junto con un 10 % de bienvenida y descarga de 3 fondos 4K."}
@@ -141,18 +144,18 @@ export default function CollectorSignup({ compact = false }: CollectorSignupProp
 
             <div className="lg:col-span-6">
               {status === "success" ? (
-                <div className="border-l border-[#C5A880] pl-5 space-y-4">
+                <div className="border-l-2 border-[#8C5A3C] pl-5 space-y-4">
                   <div>
-                    <p className="font-serif text-xl text-[#F7F4EE]">
+                    <p className="font-serif text-xl text-[#161614]">
                       {t(
                         "Fondos 4K y código listos para descargar",
                         "Your 4K wallpapers & 10% code are ready"
                       )}
                     </p>
                     {promoCode && (
-                      <p className="mt-1.5 text-xs text-[#D4CEC3]">
+                      <p className="mt-1.5 text-xs text-[#5E5A51]">
                         {t("Código 10 %:", "10% Code:")}{" "}
-                        <span className="ml-1 font-mono font-medium tracking-[0.18em] text-[#C5A880]">
+                        <span className="ml-1 font-medium text-[#8C5A3C]">
                           {promoCode}
                         </span>
                       </p>
@@ -166,12 +169,12 @@ export default function CollectorSignup({ compact = false }: CollectorSignupProp
                         key={wp.id}
                         href={wp.href}
                         download={wp.fileName}
-                        className="flex flex-col gap-0.5 border-t border-white/15 pt-2.5 text-left transition hover:border-[#C5A880]"
+                        className="flex flex-col gap-0.5 border-t border-[#DDD6C8] pt-2.5 text-left transition hover:border-[#8C5A3C]"
                       >
-                        <span className="font-serif text-sm text-[#F7F4EE]">
+                        <span className="font-serif text-base text-[#161614]">
                           {isEn ? wp.titleEn : wp.titleEs}
                         </span>
-                        <span className="font-mono text-[10px] text-[#C5A880]">
+                        <span className="text-xs font-medium text-[#8C5A3C]">
                           ↓ {isEn ? wp.formatEn : wp.formatEs}
                         </span>
                       </a>
@@ -203,12 +206,12 @@ export default function CollectorSignup({ compact = false }: CollectorSignupProp
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder={t("tu@correo.com", "Enter your email address")}
-                      className="min-h-[46px] flex-1 border-b border-white/25 bg-transparent px-1 py-2.5 text-sm text-[#EBE7DF] placeholder-[#7C7870] focus:border-[#C5A880] focus:outline-none"
+                      className="min-h-[46px] flex-1 border-b border-[#BFB7A9] bg-transparent px-1 py-2.5 text-sm text-[#161614] placeholder-[#8A8378] focus:border-[#8C5A3C] focus:outline-none"
                     />
                     <button
                       type="submit"
                       disabled={status === "loading"}
-                      className="min-h-[44px] shrink-0 border border-[#C5A880]/70 px-6 py-2.5 text-xs uppercase tracking-[0.18em] text-[#EBE7DF] transition hover:border-[#C5A880] hover:bg-[#C5A880] hover:text-[#0B0C0E] disabled:opacity-60 cursor-pointer"
+                      className="min-h-[46px] shrink-0 bg-[#161614] px-6 py-2.5 text-xs font-medium text-[#FAF7F2] transition hover:bg-[#8C5A3C] disabled:opacity-60 cursor-pointer"
                     >
                       {status === "loading"
                         ? t("Enviando...", "Unlocking...")
@@ -217,7 +220,7 @@ export default function CollectorSignup({ compact = false }: CollectorSignupProp
                   </div>
 
                   {status === "error" && errorMsg && (
-                    <p className="font-mono text-xs text-red-300">{errorMsg}</p>
+                    <p className="text-xs font-medium text-red-700">{errorMsg}</p>
                   )}
 
                   <div className="flex items-start gap-2.5 pt-1">
@@ -226,13 +229,13 @@ export default function CollectorSignup({ compact = false }: CollectorSignupProp
                       type="checkbox"
                       checked={consent}
                       onChange={(e) => setConsent(e.target.checked)}
-                      className="mt-0.5 h-3.5 w-3.5 accent-[#C5A880]"
+                      className="mt-0.5 h-3.5 w-3.5 accent-[#8C5A3C]"
                     />
-                    <label htmlFor="collector-consent" className="text-[11px] font-light text-[#8E8A80]">
+                    <label htmlFor="collector-consent" className="text-xs font-light text-[#6B665D]">
                       {t("Acepto recibir avisos ocasionales de tiradas y la ", "No spam — only new limited editions & collector offers. I accept the ")}
                       <Link
                         href="/legal#privacidad"
-                        className="text-[#EBE7DF] underline underline-offset-2 hover:text-[#C5A880]"
+                        className="font-medium text-[#161614] underline underline-offset-2 hover:text-[#8C5A3C]"
                       >
                         {t("Política de Privacidad", "Privacy Policy")}
                       </Link>

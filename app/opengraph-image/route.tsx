@@ -13,197 +13,124 @@ export async function GET() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#0B0C0E",
-          backgroundImage:
-            "radial-gradient(circle at 50% 42%, #191A1F 0%, #0B0C0E 70%)",
-          color: "#F7F4EE",
+          backgroundColor: "#F4F0E8",
+          color: "#161614",
           position: "relative",
           fontFamily: "serif",
         }}
       >
-        {/* Marco exterior dorado doble (top/right/bottom/left explícitos para Satori) */}
         <div
           style={{
             position: "absolute",
-            top: "26px",
-            right: "26px",
-            bottom: "26px",
-            left: "26px",
-            border: "1.5px solid rgba(197, 168, 128, 0.45)",
-            display: "flex",
-          }}
-        />
-        <div
-          style={{
-            position: "absolute",
-            top: "38px",
-            right: "38px",
-            bottom: "38px",
-            left: "38px",
-            border: "1px solid rgba(197, 168, 128, 0.22)",
+            top: "28px",
+            right: "28px",
+            bottom: "28px",
+            left: "28px",
+            border: "1px solid #DDD6C8",
             display: "flex",
           }}
         />
 
-        {/* Estrella andalusí de 8 puntas con monograma JE */}
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            width: "112px",
-            height: "112px",
-            position: "relative",
-            marginBottom: "28px",
-          }}
+        {/* Corola de Jara en tinta plana */}
+        <svg
+          width="88"
+          height="88"
+          viewBox="0 0 100 100"
+          style={{ marginBottom: "24px" }}
         >
-          <svg
-            width="112"
-            height="112"
-            viewBox="0 0 120 120"
-            style={{ position: "absolute", top: 0, left: 0 }}
-          >
-            <rect
-              x="22"
-              y="22"
-              width="76"
-              height="76"
-              fill="none"
-              stroke="#C5A880"
-              strokeWidth="2"
-            />
-            <rect
-              x="22"
-              y="22"
-              width="76"
-              height="76"
-              fill="none"
-              stroke="#C5A880"
-              strokeWidth="2"
-              transform="rotate(45 60 60)"
-            />
-            <circle
-              cx="60"
-              cy="60"
-              r="36"
-              fill="#0C0D10"
-              stroke="#C5A880"
-              strokeOpacity="0.65"
-              strokeWidth="1.2"
-            />
-          </svg>
-          <span
-            style={{
-              fontSize: "40px",
-              letterSpacing: "2px",
-              color: "#F7F4EE",
-              fontWeight: 500,
-              fontFamily: "serif",
-            }}
-          >
-            J
-          </span>
-        </div>
+          <path
+            d="M50 38 C43.5 29.5 39 20.5 42.5 12 C45.5 8.8 54.5 8.8 57.5 12 C61 20.5 56.5 29.5 50 38 Z"
+            fill="#161614"
+          />
+          <path
+            d="M50 38 C43.5 29.5 39 20.5 42.5 12 C45.5 8.8 54.5 8.8 57.5 12 C61 20.5 56.5 29.5 50 38 Z"
+            fill="#161614"
+            transform="rotate(72 50 50)"
+          />
+          <path
+            d="M50 38 C43.5 29.5 39 20.5 42.5 12 C45.5 8.8 54.5 8.8 57.5 12 C61 20.5 56.5 29.5 50 38 Z"
+            fill="#161614"
+            transform="rotate(144 50 50)"
+          />
+          <path
+            d="M50 38 C43.5 29.5 39 20.5 42.5 12 C45.5 8.8 54.5 8.8 57.5 12 C61 20.5 56.5 29.5 50 38 Z"
+            fill="#161614"
+            transform="rotate(216 50 50)"
+          />
+          <path
+            d="M50 38 C43.5 29.5 39 20.5 42.5 12 C45.5 8.8 54.5 8.8 57.5 12 C61 20.5 56.5 29.5 50 38 Z"
+            fill="#161614"
+            transform="rotate(288 50 50)"
+          />
+          <circle cx="50" cy="50" r="4.3" fill="#8C5A3C" />
+        </svg>
 
-        {/* Eyebrow */}
         <div
           style={{
             display: "flex",
-            alignItems: "center",
-            gap: "16px",
-            fontSize: "14px",
-            letterSpacing: "6px",
+            fontSize: "15px",
+            letterSpacing: "3px",
             textTransform: "uppercase",
-            color: "#C5A880",
-            fontFamily: "monospace",
+            color: "#8C5A3C",
+            fontFamily: "sans-serif",
+            fontWeight: 500,
           }}
         >
-          <span>FINE ART PHOTOGRAPHY EDITIONS</span>
+          <span>Ediciones Fine Art</span>
         </div>
 
-        {/* Título principal */}
         <div
           style={{
-            marginTop: "18px",
+            display: "flex",
+            marginTop: "14px",
             fontSize: "76px",
-            letterSpacing: "24px",
+            letterSpacing: "14px",
             textTransform: "uppercase",
-            fontWeight: 300,
-            color: "#F7F4EE",
+            fontWeight: 500,
+            color: "#161614",
             fontFamily: "serif",
-            paddingLeft: "24px",
+            paddingLeft: "14px",
           }}
         >
           JARAL
         </div>
 
-        {/* Subtítulo editorial */}
         <div
           style={{
-            marginTop: "14px",
+            marginTop: "12px",
             display: "flex",
             alignItems: "center",
-            gap: "18px",
-            fontSize: "26px",
+            gap: "16px",
+            fontSize: "24px",
             fontStyle: "italic",
-            color: "#E5D3B3",
+            color: "#5E5A51",
           }}
         >
-          <div
-            style={{
-              width: "48px",
-              height: "1px",
-              backgroundColor: "rgba(197, 168, 128, 0.55)",
-            }}
-          />
-          <span>by Javier Espinosa</span>
-          <div
-            style={{
-              width: "48px",
-              height: "1px",
-              backgroundColor: "rgba(197, 168, 128, 0.55)",
-            }}
-          />
+          <div style={{ width: "36px", height: "1px", backgroundColor: "#DDD6C8" }} />
+          <span>Javier Espinosa · Tenerife</span>
+          <div style={{ width: "36px", height: "1px", backgroundColor: "#DDD6C8" }} />
         </div>
 
-        {/* Disciplinas y garantía */}
-        <div
-          style={{
-            marginTop: "36px",
-            display: "flex",
-            alignItems: "center",
-            gap: "20px",
-            fontSize: "13px",
-            letterSpacing: "3px",
-            textTransform: "uppercase",
-            color: "#8E8A80",
-            fontFamily: "monospace",
-          }}
-        >
-          <span>LANDSCAPES</span>
-          <span style={{ color: "#C5A880" }}>·</span>
-          <span>WILDLIFE</span>
-          <span style={{ color: "#C5A880" }}>·</span>
-          <span>MOTORSPORT</span>
-          <span style={{ color: "#C5A880" }}>·</span>
-          <span>ARCHITECTURE</span>
-          <span style={{ color: "#C5A880" }}>·</span>
-          <span>DOCUMENTARY</span>
-        </div>
-
-        {/* Pie discreto */}
         <div
           style={{
             position: "absolute",
-            bottom: "58px",
-            fontSize: "12px",
-            letterSpacing: "4px",
-            textTransform: "uppercase",
-            color: "rgba(197, 168, 128, 0.7)",
-            fontFamily: "monospace",
+            bottom: "54px",
+            display: "flex",
+            alignItems: "center",
+            gap: "18px",
+            fontSize: "13px",
+            letterSpacing: "1.5px",
+            color: "#6B665D",
+            fontFamily: "sans-serif",
           }}
         >
-          LIMITED FINE ART EDITIONS · ARCHIVAL FINE ART PAPER
+          <span>Fauna</span>
+          <span style={{ color: "#8C5A3C" }}>·</span>
+          <span>Paisaje</span>
+          <span style={{ color: "#8C5A3C" }}>·</span>
+          <span>Rally Histórico</span>
+          <span style={{ color: "#8C5A3C" }}>·</span>
+          <span>Arquitectura</span>
         </div>
       </div>
     ),

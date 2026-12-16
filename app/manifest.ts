@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "JARAL de Javier Espinosa: ediciones limitadas Fine Art en papel profesional de archivo, fauna salvaje, paisajes, rally histórico y arquitectura.",
     start_url: "/",
     display: "standalone",
-    background_color: "#0B0C0E",
-    theme_color: "#0B0C0E",
+    background_color: "#F4F0E8",
+    theme_color: "#121210",
     lang: "es",
     icons: [
       {

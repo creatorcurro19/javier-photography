@@ -15,17 +15,17 @@ export default function SectionHeader({
 }: SectionHeaderProps) {
   return (
     <header className={className}>
-      <p className="mb-3 text-[10px] sm:text-xs uppercase tracking-[0.35em] text-[#8E8A80]">
+      <p className="mb-2 text-xs font-medium text-[#8C5A3C]">
         {label}
       </p>
       <h2
         id={headingId}
-        className="text-3xl font-light tracking-tight leading-[1.15] text-[#EBE7DF] sm:text-4xl md:text-5xl"
+        className="font-serif text-3xl font-normal tracking-tight leading-[1.12] text-[#161614] sm:text-4xl md:text-5xl"
       >
         {title}
       </h2>
       {description && (
-        <p className="mt-4 max-w-2xl text-sm sm:text-base leading-relaxed text-[#EBE7DF]/75 font-light">
+        <p className="mt-4 max-w-2xl text-sm sm:text-base leading-relaxed text-[#5E5A51] font-light">
           {description}
         </p>
       )}

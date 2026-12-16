@@ -35,33 +35,33 @@ export default function PhotoMeta({ photo: rawPhoto }: PhotoMetaProps) {
   );
 
   return (
-    <header className="border-b border-white/[0.08] pb-8">
+    <header className="border-b border-[#DDD6C8] pb-7">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono uppercase tracking-[0.2em] text-[#C5A880]">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-[#6B665D]">
           <Link
             href={`/portfolio/${photo.category}`}
-            className="hover:text-[#EBE7DF] transition"
+            className="font-medium text-[#8C5A3C] hover:text-[#161614] transition"
           >
             {categoryTitle ?? photo.category}
           </Link>
           {photo.location && (
             <>
-              <span className="text-white/25">·</span>
-              <span className="text-[#A39E93]">{photo.location}</span>
+              <span className="text-[#CBC3B5]">·</span>
+              <span className="text-[#5E5A51]">{photo.location}</span>
             </>
           )}
           {photo.category === "fauna-naturaleza" && condLabel && (
             <>
-              <span className="text-white/25">·</span>
-              <span className="text-[#C5A880]/90">
+              <span className="text-[#CBC3B5]">·</span>
+              <span className="font-medium text-[#8C5A3C]">
                 {t("Condiciones:", "Conditions:")} {condLabel}
               </span>
             </>
           )}
           {extraParts.length > 0 && (
             <>
-              <span className="text-white/25">·</span>
-              <span className="text-[#A39E93]">
+              <span className="text-[#CBC3B5]">·</span>
+              <span className="text-[#5E5A51]">
                 {extraParts.join(" · ")}
               </span>
             </>
@@ -80,17 +80,17 @@ export default function PhotoMeta({ photo: rawPhoto }: PhotoMetaProps) {
         </div>
       </div>
 
-      <h1 className="mt-3 font-serif text-3xl sm:text-4xl md:text-5xl font-light tracking-tight text-[#EBE7DF] leading-[1.12]">
+      <h1 className="mt-3 font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-[#161614] leading-[1.1]">
         {photo.title}
       </h1>
 
-      <p className="mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-[#EBE7DF]/80 font-light">
+      <p className="mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-[#5E5A51] font-light">
         {photo.description}
       </p>
 
       {photo.story && photo.story.trim().length > 0 && (
-        <blockquote className="mt-5 max-w-2xl border-l border-[#C5A880]/45 pl-4 text-sm leading-relaxed text-[#A39E93] font-light">
-          <span className="mb-1 block font-mono text-[10px] uppercase tracking-[0.22em] text-[#C5A880]/85">
+        <blockquote className="mt-5 max-w-2xl border-l-2 border-[#8C5A3C]/50 pl-4 text-sm leading-relaxed text-[#5E5A51] font-light">
+          <span className="mb-1 block text-xs font-medium text-[#8C5A3C]">
             {t("Nota de campo", "Field note")}
           </span>
           {photo.story}

@@ -9,10 +9,15 @@ import {
 } from "@/lib/cart";
 import { useLanguage } from "@/lib/i18n";
 
-export default function CartButton() {
+export default function CartButton({
+  surface = "light",
+}: {
+  surface?: "dark" | "light";
+}) {
   const items = useSyncExternalStore(subscribeCart, getCartSnapshot, getCartServerSnapshot);
   const { totalItems } = useMemo(() => getCartSummary(items), [items]);
   const { t } = useLanguage();
+  const isDark = surface === "dark";
 
   const openDrawer = () => {
     window.dispatchEvent(new Event("open-cart-drawer"));
@@ -26,11 +31,14 @@ export default function CartButton() {
         `Ver cesta de la compra (${totalItems} ${totalItems === 1 ? "obra" : "obras"})`,
         `View shopping bag (${totalItems} ${totalItems === 1 ? "print" : "prints"})`
       )}
-      className="group relative flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 border border-white/[0.12] bg-[#151618] px-2.5 sm:px-3 py-2 transition hover:border-white/30 hover:bg-[#202226] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C5A880]"
+      className={`group relative flex min-h-[42px] min-w-[42px] items-center justify-center gap-2 border px-2.5 sm:px-3.5 py-1.5 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8C5A3C] cursor-pointer ${
+        isDark
+          ? "border-[#F4F0E8]/20 bg-[#1B1A17]/80 text-[#F4F0E8] hover:border-[#F4F0E8]/50"
+          : "border-[#D5CDBA] bg-[#FAF7F2] text-[#161614] hover:border-[#161614]"
+      }`}
     >
-      {/* Luxury Minimalist Bag Icon */}
       <svg
-        className="h-4 w-4 text-[#EBE7DF] transition group-hover:scale-105"
+        className="h-4 w-4 transition group-hover:scale-105"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"
@@ -43,12 +51,18 @@ export default function CartButton() {
         />
       </svg>
 
-      <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-[0.25em] text-[#EBE7DF]">
-        {t("Cesta", "Bag")}
+      <span className="hidden sm:inline text-xs font-medium">
+        {t("Bolsa", "Bag")}
       </span>
 
       {totalItems > 0 && (
-        <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-[#EBE7DF] px-1 font-mono text-[9px] font-bold text-[#0B0C0E]">
+        <span
+          className={`flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-semibold ${
+            isDark
+              ? "bg-[#F4F0E8] text-[#161614]"
+              : "bg-[#8C5A3C] text-[#FAF7F2]"
+          }`}
+        >
           {totalItems}
         </span>
       )}

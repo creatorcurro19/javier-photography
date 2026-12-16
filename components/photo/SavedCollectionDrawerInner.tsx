@@ -40,21 +40,21 @@ export default function SavedCollectionDrawerInner() {
     <>
       <div className="fixed right-4 sm:right-5 bottom-[calc(0.75rem+var(--je-mobile-bar-h,0px)+var(--je-cookie-bar-h,0px))] lg:bottom-[calc(1.25rem+var(--je-cookie-bar-h,0px))] z-40 print:hidden">
         {open ? (
-          <div className="w-[calc(100vw-2rem)] max-w-sm border border-[#8E8A80]/70 bg-[#0B0C0E]/95 p-5 shadow-[0_25px_70px_rgba(0,0,0,0.85)] backdrop-blur-xl">
-            <div className="flex items-center justify-between border-b border-[#202226] pb-3">
-              <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#8E8A80]">
-                {t(`Mi Selección (${savedTitles.length})`, `My Selection (${savedTitles.length})`)}
+          <div className="w-[calc(100vw-2rem)] max-w-sm border border-[#DDD6C8] bg-[#F4F0E8] p-5 text-[#161614] shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[#DDD6C8] pb-3">
+              <span className="text-xs font-medium text-[#8C5A3C]">
+                {t(`Mi selección (${savedTitles.length})`, `My selection (${savedTitles.length})`)}
               </span>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="font-mono text-[10px] uppercase tracking-wider text-neutral-400 hover:text-white"
+                className="text-xs text-[#6B665D] hover:text-[#161614] cursor-pointer"
               >
                 {t("Minimizar", "Minimize")}
               </button>
             </div>
 
-            <div className="mt-3 max-h-60 divide-y divide-[#202226] overflow-y-auto">
+            <div className="mt-3 max-h-60 divide-y divide-[#E7E0D3] overflow-y-auto">
               {savedPhotos.map((rawPhoto) => {
                 const photo = getLocalizedPhoto(rawPhoto, lang);
                 return (
@@ -67,7 +67,7 @@ export default function SavedCollectionDrawerInner() {
                       onClick={() => setOpen(false)}
                       className="flex min-w-0 items-center gap-3"
                     >
-                      <div className="relative h-11 shrink-0 overflow-hidden bg-[#202226]">
+                      <div className="relative h-11 shrink-0 overflow-hidden bg-white p-0.5 border border-[#DDD6C8]">
                         <Image
                           src={photo.image}
                           alt={photo.alt}
@@ -78,10 +78,10 @@ export default function SavedCollectionDrawerInner() {
                         />
                       </div>
                       <div className="min-w-0">
-                        <p className="truncate font-serif text-sm text-[#EBE7DF] hover:text-white">
+                        <p className="truncate font-serif text-sm text-[#161614] hover:text-[#8C5A3C]">
                           {photo.title}
                         </p>
-                        <p className="font-mono text-[9px] text-[#8E8A80]">
+                        <p className="text-[11px] text-[#6B665D]">
                           {photo.focalLength}
                         </p>
                       </div>
@@ -90,7 +90,7 @@ export default function SavedCollectionDrawerInner() {
                       type="button"
                       onClick={() => removeWork(rawPhoto.title)}
                       aria-label={t(`Quitar ${photo.title}`, `Remove ${photo.title}`)}
-                      className="px-2 font-mono text-xs text-neutral-500 hover:text-white"
+                      className="px-2 text-xs text-[#6B665D] hover:text-[#161614] cursor-pointer"
                     >
                       ×
                     </button>
@@ -99,7 +99,7 @@ export default function SavedCollectionDrawerInner() {
               })}
             </div>
 
-            <div className="mt-4 flex flex-col gap-2 border-t border-[#202226] pt-3">
+            <div className="mt-4 flex flex-col gap-2 border-t border-[#DDD6C8] pt-3">
               <button
                 type="button"
                 onClick={() => {
@@ -107,9 +107,9 @@ export default function SavedCollectionDrawerInner() {
                   setRightIdx(1);
                   setCompareOpen(true);
                 }}
-                className="w-full border border-[#8E8A80]/70 bg-[#151618] px-4 py-2 text-center font-mono text-[10px] uppercase tracking-[0.2em] text-[#EBE7DF] transition hover:border-[#EBE7DF] hover:text-white"
+                className="w-full border border-[#D5CDBA] bg-[#FAF7F2] px-4 py-2 text-center text-xs font-medium text-[#161614] transition hover:border-[#161614] cursor-pointer"
               >
-                {t("Comparar en Díptico (Mesa de Luz)", "Compare Diptych (Light Table)")}
+                {t("Comparar en díptico", "Compare diptych")}
               </button>
               <Link
                 href={`/contact?motivo=print&obra=${encodeURIComponent(
@@ -117,9 +117,9 @@ export default function SavedCollectionDrawerInner() {
                 )}`}
                 rel="nofollow"
                 onClick={() => setOpen(false)}
-                className="w-full border border-[#EBE7DF] bg-[#EBE7DF] px-4 py-2.5 text-center font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#0B0C0E] transition hover:bg-transparent hover:text-white"
+                className="w-full bg-[#161614] px-4 py-2.5 text-center text-xs font-medium text-[#FAF7F2] transition hover:bg-[#8C5A3C]"
               >
-                {t("Consultar Prints / Licencias →", "Inquire Prints / Licenses →")}
+                {t("Consultar prints / licencias →", "Inquire prints / licenses →")}
               </Link>
             </div>
           </div>
@@ -127,9 +127,9 @@ export default function SavedCollectionDrawerInner() {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="flex items-center gap-2.5 border border-[#8E8A80]/80 bg-[#0B0C0E]/95 px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.25em] text-[#EBE7DF] shadow-2xl backdrop-blur-md transition hover:border-[#EBE7DF] hover:text-white"
+            className="flex items-center gap-2 border border-[#D5CDBA] bg-[#FAF7F2]/95 px-4 py-2.5 text-xs font-medium text-[#161614] shadow-lg backdrop-blur-md transition hover:border-[#161614] cursor-pointer"
           >
-            <span className="text-[#8E8A80]">♥</span>
+            <span className="text-[#8C5A3C]">♥</span>
             <span>{t(`Selección (${savedTitles.length})`, `Selection (${savedTitles.length})`)}</span>
           </button>
         )}
@@ -146,44 +146,44 @@ export default function SavedCollectionDrawerInner() {
               "Comparador de díptico para coleccionistas",
               "Collector diptych comparator"
             )}
-            className="fixed inset-0 z-[110] flex items-center justify-center bg-[#0B0C0D]/95 p-4 backdrop-blur-2xl sm:p-8"
+            className="fixed inset-0 z-[110] flex items-center justify-center bg-[#121210]/70 p-4 backdrop-blur-md sm:p-8"
             onClick={() => setCompareOpen(false)}
           >
             <div
-              className="w-full max-w-6xl max-h-[92vh] overflow-y-auto no-scrollbar border border-[#202226] bg-[#0B0C0E] p-5 sm:p-10 shadow-2xl"
+              className="w-full max-w-6xl max-h-[92vh] overflow-y-auto no-scrollbar border border-[#DDD6C8] bg-[#F4F0E8] p-5 sm:p-10 text-[#161614] shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#202226] pb-4">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#DDD6C8] pb-4">
                 <div>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#8E8A80]">
+                  <span className="text-xs font-medium text-[#8C5A3C]">
                     {t(
-                      "Simulador de Díptico · Mesa de Coleccionista",
-                      "Diptych Comparator · Collector Table"
+                      "Simulador de díptico · Mesa de coleccionista",
+                      "Diptych comparator · Collector table"
                     )}
                   </span>
-                  <h3 className="mt-1 font-serif text-2xl text-[#EBE7DF]">
-                    {t("Diálogo Visual entre Dos Obras", "Visual Dialogue Between Two Works")}
+                  <h3 className="mt-1 font-serif text-2xl sm:text-3xl text-[#161614]">
+                    {t("Diálogo visual entre dos obras", "Visual dialogue between two works")}
                   </h3>
                 </div>
                 <button
                   type="button"
                   onClick={() => setCompareOpen(false)}
-                  className="border border-[#202226] px-4 py-1.5 font-mono text-[10px] uppercase tracking-widest text-neutral-400 hover:border-[#EBE7DF] hover:text-white"
+                  className="border border-[#D5CDBA] bg-white px-4 py-1.5 text-xs font-medium text-[#161614] hover:border-[#161614] cursor-pointer"
                 >
-                  {t("Cerrar [ESC]", "Close [ESC]")}
+                  {t("Cerrar", "Close")}
                 </button>
               </div>
 
               <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
                 {[
                   {
-                    slot: t("Obra Izquierda (A)", "Left Work (A)"),
+                    slot: t("Obra izquierda (A)", "Left work (A)"),
                     photo: leftPhoto,
                     idx: leftIdx,
                     setIdx: setLeftIdx,
                   },
                   {
-                    slot: t("Obra Derecha (B)", "Right Work (B)"),
+                    slot: t("Obra derecha (B)", "Right work (B)"),
                     photo: rightPhoto,
                     idx: rightIdx,
                     setIdx: setRightIdx,
@@ -191,16 +191,16 @@ export default function SavedCollectionDrawerInner() {
                 ].map(({ slot, photo, idx, setIdx }) => (
                   <div
                     key={slot}
-                    className="flex flex-col justify-between border border-[#202226] bg-[#151618]/60 p-5"
+                    className="flex flex-col justify-between border border-[#DDD6C8] bg-[#FAF7F2] p-5"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 pb-4 min-w-0">
-                      <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#8E8A80]">
+                      <span className="text-xs font-medium text-[#6B665D]">
                         {slot}
                       </span>
                       <select
                         value={idx % pool.length}
                         onChange={(e) => setIdx(Number(e.target.value))}
-                        className="min-w-0 max-w-full border border-[#202226] bg-[#0B0C0E] px-3 py-1 font-mono text-xs text-[#EBE7DF] focus:border-[#8E8A80] focus:outline-none"
+                        className="min-w-0 max-w-full border border-[#D5CDBA] bg-white px-3 py-1 text-xs text-[#161614] focus:border-[#8C5A3C] focus:outline-none"
                       >
                         {pool.map((rawP, i) => {
                           const lp = getLocalizedPhoto(rawP, lang);
@@ -215,7 +215,7 @@ export default function SavedCollectionDrawerInner() {
 
                     {/* Museum Passepartout Frame shaped to work orientation */}
                     <div className="flex h-72 items-center justify-center">
-                      <div className="inline-flex border border-[#2A2622] bg-[#EAE6DF] p-4 shadow-inner">
+                      <div className="inline-flex border border-[#DFD8CA] bg-white p-4 shadow-sm">
                         <Image
                           src={photo.image}
                           alt={photo.alt}
@@ -227,17 +227,17 @@ export default function SavedCollectionDrawerInner() {
                       </div>
                     </div>
 
-                    <div className="mt-4 flex items-baseline justify-between border-t border-[#202226] pt-3">
+                    <div className="mt-4 flex items-baseline justify-between border-t border-[#DDD6C8] pt-3">
                       <div>
-                        <p className="font-serif text-xl text-[#EBE7DF]">
+                        <p className="font-serif text-xl text-[#161614]">
                           {photo.title}
                         </p>
-                        <p className="font-mono text-[10px] text-[#8E8A80]">
+                        <p className="text-xs text-[#6B665D]">
                           {photo.camera} · {photo.focalLength} · {photo.aperture} ·{" "}
                           {photo.shutter}
                         </p>
                       </div>
-                      <span className="font-mono text-[10px] text-neutral-500">
+                      <span className="text-xs text-[#8A8378]">
                         {photo.width}×{photo.height}
                       </span>
                     </div>
@@ -245,11 +245,11 @@ export default function SavedCollectionDrawerInner() {
                 ))}
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#202226] pt-5">
-                <p className="font-mono text-xs text-neutral-400">
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#DDD6C8] pt-5">
+                <p className="text-xs text-[#5E5A51]">
                   {t("Díptico seleccionado:", "Selected diptych:")}{" "}
-                  <strong className="text-[#EBE7DF]">{leftPhoto.title}</strong> +{" "}
-                  <strong className="text-[#EBE7DF]">{rightPhoto.title}</strong>
+                  <strong className="font-medium text-[#161614]">{leftPhoto.title}</strong> +{" "}
+                  <strong className="font-medium text-[#161614]">{rightPhoto.title}</strong>
                 </p>
                 <Link
                   href={`/contact?motivo=print&obra=${encodeURIComponent(
@@ -260,11 +260,11 @@ export default function SavedCollectionDrawerInner() {
                     setCompareOpen(false);
                     setOpen(false);
                   }}
-                  className="border border-[#EBE7DF] bg-[#EBE7DF] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.25em] text-[#0B0C0E] transition hover:bg-transparent hover:text-white"
+                  className="bg-[#161614] px-6 py-3 text-xs font-medium text-[#FAF7F2] transition hover:bg-[#8C5A3C]"
                 >
                   {t(
-                    "Solicitar Presupuesto de este Díptico →",
-                    "Request Quote for this Diptych →"
+                    "Solicitar presupuesto de este díptico →",
+                    "Request quote for this diptych →"
                   )}
                 </Link>
               </div>

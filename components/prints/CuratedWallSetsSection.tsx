@@ -176,26 +176,26 @@ function CuratedWallSetCard({
     <article
       id={set.id}
       data-curated-set={set.id}
-      className={`scroll-mt-28 flex flex-col border border-white/[0.1] bg-[#111215] transition hover:border-[#C5A880]/40 ${
+      className={`scroll-mt-28 flex flex-col border border-[#DDD6C8] bg-[#FAF7F2] text-[#161614] transition hover:border-[#B5AEA1] ${
         isProjectContext ? "lg:grid lg:grid-cols-12 lg:items-stretch" : ""
       }`}
     >
       {/* Wall Triptych / Diptych Visual Preview inside Architectural Salons */}
       <div
-        className={`relative border-b border-white/[0.08] bg-[#16181C] flex flex-col justify-between ${
+        className={`relative border-b border-[#DDD6C8] bg-[#F4F0E8] flex flex-col justify-between ${
           isProjectContext ? "lg:col-span-7 lg:border-b-0 lg:border-r" : ""
         }`}
       >
         <div className="flex flex-wrap items-center justify-between gap-2 px-4 pt-4 pb-2.5 sm:px-5">
-          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C5A880]">
+          <span className="text-xs font-medium text-[#8C5A3C]">
             {badgeLabel}
           </span>
-          <span className="font-mono text-[10px] text-[#8E8A80]">
+          <span className="text-xs text-[#6B665D]">
             {photos.length} {t("láminas coordinadas", "coordinated prints")}
           </span>
         </div>
 
-        <div className="relative w-full aspect-[3/2] overflow-hidden bg-[#121316]">
+        <div className="relative w-full aspect-[3/2] overflow-hidden bg-[#EAE4D8]">
           <Image
             src={activeRoom.image}
             alt={isEn ? activeRoom.labelEn : activeRoom.labelEs}
@@ -237,11 +237,11 @@ function CuratedWallSetCard({
                     key={rawPhoto.id}
                     href={`/portfolio/${rawPhoto.slug}`}
                     aria-label={`${locPhoto.title} (${t("Ver obra", "View print")})`}
-                    className="group block bg-[#1B1917] p-[2.2%] shadow-[0_14px_26px_rgba(0,0,0,0.45)] ring-1 ring-black/35 transition hover:-translate-y-0.5"
+                    className="group block bg-[#1B1917] p-[2.2%] shadow-[0_14px_26px_rgba(0,0,0,0.4)] ring-1 ring-black/30 transition hover:-translate-y-0.5"
                   >
-                    <div className="bg-[#F6F3EC] p-[8%] shadow-[inset_0_0_0_1px_rgba(0,0,0,0.07)]">
+                    <div className="bg-[#FAF7F2] p-[8%] shadow-[inset_0_0_0_1px_rgba(0,0,0,0.07)]">
                       <div
-                        className="relative w-full overflow-hidden bg-[#0E1012] ring-1 ring-black/15"
+                        className="relative w-full overflow-hidden bg-[#EAE4D8] ring-1 ring-black/10"
                         style={{ aspectRatio: `${rawPhoto.width} / ${rawPhoto.height}` }}
                       >
                         <Image
@@ -267,13 +267,13 @@ function CuratedWallSetCard({
         </div>
 
         {/* Selector de estancia / salón del mock up */}
-        <div className="space-y-2 px-4 py-3 sm:px-5">
+        <div className="space-y-2.5 px-4 py-3.5 sm:px-5">
           <div
             role="group"
             aria-label={t("Cambiar salón de vista previa", "Change preview room")}
-            className="flex flex-wrap items-center gap-1"
+            className="flex flex-wrap items-center gap-1.5"
           >
-            <span className="mr-1 font-mono text-[9px] uppercase tracking-[0.14em] text-[#8E8A80]">
+            <span className="mr-1 text-xs font-medium text-[#6B665D]">
               {t("Salón:", "Room:")}
             </span>
             {MOCKUP_ROOMS.map((room) => {
@@ -291,16 +291,16 @@ function CuratedWallSetCard({
                       roomId: room.id,
                     });
                   }}
-                  className={`inline-flex items-center gap-1 rounded px-2 py-0.5 font-mono text-[10px] transition cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium transition cursor-pointer ${
                     isSelected
-                      ? "bg-[#C5A880] text-[#0B0C0E] font-medium"
-                      : "border border-white/10 text-[#A39E93] hover:border-white/30 hover:text-white"
+                      ? "bg-[#161614] text-[#FAF7F2]"
+                      : "border border-[#DDD6C8] bg-[#FAF7F2] text-[#5E5A51] hover:border-[#161614] hover:text-[#161614]"
                   }`}
                 >
                   <span
                     aria-hidden="true"
                     style={{ backgroundColor: room.swatchColor }}
-                    className="h-2 w-2 rounded-full ring-1 ring-black/25"
+                    className="h-2 w-2 rounded-full ring-1 ring-black/20"
                   />
                   <span>{isEn ? room.labelEn : room.labelEs}</span>
                 </button>
@@ -308,7 +308,7 @@ function CuratedWallSetCard({
             })}
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-            <p className="text-[11px] text-[#8E8A80] font-light">{roomNote}</p>
+            <p className="text-[11px] text-[#6B665D] font-light">{roomNote}</p>
             <button
               type="button"
               disabled={shareState === "busy"}
@@ -343,7 +343,7 @@ function CuratedWallSetCard({
                   setShareState("idle");
                 }
               }}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded border border-white/15 bg-[#111215] px-2.5 py-1 font-mono text-[10px] text-[#D4CEC3] transition hover:border-[#C5A880]/60 hover:text-white cursor-pointer disabled:opacity-50"
+              className="inline-flex shrink-0 items-center gap-1.5 border border-[#D5CDBA] bg-white px-2.5 py-1 text-[11px] font-medium text-[#161614] transition hover:border-[#161614] cursor-pointer disabled:opacity-50"
             >
               <span>
                 {shareState === "busy"
@@ -366,28 +366,28 @@ function CuratedWallSetCard({
         }`}
       >
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8E8A80]">
+          <p className="text-xs font-medium text-[#8C5A3C]">
             {subtitle}
           </p>
-          <h3 className="mt-1 font-serif text-xl sm:text-2xl font-light text-[#F7F4EE]">
+          <h3 className="mt-1 font-serif text-2xl font-normal text-[#161614]">
             {title}
           </h3>
-          <p className="mt-2 text-xs sm:text-sm font-light leading-relaxed text-[#A39E93]">
+          <p className="mt-2 text-xs sm:text-sm font-light leading-relaxed text-[#5E5A51]">
             {description}
           </p>
 
           {/* Works included links */}
-          <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-[#8E8A80]">
+          <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs text-[#6B665D]">
             {photos.map((rawPhoto, idx) => {
               const loc = getLocalizedPhoto(rawPhoto, lang);
               return (
                 <li key={rawPhoto.id} className="inline-flex items-center gap-1">
-                  <span className="font-mono text-[10px] text-[#C5A880]">
+                  <span className="font-medium text-[#8C5A3C]">
                     0{idx + 1}.
                   </span>
                   <Link
                     href={`/portfolio/${rawPhoto.slug}`}
-                    className="underline decoration-white/15 underline-offset-4 transition hover:text-[#EBE7DF] hover:decoration-[#C5A880]"
+                    className="underline decoration-[#D5CDBA] underline-offset-4 transition hover:text-[#161614] hover:decoration-[#8C5A3C]"
                   >
                     {loc.title}
                   </Link>
@@ -398,7 +398,7 @@ function CuratedWallSetCard({
 
           {/* Format Selector */}
           <div className="mt-5">
-            <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#8E8A80]">
+            <span className="block text-xs font-medium text-[#5E5A51]">
               {t("Tamaño de cada lámina:", "Size per print:")}
             </span>
             <div
@@ -417,32 +417,36 @@ function CuratedWallSetCard({
                     aria-pressed={isSelected}
                     title={opt.disabled ? opt.disabledReason : opt.dimensionsLabel}
                     onClick={() => setSelectedFormatId(fmtId)}
-                    className={`min-h-[40px] border px-2 py-1.5 text-center transition ${
+                    className={`min-h-[42px] border px-2 py-1.5 text-center transition ${
                       opt.disabled
-                        ? "cursor-not-allowed border-white/[0.06] bg-white/[0.02] text-[#6B675E] opacity-55"
+                        ? "cursor-not-allowed border-[#E7E0D3] bg-[#F4F0E8] text-[#A9A296] opacity-60"
                         : isSelected
-                          ? "cursor-pointer border-[#C5A880] bg-[#C5A880]/15 text-[#F7F4EE]"
-                          : "cursor-pointer border-white/15 bg-transparent text-[#A39E93] hover:border-white/35 hover:text-white"
+                          ? "cursor-pointer border-[#161614] bg-[#161614] text-[#FAF7F2]"
+                          : "cursor-pointer border-[#DDD6C8] bg-white text-[#5E5A51] hover:border-[#161614] hover:text-[#161614]"
                     }`}
                   >
                     <span className="block text-[11px] font-medium leading-tight">
                       {opt.shortLabel}
                     </span>
-                    <span className="mt-0.5 block font-mono text-[9px] text-[#8E8A80]">
+                    <span
+                      className={`mt-0.5 block text-[10px] ${
+                        isSelected ? "text-[#DDD6C8]" : "text-[#6B665D]"
+                      }`}
+                    >
                       {opt.compactDimensionsLabel}
                     </span>
                   </button>
                 );
               })}
             </div>
-            <p className="mt-1.5 font-mono text-[10px] text-[#A39E93]">
+            <p className="mt-1.5 text-[11px] text-[#6B665D]">
               {activeFormat.hasMixedDimensions
                 ? t("Medidas en el set:", "Print sizes in set:")
                 : t("Cada lámina:", "Each print:")}{" "}
               {activeFormat.dimensionsLabel}
             </p>
             {firstDisabledReason && (
-              <p className="mt-1 text-[10px] font-light leading-snug text-[#8E8A80]">
+              <p className="mt-1 text-[11px] font-light leading-snug text-[#6B665D]">
                 {firstDisabledReason}
               </p>
             )}
@@ -450,18 +454,18 @@ function CuratedWallSetCard({
         </div>
 
         {/* Pricing + 1-Click Add to Cart */}
-        <div className="mt-5 border-t border-white/[0.08] pt-4">
+        <div className="mt-5 border-t border-[#DDD6C8] pt-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <div>
               <div className="flex items-baseline gap-2">
-                <span className="font-serif text-2xl text-[#C5A880]">
+                <span className="font-serif text-3xl font-normal text-[#161614]">
                   {formatFull(activeFormat.netEur)}
                 </span>
-                <span className="font-mono text-xs text-[#8E8A80] line-through">
+                <span className="text-xs text-[#8A8378] line-through">
                   {formatFull(activeFormat.subtotalEur)}
                 </span>
               </div>
-              <p className="mt-0.5 font-mono text-[10px] text-[#E5D3B3]">
+              <p className="mt-0.5 text-xs font-medium text-[#8C5A3C]">
                 {t(
                   `Ahorras ${formatFull(activeFormat.discountEur)} (−${discountPct} % pack)`,
                   `Save ${formatFull(activeFormat.discountEur)} (${discountPct}% bundle off)`
@@ -471,7 +475,7 @@ function CuratedWallSetCard({
             </div>
 
             {qualifiesFreeShipping && (
-              <span className="border border-[#C5A880]/30 bg-[#C5A880]/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#C5A880]">
+              <span className="border border-[#8C5A3C]/35 bg-[#8C5A3C]/10 px-2 py-0.5 text-[11px] font-medium text-[#8C5A3C]">
                 {t("Envío gratis", "Free Shipping")}
               </span>
             )}
@@ -482,7 +486,7 @@ function CuratedWallSetCard({
               type="button"
               disabled={isAnySoldOut || activeFormat.disabled}
               onClick={handleAddSet}
-              className="w-full min-h-[44px] cursor-pointer border border-[#C5A880] bg-[#C5A880] px-4 py-2.5 text-xs uppercase tracking-[0.18em] font-medium text-[#0B0C0E] transition hover:bg-[#EBE7DF] hover:border-[#EBE7DF] disabled:cursor-not-allowed disabled:opacity-50"
+              className="w-full min-h-[44px] cursor-pointer bg-[#161614] px-4 py-2.5 text-xs font-medium text-[#FAF7F2] transition hover:bg-[#8C5A3C] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {addedFeedback
                 ? t("Set añadido a la cesta ✓", "Set added to cart ✓")
@@ -495,7 +499,7 @@ function CuratedWallSetCard({
             {!isProjectContext && set.projectSlug && (
               <Link
                 href={`/projects/${set.projectSlug}`}
-                className="text-center font-mono text-[10px] uppercase tracking-[0.16em] text-[#8E8A80] transition hover:text-[#C5A880]"
+                className="text-center text-xs font-medium text-[#6B665D] transition hover:text-[#161614]"
               >
                 {t("Explorar serie completa →", "Explore full series →")}
               </Link>
@@ -537,19 +541,19 @@ export default function CuratedWallSetsSection({
       className={
         isProjectContext
           ? "mt-12"
-          : "mt-12 border-t border-white/[0.08] pt-10"
+          : "mt-12 border-t border-[#DDD6C8] pt-10"
       }
     >
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#C5A880]">
+          <p className="text-xs font-medium text-[#8C5A3C]">
             {isProjectContext
-              ? t("Composición de pared recomendada · −15 %", "Recommended Wall Composition · 15% Off")
+              ? t("Composición de pared recomendada · −15 %", "Recommended wall composition · 15% off")
               : t("Dípticos y Trípticos Curados · −15 % Automático", "Curated Gallery Wall Sets · Automatic 15% Off")}
           </p>
           <h2
             id={isProjectContext ? "project-curated-set-heading" : "curated-sets-heading"}
-            className="mt-1 font-serif text-2xl sm:text-3xl font-light text-[#EBE7DF]"
+            className="mt-1 font-serif text-2xl sm:text-3xl font-normal text-[#161614]"
           >
             {isProjectContext
               ? t("Adquirir la pared completa en un clic", "Collect the coordinated wall set in one click")
@@ -557,7 +561,7 @@ export default function CuratedWallSetsSection({
           </h2>
         </div>
 
-        <p className="max-w-md text-xs font-light leading-relaxed text-[#8E8A80]">
+        <p className="max-w-md text-xs font-light leading-relaxed text-[#5E5A51]">
           {t(
             "Papel Fine Art profesional de archivo · Mismo tamaño y tono cromático · Sin cristal ni marco (listo para enmarcar sin riesgo en tubo rígido asegurado).",
             "Matched aspect ratio, color palette & museum archival paper · Shipped unframed in a crush-proof insured rigid tube with −15% bundle savings."

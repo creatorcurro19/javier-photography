@@ -93,7 +93,7 @@ export default function ShareButton({
       <button
         type="button"
         onClick={handleShare}
-        className="inline-flex min-h-[36px] items-center gap-1.5 border border-white/20 px-3 py-1 text-xs font-mono text-[#EBE7DF] transition hover:border-[#C5A880] hover:text-white cursor-pointer"
+        className="inline-flex min-h-[36px] items-center gap-1.5 border border-white/20 px-3 py-1 text-xs font-medium text-[#F4F0E8] transition hover:border-[#E2B99C] hover:text-white cursor-pointer"
         aria-label={t(`Compartir ${title}`, `Share ${title}`)}
       >
         <span>{status === "copied" ? t("Enlace copiado", "Link copied") : t("Compartir", "Share")}</span>
@@ -109,11 +109,11 @@ export default function ShareButton({
           target="_blank"
           rel="noopener noreferrer"
           aria-label={t(`Guardar ${title} en Pinterest`, `Pin ${title} on Pinterest`)}
-          className="inline-flex min-h-[36px] items-center gap-1.5 border border-white/15 px-3 py-1 text-xs text-[#EBE7DF] hover:border-[#C5A880] hover:text-white transition"
+          className="inline-flex min-h-[36px] items-center gap-1.5 border border-[#D5CDBA] bg-[#FAF7F2] px-3 py-1 text-xs font-medium text-[#161614] hover:border-[#161614] transition"
         >
           <svg
             aria-hidden="true"
-            className="h-3.5 w-3.5 text-[#C5A880]"
+            className="h-3.5 w-3.5 text-[#8C5A3C]"
             viewBox="0 0 24 24"
             fill="currentColor"
           >
@@ -126,10 +126,10 @@ export default function ShareButton({
       <button
         type="button"
         onClick={handleShare}
-        className={`inline-flex min-h-[36px] items-center gap-1.5 border px-3 py-1 text-xs transition cursor-pointer ${
+        className={`inline-flex min-h-[36px] items-center gap-1.5 border px-3 py-1 text-xs font-medium transition cursor-pointer ${
           status === "copied"
-            ? "border-[#C5A880] bg-[#C5A880] text-[#0B0C0E] font-medium"
-            : "border-white/15 text-[#EBE7DF] hover:border-[#C5A880] hover:text-white"
+            ? "border-[#161614] bg-[#161614] text-[#FAF7F2]"
+            : "border-[#D5CDBA] bg-[#FAF7F2] text-[#161614] hover:border-[#161614]"
         }`}
         aria-label={t(`Compartir ${title}`, `Share ${title}`)}
       >

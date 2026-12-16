@@ -99,13 +99,13 @@ export default function LicenseConfigurator() {
   };
 
   return (
-    <section className="mt-16 border border-[#202226] bg-[#151618]/50 p-6 sm:p-10">
-      <div className="flex flex-col justify-between gap-4 border-b border-[#202226] pb-5 sm:flex-row sm:items-end">
+    <section className="mt-16 border border-[#DDD6C8] bg-[#FAF7F2] p-6 sm:p-10">
+      <div className="flex flex-col justify-between gap-4 border-b border-[#DDD6C8] pb-5 sm:flex-row sm:items-end">
         <div>
-          <p className="font-mono text-xs uppercase tracking-[0.35em] text-[#8E8A80]">
+          <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#8C5A3C]">
             {t("Calculadora de Derechos de Reproducción", "Reproduction Rights Estimator")}
           </p>
-          <h2 className="mt-2 font-serif text-3xl font-light text-[#EBE7DF]">
+          <h2 className="mt-2 font-serif text-3xl font-normal text-[#161614]">
             {t("Configurador de Licencia Comercial y Editorial", "Editorial & Commercial License Configurator")}
           </h2>
         </div>
@@ -113,7 +113,7 @@ export default function LicenseConfigurator() {
           href={SITE_CONFIG.social.getty}
           target="_blank"
           rel="noopener noreferrer"
-          className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#8E8A80] underline decoration-[#8E8A80]/50 underline-offset-4 hover:text-white"
+          className="text-xs font-medium text-[#6B665D] underline decoration-[#D5CDBA] underline-offset-4 hover:text-[#161614]"
         >
           {t("¿Licencia estándar inmediata? Ir a Getty Images / iStock ↗", "Need an instant standard license? Getty Images / iStock ↗")}
         </a>
@@ -125,7 +125,7 @@ export default function LicenseConfigurator() {
           <div>
             <label
               htmlFor="license-work-select"
-              className="block font-mono text-[10px] uppercase tracking-[0.25em] text-[#A39E93]"
+              className="block text-xs font-medium uppercase tracking-[0.12em] text-[#6B665D]"
             >
               {t("00 · Obra del Archivo a Licenciar", "00 · Archive Photograph to License")}
             </label>
@@ -133,7 +133,7 @@ export default function LicenseConfigurator() {
               id="license-work-select"
               value={selectedWork}
               onChange={(e) => setSelectedWork(e.target.value)}
-              className="mt-2 w-full border border-[#202226] bg-[#0B0C0E] px-4 py-3 font-mono text-xs text-[#EBE7DF] focus:border-[#C5A880] focus:outline-none"
+              className="mt-2 w-full border border-[#D5CDBA] bg-white px-4 py-3 text-sm text-[#161614] focus:border-[#8C5A3C] focus:outline-none"
             >
               <option value="_default">
                 {t("Por definir (Consulta general de archivo)", "To be defined (General archive inquiry)")}
@@ -151,7 +151,7 @@ export default function LicenseConfigurator() {
           </div>
 
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#A39E93]">
+            <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#6B665D]">
               {t("01 · Modalidad de Uso", "01 · Usage Scope")}
             </p>
             <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -162,16 +162,16 @@ export default function LicenseConfigurator() {
                     key={u.id}
                     type="button"
                     onClick={() => setUsage(u.id)}
-                    className={`border p-3.5 text-left transition ${
+                    className={`border p-3.5 text-left transition cursor-pointer ${
                       active
-                        ? "border-[#C5A880] bg-[#202226]/90 text-white"
-                        : "border-[#202226] bg-[#0B0C0E]/70 text-[#EBE7DF]/75 hover:border-[#A39E93]/50"
+                        ? "border-[#161614] bg-white text-[#161614] shadow-sm"
+                        : "border-[#D5CDBA] bg-[#FAF7F2] text-[#5E5A51] hover:border-[#8C5A3C]"
                     }`}
                   >
-                    <p className="font-serif text-lg text-[#EBE7DF]">
+                    <p className="font-serif text-lg font-normal text-[#161614]">
                       {lang === "en" ? u.labelEn : u.labelEs}
                     </p>
-                    <p className="mt-1 font-mono text-[10px] text-[#C5A880]">
+                    <p className="mt-1 text-xs font-semibold text-[#8C5A3C]">
                       {lang === "en" ? u.priceFromEn : u.priceFromEs}
                     </p>
                   </button>
@@ -182,7 +182,7 @@ export default function LicenseConfigurator() {
 
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#8E8A80]">
+              <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#6B665D]">
                 {t("02 · Alcance Geográfico", "02 · Territory")}
               </p>
               <div className="mt-2.5 flex flex-col gap-2">
@@ -191,10 +191,10 @@ export default function LicenseConfigurator() {
                     key={ter.id}
                     type="button"
                     onClick={() => setTerritoryId(ter.id)}
-                    className={`border px-3.5 py-2 text-left font-mono text-xs transition ${
+                    className={`border px-3.5 py-2 text-left text-xs transition cursor-pointer ${
                       territoryId === ter.id
-                        ? "border-[#8E8A80] bg-[#202226]/80 text-[#EBE7DF]"
-                        : "border-[#202226] bg-[#0B0C0E]/60 text-neutral-400 hover:text-white"
+                        ? "border-[#161614] bg-white font-medium text-[#161614]"
+                        : "border-[#D5CDBA] bg-[#FAF7F2] text-[#5E5A51] hover:text-[#161614]"
                     }`}
                   >
                     {lang === "en" ? ter.en : ter.es}
@@ -204,7 +204,7 @@ export default function LicenseConfigurator() {
             </div>
 
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#8E8A80]">
+              <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#6B665D]">
                 {t("03 · Duración de la Cesión", "03 · License Duration")}
               </p>
               <div className="mt-2.5 flex flex-col gap-2">
@@ -213,10 +213,10 @@ export default function LicenseConfigurator() {
                     key={dur.id}
                     type="button"
                     onClick={() => setDurationId(dur.id)}
-                    className={`border px-3.5 py-2 text-left font-mono text-xs transition ${
+                    className={`border px-3.5 py-2 text-left text-xs transition cursor-pointer ${
                       durationId === dur.id
-                        ? "border-[#8E8A80] bg-[#202226]/80 text-[#EBE7DF]"
-                        : "border-[#202226] bg-[#0B0C0E]/60 text-neutral-400 hover:text-white"
+                        ? "border-[#161614] bg-white font-medium text-[#161614]"
+                        : "border-[#D5CDBA] bg-[#FAF7F2] text-[#5E5A51] hover:text-[#161614]"
                     }`}
                   >
                     {lang === "en" ? dur.en : dur.es}
@@ -228,57 +228,57 @@ export default function LicenseConfigurator() {
         </div>
 
         {/* Summary Output (5 cols) */}
-        <div className="flex flex-col justify-between border border-[#202226] bg-[#0B0C0E] p-6 sm:p-8 lg:col-span-5">
+        <div className="flex flex-col justify-between border border-[#DFD8CA] bg-white p-6 sm:p-8 lg:col-span-5">
           <div>
-            <div className="flex items-center justify-between border-b border-[#202226] pb-3 font-mono text-[10px] uppercase tracking-[0.25em] text-[#8E8A80]">
+            <div className="flex items-center justify-between border-b border-[#DDD6C8] pb-3 text-xs font-medium uppercase tracking-[0.12em] text-[#8C5A3C]">
               <span>{t("Certificado de Entrega", "Delivery Specification")}</span>
               <span>32.5 MP MASTER</span>
             </div>
 
-            <h3 className="mt-4 font-serif text-2xl text-[#EBE7DF]">
+            <h3 className="mt-4 font-serif text-2xl font-normal text-[#161614]">
               {lang === "en" ? currentUsage.labelEn : currentUsage.labelEs}
             </h3>
-            <p className="mt-2 text-xs font-light leading-relaxed text-[#EBE7DF]/80">
+            <p className="mt-2 text-sm leading-relaxed text-[#5E5A51]">
               {lang === "en" ? currentUsage.rightsEn : currentUsage.rightsEs}
             </p>
 
-            <div className="mt-5 space-y-2.5 border-t border-[#202226] pt-4 font-mono text-xs">
+            <div className="mt-5 space-y-2.5 border-t border-[#DDD6C8] pt-4 text-xs">
               <div>
-                <span className="block text-[9px] uppercase tracking-wider text-[#A39E93]">
+                <span className="block text-xs font-medium uppercase tracking-[0.1em] text-[#8A8378]">
                   {t("Obra Seleccionada", "Selected Artwork")}
                 </span>
-                <span className="text-[#EBE7DF]">{selectedWorkDisplay}</span>
+                <span className="mt-0.5 block font-medium text-[#161614]">{selectedWorkDisplay}</span>
               </div>
               <div>
-                <span className="block text-[9px] uppercase tracking-wider text-[#A39E93]">
+                <span className="block text-xs font-medium uppercase tracking-[0.1em] text-[#8A8378]">
                   {t("Tarifa Base Orientativa", "Indicative Base Fee")}
                 </span>
-                <span className="text-[#C5A880]">
+                <span className="mt-0.5 block font-semibold text-[#8C5A3C]">
                   {lang === "en" ? currentUsage.priceFromEn : currentUsage.priceFromEs}
                 </span>
               </div>
               <div>
-                <span className="block text-[9px] uppercase tracking-wider text-[#A39E93]">
+                <span className="block text-xs font-medium uppercase tracking-[0.1em] text-[#8A8378]">
                   {t("Archivo Entregado (Unificado TIFF 16-bit)", "Delivered File (Unified 16-bit TIFF)")}
                 </span>
-                <span className="text-[#EBE7DF]">
+                <span className="mt-0.5 block font-medium text-[#161614]">
                   {lang === "en" ? currentUsage.formatEn : currentUsage.formatEs}
                 </span>
               </div>
-              <div className="flex justify-between">
+              <div className="flex justify-between pt-1">
                 <div>
-                  <span className="block text-[9px] uppercase tracking-wider text-[#8E8A80]">
+                  <span className="block text-xs font-medium uppercase tracking-[0.1em] text-[#8A8378]">
                     {t("Territorio", "Territory")}
                   </span>
-                  <span className="text-[#EBE7DF]">
+                  <span className="mt-0.5 block font-medium text-[#161614]">
                     {lang === "en" ? currentTerritory.en : currentTerritory.es}
                   </span>
                 </div>
                 <div>
-                  <span className="block text-[9px] uppercase tracking-wider text-[#8E8A80]">
+                  <span className="block text-xs font-medium uppercase tracking-[0.1em] text-[#8A8378]">
                     {t("Vigencia", "Duration")}
                   </span>
-                  <span className="text-[#EBE7DF]">
+                  <span className="mt-0.5 block font-medium text-[#161614]">
                     {lang === "en" ? currentDuration.en : currentDuration.es}
                   </span>
                 </div>
@@ -286,11 +286,11 @@ export default function LicenseConfigurator() {
             </div>
           </div>
 
-          <div className="mt-6 flex flex-col gap-2.5 border-t border-[#202226] pt-5">
+          <div className="mt-6 flex flex-col gap-2.5 border-t border-[#DDD6C8] pt-5">
             <button
               type="button"
               onClick={handleRequestLicense}
-              className="w-full border border-[#EBE7DF] bg-[#EBE7DF] px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#0B0C0E] transition hover:bg-transparent hover:text-white"
+              className="w-full bg-[#161614] px-5 py-3 text-sm font-medium text-[#FAF7F2] transition hover:bg-[#8C5A3C] cursor-pointer"
             >
               {t("Solicitar Cotización Directa →", "Request Direct Quote →")}
             </button>
@@ -298,7 +298,7 @@ export default function LicenseConfigurator() {
               href={SITE_CONFIG.social.getty}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full border border-[#202226] bg-[#151618] px-5 py-2.5 text-center font-mono text-[10px] uppercase tracking-[0.22em] text-[#EBE7DF] transition hover:border-[#8E8A80]"
+              className="w-full border border-[#D5CDBA] bg-[#FAF7F2] px-5 py-2.5 text-center text-xs font-medium text-[#161614] transition hover:border-[#161614]"
             >
               {t("Licenciar en Getty Images / iStock ↗", "License on Getty Images / iStock ↗")}
             </a>

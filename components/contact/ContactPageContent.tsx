@@ -50,17 +50,17 @@ export default function ContactPageContent() {
   ];
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#0B0C0E] pt-28 pb-24 text-[#EBE7DF]">
+    <div className="relative min-h-screen overflow-hidden bg-[#F4F0E8] pt-28 pb-24 text-[#161614]">
       <Container className="relative z-10">
         {/* Header */}
         <div className="max-w-2xl">
-          <p className="font-mono text-xs text-[#A39E93]">
+          <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#8C5A3C]">
             {t("Atención directa del autor", "Direct studio correspondence")}
           </p>
-          <h1 className="mt-2 font-serif text-3xl font-light tracking-tight text-[#EBE7DF] sm:text-5xl">
+          <h1 className="mt-2 font-serif text-3xl font-normal tracking-tight text-[#161614] sm:text-5xl">
             {t("Contacto", "Contact")}
           </h1>
-          <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#A39E93] font-light">
+          <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#5E5A51]">
             {t(
               "Escríbeme para encargar una lámina, pedir presupuesto para una sesión o hacer cualquier consulta.",
               "Write to commission a print, request a quote for a shoot, or ask any question."
@@ -69,10 +69,10 @@ export default function ContactPageContent() {
         </div>
 
         {/* Content Layout */}
-        <div className="mt-12 grid grid-cols-1 gap-12 border-t border-white/[0.1] pt-10 lg:grid-cols-12">
+        <div className="mt-12 grid grid-cols-1 gap-12 border-t border-[#DDD6C8] pt-10 lg:grid-cols-12">
           {/* Main Form (8 cols) */}
           <div className="lg:col-span-8 lg:pr-8">
-            <h2 className="font-serif text-xl sm:text-2xl font-light text-[#EBE7DF]">
+            <h2 className="font-serif text-xl sm:text-2xl font-normal text-[#161614]">
               {t("Envíame un mensaje", "Send me a message")}
             </h2>
 
@@ -82,37 +82,37 @@ export default function ContactPageContent() {
           </div>
 
           {/* Sidebar Info (4 cols) */}
-          <div className="border-t border-white/[0.08] pt-8 lg:col-span-4 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">
-            <h2 className="font-serif text-lg text-[#F7F4EE]">
+          <div className="border-t border-[#DDD6C8] pt-8 lg:col-span-4 lg:border-t-0 lg:border-l lg:border-[#DDD6C8] lg:pl-8 lg:pt-0">
+            <h2 className="font-serif text-lg font-normal text-[#161614]">
               {t("Contacto directo", "Direct contact")}
             </h2>
             <div className="mt-5 space-y-5">
               {contactInfo.map((item) => (
                 <div
                   key={item.label}
-                  className="border-b border-white/[0.06] pb-4 last:border-b-0 last:pb-0"
+                  className="border-b border-[#DDD6C8] pb-4 last:border-b-0 last:pb-0"
                 >
-                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8E8A80]">
+                  <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#8A8378]">
                     {item.label}
                   </p>
                   {item.internalHref ? (
                     <Link
                       href={item.internalHref}
-                      className="mt-1.5 block font-mono text-sm text-[#EBE7DF] transition hover:text-white hover:underline underline-offset-4"
+                      className="mt-1.5 block text-sm font-medium text-[#161614] transition hover:text-[#8C5A3C] hover:underline underline-offset-4"
                     >
                       {item.value}
                     </Link>
                   ) : item.href ? (
                     <a
                       href={item.href}
-                      className="mt-1.5 block font-mono text-sm text-[#EBE7DF] transition hover:text-white hover:underline underline-offset-4"
+                      className="mt-1.5 block text-sm font-medium text-[#161614] transition hover:text-[#8C5A3C] hover:underline underline-offset-4"
                     >
                       {item.value}
                     </a>
                   ) : (
-                    <p className="mt-1.5 font-mono text-sm text-[#EBE7DF]">{item.value}</p>
+                    <p className="mt-1.5 text-sm font-medium text-[#161614]">{item.value}</p>
                   )}
-                  <p className="mt-1 text-xs text-[#8E8A80] font-light">{item.note}</p>
+                  <p className="mt-1 text-xs text-[#6B665D]">{item.note}</p>
                 </div>
               ))}
             </div>

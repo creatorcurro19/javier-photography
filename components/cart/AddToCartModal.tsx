@@ -104,14 +104,14 @@ export default function AddToCartModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
-      className="fixed inset-0 z-[120] flex items-end sm:items-center justify-center p-0 sm:p-6 bg-black/85 backdrop-blur-md"
+      className="fixed inset-0 z-[120] flex items-end sm:items-center justify-center p-0 sm:p-6 bg-[#121210]/70 backdrop-blur-md"
     >
-      <div className="relative flex max-h-[92dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl sm:rounded-2xl border border-[#C5A880]/30 bg-[#0E1012] shadow-2xl">
+      <div className="relative flex max-h-[92dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl sm:rounded-xl border border-[#DDD6C8] bg-[#F4F0E8] text-[#161614] shadow-2xl">
         {/* Close Button */}
         <button
           type="button"
           onClick={onClose}
-          className="absolute right-3.5 top-3.5 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-[#151719] text-[#A39E93] hover:text-white transition cursor-pointer"
+          className="absolute right-3.5 top-3.5 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-[#DDD6C8] bg-[#FAF7F2] text-[#6B665D] hover:text-[#161614] hover:border-[#161614] transition cursor-pointer"
           aria-label={t("Cerrar configurador", "Close configurator")}
         >
           ✕
@@ -120,8 +120,8 @@ export default function AddToCartModal({
         {/* Scrollable Body */}
         <div className="flex-1 overflow-y-auto px-5 pt-5 pb-4 sm:px-8 sm:pt-7">
           {/* Header Preview */}
-          <div className="flex items-start gap-3.5 border-b border-white/[0.08] pb-4 pr-10">
-            <div className="relative h-16 sm:h-20 shrink-0 overflow-hidden rounded-lg bg-[#151618] border border-white/10 shadow-md">
+          <div className="flex items-start gap-3.5 border-b border-[#DDD6C8] pb-4 pr-10">
+            <div className="relative h-16 sm:h-20 shrink-0 overflow-hidden bg-white p-1 border border-[#DDD6C8] shadow-sm">
               <Image
                 src={photo.image}
                 alt={photo.alt}
@@ -133,19 +133,19 @@ export default function AddToCartModal({
               />
             </div>
             <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-[#C5A880]">
-                <AndalusianStarMark className="h-2.5 w-2.5 shrink-0 text-[#C5A880]" />
+              <div className="flex items-center gap-1.5 text-xs font-medium text-[#8C5A3C]">
+                <AndalusianStarMark className="h-3 w-3 shrink-0 text-[#8C5A3C]" />
                 <span className="truncate">
                   {t(
-                    `Ed. Limitada (${edition.remaining}/${edition.total} disp.)`,
-                    `Limited Ed. (${edition.remaining}/${edition.total} left)`
+                    `Ed. limitada (${edition.remaining}/${edition.total} disp.)`,
+                    `Limited ed. (${edition.remaining}/${edition.total} left)`
                   )}
                 </span>
               </div>
-              <h3 id="modal-title" className="mt-1 font-serif text-lg sm:text-xl font-light text-[#EBE7DF] truncate">
+              <h3 id="modal-title" className="mt-1 font-serif text-xl sm:text-2xl font-normal text-[#161614] truncate">
                 {photo.title}
               </h3>
-              <p className="mt-0.5 font-mono text-[10px] text-[#8E8A80]">
+              <p className="mt-0.5 text-xs text-[#6B665D]">
                 {shortPaper}
               </p>
             </div>
@@ -153,8 +153,8 @@ export default function AddToCartModal({
 
           {/* Format Selector */}
           <div className="mt-4 space-y-2.5">
-            <label className="block font-mono text-[10px] uppercase tracking-[0.25em] text-[#C5A880]">
-              {t("Seleccione Formato de Impresión:", "Choose Print Size:")}
+            <label className="block text-xs font-medium text-[#5E5A51]">
+              {t("Elige formato de impresión:", "Choose print size:")}
             </label>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
               {(Object.keys(formats) as Array<PrintFormat["id"]>).map((fmtKey) => {
@@ -170,32 +170,50 @@ export default function AddToCartModal({
                     type="button"
                     disabled={isDisabled}
                     onClick={() => !isDisabled && setSelectedFormatId(fmtKey)}
-                    className={`flex flex-col justify-between rounded-lg border p-3 text-left transition cursor-pointer ${
+                    className={`flex flex-col justify-between border p-3 text-left transition cursor-pointer ${
                       isDisabled
-                        ? "cursor-not-allowed border-white/[0.04] bg-[#111214] opacity-45"
+                        ? "cursor-not-allowed border-[#E7E0D3] bg-[#F4F0E8] text-[#A9A296] opacity-55"
                         : isSelected
-                        ? "border-[#C5A880] bg-[#C5A880]/15 text-[#EBE7DF] ring-1 ring-[#C5A880]"
-                        : "border-white/[0.08] bg-[#151719] text-[#A39E93] hover:border-white/30 hover:text-white"
+                        ? "border-[#161614] bg-[#161614] text-[#FAF7F2]"
+                        : "border-[#DDD6C8] bg-[#FAF7F2] text-[#161614] hover:border-[#161614]"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-1">
-                      <span className="font-mono text-[9px] uppercase tracking-wider text-[#C5A880]">
+                      <span
+                        className={`text-[11px] font-medium ${
+                          isSelected ? "text-[#E2B99C]" : "text-[#8C5A3C]"
+                        }`}
+                      >
                         {fmt.name.replace("Formato ", "").replace(" Format", "")}{" "}
                         {isDisabled ? t("(No disp.)", "(N/A)") : ""}
                       </span>
                       {freeShipTag && (
-                        <span className="rounded bg-[#C5A880]/20 px-1.5 py-0.5 font-mono text-[8px] uppercase text-[#E5D3B3]">
-                          Free US Ship
+                        <span
+                          className={`px-1.5 py-0.5 text-[9px] font-medium ${
+                            isSelected
+                              ? "bg-white/15 text-[#FAF7F2]"
+                              : "bg-[#8C5A3C]/10 text-[#8C5A3C]"
+                          }`}
+                        >
+                          Free Ship
                         </span>
                       )}
                     </div>
-                    <span className="mt-1 whitespace-nowrap font-serif text-lg font-light text-[#EBE7DF]">
+                    <span className="mt-1 whitespace-nowrap font-serif text-xl font-normal">
                       {formatShort(fmt.price)}
                     </span>
-                    <span className="mt-0.5 font-mono text-[9px] text-[#A39E93]">
+                    <span
+                      className={`mt-0.5 text-[11px] ${
+                        isSelected ? "text-[#DDD6C8]" : "text-[#5E5A51]"
+                      }`}
+                    >
                       {fmt.dimensions}
                     </span>
-                    <span className="mt-0.5 font-mono text-[8.5px] text-[#8E8A80]">
+                    <span
+                      className={`mt-0.5 text-[10px] ${
+                        isSelected ? "text-[#B5AEA1]" : "text-[#6B665D]"
+                      }`}
+                    >
                       {fmt.imageDimensions}
                     </span>
                   </button>
@@ -203,22 +221,22 @@ export default function AddToCartModal({
               })}
             </div>
             {formats.coleccion.disabled && (
-              <p className="mt-2 rounded border border-[#C5A880]/30 bg-black/50 p-2.5 font-mono text-[10px] leading-relaxed text-[#E5D3B3]">
+              <p className="mt-2 border border-[#DDD6C8] bg-[#FAF7F2] p-2.5 text-xs leading-relaxed text-[#5E5A51]">
                 {formats.coleccion.disabledReason}
               </p>
             )}
           </div>
 
           {/* Archival & Delivery Guarantee */}
-          <div className="mt-4 rounded-lg border border-white/[0.08] bg-[#151719] p-3 text-xs space-y-1">
-            <p className="font-medium text-[#EBE7DF]">
+          <div className="mt-4 border border-[#DDD6C8] bg-[#FAF7F2] p-3 text-xs space-y-1">
+            <p className="font-medium text-[#161614]">
               {isEn
                 ? qualifiesFreeUsShipping
                   ? "✓ Includes FREE Insured Air Shipping (12–20 business days)"
                   : `Insured Air Shipping (${formatShort(29)}) · Free over ${formatShort(FREE_INTL_SHIPPING_THRESHOLD_EUR)}`
                 : `Impresión Fine Art sin enmarcar · Envío gratis Canarias y +${formatShort(FREE_INTL_SHIPPING_THRESHOLD_EUR)}`}
             </p>
-            <p className="text-[11px] text-[#8E8A80] font-light leading-relaxed">
+            <p className="text-[11px] text-[#5E5A51] font-light leading-relaxed">
               {t(
                 "Impresa en 7–10 días laborables sobre papel Fine Art profesional de archivo y reposición gratuita por daño en tránsito.",
                 "Printed to order in 7–10 business days on professional archival Fine Art paper, with 30-day returns & 100% free replacement if damaged in transit."
@@ -227,27 +245,27 @@ export default function AddToCartModal({
           </div>
         </div>
 
-        {/* Sticky Quantity & CTA Footer (Always visible on Mobile!) */}
-        <div className="shrink-0 border-t border-white/[0.1] bg-[#0B0C0E] px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-8 sm:py-5">
+        {/* Sticky Quantity & CTA Footer */}
+        <div className="shrink-0 border-t border-[#DDD6C8] bg-[#FAF7F2] px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-8 sm:py-5">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-[#8E8A80]">
-                {t("Cant.:", "Qty:")}
+              <span className="text-xs text-[#6B665D]">
+                {t("Cantidad:", "Qty:")}
               </span>
-              <div className="flex items-center rounded border border-white/10 bg-[#151719]">
+              <div className="flex items-center border border-[#D5CDBA] bg-white">
                 <button
                   type="button"
                   onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                  className="px-2.5 py-1 font-mono text-xs text-[#8E8A80] hover:text-white cursor-pointer"
+                  className="px-2.5 py-1 text-xs text-[#5E5A51] hover:text-[#161614] cursor-pointer"
                   aria-label={t("Reducir cantidad", "Decrease quantity")}
                 >
                   -
                 </button>
-                <span className="px-2 font-mono text-xs text-[#EBE7DF]">{quantity}</span>
+                <span className="px-2 text-xs font-medium text-[#161614]">{quantity}</span>
                 <button
                   type="button"
                   onClick={() => setQuantity(quantity + 1)}
-                  className="px-2.5 py-1 font-mono text-xs text-[#8E8A80] hover:text-white cursor-pointer"
+                  className="px-2.5 py-1 text-xs text-[#5E5A51] hover:text-[#161614] cursor-pointer"
                   aria-label={t("Aumentar cantidad", "Increase quantity")}
                 >
                   +
@@ -256,10 +274,10 @@ export default function AddToCartModal({
             </div>
 
             <div className="text-right">
-              <span className="font-mono text-[9px] uppercase tracking-wider text-[#8E8A80] block">
-                {t("Total Selección", "Total")}
+              <span className="text-[11px] text-[#6B665D] block">
+                {t("Total selección", "Total")}
               </span>
-              <span className="whitespace-nowrap font-serif text-2xl font-light text-[#EBE7DF]">
+              <span className="whitespace-nowrap font-serif text-2xl font-normal text-[#161614]">
                 {formatFull(totalPrice)}
               </span>
             </div>
@@ -273,7 +291,7 @@ export default function AddToCartModal({
                     type="button"
                     disabled={checkingOut}
                     onClick={handleBuyNow}
-                    className="w-full rounded-lg border border-[#C5A880] bg-[#C5A880] py-3 font-mono text-xs uppercase tracking-[0.18em] text-[#0B0C0E] font-semibold transition hover:bg-white hover:border-white disabled:opacity-60 cursor-pointer"
+                    className="w-full bg-[#161614] py-3 text-xs font-medium text-[#FAF7F2] transition hover:bg-[#8C5A3C] disabled:opacity-60 cursor-pointer"
                   >
                     {checkingOut
                       ? t("Abriendo pago seguro...", "Opening Checkout...")
@@ -283,20 +301,20 @@ export default function AddToCartModal({
                     type="button"
                     onClick={handleAdd}
                     disabled={added || checkingOut}
-                    className="w-full rounded-lg border border-white/20 bg-[#151719] py-3 font-mono text-xs uppercase tracking-[0.18em] text-[#EBE7DF] font-medium transition hover:border-[#C5A880] hover:text-white disabled:opacity-50 cursor-pointer"
+                    className="w-full border border-[#D5CDBA] bg-white py-3 text-xs font-medium text-[#161614] transition hover:border-[#161614] disabled:opacity-50 cursor-pointer"
                   >
                     {added
-                      ? t("✓ En la Cesta", "✓ Added to Bag")
-                      : t("+ Añadir a Cesta", "+ Add to Bag")}
+                      ? t("✓ En la cesta", "✓ Added to bag")
+                      : t("+ Añadir a la cesta", "+ Add to bag")}
                   </button>
                 </div>
-                <div className="flex items-center justify-between gap-2 pt-0.5 text-[10px] font-mono text-[#8E8A80]">
+                <div className="flex items-center justify-between gap-2 pt-0.5 text-[11px] text-[#6B665D]">
                   <span>{t("Pago cifrado Stripe · Apple Pay · Tarjeta", "Stripe SSL · Apple Pay · Google Pay · Card")}</span>
                   <Link
                     href={`/contact?motivo=print&obra=${encodeURIComponent(photo.title)}&formato=${encodeURIComponent(`${currentFormat.name} (${currentFormat.dimensions})`)}`}
                     rel="nofollow"
                     onClick={onClose}
-                    className="text-[#C5A880] underline underline-offset-2 hover:text-white shrink-0"
+                    className="font-medium text-[#8C5A3C] underline underline-offset-2 hover:text-[#161614] shrink-0"
                   >
                     {t("¿Medida especial?", "Custom size?")}
                   </Link>
@@ -307,7 +325,7 @@ export default function AddToCartModal({
                 href={`/contact?motivo=print&obra=${encodeURIComponent(photo.title)}&formato=${encodeURIComponent(`${currentFormat.name} (${currentFormat.dimensions} · ${formatFull(unitPrice)})`)}`}
                 rel="nofollow"
                 onClick={onClose}
-                className="w-full rounded-lg border border-[#C5A880] bg-[#C5A880] py-3 text-center font-mono text-xs uppercase tracking-[0.2em] text-[#0B0C0E] font-semibold transition hover:bg-white hover:border-white"
+                className="w-full bg-[#161614] py-3 text-center text-xs font-medium text-[#FAF7F2] transition hover:bg-[#8C5A3C]"
               >
                 {t("Solicitar esta copia →", "Request this print →")}
               </Link>

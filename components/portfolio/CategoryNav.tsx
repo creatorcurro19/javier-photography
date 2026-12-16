@@ -16,14 +16,14 @@ export default function CategoryNav({ activeCategory, categories }: CategoryNavP
   return (
     <nav
       aria-label={t("Colecciones de fotografía", "Photography collections")}
-      className="flex items-center gap-5 overflow-x-auto no-scrollbar scroll-smooth whitespace-nowrap border-b border-white/[0.08] pb-3 -mx-4 px-4 md:mx-0 md:px-0 md:flex-wrap md:overflow-visible"
+      className="flex items-center gap-5 overflow-x-auto no-scrollbar scroll-smooth whitespace-nowrap border-b border-[#DDD6C8] pb-3 -mx-4 px-4 md:mx-0 md:px-0 md:flex-wrap md:overflow-visible"
     >
       <Link
         href="/portfolio"
-        className={`shrink-0 inline-flex min-h-[38px] items-center border-b pb-1 text-xs transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+        className={`shrink-0 inline-flex min-h-[38px] items-center border-b-2 pb-1 text-xs font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8C5A3C] ${
           activeCategory
-            ? "border-transparent text-[#8E8A80] hover:text-white"
-            : "border-[#C5A880] text-[#EBE7DF]"
+            ? "border-transparent text-[#6B665D] hover:text-[#161614]"
+            : "border-[#8C5A3C] text-[#161614]"
         }`}
       >
         {t("Todas", "All")}
@@ -38,14 +38,14 @@ export default function CategoryNav({ activeCategory, categories }: CategoryNavP
           <Link
             key={category}
             href={`/portfolio/${category}`}
-            className={`shrink-0 inline-flex min-h-[38px] items-center gap-1.5 border-b pb-1 text-xs transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+            className={`shrink-0 inline-flex min-h-[38px] items-center gap-1.5 border-b-2 pb-1 text-xs font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8C5A3C] ${
               isActive
-                ? "border-[#C5A880] text-[#EBE7DF]"
-                : "border-transparent text-[#8E8A80] hover:text-white"
+                ? "border-[#8C5A3C] text-[#161614]"
+                : "border-transparent text-[#6B665D] hover:text-[#161614]"
             }`}
           >
             <span>{label ?? category}</span>
-            <span className="font-mono text-[10px] text-[#7C7870]">
+            <span className="text-[11px] font-normal text-[#8A8378]">
               {count}
             </span>
           </Link>

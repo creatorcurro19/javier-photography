@@ -60,7 +60,7 @@ export default function TurnstileWidget({
       containerRef.current.innerHTML = "";
       widgetId = window.turnstile.render(containerRef.current, {
         sitekey: siteKey,
-        theme: "dark",
+        theme: "light",
         language: lang === "en" ? "en" : "es",
         callback: (token: string) => onTokenRef.current(token),
         "expired-callback": () => onTokenRef.current(""),

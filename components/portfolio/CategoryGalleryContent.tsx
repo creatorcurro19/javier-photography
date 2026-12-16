@@ -165,36 +165,36 @@ export default function CategoryGalleryContent({
   const crossLinks = CATEGORY_CROSS_LINKS[category];
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#0B0C0E] pb-28 text-[#EBE7DF]">
+    <div className="relative min-h-screen overflow-hidden bg-[#F4F0E8] pb-28 text-[#161614]">
       {/* Breadcrumb Bar */}
-      <div className="relative z-10 pt-20 border-b border-white/[0.08] bg-[#0B0C0E]/80 backdrop-blur-md">
+      <div className="relative z-10 pt-20 border-b border-[#DDD6C8] bg-[#FAF7F2]/90 backdrop-blur-md">
         <Container className="py-3.5">
           <nav
             aria-label={t("Miga de pan", "Breadcrumb")}
-            className="flex items-center gap-2 text-xs font-mono text-[#A39E93]"
+            className="flex items-center gap-2 text-xs text-[#6B665D]"
           >
-            <Link href="/" className="hover:text-[#EBE7DF] transition">
+            <Link href="/" className="hover:text-[#161614] transition">
               {t("Inicio", "Home")}
             </Link>
-            <span className="text-white/25">/</span>
-            <Link href="/portfolio" className="hover:text-[#EBE7DF] transition">
+            <span className="text-[#CBC3B5]">/</span>
+            <Link href="/portfolio" className="hover:text-[#161614] transition">
               {t("Fotos", "Photos")}
             </Link>
-            <span className="text-white/25">/</span>
-            <span className="text-[#EBE7DF] truncate">{title}</span>
+            <span className="text-[#CBC3B5]">/</span>
+            <span className="font-medium text-[#161614] truncate">{title}</span>
           </nav>
         </Container>
       </div>
 
       <Container className="relative z-10 mt-10">
         <header className="max-w-2xl">
-          <p className="font-mono text-xs uppercase tracking-[0.28em] text-[#C5A880]">
+          <p className="text-xs font-medium text-[#8C5A3C]">
             {photos.length} {t("fotos", "photos")}
           </p>
-          <h1 className="mt-2 font-serif text-3xl sm:text-5xl font-light text-[#EBE7DF]">
+          <h1 className="mt-2 font-serif text-4xl sm:text-5xl font-normal text-[#161614]">
             {title}
           </h1>
-          <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#A39E93] font-light">
+          <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#5E5A51] font-light">
             {description}
           </p>
         </header>
@@ -207,8 +207,8 @@ export default function CategoryGalleryContent({
           <ExhibitionGallery photos={photos} />
         </div>
 
-        <aside className="mt-14 border-t border-white/[0.08] pt-8">
-          <p className="text-xs text-[#A39E93]">
+        <aside className="mt-14 border-t border-[#DDD6C8] pt-8">
+          <p className="text-xs font-medium text-[#6B665D]">
             {t(crossLinks.eyebrowEs, crossLinks.eyebrowEn)}
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
@@ -216,7 +216,7 @@ export default function CategoryGalleryContent({
               <Link
                 key={item.href}
                 href={item.href}
-                className="inline-flex min-h-[40px] items-center border border-white/20 px-4 py-2 text-xs text-[#EBE7DF] transition hover:border-[#C5A880] hover:text-[#C5A880]"
+                className="inline-flex min-h-[40px] items-center border border-[#D5CDBA] bg-[#FAF7F2] px-4 py-2 text-xs font-medium text-[#161614] transition hover:border-[#161614] hover:text-[#8C5A3C]"
               >
                 {t(item.labelEs, item.labelEn)} →
               </Link>
@@ -226,7 +226,7 @@ export default function CategoryGalleryContent({
 
         <AndalusianCenefa
           variant={isSebka ? "sebka" : "estrella"}
-          className="mt-16 text-[#C5A880]/28"
+          className="mt-16 text-[#DDD6C8]"
         />
       </Container>
     </div>

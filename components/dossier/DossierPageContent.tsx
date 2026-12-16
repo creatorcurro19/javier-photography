@@ -34,19 +34,19 @@ export default function DossierPageContent({
   const usdRate = useUsdRate(lang === "en");
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#0B0C0E] pt-36 pb-28 text-[#EBE7DF] print:bg-white print:pt-6 print:pb-6 print:text-neutral-900">
+    <div className="relative min-h-screen overflow-hidden bg-[#F4F0E8] pt-36 pb-28 text-[#161614] print:bg-white print:pt-6 print:pb-6 print:text-neutral-900">
       <div className="print:hidden">
         <AndalusianPageBackdrop variant="sebka" />
       </div>
 
       <Container className="relative z-10 max-w-4xl">
         {/* Barra superior de descarga */}
-        <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-[#C5A880]/25 pb-6 print:hidden">
+        <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-[#DDD6C8] pb-6 print:hidden">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.35em] text-[#C5A880]">
+            <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#8C5A3C]">
               {t("Edición Curatorial · Formato A4", "Curatorial Edition · A4 Format")}
             </p>
-            <p className="mt-1 text-xs text-[#8E8A80]">
+            <p className="mt-1 text-xs text-[#6B665D]">
               {t(
                 "Listo para prensa, galerías, patrocinadores y estudios de arquitectura.",
                 "Ready for press offices, galleries, sponsors, and architectural practices."
@@ -57,7 +57,7 @@ export default function DossierPageContent({
             <PrintDossierButton />
             <Link
               href="/contact"
-              className="border border-[#C5A880]/40 px-5 py-3 font-mono text-[10px] uppercase tracking-[0.24em] text-[#EBE7DF] transition hover:border-[#C5A880] hover:text-white"
+              className="border border-[#D5CDBA] bg-[#FAF7F2] px-5 py-3 text-sm font-medium text-[#161614] transition hover:border-[#161614]"
             >
               {t("Contacto", "Contact")}
             </Link>
@@ -65,25 +65,25 @@ export default function DossierPageContent({
         </div>
 
         {/* Documento Editorial del Dossier */}
-        <article className="relative border-t border-b border-[#C5A880]/30 bg-transparent py-10 sm:py-14 print:border-neutral-300 print:bg-white print:p-6">
+        <article className="relative border border-[#DFD8CA] bg-white p-8 shadow-sm sm:p-14 print:border-neutral-300 print:bg-white print:p-6 print:shadow-none">
 
           {/* Portada del Dossier */}
-          <header className="flex flex-col items-center text-center border-b border-[#C5A880]/25 pb-10 print:border-neutral-300">
+          <header className="flex flex-col items-center text-center border-b border-[#DDD6C8] pb-10 print:border-neutral-300">
             <JaralEmblem
               label={t("Emblema JARAL — Javier Espinosa", "JARAL Emblem — Javier Espinosa")}
-              className="h-14 w-14 ring-1 ring-[#C5A880]/40"
+              className="h-14 w-14 text-[#161614]"
             />
-            <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.4em] text-[#C5A880] print:text-neutral-600">
+            <p className="mt-5 text-xs font-medium uppercase tracking-[0.16em] text-[#8C5A3C] print:text-neutral-600">
               {t("Dossier de Marca y Prensa", "Brand & Press Dossier")}
             </p>
 
-            <h1 className="mt-3 font-serif text-4xl sm:text-5xl font-light tracking-[0.34em] uppercase text-[#F7F4EE] print:text-neutral-900">
+            <h1 className="mt-3 font-serif text-4xl sm:text-5xl font-normal tracking-[0.14em] uppercase text-[#161614] print:text-neutral-900">
               JARAL
             </h1>
-            <p className="mt-2 font-serif italic text-xl text-[#E5D3B3] print:text-neutral-700">
+            <p className="mt-2 font-serif italic text-xl text-[#8C5A3C] print:text-neutral-700">
               {t("Ediciones Fine Art · por Javier Espinosa", "Fine Art Editions · by Javier Espinosa")}
             </p>
-            <p className="mt-4 text-xs text-[#A39E93] print:text-neutral-600">
+            <p className="mt-4 text-xs text-[#6B665D] print:text-neutral-600">
               {t(
                 "Natural de Despeñaperros (Sierra Morena, Jaén) · Residente en Tenerife · Envíos internacionales",
                 "Born in Despeñaperros (Sierra Morena, Andalusia) · Living in Tenerife · Worldwide dispatch"
@@ -94,16 +94,16 @@ export default function DossierPageContent({
           {/* Declaración y Biografía */}
           <section className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-12">
             <div className="md:col-span-7 space-y-4">
-              <h2 className="font-serif text-xl text-[#F7F4EE] print:text-neutral-800">
+              <h2 className="font-serif text-xl font-normal text-[#161614] print:text-neutral-800">
                 {t("Enfoque y origen", "Approach & origin")}
               </h2>
-              <blockquote className="border-l border-[#C5A880]/60 pl-4 font-serif italic text-base leading-relaxed text-[#F7F4EE] print:text-neutral-900">
+              <blockquote className="border-l-2 border-[#8C5A3C] pl-4 font-serif italic text-base leading-relaxed text-[#34312C] print:text-neutral-900">
                 {t(
                   "«La fotografía no tiene que demostrar constantemente lo impresionante que es el mundo. A veces basta con detenerse a observarlo.»",
                   '"Photography does not always need to prove how dramatic the world looks. Sometimes it is enough to stop and observe it."'
                 )}
               </blockquote>
-              <p className="text-sm font-light leading-relaxed text-[#D4CEC3] print:text-neutral-700">
+              <p className="text-sm leading-relaxed text-[#4E4A42] print:text-neutral-700">
                 {t(
                   "JARAL reúne la obra personal de Javier Espinosa, fotógrafo nacido en Despeñaperros (Sierra Morena, Jaén) y afincado hoy en Tenerife. El proyecto toma el nombre de los montes de jara de mi infancia y recorre naturaleza, territorio, rally histórico, arquitectura y oficios trabajando únicamente con luz natural.",
                   "JARAL brings together the personal archive of Javier Espinosa, born in Despeñaperros (Sierra Morena, Andalusia) and currently living in Tenerife. Named after the wild rockrose slopes of Sierra Morena, the work spans wildlife, landscapes, historic rallies, architecture, and crafts using exclusively natural light."
@@ -111,19 +111,19 @@ export default function DossierPageContent({
               </p>
             </div>
 
-            <div className="md:col-span-5 border-t border-white/[0.1] pt-6 md:border-t-0 md:border-l md:pl-8 md:pt-0 space-y-4 print:border-neutral-300">
-              <h2 className="font-serif text-xl text-[#F7F4EE] print:text-neutral-800">
+            <div className="md:col-span-5 border-t border-[#DDD6C8] pt-6 md:border-t-0 md:border-l md:border-[#DDD6C8] md:pl-8 md:pt-0 space-y-4 print:border-neutral-300">
+              <h2 className="font-serif text-xl font-normal text-[#161614] print:text-neutral-800">
                 {t("Equipo y soporte", "Gear & print standard")}
               </h2>
-              <ul className="space-y-2.5 text-xs font-light text-[#D4CEC3] print:text-neutral-800">
+              <ul className="space-y-2.5 text-xs text-[#4E4A42] print:text-neutral-800">
                 <li>
-                  <strong className="font-mono uppercase text-[#EBE7DF] print:text-neutral-900">
+                  <strong className="font-semibold text-[#161614] print:text-neutral-900">
                     {t("Cuerpo:", "Camera:")}
                   </strong>{" "}
                   {t("Canon EOS R7 (32,5 MP APS-C)", "Canon EOS R7 (32.5 MP APS-C)")}
                 </li>
                 <li>
-                  <strong className="font-mono uppercase text-[#EBE7DF] print:text-neutral-900">
+                  <strong className="font-semibold text-[#161614] print:text-neutral-900">
                     {t("Ópticas:", "Optics:")}
                   </strong>{" "}
                   {t(
@@ -132,7 +132,7 @@ export default function DossierPageContent({
                   )}
                 </li>
                 <li>
-                  <strong className="font-mono uppercase text-[#EBE7DF] print:text-neutral-900">
+                  <strong className="font-semibold text-[#161614] print:text-neutral-900">
                     Fine Art:
                   </strong>{" "}
                   {t(
@@ -141,7 +141,7 @@ export default function DossierPageContent({
                   )}
                 </li>
                 <li>
-                  <strong className="font-mono uppercase text-[#EBE7DF] print:text-neutral-900">
+                  <strong className="font-semibold text-[#161614] print:text-neutral-900">
                     {t("Tiradas:", "Editions:")}
                   </strong>{" "}
                   {t(
@@ -155,12 +155,12 @@ export default function DossierPageContent({
 
           <AndalusianCenefa
             variant="estrella"
-            className="my-10 text-[#C5A880]/36 print:opacity-40"
+            className="my-10 text-[#8C5A3C] print:opacity-40"
           />
 
           {/* Selección de Láminas del Dossier */}
           <section>
-            <h2 className="font-serif text-xl text-[#F7F4EE] print:text-neutral-700">
+            <h2 className="font-serif text-xl font-normal text-[#161614] print:text-neutral-700">
               {t("Selección de obra representativa", "Representative Work Selection")}
             </h2>
             <div className="mt-5 columns-2 gap-4 sm:columns-3">
@@ -177,7 +177,7 @@ export default function DossierPageContent({
                     key={photo.id}
                     className="mb-4 break-inside-avoid overflow-hidden print:bg-white"
                   >
-                    <div className="relative w-full overflow-hidden">
+                    <div className="relative w-full overflow-hidden border border-[#DFD8CA] bg-[#FAF7F2]">
                       <Image
                         src={photo.image}
                         alt={photo.alt}
@@ -189,10 +189,10 @@ export default function DossierPageContent({
                       />
                     </div>
                     <figcaption className="pt-2">
-                      <p className="truncate font-serif text-xs text-[#F7F4EE] print:text-neutral-900">
+                      <p className="truncate font-serif text-xs text-[#161614] print:text-neutral-900">
                         {photo.title}
                       </p>
-                      <p className="truncate font-mono text-[9px] uppercase tracking-wider text-[#8E8A80] print:text-neutral-600">
+                      <p className="truncate text-[10px] text-[#6B665D] print:text-neutral-600">
                         {catLabel} · {photo.year}
                       </p>
                     </figcaption>
@@ -203,12 +203,12 @@ export default function DossierPageContent({
           </section>
 
           {/* Tarifas Orientativas Fine Art y Contacto */}
-          <section className="mt-10 grid grid-cols-1 gap-6 border-t border-[#C5A880]/20 pt-8 sm:grid-cols-2 print:border-neutral-300">
+          <section className="mt-10 grid grid-cols-1 gap-6 border-t border-[#DDD6C8] pt-8 sm:grid-cols-2 print:border-neutral-300">
             <div>
-              <h2 className="font-serif text-lg text-[#F7F4EE] print:text-neutral-700">
+              <h2 className="font-serif text-lg font-normal text-[#161614] print:text-neutral-700">
                 {t("Formatos Fine Art", "Fine Art Collection Formats")}
               </h2>
-              <ul className="mt-3 space-y-1.5 font-mono text-xs text-[#D4CEC3] print:text-neutral-800">
+              <ul className="mt-3 space-y-1.5 text-xs text-[#4E4A42] print:text-neutral-800">
                 {PRINT_FORMAT_ORDER.map((id) => {
                   const spec = BASE_PRINT_FORMATS[id];
                   const range = priceRanges[id];
@@ -233,10 +233,10 @@ export default function DossierPageContent({
             </div>
 
             <div>
-              <h2 className="font-serif text-lg text-[#F7F4EE] print:text-neutral-700">
+              <h2 className="font-serif text-lg font-normal text-[#161614] print:text-neutral-700">
                 {t("Contacto directo", "Direct Contact")}
               </h2>
-              <ul className="mt-3 space-y-1.5 font-mono text-xs text-[#D4CEC3] print:text-neutral-800">
+              <ul className="mt-3 space-y-1.5 text-xs text-[#4E4A42] print:text-neutral-800">
                 <li>
                   {t("Email", "Email")}: {SITE_CONFIG.contactEmail}
                 </li>

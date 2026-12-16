@@ -75,7 +75,7 @@ export default function MobilePhotoActionBar({ photo: rawPhoto }: { photo: Photo
     <aside
       ref={barRef}
       aria-label={t("Acciones móviles para esta obra", "Mobile actions for this photograph")}
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-[#202226] bg-[#0B0C0E]/95 px-3 sm:px-4 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[0_-15px_40px_rgba(0,0,0,0.8)] backdrop-blur-2xl lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-[#DDD6C8] bg-[#FAF7F2]/96 px-3 sm:px-4 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[0_-12px_32px_rgba(22,22,20,0.08)] backdrop-blur-2xl lg:hidden"
     >
       <div className="mx-auto flex max-w-md items-center justify-between gap-2 sm:gap-3">
         {/* Favorite Button */}
@@ -87,10 +87,10 @@ export default function MobilePhotoActionBar({ photo: rawPhoto }: { photo: Photo
               ? t("Quitar de favoritos", "Remove from favorites")
               : t("Guardar en favoritos", "Save to favorites")
           }
-          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border transition ${
+          className={`flex h-11 w-11 shrink-0 items-center justify-center border transition ${
             saved
-              ? "border-[#8E8A80] bg-[#8E8A80] text-[#0B0C0E]"
-              : "border-[#202226] bg-[#151618] text-[#EBE7DF] hover:border-[#8E8A80]"
+              ? "border-[#161614] bg-[#161614] text-[#FAF7F2]"
+              : "border-[#D5CDBA] bg-white text-[#161614] hover:border-[#161614]"
           }`}
         >
           <span className="text-base">{saved ? "♥" : "♡"}</span>
@@ -101,15 +101,15 @@ export default function MobilePhotoActionBar({ photo: rawPhoto }: { photo: Photo
           type="button"
           onClick={handleShare}
           aria-label={t("Compartir fotografía", "Share photograph")}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#202226] bg-[#151618] text-[#EBE7DF] transition hover:border-[#8E8A80]"
+          className="flex h-11 w-11 shrink-0 items-center justify-center border border-[#D5CDBA] bg-white text-[#161614] transition hover:border-[#161614]"
         >
           {copied ? (
-            <span className="font-mono text-[9px] uppercase tracking-wider text-emerald-400">
+            <span className="text-xs font-semibold text-[#8C5A3C]">
               ✓
             </span>
           ) : (
             <svg
-              className="h-4 w-4 text-[#8E8A80]"
+              className="h-4 w-4 text-[#5E5A51]"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -124,17 +124,17 @@ export default function MobilePhotoActionBar({ photo: rawPhoto }: { photo: Photo
           )}
         </button>
 
-        {/* Primary Action: Direct In-Page Print Purchase Modal or Archive Request */}
+        {/* Primary Action */}
         {photo.prints ? (
           <button
             type="button"
             onClick={() => setBuyModalOpen(true)}
-            className="flex h-11 min-w-0 flex-1 items-center justify-center gap-1 rounded-lg border border-[#C5A880] bg-[#C5A880] px-2.5 sm:px-3 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] sm:tracking-[0.18em] text-[#0B0C0E] transition hover:bg-white hover:border-white shadow"
+            className="flex h-11 min-w-0 flex-1 items-center justify-center gap-1 bg-[#161614] px-3 text-xs font-medium text-[#FAF7F2] transition hover:bg-[#8C5A3C]"
           >
             <span className="truncate">
               <span className="hidden sm:inline">
                 {PAGOS_ACTIVOS
-                  ? t("Comprar Lámina · ", "Collect Print · ")
+                  ? t("Comprar lámina · ", "Collect print · ")
                   : t("Solicitar copia · ", "Request print · ")}
               </span>
               <span className="sm:hidden">
@@ -153,12 +153,12 @@ export default function MobilePhotoActionBar({ photo: rawPhoto }: { photo: Photo
         ) : (
           <a
             href="#adquirir-copia"
-            className="flex h-11 min-w-0 flex-1 items-center justify-center gap-1 rounded-lg border border-[#C5A880] bg-[#C5A880] px-2.5 sm:px-3 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] sm:tracking-[0.18em] text-[#0B0C0E] transition hover:bg-white hover:border-white shadow"
+            className="flex h-11 min-w-0 flex-1 items-center justify-center gap-1 bg-[#161614] px-3 text-xs font-medium text-[#FAF7F2] transition hover:bg-[#8C5A3C]"
           >
             <span className="truncate">
               {photo.category === "coches-rally"
                 ? t("Pilotos & Prensa →", "Drivers & Press →")
-                : t("Consultar Archivo →", "Inquire Archive →")}
+                : t("Consultar archivo →", "Inquire archive →")}
             </span>
           </a>
         )}

@@ -260,18 +260,18 @@ export default function ExpeditionMap() {
   return (
     <section
       aria-labelledby="map-expedition-heading"
-      className="mt-20 border border-white/[0.08] bg-[#151618] p-6 sm:p-10"
+      className="mt-16 border border-[#DDD6C8] bg-[#FAF7F2] p-6 sm:p-10 text-[#161614]"
     >
-      <div className="flex flex-col justify-between gap-4 border-b border-white/[0.08] pb-6 md:flex-row md:items-end">
+      <div className="flex flex-col justify-between gap-4 border-b border-[#DDD6C8] pb-6 md:flex-row md:items-end">
         <div>
-          <p className="font-mono text-xs uppercase tracking-[0.35em] text-[#8E8A80]">
-            {t("Cartografía de Campo & Expediciones", "Field Cartography & Expeditions")}
+          <p className="text-xs font-medium text-[#8C5A3C]">
+            {t("Cartografía de campo", "Field cartography")}
           </p>
           <h2
             id="map-expedition-heading"
-            className="mt-2 font-serif text-3xl font-light text-[#EBE7DF]"
+            className="mt-1 font-serif text-3xl font-normal text-[#161614]"
           >
-            {t("Territorios Fotografiados", "Photographed Territories")}
+            {t("Territorios fotografiados", "Photographed territories")}
           </h2>
         </div>
 
@@ -283,10 +283,10 @@ export default function ExpeditionMap() {
                 key={territoryItem.id}
                 type="button"
                 onClick={() => setActiveId(territoryItem.id)}
-                className={`rounded-full px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-wider transition ${
+                className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition cursor-pointer ${
                   activeId === territoryItem.id
-                    ? "bg-[#EBE7DF] text-[#0B0C0E] font-medium"
-                    : "border border-white/[0.08] bg-[#0B0C0E] text-[#8E8A80] hover:border-white/30 hover:text-[#EBE7DF]"
+                    ? "bg-[#161614] text-[#FAF7F2]"
+                    : "border border-[#D5CDBA] bg-white text-[#5E5A51] hover:border-[#161614] hover:text-[#161614]"
                 }`}
               >
                 {label.split(":")[0].split(",")[0]}
@@ -297,12 +297,11 @@ export default function ExpeditionMap() {
       </div>
 
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 items-center">
-        {/* Mapa Cartográfico Estilizado con Pines Interactivos (5 cols) */}
-        <div className="relative aspect-[4/3] w-full overflow-hidden border border-white/[0.08] bg-[#0B0C0E] p-4 lg:col-span-5">
-          {/* Retícula de latitud/longitud */}
+        {/* Mapa Cartográfico Estilizado sobre papel cálido */}
+        <div className="relative aspect-[4/3] w-full overflow-hidden border border-[#DDD6C8] bg-[#F4F0E8] p-4 lg:col-span-5">
           <svg
             viewBox="0 0 100 100"
-            className="h-full w-full opacity-85"
+            className="h-full w-full opacity-90"
             aria-label={t(
               "Mapa de localizaciones fotográficas entre Europa y el Norte de África",
               "Map of photography locations across Europe and North Africa"
@@ -313,58 +312,55 @@ export default function ExpeditionMap() {
                 <path
                   d="M 20 0 L 0 0 0 20"
                   fill="none"
-                  stroke="rgba(255,255,255,0.06)"
+                  stroke="rgba(22,22,20,0.08)"
                   strokeWidth="0.4"
                 />
               </pattern>
             </defs>
             <rect width="100" height="100" fill="url(#grid)" />
 
-            {/* Trazos esquemáticos de costas */}
             <path
               d="M 30 34 L 47 35 L 49 48 L 36 55 L 29 48 Z"
-              fill="#151618"
-              stroke="#8E8A80"
+              fill="#EAE4D8"
+              stroke="#8A8378"
               strokeWidth="0.5"
-              strokeOpacity="0.5"
+              strokeOpacity="0.6"
             />
             <path
               d="M 47 16 L 78 14 L 82 36 L 52 38 Z"
-              fill="#151618"
-              stroke="#8E8A80"
-              strokeWidth="0.5"
-              strokeOpacity="0.4"
-            />
-            <path
-              d="M 24 62 L 62 59 L 68 92 L 20 92 Z"
-              fill="#151618"
-              stroke="#8E8A80"
+              fill="#EAE4D8"
+              stroke="#8A8378"
               strokeWidth="0.5"
               strokeOpacity="0.5"
             />
-            <circle cx="16" cy="74" r="3.2" fill="#151618" stroke="#8E8A80" strokeWidth="0.5" />
+            <path
+              d="M 24 62 L 62 59 L 68 92 L 20 92 Z"
+              fill="#EAE4D8"
+              stroke="#8A8378"
+              strokeWidth="0.5"
+              strokeOpacity="0.6"
+            />
+            <circle cx="16" cy="74" r="3.2" fill="#EAE4D8" stroke="#8A8378" strokeWidth="0.5" />
 
-            {/* Líneas de ruta entre expediciones */}
             <polyline
               points="64,24 37,44 33,69 42,78"
               fill="none"
-              stroke="#8E8A80"
-              strokeWidth="0.4"
+              stroke="#8C5A3C"
+              strokeWidth="0.45"
               strokeDasharray="1.5 1.5"
-              strokeOpacity="0.6"
+              strokeOpacity="0.55"
             />
             <line
               x1="37"
               y1="44"
               x2="16"
               y2="74"
-              stroke="#8E8A80"
-              strokeWidth="0.4"
+              stroke="#8C5A3C"
+              strokeWidth="0.45"
               strokeDasharray="1.5 1.5"
-              strokeOpacity="0.6"
+              strokeOpacity="0.55"
             />
 
-            {/* Pines interactivos */}
             {TERRITORIES.map((territoryItem) => {
               const isSelected = territoryItem.id === activeId;
               return (
@@ -379,40 +375,40 @@ export default function ExpeditionMap() {
                       cy={territoryItem.svgY}
                       r="5.5"
                       fill="none"
-                      stroke="#EBE7DF"
-                      strokeWidth="0.6"
-                      opacity="0.7"
+                      stroke="#8C5A3C"
+                      strokeWidth="0.7"
+                      opacity="0.85"
                     />
                   )}
                   <circle
                     cx={territoryItem.svgX}
                     cy={territoryItem.svgY}
                     r={isSelected ? "2.6" : "1.8"}
-                    fill={isSelected ? "#EBE7DF" : "#8E8A80"}
+                    fill={isSelected ? "#8C5A3C" : "#6B665D"}
                   />
                 </g>
               );
             })}
           </svg>
 
-          <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between font-mono text-[10px] tracking-[0.2em] text-[#8E8A80]">
+          <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-[11px] text-[#6B665D]">
             <span>{current.coords}</span>
             <span>{current.region}</span>
           </div>
         </div>
 
-        {/* Detalle del Territorio Seleccionado y Obras (7 cols) */}
+        {/* Detalle del Territorio Seleccionado */}
         <div className="lg:col-span-7 space-y-6">
           <div>
-            <div className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.25em] text-[#8E8A80]">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-[#8C5A3C] font-medium">
               <span>{current.discipline}</span>
               <span>·</span>
-              <span>{current.coords}</span>
+              <span className="text-[#6B665D] font-normal">{current.coords}</span>
             </div>
-            <h3 className="mt-2 font-serif text-2xl sm:text-3xl font-light text-[#EBE7DF]">
+            <h3 className="mt-2 font-serif text-2xl sm:text-3xl font-normal text-[#161614]">
               {current.name}
             </h3>
-            <p className="mt-3 text-sm leading-relaxed text-[#8E8A80] font-light">
+            <p className="mt-3 text-sm leading-relaxed text-[#5E5A51] font-light">
               {current.summary}
             </p>
           </div>
@@ -426,7 +422,7 @@ export default function ExpeditionMap() {
                   flexGrow: Number((s.width / s.height).toFixed(3)),
                   aspectRatio: `${s.width} / ${s.height}`,
                 }}
-                className="group relative w-full sm:w-0 sm:shrink overflow-hidden border border-white/[0.08] bg-[#0B0C0E]"
+                className="group relative w-full sm:w-0 sm:shrink overflow-hidden border border-[#DDD6C8] bg-[#EAE4D8]"
               >
                 <Image
                   src={s.image}
@@ -437,8 +433,8 @@ export default function ExpeditionMap() {
                   quality={85}
                   className="block h-full w-full object-cover transition duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0C0E]/90 via-transparent to-transparent" />
-                <span className="absolute bottom-2 left-2 right-2 truncate font-serif text-xs text-[#EBE7DF]">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#121210]/85 via-transparent to-transparent" />
+                <span className="absolute bottom-2 left-2 right-2 truncate font-serif text-xs text-[#FAF7F2]">
                   {s.title}
                 </span>
               </Link>
@@ -448,9 +444,9 @@ export default function ExpeditionMap() {
           <div className="pt-2">
             <Link
               href={`/projects/${current.projectSlug}`}
-              className="inline-flex items-center gap-2 border border-white/[0.08] bg-[#0B0C0E] px-5 py-2.5 font-mono text-xs uppercase tracking-[0.25em] text-[#EBE7DF] transition hover:border-white/30 hover:text-white"
+              className="inline-flex items-center gap-2 border border-[#D5CDBA] bg-white px-5 py-2.5 text-xs font-medium text-[#161614] transition hover:border-[#161614]"
             >
-              <span>{t("Ver Proyecto de este Territorio", "View Territory Series")}</span>
+              <span>{t("Ver proyecto de este territorio", "View territory series")}</span>
               <span>→</span>
             </Link>
           </div>

@@ -171,23 +171,23 @@ export default function LightboxModal({
       role="dialog"
       aria-modal="true"
       aria-label={t(`Visor de fotografía: ${photo.title}`, `Photograph viewer: ${photo.title}`)}
-      className="fixed inset-0 z-[110] flex flex-col bg-[#0B0C0E] select-none"
+      className="fixed inset-0 z-[110] flex flex-col bg-[#121210] select-none"
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
       {/* Top Bar: Minimalist & Intuitive Controls */}
       <header className="flex h-16 shrink-0 items-center justify-between border-b border-white/[0.08] px-3 sm:px-6 md:px-8 gap-2 sm:gap-4">
-        <div className="flex shrink-0 items-center gap-2 sm:gap-4 text-xs font-mono">
-          <span className="text-[#EBE7DF]">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-4 text-xs">
+          <span className="font-mono text-[#F4F0E8]">
             {String(currentIndex + 1).padStart(2, "0")} <span className="text-white/20">/</span> {String(photos.length).padStart(2, "0")}
           </span>
           <span className="hidden h-3 w-px bg-white/20 sm:block" />
-          <span className="hidden uppercase tracking-[0.25em] text-[#8E8A80] sm:inline">
+          <span className="hidden text-xs font-medium text-[#A39E93] sm:inline">
             {categoryTitle ?? photo.category}
           </span>
         </div>
 
-        <h2 className="truncate text-sm font-light tracking-wide text-[#EBE7DF] min-w-0 flex-1 text-center font-serif px-2">
+        <h2 className="truncate text-sm font-normal tracking-wide text-[#F4F0E8] min-w-0 flex-1 text-center font-serif px-2">
           {photo.title}
         </h2>
 
@@ -197,10 +197,10 @@ export default function LightboxModal({
               <button
                 type="button"
                 onClick={() => setIsPlaying((prev) => !prev)}
-                className={`inline-flex min-h-[38px] items-center rounded-full px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-mono tracking-wider transition ${
+                className={`inline-flex min-h-[38px] items-center rounded-full px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-xs transition ${
                   isPlaying
-                    ? "bg-[#EBE7DF] text-[#0B0C0E] font-medium"
-                    : "border border-white/[0.08] bg-[#151618] text-[#8E8A80] hover:border-white/30 hover:text-white"
+                    ? "bg-[#F4F0E8] text-[#161614] font-medium"
+                    : "border border-white/15 bg-[#1D1C19] text-[#A39E93] hover:border-white/35 hover:text-white"
                 }`}
                 title={t("Presentación automática (Tecla P o Espacio)", "Auto slideshow (P or Space)")}
               >
@@ -210,10 +210,10 @@ export default function LightboxModal({
               <button
                 type="button"
                 onClick={() => setShowFilmstrip((prev) => !prev)}
-                className={`hidden sm:inline-flex min-h-[38px] items-center rounded-full px-3 py-1.5 text-xs font-mono tracking-wider transition ${
+                className={`hidden sm:inline-flex min-h-[38px] items-center rounded-full px-3 py-1.5 text-xs transition ${
                   showFilmstrip
-                    ? "border border-white/30 bg-[#151618] text-[#EBE7DF]"
-                    : "border border-white/[0.08] bg-[#151618] text-[#8E8A80] hover:text-white"
+                    ? "border border-white/30 bg-[#1D1C19] text-[#F4F0E8]"
+                    : "border border-white/15 bg-[#1D1C19] text-[#A39E93] hover:text-white"
                 }`}
                 title={t("Mostrar u ocultar tira de miniaturas", "Show or hide thumbnail strip")}
               >
@@ -226,10 +226,10 @@ export default function LightboxModal({
           <button
             type="button"
             onClick={() => setIsZoomed((prev) => !prev)}
-            className={`inline-flex min-h-[40px] items-center rounded-full px-3 py-1.5 text-xs font-mono tracking-wider transition cursor-pointer ${
+            className={`inline-flex min-h-[40px] items-center rounded-full px-3 py-1.5 text-xs font-medium transition cursor-pointer ${
               isZoomed
-                ? "bg-[#EBE7DF] text-[#0B0C0E] font-medium"
-                : "border border-white/15 bg-[#151618] text-[#EBE7DF] hover:border-white/40 hover:text-white"
+                ? "bg-[#F4F0E8] text-[#161614]"
+                : "border border-white/15 bg-[#1D1C19] text-[#F4F0E8] hover:border-white/40 hover:text-white"
             }`}
             title={t("Zoom 2× (o toca la foto)", "2× Zoom (or tap image)")}
           >
@@ -240,7 +240,7 @@ export default function LightboxModal({
           <button
             type="button"
             onClick={toggleBrowserFullscreen}
-            className="hidden sm:inline-flex min-h-[40px] items-center rounded-full border border-white/15 bg-[#151618] px-3 py-1.5 text-xs font-mono tracking-wider text-[#EBE7DF] transition hover:border-white/40 hover:text-white cursor-pointer"
+            className="hidden sm:inline-flex min-h-[40px] items-center rounded-full border border-white/15 bg-[#1D1C19] px-3 py-1.5 text-xs font-medium text-[#F4F0E8] transition hover:border-white/40 hover:text-white cursor-pointer"
             title={t("Pantalla completa total", "Toggle fullscreen")}
           >
             <span>{isFullscreen ? t("Salir pantalla completa", "Exit fullscreen") : t("⛶ Pantalla completa", "⛶ Fullscreen")}</span>
@@ -259,7 +259,7 @@ export default function LightboxModal({
             <button
               type="button"
               onClick={() => setAddCartOpen(true)}
-              className="inline-flex min-h-[40px] shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-[#C5A880] bg-[#C5A880] px-3.5 py-1.5 text-xs font-mono tracking-wider text-[#0B0C0E] font-semibold transition hover:bg-white hover:border-white shadow cursor-pointer"
+              className="inline-flex min-h-[40px] shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full bg-[#F4F0E8] px-4 py-1.5 text-xs font-medium text-[#161614] transition hover:bg-[#E2B99C] shadow cursor-pointer"
               title={t("Comprar lámina de esta foto", "Order print of this photo")}
             >
               <span className="whitespace-nowrap">
@@ -271,7 +271,7 @@ export default function LightboxModal({
           <button
             type="button"
             onClick={handleClose}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#151618] text-[#EBE7DF] transition hover:bg-white/20 hover:text-white cursor-pointer"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#1D1C19] text-[#F4F0E8] transition hover:bg-white/20 hover:text-white cursor-pointer"
             aria-label={t("Cerrar visor (Esc)", "Close viewer (Esc)")}
           >
             <svg
@@ -297,7 +297,7 @@ export default function LightboxModal({
         <button
           type="button"
           onClick={handlePrev}
-          className="absolute left-2 z-20 rounded-full bg-black/60 p-3 text-[#EBE7DF] backdrop-blur-md transition hover:bg-black/90 hover:text-white md:left-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+          className="absolute left-2 z-20 rounded-full bg-[#121210]/70 p-3 text-[#F4F0E8] backdrop-blur-md transition hover:bg-[#121210] hover:text-white md:left-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white cursor-pointer"
           aria-label={t("Fotografía anterior", "Previous photograph")}
         >
           <svg
@@ -318,7 +318,7 @@ export default function LightboxModal({
         <button
           type="button"
           onClick={handleNext}
-          className="absolute right-2 z-20 rounded-full bg-black/60 p-3 text-[#EBE7DF] backdrop-blur-md transition hover:bg-black/90 hover:text-white md:right-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+          className="absolute right-2 z-20 rounded-full bg-[#121210]/70 p-3 text-[#F4F0E8] backdrop-blur-md transition hover:bg-[#121210] hover:text-white md:right-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white cursor-pointer"
           aria-label={t("Fotografía siguiente", "Next photograph")}
         >
           <svg
@@ -373,7 +373,7 @@ export default function LightboxModal({
             />
             {/* Sello de protección de autor para capturas de pantalla */}
             <div className="pointer-events-none absolute bottom-3 right-4 z-10 select-none opacity-45">
-              <span className="font-mono text-[9px] uppercase tracking-[0.25em] text-[#EBE7DF] drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
+              <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#F4F0E8] drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
                 {t("© Javier Espinosa · Archivo de Autor", "© Javier Espinosa · Author Archive")}
               </span>
             </div>
@@ -382,14 +382,14 @@ export default function LightboxModal({
 
         {/* Floating EXIF / Details Panel */}
         {showExif && (
-          <aside className="absolute bottom-4 left-4 right-4 z-30 mx-auto max-h-[70vh] max-w-xl overflow-y-auto border border-white/[0.1] bg-[#0B0C0E]/95 p-6 text-[#EBE7DF] shadow-[0_20px_50px_rgba(0,0,0,0.8)] backdrop-blur-md sm:bottom-8 sm:left-auto sm:right-8 sm:w-96">
+          <aside className="absolute bottom-4 left-4 right-4 z-30 mx-auto max-h-[70vh] max-w-xl overflow-y-auto border border-white/[0.12] bg-[#121210]/95 p-6 text-[#F4F0E8] shadow-[0_20px_50px_rgba(0,0,0,0.8)] backdrop-blur-md sm:bottom-8 sm:left-auto sm:right-8 sm:w-96">
             <div className="flex items-start justify-between">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#8E8A80]">
+                <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#E2B99C]">
                   {t("Ficha Técnica de Autor", "Author Technical Sheet")}
                 </p>
-                <h3 className="mt-1 font-serif text-lg font-light text-[#EBE7DF]">{photo.title}</h3>
-                <p className="mt-0.5 text-xs text-[#8E8A80]">
+                <h3 className="mt-1 font-serif text-lg font-normal text-[#F4F0E8]">{photo.title}</h3>
+                <p className="mt-0.5 text-xs text-[#A39E93]">
                   {photo.location
                     ? `${photo.location}${photo.country && !photo.location.includes(photo.country) ? `, ${photo.country}` : ""} (${photo.year})`
                     : `${photo.year} · ${t("Fotografía de Autor", "Fine Art Photography")}`}
@@ -398,14 +398,14 @@ export default function LightboxModal({
               <button
                 type="button"
                 onClick={() => setShowExif(false)}
-                className="text-[#8E8A80] hover:text-white"
+                className="text-[#A39E93] hover:text-white cursor-pointer"
                 aria-label={t("Cerrar panel EXIF", "Close EXIF panel")}
               >
                 ✕
               </button>
             </div>
 
-            <div className="mt-4 grid grid-cols-2 gap-2.5 border-y border-white/[0.08] py-3.5 font-mono text-xs text-[#8E8A80]">
+            <div className="mt-4 grid grid-cols-2 gap-2.5 border-y border-white/[0.08] py-3.5 font-mono text-xs text-[#A39E93]">
               <div>
                 <span className="text-white/60">{t("CÁMARA:", "CAMERA:")}</span> {photo.camera}
               </div>
@@ -426,15 +426,15 @@ export default function LightboxModal({
               </div>
             </div>
 
-            <p className="mt-4 text-xs leading-relaxed text-[#8E8A80] font-light">
+            <p className="mt-4 text-xs leading-relaxed text-[#D4CEC3]">
               {photo.description}
             </p>
 
-            <div className="mt-5 flex flex-wrap gap-2 pt-2 border-t border-white/[0.06]">
+            <div className="mt-5 flex flex-wrap gap-2 pt-2 border-t border-white/[0.08]">
               <Link
                 href={`/portfolio/${photo.slug}`}
                 onClick={handleClose}
-                className="border border-[#EBE7DF] bg-[#EBE7DF] px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-wider text-[#0B0C0E] font-medium transition hover:bg-transparent hover:text-white"
+                className="border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-[#F4F0E8] transition hover:bg-white hover:text-[#161614]"
               >
                 {t("Ver Obra Completa", "View Full Sheet")}
               </Link>
@@ -442,7 +442,7 @@ export default function LightboxModal({
                 <button
                   type="button"
                   onClick={() => setAddCartOpen(true)}
-                  className="whitespace-nowrap border border-[#C5A880] bg-[#C5A880] px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-wider text-[#0B0C0E] font-medium transition hover:bg-white hover:border-white shadow"
+                  className="whitespace-nowrap bg-[#F4F0E8] px-3.5 py-1.5 text-xs font-medium text-[#161614] transition hover:bg-[#E2B99C] shadow cursor-pointer"
                 >
                   {PAGOS_ACTIVOS ? t("Copia Fine Art", "Fine Art Print") : t("Solicitar Copia", "Request Print")} · {t("Desde", "From")} {photo.pricing?.estudio ?? BASE_PRINT_FORMATS.estudio.defaultPrice}&nbsp;€
                 </button>
@@ -451,7 +451,7 @@ export default function LightboxModal({
                 href={`/contact?motivo=licencia&obra=${encodeURIComponent(photo.title)}`}
                 rel="nofollow"
                 onClick={handleClose}
-                className="border border-white/[0.08] bg-[#151618] px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-[#EBE7DF] transition hover:border-white/30 hover:text-white"
+                className="border border-white/15 bg-[#1D1C19] px-3 py-1.5 text-xs font-medium text-[#F4F0E8] transition hover:border-white/35 hover:text-white"
               >
                 {t("Licenciar", "License")}
               </Link>
@@ -462,7 +462,7 @@ export default function LightboxModal({
 
       {/* Tira de Miniaturas (Filmstrip) */}
       {showFilmstrip && photos.length > 1 && (
-        <div className="flex h-20 shrink-0 items-center gap-2 overflow-x-auto border-t border-white/[0.08] bg-[#0B0C0E]/95 px-4 md:px-8 no-scrollbar">
+        <div className="flex h-20 shrink-0 items-center gap-2 overflow-x-auto border-t border-white/[0.08] bg-[#121210]/95 px-4 md:px-8 no-scrollbar">
           {photos.map((rawItem, idx) => {
             const item = getLocalizedPhoto(rawItem, lang);
             return (
@@ -477,7 +477,7 @@ export default function LightboxModal({
                 aria-label={t(`Ir a ${item.title}`, `Go to ${item.title}`)}
                 className={`relative h-14 shrink-0 overflow-hidden transition ${
                   idx === currentIndex
-                    ? "ring-2 ring-[#EBE7DF] opacity-100 scale-105"
+                    ? "ring-2 ring-[#F4F0E8] opacity-100 scale-105"
                     : "opacity-45 hover:opacity-85"
                 }`}
               >
@@ -496,9 +496,9 @@ export default function LightboxModal({
       )}
 
       {/* Bottom Bar: Clean Museum Plaque */}
-      <footer className="flex h-14 shrink-0 items-center justify-between border-t border-white/[0.08] px-4 md:px-8 text-xs text-[#8E8A80] font-mono gap-4">
+      <footer className="flex h-14 shrink-0 items-center justify-between border-t border-white/[0.08] px-4 md:px-8 text-xs text-[#A39E93] gap-4">
         <div className="min-w-0 flex-1 truncate">
-          <span className="font-light text-[#EBE7DF] font-serif text-sm">{photo.title}</span>
+          <span className="text-[#F4F0E8] font-serif text-sm">{photo.title}</span>
           <span className="mx-2 text-white/20">·</span>
           <span>{photo.location ? photo.location : `${photo.focalLength} · ${photo.camera}`}</span>
         </div>
@@ -513,7 +513,7 @@ export default function LightboxModal({
           <Link
             href={`/portfolio/${photo.slug}`}
             onClick={handleClose}
-            className="underline underline-offset-4 text-[#8E8A80] hover:text-[#EBE7DF] transition"
+            className="underline underline-offset-4 text-[#A39E93] hover:text-[#F4F0E8] transition"
           >
             {t("Ficha completa →", "Full sheet →")}
           </Link>

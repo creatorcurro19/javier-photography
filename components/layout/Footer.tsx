@@ -10,24 +10,23 @@ export default function Footer() {
   const { t } = useLanguage();
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/[0.08] bg-[#0B0C0E] text-[#8E8A80] print:hidden">
-      <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-10 md:px-16 lg:px-20 xl:px-24 py-12 lg:py-16">
-        {/* Vista principal con arquitectura comercial completa (sin fuga a terceros ni enlaces rotos) */}
+    <footer className="relative overflow-hidden border-t border-white/[0.08] bg-[#121210] text-[#A9A296] print:hidden">
+      <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-10 md:px-16 lg:px-20 xl:px-24 py-14 lg:py-16">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5 space-y-4">
             <Link
               href="/"
-              className="group inline-flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              className="group inline-flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F4F0E8]"
             >
               <JaralEmblem
                 label={t("Emblema JARAL", "JARAL Emblem")}
-                className="h-9 w-9 shrink-0 ring-1 ring-[#C5A880]/30"
+                className="h-8 w-8 shrink-0 text-[#F4F0E8] transition-transform duration-300 group-hover:scale-105"
               />
               <div className="flex flex-col">
-                <span className="font-serif font-medium text-base tracking-[0.34em] text-[#F7F4EE] leading-none">
+                <span className="font-serif font-medium text-lg tracking-[0.14em] text-[#FAF7F2] leading-none">
                   JARAL
                 </span>
-                <span className="mt-1 font-mono text-[9px] tracking-[0.2em] text-[#C5A880] uppercase">
+                <span className="mt-1 text-xs text-[#A9A296]">
                   {t(
                     "Ediciones Fine Art · Javier Espinosa",
                     "Fine Art Editions · by Javier Espinosa"
@@ -36,22 +35,22 @@ export default function Footer() {
               </div>
             </Link>
 
-            <p className="max-w-sm text-xs font-light leading-relaxed text-[#A39E93]">
+            <p className="max-w-sm text-xs font-light leading-relaxed text-[#A9A296]">
               {t(
                 "Nacido en Despeñaperros (Sierra Morena, Jaén), viviendo actualmente en Tenerife. Ediciones limitadas impresas bajo pedido y enviadas aseguradas desde Canarias (devolución en 30 días).",
                 "Born in Despeñaperros (Sierra Morena, Andalusia), currently based in Tenerife. Limited-edition prints produced to order and shipped insured worldwide (30-day returns)."
               )}
             </p>
-            <div className="space-y-1 font-mono text-[11px] text-[#EBE7DF]/80">
+            <div className="space-y-1 text-xs text-[#F4F0E8]/85">
               <p>
                 <a
                   href={`mailto:${SITE_CONFIG.contactEmail}`}
-                  className="underline decoration-[#C5A880]/45 underline-offset-4 hover:text-[#C5A880] transition"
+                  className="underline decoration-[#8C5A3C]/70 underline-offset-4 hover:text-white transition"
                 >
                   {SITE_CONFIG.contactEmail}
                 </a>
               </p>
-              <p className="text-[#8E8A80]">
+              <p className="text-[#8F897D]">
                 {t(
                   "Puerto de la Cruz, 38400 · Tenerife (Islas Canarias, España)",
                   "Puerto de la Cruz, 38400 · Tenerife (Canary Islands, Spain)"
@@ -62,81 +61,81 @@ export default function Footer() {
 
           <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-6 text-xs">
             <div className="space-y-2.5">
-              <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#C5A880]">
-                {t("Galería y Tienda", "Gallery & Shop")}
+              <p className="font-medium text-[#F4F0E8]">
+                {t("Galería y tienda", "Gallery & shop")}
               </p>
-              <nav aria-label={t("Enlaces de galería", "Gallery links")} className="flex flex-col gap-2 text-[#EBE7DF]/85">
+              <nav aria-label={t("Enlaces de galería", "Gallery links")} className="flex flex-col gap-2 text-[#B5AEA1]">
                 {SITE_CONFIG.navigation.map((item) => (
-                  <Link key={item.href} href={item.href} className="hover:text-[#C5A880] transition">
+                  <Link key={item.href} href={item.href} className="hover:text-[#FAF7F2] transition">
                     {t(item.labelEs, item.labelEn)}
                   </Link>
                 ))}
-                <Link href="/selected-work" className="hover:text-[#C5A880] transition">
-                  {t("Obras Seleccionadas", "Selected Works")}
+                <Link href="/selected-work" className="hover:text-[#FAF7F2] transition">
+                  {t("Obras seleccionadas", "Selected works")}
                 </Link>
                 {SITE_SETTINGS.showCuaderno && (
-                  <Link href="/cuaderno" className="hover:text-[#C5A880] transition">
+                  <Link href="/cuaderno" className="hover:text-[#FAF7F2] transition">
                     {t("Cuaderno", "Journal")}
                   </Link>
                 )}
-                <Link href="/regalar" className="text-[#E5D3B3] hover:text-[#C5A880] transition">
-                  {t("Tarjeta Regalo Fine Art", "Fine Art Gift Card")}
+                <Link href="/regalar" className="text-[#E2B99C] hover:text-white transition">
+                  {t("Tarjeta regalo", "Gift card")}
                 </Link>
-                <Link href="/guias" className="hover:text-[#C5A880] transition">
-                  {t("Guías de Compra y Enmarcado", "Sizing & Framing Guides")}
+                <Link href="/guias" className="hover:text-[#FAF7F2] transition">
+                  {t("Guías de compra y enmarcado", "Sizing & framing guides")}
                 </Link>
               </nav>
             </div>
 
             <div className="space-y-2.5">
-              <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#C5A880]">
-                {t("Profesional", "Trade & Editorial")}
+              <p className="font-medium text-[#F4F0E8]">
+                {t("Profesional", "Trade & editorial")}
               </p>
-              <nav aria-label={t("Enlaces profesionales", "Trade links")} className="flex flex-col gap-2 text-[#EBE7DF]/85">
-                <Link href="/projects" className="hover:text-[#C5A880] transition">
-                  {t("Series Monográficas", "Photo Series")}
+              <nav aria-label={t("Enlaces profesionales", "Trade links")} className="flex flex-col gap-2 text-[#B5AEA1]">
+                <Link href="/projects" className="hover:text-[#FAF7F2] transition">
+                  {t("Series monográficas", "Photo series")}
                 </Link>
-                <Link href="/servicios" className="hover:text-[#C5A880] transition">
-                  {t("Encargos y Coberturas", "Commissions")}
+                <Link href="/servicios" className="hover:text-[#FAF7F2] transition">
+                  {t("Encargos y coberturas", "Commissions")}
                 </Link>
-                <Link href="/servicios/copias-fine-art-coleccionismo" className="hover:text-[#C5A880] transition">
-                  {t("Interiorismo y Colecciones", "Interiors & Collectors")}
+                <Link href="/servicios/copias-fine-art-coleccionismo" className="hover:text-[#FAF7F2] transition">
+                  {t("Interiorismo y colecciones", "Interiors & collectors")}
                 </Link>
-                <Link href="/licensing" className="hover:text-[#C5A880] transition">
-                  {t("Licencias de Imagen", "Image Licensing")}
+                <Link href="/licensing" className="hover:text-[#FAF7F2] transition">
+                  {t("Licencias de imagen", "Image licensing")}
                 </Link>
-                <Link href="/dossier" className="hover:text-[#C5A880] transition">
-                  {t("Dossier de Prensa", "Press Dossier")}
+                <Link href="/dossier" className="hover:text-[#FAF7F2] transition">
+                  {t("Dossier de prensa", "Press dossier")}
                 </Link>
               </nav>
             </div>
 
             <div className="space-y-2.5 col-span-2 sm:col-span-1">
-              <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#C5A880]">
-                {t("Soporte y Redes", "Collector Care")}
+              <p className="font-medium text-[#F4F0E8]">
+                {t("Atención y redes", "Collector care")}
               </p>
-              <div className="flex flex-col gap-2 text-[#EBE7DF]/85">
-                <Link href="/contact" className="hover:text-[#C5A880] transition">
-                  {t("Contacto directo", "Contact & Support")}
+              <div className="flex flex-col gap-2 text-[#B5AEA1]">
+                <Link href="/contact" className="hover:text-[#FAF7F2] transition">
+                  {t("Contacto directo", "Contact & support")}
                 </Link>
-                <Link href="/condiciones" className="hover:text-[#C5A880] transition">
-                  {t("Envíos y Devoluciones (30 días)", "Shipping & 30-Day Returns")}
+                <Link href="/condiciones" className="hover:text-[#FAF7F2] transition">
+                  {t("Envíos y devoluciones (30 días)", "Shipping & 30-day returns")}
                 </Link>
-                <Link href="/legal" className="hover:text-[#C5A880] transition">
-                  {t("Privacidad y Aviso Legal", "Privacy & Legal Notice")}
+                <Link href="/legal" className="hover:text-[#FAF7F2] transition">
+                  {t("Privacidad y aviso legal", "Privacy & legal notice")}
                 </Link>
                 <button
                   type="button"
                   onClick={openCookiePreferences}
-                  className="text-left hover:text-[#C5A880] transition cursor-pointer"
+                  className="text-left hover:text-[#FAF7F2] transition cursor-pointer"
                 >
-                  {t("Preferencias de Cookies", "Cookie Preferences")}
+                  {t("Preferencias de cookies", "Cookie preferences")}
                 </button>
                 <a
                   href={SITE_CONFIG.social.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#C5A880] hover:text-white transition"
+                  className="text-[#E2B99C] hover:text-white transition"
                 >
                   Instagram ↗
                 </a>
@@ -144,7 +143,7 @@ export default function Footer() {
                   href={SITE_CONFIG.social.pinterest}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#C5A880] hover:text-white transition"
+                  className="text-[#E2B99C] hover:text-white transition"
                 >
                   Pinterest ↗
                 </a>
@@ -153,8 +152,7 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Barra Inferior */}
-        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/[0.08] pt-6 text-[11px] font-mono tracking-wider text-[#9E998F] sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/[0.08] pt-6 text-xs text-[#8F897D] sm:flex-row sm:items-center">
           <p>
             © {new Date().getFullYear()} JARAL — Javier Espinosa Martínez.{" "}
             {t(
@@ -162,10 +160,10 @@ export default function Footer() {
               "Original Fine Art photographic archive · All rights reserved."
             )}
           </p>
-          <p className="text-[10px] text-[#A39E93]">
+          <p className="text-[11px] text-[#A9A296]">
             {t(
               "Pago seguro Stripe · Visa · Mastercard · Apple Pay · Google Pay",
-              "Secure USD Checkout · Visa · Mastercard · Amex · Apple Pay · Google Pay"
+              "Secure Checkout · Visa · Mastercard · Amex · Apple Pay · Google Pay"
             )}
           </p>
         </div>

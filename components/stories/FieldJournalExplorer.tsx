@@ -28,9 +28,9 @@ export default function FieldJournalExplorer({ stories }: { stories: Photo[] }) 
   }, [stories, activeCategory]);
 
   return (
-    <div className="mt-14">
+    <div className="mt-10 text-[#161614]">
       {/* Interactive Filter & View Mode Toolbar */}
-      <div className="flex flex-col justify-between gap-4 border-y border-[#202226] bg-[#151618]/50 px-5 py-4 sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-4 border-y border-[#DDD6C8] bg-[#FAF7F2] px-5 py-4 sm:flex-row sm:items-center">
         <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-smooth py-1 -mx-5 px-5 sm:mx-0 sm:px-0 sm:flex-wrap">
           {FILTER_TABS.map((tab) => {
             const active = activeCategory === tab.id;
@@ -39,10 +39,10 @@ export default function FieldJournalExplorer({ stories }: { stories: Photo[] }) 
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveCategory(tab.id)}
-                className={`shrink-0 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.22em] transition ${
+                className={`shrink-0 px-3 py-1.5 text-xs font-medium transition cursor-pointer ${
                   active
-                    ? "border border-[#8E8A80] bg-[#8E8A80]/20 text-[#EBE7DF]"
-                    : "border border-transparent text-neutral-400 hover:border-[#202226] hover:text-[#EBE7DF]"
+                    ? "bg-[#161614] text-[#FAF7F2]"
+                    : "border border-transparent text-[#5E5A51] hover:border-[#DDD6C8] hover:text-[#161614]"
                 }`}
               >
                 {lang === "en" ? tab.labelEn : tab.labelEs}
@@ -52,17 +52,17 @@ export default function FieldJournalExplorer({ stories }: { stories: Photo[] }) 
         </div>
 
         <div className="flex items-center gap-3 self-end sm:self-auto">
-          <span className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+          <span className="text-xs text-[#6B665D]">
             {filtered.length} {t("anotaciones", "entries")}
           </span>
-          <div className="flex border border-[#202226] bg-[#0B0C0E]">
+          <div className="flex border border-[#D5CDBA] bg-white">
             <button
               type="button"
               onClick={() => setViewMode("editorial")}
-              className={`px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] transition ${
+              className={`px-3 py-1.5 text-xs font-medium transition cursor-pointer ${
                 viewMode === "editorial"
-                  ? "bg-[#EBE7DF] text-[#0B0C0E] font-semibold"
-                  : "text-neutral-400 hover:text-white"
+                  ? "bg-[#161614] text-[#FAF7F2]"
+                  : "text-[#5E5A51] hover:text-[#161614]"
               }`}
             >
               {t("Editorial", "Editorial")}
@@ -70,13 +70,13 @@ export default function FieldJournalExplorer({ stories }: { stories: Photo[] }) 
             <button
               type="button"
               onClick={() => setViewMode("lighttable")}
-              className={`px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] transition ${
+              className={`px-3 py-1.5 text-xs font-medium transition cursor-pointer ${
                 viewMode === "lighttable"
-                  ? "bg-[#EBE7DF] text-[#0B0C0E] font-semibold"
-                  : "text-neutral-400 hover:text-white"
+                  ? "bg-[#161614] text-[#FAF7F2]"
+                  : "text-[#5E5A51] hover:text-[#161614]"
               }`}
             >
-              {t("Mesa de Luz", "Light Table")}
+              {t("Mesa de luz", "Light table")}
             </button>
           </div>
         </div>
@@ -84,7 +84,7 @@ export default function FieldJournalExplorer({ stories }: { stories: Photo[] }) 
 
       {/* View Mode 1: Editorial Spreads */}
       {viewMode === "editorial" ? (
-        <div className="mt-16 space-y-24">
+        <div className="mt-14 space-y-20">
           {filtered.map((rawPhoto, index) => {
             const photo = getLocalizedPhoto(rawPhoto, lang);
             const catMeta = CATEGORY_METADATA[photo.category];
@@ -92,9 +92,9 @@ export default function FieldJournalExplorer({ stories }: { stories: Photo[] }) 
             return (
             <article
               key={photo.id}
-              className="grid grid-cols-1 items-center gap-12 border-b border-[#202226] pb-20 lg:grid-cols-12 lg:gap-16"
+              className="grid grid-cols-1 items-center gap-12 border-b border-[#DDD6C8] pb-16 lg:grid-cols-12 lg:gap-16"
             >
-              {/* Image side (7 cols) */}
+              {/* Image side */}
               <div
                 className={`lg:col-span-7 ${
                   index % 2 === 1 ? "lg:order-2" : "lg:order-1"
@@ -102,7 +102,7 @@ export default function FieldJournalExplorer({ stories }: { stories: Photo[] }) 
               >
                 <Link
                   href={`/portfolio/${photo.slug}`}
-                  className="group relative mx-auto block w-fit max-w-full overflow-hidden border border-[#202226] bg-[#151618]"
+                  className="group relative mx-auto block w-fit max-w-full overflow-hidden border border-[#DFD8CA] bg-white p-3 shadow-sm"
                 >
                   <Image
                     src={photo.image}
@@ -113,22 +113,21 @@ export default function FieldJournalExplorer({ stories }: { stories: Photo[] }) 
                     quality={85}
                     className="h-auto max-h-[76vh] w-auto max-w-full transition duration-700 group-hover:scale-[1.02]"
                   />
-                  <div className="absolute top-4 left-4">
-                    <span className="border border-[#202226] bg-[#0B0C0E]/90 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.25em] text-[#8E8A80] backdrop-blur-sm">
-                      {t("NOTA", "NOTE")} #{String(index + 1).padStart(2, "0")} ·{" "}
-                      {catTitle}
+                  <div className="mt-2.5 flex items-center justify-between text-[11px] text-[#6B665D]">
+                    <span className="font-medium text-[#8C5A3C]">
+                      {t("Nota", "Note")} #{String(index + 1).padStart(2, "0")} · {catTitle}
                     </span>
                   </div>
                 </Link>
               </div>
 
-              {/* Story Narrative side (5 cols) */}
+              {/* Story Narrative side */}
               <div
                 className={`lg:col-span-5 ${
                   index % 2 === 1 ? "lg:order-1" : "lg:order-2"
                 }`}
               >
-                <div className="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-[0.28em] text-[#8E8A80]">
+                <div className="flex flex-wrap items-center gap-2 text-xs text-[#6B665D]">
                   {photo.location ? (
                     <>
                       <span>{photo.location}</span>
@@ -138,61 +137,60 @@ export default function FieldJournalExplorer({ stories }: { stories: Photo[] }) 
                   <span>{photo.year}</span>
                 </div>
 
-                <h2 className="mt-3 font-serif text-3xl font-light text-[#EBE7DF] sm:text-4xl">
+                <h2 className="mt-2.5 font-serif text-3xl font-normal text-[#161614] sm:text-4xl">
                   <Link
                     href={`/portfolio/${photo.slug}`}
-                    className="transition hover:text-white"
+                    className="transition hover:text-[#8C5A3C]"
                   >
                     {photo.title}
                   </Link>
                 </h2>
 
-                <blockquote className="mt-6 border-l border-[#8E8A80]/60 pl-5 text-sm font-light leading-relaxed text-[#EBE7DF]/85 sm:text-base sm:leading-7">
+                <blockquote className="mt-5 border-l-2 border-[#8C5A3C]/50 pl-5 text-sm font-light leading-relaxed text-[#5E5A51] sm:text-base sm:leading-7">
                   {photo.story}
                 </blockquote>
 
-                {/* Technical EXIF Telemetry Grid */}
-                <div className="mt-7 grid grid-cols-4 gap-2 border border-[#202226] bg-[#151618]/50 p-4 font-mono text-xs">
+                <div className="mt-6 grid grid-cols-4 gap-2 border border-[#DDD6C8] bg-[#FAF7F2] p-4 text-xs">
                   <div>
-                    <span className="block text-[9px] uppercase tracking-wider text-[#8E8A80]">
+                    <span className="block text-[11px] text-[#6B665D]">
                       {t("Focal", "Focal")}
                     </span>
-                    <span className="text-[#EBE7DF]">{photo.focalLength}</span>
+                    <span className="font-medium text-[#161614]">{photo.focalLength}</span>
                   </div>
                   <div>
-                    <span className="block text-[9px] uppercase tracking-wider text-[#8E8A80]">
+                    <span className="block text-[11px] text-[#6B665D]">
                       {t("Apertura", "Aperture")}
                     </span>
-                    <span className="text-[#EBE7DF]">{photo.aperture}</span>
+                    <span className="font-medium text-[#161614]">{photo.aperture}</span>
                   </div>
                   <div>
-                    <span className="block text-[9px] uppercase tracking-wider text-[#8E8A80]">
+                    <span className="block text-[11px] text-[#6B665D]">
                       {t("Velocidad", "Shutter")}
                     </span>
-                    <span className="text-[#EBE7DF]">{photo.shutter}</span>
+                    <span className="font-medium text-[#161614]">{photo.shutter}</span>
                   </div>
                   <div>
-                    <span className="block text-[9px] uppercase tracking-wider text-[#8E8A80]">
-                      {t("Sensibilidad", "ISO")}
+                    <span className="block text-[11px] text-[#6B665D]">
+                      {t("ISO", "ISO")}
                     </span>
-                    <span className="text-[#EBE7DF]">ISO {photo.iso}</span>
+                    <span className="font-medium text-[#161614]">ISO {photo.iso}</span>
                   </div>
                 </div>
 
-                <div className="mt-8 flex flex-wrap items-center gap-5">
+                <div className="mt-7 flex flex-wrap items-center gap-5">
                   <Link
                     href={`/portfolio/${photo.slug}`}
-                    className="inline-flex border border-[#EBE7DF] bg-[#EBE7DF] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.25em] text-[#0B0C0E] transition hover:bg-transparent hover:text-white"
+                    className="inline-flex bg-[#161614] px-6 py-3 text-xs font-medium text-[#FAF7F2] transition hover:bg-[#8C5A3C]"
                   >
-                    {t("Inspeccionar Obra", "Inspect Work")}
+                    {t("Inspeccionar obra", "Inspect work")}
                   </Link>
                   {photo.prints && (
                     <Link
                       href={`/prints?obra=${encodeURIComponent(photo.title)}`}
                       rel="nofollow"
-                      className="font-mono text-xs uppercase tracking-[0.22em] text-[#8E8A80] transition hover:text-[#EBE7DF]"
+                      className="text-xs font-medium text-[#5E5A51] underline underline-offset-4 decoration-[#D5CDBA] transition hover:text-[#8C5A3C]"
                     >
-                      {t("Adquirir Copia Fine Art →", "Collect Fine Art Print →")}
+                      {t("Adquirir lámina Fine Art →", "Collect Fine Art print →")}
                     </Link>
                   )}
                 </div>
@@ -202,7 +200,7 @@ export default function FieldJournalExplorer({ stories }: { stories: Photo[] }) 
           })}
         </div>
       ) : (
-        /* View Mode 2: Compact Contact Sheet / Light Table */
+        /* View Mode 2: Contact Sheet / Light Table */
         <div className="mt-12 columns-1 gap-6 sm:columns-2 lg:columns-3">
           {filtered.map((rawPhoto, index) => {
             const photo = getLocalizedPhoto(rawPhoto, lang);
@@ -210,17 +208,17 @@ export default function FieldJournalExplorer({ stories }: { stories: Photo[] }) 
             <Link
               key={photo.id}
               href={`/portfolio/${photo.slug}`}
-              className="group mb-6 flex break-inside-avoid flex-col justify-between border border-[#202226] bg-[#151618]/40 p-5 transition hover:border-[#8E8A80]/70 hover:bg-[#202226]/50"
+              className="group mb-6 flex break-inside-avoid flex-col justify-between border border-[#DDD6C8] bg-[#FAF7F2] p-5 transition hover:border-[#8C5A3C]"
             >
               <div>
-                <div className="mb-3 flex items-center justify-between font-mono text-[10px] text-[#8E8A80]">
-                  <span>{t("NOTA", "NOTE")} #{String(index + 1).padStart(2, "0")}</span>
+                <div className="mb-3 flex items-center justify-between text-xs text-[#6B665D]">
+                  <span className="font-medium text-[#8C5A3C]">{t("Nota", "Note")} #{String(index + 1).padStart(2, "0")}</span>
                   <span>
                     {photo.focalLength} · {photo.shutter}
                   </span>
                 </div>
 
-                <div className="relative w-full overflow-hidden bg-[#0B0C0E]">
+                <div className="relative w-full overflow-hidden bg-white border border-[#DFD8CA] p-2">
                   <Image
                     src={photo.image}
                     alt={photo.alt}
@@ -232,21 +230,21 @@ export default function FieldJournalExplorer({ stories }: { stories: Photo[] }) 
                   />
                 </div>
 
-                <h3 className="mt-4 font-serif text-xl text-[#EBE7DF] group-hover:text-white">
+                <h3 className="mt-4 font-serif text-xl text-[#161614] group-hover:text-[#8C5A3C]">
                   {photo.title}
                 </h3>
                 {photo.location && (
-                  <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-[#8E8A80]">
+                  <p className="mt-0.5 text-xs text-[#6B665D]">
                     {photo.location}
                   </p>
                 )}
-                <p className="mt-3 line-clamp-3 text-xs font-light leading-relaxed text-[#EBE7DF]/75">
+                <p className="mt-3 line-clamp-3 text-xs font-light leading-relaxed text-[#5E5A51]">
                   {photo.story}
                 </p>
               </div>
 
-              <div className="mt-5 flex items-center justify-between border-t border-[#202226] pt-3 font-mono text-[10px] uppercase tracking-wider text-neutral-400 group-hover:text-[#EBE7DF]">
-                <span>{t("Abrir Ficha y EXIF", "Open Sheet & EXIF")}</span>
+              <div className="mt-5 flex items-center justify-between border-t border-[#E7E0D3] pt-3 text-xs font-medium text-[#5E5A51] group-hover:text-[#161614]">
+                <span>{t("Abrir ficha y EXIF", "Open sheet & EXIF")}</span>
                 <span>→</span>
               </div>
             </Link>

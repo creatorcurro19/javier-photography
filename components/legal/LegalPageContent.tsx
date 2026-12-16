@@ -14,25 +14,25 @@ export default function LegalPageContent() {
   const { t } = useLanguage();
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#0B0C0E] pt-36 pb-28 text-[#EBE7DF]">
+    <div className="relative min-h-screen overflow-hidden bg-[#F4F0E8] pt-36 pb-28 text-[#161614]">
       <AndalusianPageBackdrop variant="laceria" />
       <Container className="relative z-10">
         <div className="mx-auto max-w-4xl">
           <div className="pb-8">
-            <p className="font-mono text-xs uppercase tracking-[0.38em] text-[#C5A880]/85">
+            <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#8C5A3C]">
               {t("Marco Normativo & Derechos de Autor", "Legal Framework & Copyright")}
             </p>
-            <h1 className="mt-3 font-serif text-4xl font-light text-[#EBE7DF] sm:text-5xl">
+            <h1 className="mt-3 font-serif text-4xl font-normal text-[#161614] sm:text-5xl">
               {t("Aviso Legal, Privacidad y Copyright", "Legal Notice, Privacy & Copyright")}
             </h1>
-            <p className="mt-4 font-mono text-xs text-neutral-400">
+            <p className="mt-4 text-xs text-[#5E5A51]">
               {t(
                 "Marca: JARAL · Titular: Javier Espinosa Martínez · Contacto oficial: ",
                 "Brand: JARAL · Studio Owner: Javier Espinosa Martínez · Official contact: "
               )}
               <a
                 href={`mailto:${SITE_CONFIG.contactEmail}`}
-                className="text-[#EBE7DF] underline decoration-[#C5A880]/50 underline-offset-4"
+                className="font-medium text-[#161614] underline decoration-[#D5CDBA] underline-offset-4 hover:text-[#8C5A3C]"
               >
                 {SITE_CONFIG.contactEmail}
               </a>
@@ -41,13 +41,13 @@ export default function LegalPageContent() {
 
           <AndalusianCenefa
             variant="estrella"
-            className="text-[#C5A880]/36"
+            className="text-[#8C5A3C]"
           />
 
-          <div className="mt-12 space-y-14 text-sm font-light leading-relaxed text-[#EBE7DF]/80">
+          <div className="mt-12 space-y-14 text-sm leading-relaxed text-[#4E4A42]">
             {/* 1. Titularidad */}
             <section id="aviso-legal" className="space-y-4">
-              <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.28em] text-[#8E8A80]">
+              <div className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.12em] text-[#8C5A3C]">
                 <span>01</span>
                 <span>/</span>
                 <h2>
@@ -60,24 +60,24 @@ export default function LegalPageContent() {
                   "In compliance with Article 10 of Spanish Law 34/2002 of July 11 on Information Society Services and Electronic Commerce (LSSI-CE), the identifying details of the website owner are provided below:"
                 )}
               </p>
-              <div className="grid grid-cols-1 gap-4 border border-[#202226] bg-[#151618]/50 p-6 sm:grid-cols-2 font-mono text-xs">
+              <div className="grid grid-cols-1 gap-4 border border-[#DDD6C8] bg-[#FAF7F2] p-6 sm:grid-cols-2 text-xs">
                 <div>
-                  <span className="block text-[10px] uppercase tracking-wider text-[#A39E93]">
+                  <span className="block text-[10px] font-medium uppercase tracking-[0.1em] text-[#8A8378]">
                     {t("Titular / Autor", "Owner / Author")}
                   </span>
-                  <span className="mt-1 block text-[#EBE7DF]">Javier Espinosa Martínez</span>
+                  <span className="mt-1 block font-medium text-[#161614]">Javier Espinosa Martínez</span>
                 </div>
                 <div>
-                  <span className="block text-[10px] uppercase tracking-wider text-[#A39E93]">
+                  <span className="block text-[10px] font-medium uppercase tracking-[0.1em] text-[#8A8378]">
                     {t("NIF / Documento Fiscal", "Tax ID / NIF")}
                   </span>
-                  <span className="mt-1 block text-[#C5A880]">26505129K</span>
+                  <span className="mt-1 block font-semibold text-[#8C5A3C]">26505129K</span>
                 </div>
                 <div>
-                  <span className="block text-[10px] uppercase tracking-wider text-[#A39E93]">
+                  <span className="block text-[10px] font-medium uppercase tracking-[0.1em] text-[#8A8378]">
                     {t("Domicilio Fiscal / Estudio", "Registered Address / Studio")}
                   </span>
-                  <span className="mt-1 block text-[#EBE7DF]">
+                  <span className="mt-1 block font-medium text-[#161614]">
                     {t(
                       "Puerto de la Cruz, 38400 (Santa Cruz de Tenerife, Islas Canarias, España)",
                       "Puerto de la Cruz, 38400 (Santa Cruz de Tenerife, Canary Islands, Spain)"
@@ -85,22 +85,22 @@ export default function LegalPageContent() {
                   </span>
                 </div>
                 <div>
-                  <span className="block text-[10px] uppercase tracking-wider text-[#A39E93]">
+                  <span className="block text-[10px] font-medium uppercase tracking-[0.1em] text-[#8A8378]">
                     {t("Correo Electrónico de Contacto", "Contact Email")}
                   </span>
-                  <span className="mt-1 block text-[#EBE7DF]">
+                  <span className="mt-1 block font-medium text-[#161614]">
                     {SITE_CONFIG.contactEmail}
                   </span>
                 </div>
               </div>
-              <p className="text-xs text-[#A39E93]">
+              <p className="text-xs text-[#6B665D]">
                 {t(
                   "Consulta también nuestras ",
                   "See full details on pricing, insured shipping, and 30-day returns in our "
                 )}
                 <Link
                   href="/condiciones"
-                  className="text-[#EBE7DF] underline decoration-[#C5A880]/50 underline-offset-4 hover:text-[#C5A880]"
+                  className="font-medium text-[#161614] underline decoration-[#D5CDBA] underline-offset-4 hover:text-[#8C5A3C]"
                 >
                   {t(
                     "Condiciones de Compra, Envíos y Devoluciones (30 días)",
@@ -114,9 +114,9 @@ export default function LegalPageContent() {
             {/* 2. Propiedad Intelectual y Reserva TDM / IA */}
             <section
               id="copyright"
-              className="space-y-4 border-t border-[#202226] pt-12"
+              className="space-y-4 border-t border-[#DDD6C8] pt-12"
             >
-              <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.28em] text-[#8E8A80]">
+              <div className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.12em] text-[#8C5A3C]">
                 <span>02</span>
                 <span>/</span>
                 <h2>
@@ -132,7 +132,7 @@ export default function LegalPageContent() {
                   "All photographs, curatorial texts, documentary essays, monograms, and visual design elements on this website are protected by Spain's Intellectual Property Law (Royal Legislative Decree 1/1996) and international copyright treaties (Berne Convention)."
                 )}
               </p>
-              <ul className="list-disc space-y-2 pl-5 text-[#EBE7DF]/85">
+              <ul className="list-disc space-y-2 pl-5 text-[#4E4A42]">
                 <li>
                   {t(
                     "Queda estrictamente prohibida la reproducción, distribución, comunicación pública, transformación o descarga comercial de cualquier fotografía sin licencia escrita previa del autor o adquisición a través de los canales oficiales (",
@@ -142,14 +142,14 @@ export default function LegalPageContent() {
                     href={SITE_CONFIG.social.getty}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="underline decoration-[#8E8A80] underline-offset-4"
+                    className="underline decoration-[#D5CDBA] underline-offset-4 hover:text-[#8C5A3C]"
                   >
                     Getty Images / iStock
                   </a>{" "}
                   {t("o licencia directa).", "or direct licensing) is strictly prohibited.")}
                 </li>
                 <li>
-                  <strong className="font-medium text-[#EBE7DF]">
+                  <strong className="font-semibold text-[#161614]">
                     {t(
                       "Reserva expresa de derechos frente a minería de datos e Inteligencia Artificial (Art. 4 Directiva UE 2019/790 DSM):",
                       "Express reservation of rights regarding Text & Data Mining and Artificial Intelligence (Art. 4 EU DSM Directive 2019/790):"
@@ -166,9 +166,9 @@ export default function LegalPageContent() {
             {/* 3. Privacidad y RGPD */}
             <section
               id="privacidad"
-              className="space-y-4 border-t border-[#202226] pt-12"
+              className="space-y-4 border-t border-[#DDD6C8] pt-12"
             >
-              <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.28em] text-[#8E8A80]">
+              <div className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.12em] text-[#8C5A3C]">
                 <span>03</span>
                 <span>/</span>
                 <h2>
@@ -184,20 +184,20 @@ export default function LegalPageContent() {
                   "In accordance with EU Regulation 2016/679 (GDPR) and Spanish Organic Law 3/2018 (LOPDGDD), personal data voluntarily submitted via our contact forms (name, email, phone number, and inquiry details) is processed under the following safeguards:"
                 )}
               </p>
-              <div className="grid grid-cols-1 gap-4 border border-[#202226] bg-[#151618]/50 p-6 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 border border-[#DDD6C8] bg-[#FAF7F2] p-6 sm:grid-cols-2">
                 <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#8E8A80]">
+                  <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-[#8A8378]">
                     {t("Responsable del Tratamiento", "Data Controller")}
                   </p>
-                  <p className="mt-1 text-xs text-[#EBE7DF]">
+                  <p className="mt-1 text-xs font-medium text-[#161614]">
                     {SITE_CONFIG.authorName} ({SITE_CONFIG.contactEmail})
                   </p>
                 </div>
                 <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#8E8A80]">
+                  <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-[#8A8378]">
                     {t("Finalidad Exclusiva", "Sole Purpose")}
                   </p>
-                  <p className="mt-1 text-xs text-[#EBE7DF]">
+                  <p className="mt-1 text-xs text-[#4E4A42]">
                     {t(
                       "Responder a solicitudes de presupuesto, encargos, licencias de imagen o adquisición de obra Fine Art.",
                       "Responding to quote requests, commissions, image licensing inquiries, or Fine Art print acquisitions."
@@ -205,10 +205,10 @@ export default function LegalPageContent() {
                   </p>
                 </div>
                 <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#8E8A80]">
+                  <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-[#8A8378]">
                     {t("Legitimación y Conservación", "Legal Basis & Retention")}
                   </p>
-                  <p className="mt-1 text-xs text-[#EBE7DF]">
+                  <p className="mt-1 text-xs text-[#4E4A42]">
                     {t(
                       "Consentimiento expreso del interesado. Conservación limitada a la duración de la relación comercial o consulta.",
                       "Explicit consent of the data subject. Retained only for the duration of the inquiry or commercial relationship."
@@ -216,13 +216,13 @@ export default function LegalPageContent() {
                   </p>
                 </div>
                 <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#A39E93]">
+                  <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-[#8A8378]">
                     {t(
                       "Derechos del Usuario y Reclamación ante la AEPD",
                       "Data Subject Rights & Supervisory Authority (AEPD)"
                     )}
                   </p>
-                  <p className="mt-1 text-xs text-[#EBE7DF]">
+                  <p className="mt-1 text-xs text-[#4E4A42]">
                     {t(
                       `Acceso, rectificación, supresión, limitación, oposición y portabilidad escribiendo a ${SITE_CONFIG.contactEmail}. Asimismo, tiene derecho a presentar una reclamación ante la `,
                       `Right of access, rectification, erasure, restriction, objection, and portability by writing to ${SITE_CONFIG.contactEmail}. You also have the right to lodge a complaint with the `
@@ -231,7 +231,7 @@ export default function LegalPageContent() {
                       href="https://www.aepd.es"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="underline decoration-[#C5A880] underline-offset-4 hover:text-[#C5A880]"
+                      className="font-medium text-[#161614] underline decoration-[#D5CDBA] underline-offset-4 hover:text-[#8C5A3C]"
                     >
                       {t(
                         "Agencia Española de Protección de Datos (AEPD · www.aepd.es)",
@@ -241,46 +241,46 @@ export default function LegalPageContent() {
                     .
                   </p>
                 </div>
-                <div className="sm:col-span-2 border-t border-white/[0.06] pt-4">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#A39E93]">
+                <div className="sm:col-span-2 border-t border-[#DDD6C8] pt-4">
+                  <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-[#8A8378]">
                     {t(
                       "Encargados del Tratamiento y Destinatarios Técnicos",
                       "Data Processors & Technical Infrastructure"
                     )}
                   </p>
-                  <p className="mt-1 text-xs text-[#EBE7DF] leading-relaxed">
+                  <p className="mt-1 text-xs text-[#4E4A42] leading-relaxed">
                     {t(
                       "No se ceden ni venden datos personales a terceros salvo obligación legal. Actúan como encargados técnicos del tratamiento: ",
                       "Personal data is never sold or shared with third-party data brokers unless legally required. Technical data processors are: "
                     )}
-                    <strong className="text-white">Vercel Inc.</strong>{" "}
+                    <strong className="font-semibold text-[#161614]">Vercel Inc.</strong>{" "}
                     {t(
                       "(alojamiento web, CDN y analítica agregada sin cookies), ",
                       "(web hosting, CDN, and cookieless aggregate analytics), "
                     )}
-                    <strong className="text-white">Stripe Payments Europe, Ltd.</strong>{" "}
+                    <strong className="font-semibold text-[#161614]">Stripe Payments Europe, Ltd.</strong>{" "}
                     {t(
                       "(procesamiento seguro de pagos con tarjeta, Apple Pay y Google Pay bajo certificación PCI-DSS), ",
                       "(PCI-DSS certified payment processing for cards, Apple Pay & Google Pay), "
                     )}
-                    <strong className="text-white">Resend / ImprovMX</strong>{" "}
+                    <strong className="font-semibold text-[#161614]">Resend / ImprovMX</strong>{" "}
                     {t(
                       "(envío de confirmaciones automáticas y recepción de consultas en studio@jaraleditions.com), ",
                       "(transactional order/inquiry emails and routing for studio@jaraleditions.com), "
                     )}
-                    <strong className="text-white">Cloudflare, Inc.</strong>{" "}
+                    <strong className="font-semibold text-[#161614]">Cloudflare, Inc.</strong>{" "}
                     {t(
                       "(protección antispam Turnstile en formularios) y —únicamente si aceptas cookies de analítica— ",
                       "(Turnstile anti-spam verification on forms), and —strictly upon your analytics cookie consent— "
                     )}
-                    <strong className="text-white">Google Ireland Ltd. (Google Analytics 4 / Tag Manager)</strong>,{" "}
-                    <strong className="text-white">Microsoft Corporation (Microsoft Clarity)</strong>{" "}
+                    <strong className="font-semibold text-[#161614]">Google Ireland Ltd. (Google Analytics 4 / Tag Manager)</strong>,{" "}
+                    <strong className="font-semibold text-[#161614]">Microsoft Corporation (Microsoft Clarity)</strong>{" "}
                     {t("y ", "and ")}
-                    <strong className="text-white">Pinterest Europe Ltd. (Pinterest Tag)</strong>.
+                    <strong className="font-semibold text-[#161614]">Pinterest Europe Ltd. (Pinterest Tag)</strong>.
                   </p>
                 </div>
               </div>
-              <p className="text-xs text-[#A39E93]">
+              <p className="text-xs text-[#6B665D]">
                 {t(
                   "No vendemos datos personales a intermediarios publicitarios (conforme al RGPD europeo y estándares de privacidad estadounidenses como CCPA/CPRA).",
                   "We never sell personal data to third-party data brokers (consistent with EU GDPR and US state privacy standards including CCPA/CPRA)."
@@ -291,9 +291,9 @@ export default function LegalPageContent() {
             {/* 4. Política de Cookies (LSSI-CE) */}
             <section
               id="cookies"
-              className="space-y-4 border-t border-[#202226] pt-12"
+              className="space-y-4 border-t border-[#DDD6C8] pt-12"
             >
-              <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.28em] text-[#C5A880]">
+              <div className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.12em] text-[#8C5A3C]">
                 <span>04</span>
                 <span>/</span>
                 <h2>
@@ -309,9 +309,9 @@ export default function LegalPageContent() {
                   "In compliance with Article 22.2 of Spain's LSSI-CE and EU ePrivacy guidelines, optional analytics cookies remain disabled until you grant explicit consent."
                 )}
               </p>
-              <ul className="list-disc space-y-2 pl-5 text-[#EBE7DF]/85">
+              <ul className="list-disc space-y-2 pl-5 text-[#4E4A42]">
                 <li>
-                  <strong className="font-medium text-[#EBE7DF]">
+                  <strong className="font-semibold text-[#161614]">
                     {t("Técnicas y estrictamente necesarias (siempre activas):", "Strictly necessary technical storage (always active):")}
                   </strong>{" "}
                   {t(
@@ -320,7 +320,7 @@ export default function LegalPageContent() {
                   )}
                 </li>
                 <li>
-                  <strong className="font-medium text-[#EBE7DF]">
+                  <strong className="font-semibold text-[#161614]">
                     {t("Analítica opcional (solo tras pulsar «Aceptar analítica»):", "Optional analytics (loaded only after clicking 'Accept analytics'):")}
                   </strong>{" "}
                   {t(
@@ -333,7 +333,7 @@ export default function LegalPageContent() {
                 <button
                   type="button"
                   onClick={openCookiePreferences}
-                  className="inline-flex border border-[#C5A880]/60 px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.22em] text-[#C5A880] transition hover:border-[#C5A880] hover:bg-[#C5A880] hover:text-[#0B0C0E] cursor-pointer"
+                  className="inline-flex border border-[#D5CDBA] bg-[#FAF7F2] px-5 py-2.5 text-xs font-medium text-[#161614] transition hover:border-[#161614] hover:bg-[#161614] hover:text-[#FAF7F2] cursor-pointer"
                 >
                   {t("Gestionar preferencias de cookies", "Manage cookie preferences")}
                 </button>
@@ -343,9 +343,9 @@ export default function LegalPageContent() {
             {/* 5. Derechos de Imagen de Personas y Marcas/Libreas de Vehículos */}
             <section
               id="derechos-imagen-marcas"
-              className="space-y-4 border-t border-[#202226] pt-12"
+              className="space-y-4 border-t border-[#DDD6C8] pt-12"
             >
-              <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.28em] text-[#C5A880]">
+              <div className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.12em] text-[#8C5A3C]">
                 <span>05</span>
                 <span>/</span>
                 <h2>
@@ -361,9 +361,9 @@ export default function LegalPageContent() {
                   "Documentary, ethnographic, urban, and motorsport photographs (historic rallies, service parks, and classic cars) were captured in public, cultural, or sporting settings for artistic, documentary, and editorial reporting purposes."
                 )}
               </p>
-              <ul className="list-disc space-y-2 pl-5 text-[#EBE7DF]/85">
+              <ul className="list-disc space-y-2 pl-5 text-[#4E4A42]">
                 <li>
-                  <strong className="font-medium text-[#EBE7DF]">
+                  <strong className="font-semibold text-[#161614]">
                     {t(
                       "Derechos de imagen de personas (LO 1/1982):",
                       "Personality rights of individuals (Spanish Organic Law 1/1982):"
@@ -382,7 +382,7 @@ export default function LegalPageContent() {
                   {t(").", ").")}
                 </li>
                 <li>
-                  <strong className="font-medium text-[#EBE7DF]">
+                  <strong className="font-semibold text-[#161614]">
                     {t(
                       "Marcas, logotipos, dorsales y libreas de automóviles (Ley 17/2001 de Marcas):",
                       "Automotive trademarks, logos, race numbers & liveries (Spanish Trademark Law 17/2001):"
@@ -399,9 +399,9 @@ export default function LegalPageContent() {
             {/* 6. Condiciones de Obra Gráfica */}
             <section
               id="condiciones-prints"
-              className="space-y-4 border-t border-[#202226] pt-12"
+              className="space-y-4 border-t border-[#DDD6C8] pt-12"
             >
-              <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.28em] text-[#A39E93]">
+              <div className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.12em] text-[#8C5A3C]">
                 <span>06</span>
                 <span>/</span>
                 <h2>
@@ -418,7 +418,7 @@ export default function LegalPageContent() {
                 )}
                 <Link
                   href="/condiciones"
-                  className="text-[#C5A880] underline underline-offset-4 hover:text-white"
+                  className="font-medium text-[#8C5A3C] underline underline-offset-4 decoration-[#D5CDBA] hover:text-[#161614]"
                 >
                   {t(
                     "Condiciones de Compra, Envío y Licencias →",
@@ -429,16 +429,16 @@ export default function LegalPageContent() {
             </section>
           </div>
 
-          <div className="mt-16 flex flex-wrap gap-4 border-t border-[#202226] pt-8">
+          <div className="mt-16 flex flex-wrap gap-4 border-t border-[#DDD6C8] pt-8">
             <Link
               href="/contact"
-              className="inline-flex border border-[#EBE7DF] bg-[#EBE7DF] px-6 py-3 text-xs font-semibold uppercase tracking-[0.25em] text-[#0B0C0E] transition hover:bg-transparent hover:text-white"
+              className="inline-flex bg-[#161614] px-6 py-3 text-sm font-medium text-[#FAF7F2] transition hover:bg-[#8C5A3C]"
             >
               {t("Formulario de Contacto", "Contact Form")}
             </Link>
             <Link
               href="/portfolio"
-              className="inline-flex border border-[#202226] px-6 py-3 text-xs uppercase tracking-[0.25em] text-[#EBE7DF] transition hover:border-[#8E8A80]"
+              className="inline-flex border border-[#D5CDBA] bg-[#FAF7F2] px-6 py-3 text-sm font-medium text-[#161614] transition hover:border-[#161614]"
             >
               {t("Volver al Archivo", "Back to Archive")}
             </Link>

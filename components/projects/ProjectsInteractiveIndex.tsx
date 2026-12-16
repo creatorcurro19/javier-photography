@@ -12,12 +12,12 @@ type EnrichedProject = Project & {
 };
 
 const DISCIPLINE_FILTERS = [
-  { id: "all", labelEs: "Todas las Series", labelEn: "All Series" },
-  { id: "fauna-naturaleza", labelEs: "Fauna & Biodiversidad", labelEn: "Wildlife & Nature" },
-  { id: "paisajes-documental", labelEs: "Paisaje & Desierto", labelEn: "Landscapes & Desert" },
-  { id: "arquitectura-urbana", labelEs: "Patrimonio & Arquitectura", labelEn: "Heritage & Architecture" },
-  { id: "viajes-cultura", labelEs: "Oficios & Tradición", labelEn: "Crafts & Documentary" },
-  { id: "coches-rally", labelEs: "Rally Histórico", labelEn: "Historic Rally" },
+  { id: "all", labelEs: "Todas las series", labelEn: "All series" },
+  { id: "fauna-naturaleza", labelEs: "Fauna y biodiversidad", labelEn: "Wildlife & nature" },
+  { id: "paisajes-documental", labelEs: "Paisaje y desierto", labelEn: "Landscapes & desert" },
+  { id: "arquitectura-urbana", labelEs: "Patrimonio y arquitectura", labelEn: "Heritage & architecture" },
+  { id: "viajes-cultura", labelEs: "Oficios y tradición", labelEn: "Crafts & documentary" },
+  { id: "coches-rally", labelEs: "Rally histórico", labelEn: "Historic rally" },
 ];
 
 export default function ProjectsInteractiveIndex({
@@ -27,7 +27,6 @@ export default function ProjectsInteractiveIndex({
 }) {
   const { lang, t } = useLanguage();
   const [activeCategory, setActiveCategory] = useState<string>("all");
-  // Track which photo index is currently previewed per project id
   const [activePreviewByProject, setActivePreviewByProject] = useState<
     Record<string, number>
   >({});
@@ -38,9 +37,8 @@ export default function ProjectsInteractiveIndex({
   }, [projects, activeCategory]);
 
   return (
-    <div className="mt-14">
-      {/* Interactive Filter Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-y border-[#202226] bg-[#151618]/50 px-5 py-4">
+    <div className="mt-12 text-[#161614]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-y border-[#DDD6C8] bg-[#FAF7F2] px-5 py-4">
         <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-smooth py-1 -mx-5 px-5 sm:mx-0 sm:px-0 sm:flex-wrap">
           {DISCIPLINE_FILTERS.map((f) => {
             const active = activeCategory === f.id;
@@ -49,10 +47,10 @@ export default function ProjectsInteractiveIndex({
                 key={f.id}
                 type="button"
                 onClick={() => setActiveCategory(f.id)}
-                className={`shrink-0 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.22em] transition ${
+                className={`shrink-0 px-3 py-1.5 text-xs font-medium transition cursor-pointer ${
                   active
-                    ? "border border-[#8E8A80] bg-[#8E8A80]/20 text-[#EBE7DF]"
-                    : "border border-transparent text-neutral-400 hover:border-[#202226] hover:text-[#EBE7DF]"
+                    ? "bg-[#161614] text-[#FAF7F2]"
+                    : "border border-transparent text-[#5E5A51] hover:border-[#DDD6C8] hover:text-[#161614]"
                 }`}
               >
                 {lang === "en" ? f.labelEn : f.labelEs}
@@ -61,13 +59,12 @@ export default function ProjectsInteractiveIndex({
           })}
         </div>
 
-        <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.25em] text-[#8E8A80]">
+        <span className="shrink-0 text-xs text-[#6B665D]">
           {filtered.length} {t("ensayos monográficos", "monographic essays")}
         </span>
       </div>
 
-      {/* Interactive Project List */}
-      <div className="mt-16 space-y-20">
+      <div className="mt-14 space-y-20">
         {filtered.map((rawProject, index) => {
           const project = getLocalizedProject(rawProject, lang);
           const previewIndex = activePreviewByProject[project.id] ?? -1;
@@ -89,9 +86,8 @@ export default function ProjectsInteractiveIndex({
           return (
             <article
               key={project.id}
-              className="grid grid-cols-1 items-center gap-10 border-t border-white/[0.1] pt-12 lg:grid-cols-12 lg:gap-14"
+              className="grid grid-cols-1 items-center gap-10 border-t border-[#DDD6C8] pt-12 lg:grid-cols-12 lg:gap-14"
             >
-              {/* Cover + Interactive Filmstrip side (7 cols) */}
               <div
                 className={`lg:col-span-7 ${
                   index % 2 === 1 ? "lg:order-2" : "lg:order-1"
@@ -100,7 +96,7 @@ export default function ProjectsInteractiveIndex({
                 <div className="flex flex-col items-center justify-center">
                   <Link
                     href={`/projects/${project.slug}`}
-                    className="group relative block w-fit max-w-full overflow-hidden bg-[#121316]"
+                    className="group relative block w-fit max-w-full overflow-hidden bg-white border border-[#DFD8CA] p-2.5 sm:p-3 shadow-sm"
                   >
                     <Image
                       key={stageImage}
@@ -114,21 +110,20 @@ export default function ProjectsInteractiveIndex({
                     />
                   </Link>
                   <div className="mt-2.5 flex w-full flex-wrap items-baseline justify-between gap-2">
-                    <p className="font-serif text-sm text-[#EBE7DF]">{stageTitle}</p>
-                    <p className="font-mono text-[10px] text-[#8E8A80]">
+                    <p className="font-serif text-base text-[#161614]">{stageTitle}</p>
+                    <p className="text-xs text-[#6B665D]">
                       {project.discipline} · {stageSub}
                     </p>
                   </div>
                 </div>
 
-                {/* Interactive Sequence Filmstrip */}
                 {rawProject.resolvedPhotos.length > 0 && (
                   <div className="mt-3">
-                    <div className="mb-1.5 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.22em] text-neutral-500">
+                    <div className="mb-1.5 flex items-center justify-between text-[11px] text-[#6B665D]">
                       <span>
                         {t(
-                          "Secuencia del Ensayo (toca o pasa el cursor para previsualizar)",
-                          "Essay Sequence (tap or hover to preview)"
+                          "Secuencia del ensayo (toca o pasa el cursor para previsualizar)",
+                          "Essay sequence (tap or hover to preview)"
                         )}
                       </span>
                       {previewIndex >= 0 && (
@@ -140,7 +135,7 @@ export default function ProjectsInteractiveIndex({
                               [project.id]: -1,
                             }))
                           }
-                          className="text-[#8E8A80] hover:text-white"
+                          className="font-medium text-[#8C5A3C] hover:text-[#161614] cursor-pointer"
                         >
                           {t("Restaurar portada", "Reset cover")}
                         </button>
@@ -166,10 +161,10 @@ export default function ProjectsInteractiveIndex({
                                 [project.id]: pIdx,
                               }))
                             }
-                            className={`relative shrink-0 overflow-hidden border transition ${
+                            className={`relative shrink-0 overflow-hidden border transition cursor-pointer ${
                               isCurrent
-                                ? "border-[#C5A880] ring-1 ring-[#C5A880]"
-                                : "border-[#202226] opacity-75 hover:opacity-100"
+                                ? "border-[#8C5A3C] ring-1 ring-[#8C5A3C]"
+                                : "border-[#DDD6C8] opacity-80 hover:opacity-100"
                             }`}
                           >
                             <Image
@@ -188,51 +183,50 @@ export default function ProjectsInteractiveIndex({
                 )}
               </div>
 
-              {/* Text side (5 cols) */}
               <div
                 className={`lg:col-span-5 ${
                   index % 2 === 1 ? "lg:order-1" : "lg:order-2"
                 }`}
               >
-                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.25em] text-[#8E8A80]">
+                <div className="flex items-center gap-2 text-xs font-medium text-[#8C5A3C]">
                   <span>
                     {project.location ? `${project.location} · ` : ""}
                     {project.year}
                   </span>
                 </div>
 
-                <h2 className="mt-3 font-serif text-3xl font-light text-[#EBE7DF] sm:text-4xl">
+                <h2 className="mt-2 font-serif text-3xl font-normal text-[#161614] sm:text-4xl">
                   <Link
                     href={`/projects/${project.slug}`}
-                    className="transition hover:text-white"
+                    className="transition hover:text-[#8C5A3C]"
                   >
                     {project.title}
                   </Link>
                 </h2>
 
-                <p className="mt-2 font-mono text-xs text-neutral-400">
+                <p className="mt-2 text-xs font-medium text-[#6B665D]">
                   {project.subtitle}
                 </p>
 
-                <p className="mt-6 text-sm font-light leading-relaxed text-[#EBE7DF]/80 sm:text-base sm:leading-7">
+                <p className="mt-5 text-sm font-light leading-relaxed text-[#5E5A51] sm:text-base sm:leading-7">
                   {project.description}
                 </p>
 
-                <div className="mt-6 flex flex-wrap items-center gap-3 font-mono text-xs text-neutral-400">
-                  <span className="border border-[#202226] bg-[#0B0C0E] px-3 py-1">
-                    {project.photoIds.length} {t("Fotografías en serie", "Photographs in series")}
+                <div className="mt-6 flex flex-wrap items-center gap-2.5 text-xs text-[#5E5A51]">
+                  <span className="border border-[#DDD6C8] bg-[#FAF7F2] px-3 py-1">
+                    {project.photoIds.length} {t("fotografías en serie", "photographs in series")}
                   </span>
-                  <span className="border border-[#202226] bg-[#0B0C0E] px-3 py-1 text-[#8E8A80]">
-                    {t("Modo Papel Museo Disponible", "Museum Paper Reading Mode")}
+                  <span className="border border-[#DDD6C8] bg-[#FAF7F2] px-3 py-1 text-[#6B665D]">
+                    {t("Lectura Papel / Sala Oscura", "Paper & Dark Room Modes")}
                   </span>
                 </div>
 
                 <div className="mt-8 flex items-center gap-6">
                   <Link
                     href={`/projects/${project.slug}`}
-                    className="inline-flex border border-[#EBE7DF] bg-[#EBE7DF] px-7 py-3 font-mono text-xs font-semibold uppercase tracking-[0.25em] text-[#0B0C0E] transition hover:bg-transparent hover:text-white"
+                    className="inline-flex bg-[#161614] px-7 py-3 text-xs font-medium text-[#FAF7F2] transition hover:bg-[#8C5A3C]"
                   >
-                    {t("Abrir Ensayo Completo →", "Open Full Essay →")}
+                    {t("Abrir ensayo completo →", "Open full essay →")}
                   </Link>
                 </div>
               </div>

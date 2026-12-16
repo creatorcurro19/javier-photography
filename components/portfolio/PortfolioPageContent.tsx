@@ -73,19 +73,19 @@ export default function PortfolioPageContent({
   }, [photos, searchQuery, lang]);
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#0B0C0E] pt-28 pb-24 text-[#EBE7DF]">
+    <div className="relative min-h-screen overflow-hidden bg-[#F4F0E8] pt-28 pb-24 text-[#161614]">
       <Container className="relative z-10">
         <header className="max-w-3xl">
-          <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#C5A880]">
-            {t("Galería Fotográfica", "Photography Gallery")} · {photos.length}{" "}
+          <p className="text-xs font-medium text-[#8C5A3C]">
+            {t("Galería fotográfica", "Photography gallery")} · {photos.length}{" "}
             {t("fotos", "photos")}
           </p>
-          <h1 className="mt-2 font-serif text-3xl sm:text-5xl font-light tracking-tight text-[#EBE7DF]">
-            {t("Todas las Fotos", "All Photos")}
+          <h1 className="mt-2 font-serif text-4xl sm:text-5xl font-normal tracking-tight text-[#161614]">
+            {t("Todas las fotos", "All photos")}
           </h1>
-          <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#A39E93] font-light">
+          <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#5E5A51] font-light">
             {t(
-              "Elige un tema arriba, busca por lugar o especie, o toca cualquier foto para abrir su ficha completa.",
+              "Elige un tema abajo, busca por lugar o especie, o toca cualquier foto para abrir su ficha completa.",
               "Choose a theme below, search by place or subject, or select any photograph to open its full sheet."
             )}
           </p>
@@ -98,7 +98,7 @@ export default function PortfolioPageContent({
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="1.6"
-                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#C5A880]/75"
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8C5A3C]"
               >
                 <circle cx="11" cy="11" r="7" />
                 <path d="m20 20-3.5-3.5" strokeLinecap="round" />
@@ -117,7 +117,7 @@ export default function PortfolioPageContent({
                   "Buscar por lugar, especie o equipo (ej. Tenerife, Teide, 600mm, Rally…)",
                   "Search by location, subject, or lens (e.g. Tenerife, Wildlife, 600mm, Rally…)"
                 )}
-                className="w-full border-b border-white/25 bg-transparent py-2.5 pl-9 pr-20 font-sans text-sm text-[#EBE7DF] placeholder-[#7C7870] transition focus:border-[#C5A880] focus:outline-none"
+                className="w-full border-b border-[#BFB7A9] bg-transparent py-2.5 pl-9 pr-20 font-sans text-sm text-[#161614] placeholder-[#8A8378] transition focus:border-[#8C5A3C] focus:outline-none"
               />
               {searchQuery && (
                 <button
@@ -131,14 +131,14 @@ export default function PortfolioPageContent({
                       // Safari rate limit guard
                     }
                   }}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 border border-white/20 px-2.5 py-1 text-[10px] uppercase tracking-wider text-[#C5A880] hover:border-[#C5A880] hover:text-white transition cursor-pointer"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 border border-[#D5CDBA] bg-[#FAF7F2] px-2.5 py-1 text-xs font-medium text-[#161614] hover:border-[#161614] transition cursor-pointer"
                 >
                   {t("Limpiar", "Clear")}
                 </button>
               )}
             </div>
             {searchQuery && (
-              <span className="shrink-0 font-mono text-xs text-[#A39E93]">
+              <span className="shrink-0 text-xs text-[#6B665D]">
                 {displayedPhotos.length}{" "}
                 {displayedPhotos.length === 1
                   ? t("resultado", "result")
@@ -161,54 +161,53 @@ export default function PortfolioPageContent({
           <ExhibitionGallery photos={displayedPhotos} />
         </div>
 
-        {/* Índice Curatorial Completo de las Obras en HTML SSR para descubrimiento directo */}
         <section
           aria-label={t(
             "Índice completo del archivo catalogado",
             "Complete index of the cataloged archive"
           )}
-          className="mt-14 border-t border-white/[0.08] pt-8"
+          className="mt-14 border-t border-[#DDD6C8] pt-8"
         >
           <details className="group">
             <summary className="flex cursor-pointer list-none flex-col justify-between gap-3 sm:flex-row sm:items-center">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.35em] text-[#C5A880]">
+                <p className="text-xs font-medium text-[#8C5A3C]">
                   {t(
-                    `Archivo Fotográfico Completo (${photos.length} Obras)`,
-                    `Complete Photographic Archive (${photos.length} Works)`
+                    `Archivo fotográfico completo (${photos.length} obras)`,
+                    `Complete photographic archive (${photos.length} works)`
                   )}
                 </p>
-                <h2 className="mt-1 font-serif text-2xl font-light text-[#EBE7DF]">
+                <h2 className="mt-1 font-serif text-2xl font-normal text-[#161614]">
                   {t(
-                    "Índice Completo del Archivo por Disciplina",
-                    "Complete Archive Index by Discipline"
+                    "Índice completo del archivo por disciplina",
+                    "Complete archive index by discipline"
                   )}
                 </h2>
               </div>
-              <span className="inline-flex items-center gap-2 border border-white/15 bg-[#0B0C0E] px-4 py-2 font-mono text-[10px] uppercase tracking-[0.25em] text-[#EBE7DF] transition group-hover:border-[#C5A880]">
+              <span className="inline-flex items-center gap-2 border border-[#D5CDBA] bg-[#FAF7F2] px-4 py-2 text-xs font-medium text-[#161614] transition group-hover:border-[#161614]">
                 <span>
                   {t(
                     `Desplegar catálogo (${photos.length} obras)`,
                     `Expand catalog (${photos.length} works)`
                   )}
                 </span>
-                <span className="transition group-open:rotate-45">+</span>
+                <span className="text-[#8C5A3C] transition group-open:rotate-45">+</span>
               </span>
             </summary>
 
-            <div className="mt-8 grid grid-cols-1 gap-10 border-t border-white/[0.08] pt-8 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-8 grid grid-cols-1 gap-10 border-t border-[#DDD6C8] pt-8 md:grid-cols-2 lg:grid-cols-3">
               {buckets.map(({ category, photos: catPhotos }) => {
                 const info = CATEGORY_METADATA[category];
                 return (
                   <div key={category} className="space-y-3">
-                    <div className="border-b border-white/[0.08] pb-2">
+                    <div className="border-b border-[#DDD6C8] pb-2">
                       <Link
                         href={`/portfolio/${category}`}
-                        className="font-serif text-lg font-light text-[#EBE7DF] hover:text-[#C5A880] transition"
+                        className="font-serif text-lg font-normal text-[#161614] hover:text-[#8C5A3C] transition"
                       >
                         {lang === "en" ? info.titleEn : info.title} ({catPhotos.length})
                       </Link>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#8E8A80]">
+                      <p className="text-xs text-[#6B665D]">
                         {lang === "en" ? info.title : info.titleEn}
                       </p>
                     </div>
@@ -219,11 +218,11 @@ export default function PortfolioPageContent({
                           <li key={p.id} className="flex items-baseline justify-between gap-2">
                             <Link
                               href={`/portfolio/${p.slug}`}
-                              className="truncate text-[#8E8A80] hover:text-[#EBE7DF] transition"
+                              className="truncate text-[#5E5A51] hover:text-[#8C5A3C] transition"
                             >
                               {p.title}
                             </Link>
-                            <span className="shrink-0 font-mono text-[10px] text-[#8E8A80]/60">
+                            <span className="shrink-0 text-[11px] text-[#8A8378]">
                               {p.location?.split(",")[0]} · {p.focalLength}
                             </span>
                           </li>

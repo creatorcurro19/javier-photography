@@ -12,18 +12,27 @@ const CURRENCY_LABELS: Record<SiteCurrency, { short: string; label: string }> = 
 
 interface CurrencyToggleProps {
   variant?: "compact" | "pills";
+  surface?: "dark" | "light";
 }
 
-export default function CurrencyToggle({ variant = "compact" }: CurrencyToggleProps) {
+export default function CurrencyToggle({
+  variant = "compact",
+  surface = "light",
+}: CurrencyToggleProps) {
   const { lang, t } = useLanguage();
   const { currency, setCurrency } = useCurrency(lang);
+  const isDark = surface === "dark";
 
   if (variant === "pills") {
     return (
       <div
         role="group"
         aria-label={t("Seleccionar divisa", "Select currency")}
-        className="inline-flex items-center gap-1 rounded-md border border-white/[0.12] bg-[#151618] p-1 font-mono text-[11px]"
+        className={`inline-flex items-center gap-1 rounded border p-1 text-xs ${
+          isDark
+            ? "border-white/15 bg-[#1B1A17]"
+            : "border-[#DDD6C8] bg-[#FAF7F2]"
+        }`}
       >
         {CURRENCY_ORDER.map((code) => (
           <button
@@ -31,10 +40,14 @@ export default function CurrencyToggle({ variant = "compact" }: CurrencyTogglePr
             type="button"
             onClick={() => setCurrency(code)}
             aria-pressed={currency === code}
-            className={`rounded px-2.5 py-1 uppercase tracking-wider transition cursor-pointer ${
+            className={`rounded px-2.5 py-1 text-xs font-medium transition cursor-pointer ${
               currency === code
-                ? "bg-[#C5A880] text-[#0B0C0E] font-semibold"
-                : "text-[#A39E93] hover:text-white"
+                ? isDark
+                  ? "bg-[#F4F0E8] text-[#161614]"
+                  : "bg-[#161614] text-[#FAF7F2]"
+                : isDark
+                ? "text-[#B5AEA1] hover:text-white"
+                : "text-[#6B665D] hover:text-[#161614]"
             }`}
           >
             {CURRENCY_LABELS[code].short}
@@ -56,7 +69,11 @@ export default function CurrencyToggle({ variant = "compact" }: CurrencyTogglePr
         `Cambiar divisa (actual ${CURRENCY_LABELS[currency].label})`,
         `Switch currency (current ${CURRENCY_LABELS[currency].label})`
       )}
-      className="hidden sm:inline-flex min-h-[44px] items-center justify-center border border-white/[0.12] bg-[#151618] px-2.5 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#C5A880] transition hover:border-[#C5A880]/60 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C5A880] cursor-pointer"
+      className={`hidden sm:inline-flex min-h-[42px] items-center justify-center border px-2.5 py-1.5 text-xs font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8C5A3C] cursor-pointer ${
+        isDark
+          ? "border-[#F4F0E8]/20 bg-[#1B1A17]/80 text-[#F4F0E8] hover:border-[#F4F0E8]/45"
+          : "border-[#D5CDBA] bg-[#FAF7F2] text-[#161614] hover:border-[#161614]"
+      }`}
     >
       {CURRENCY_LABELS[currency].short}
     </button>

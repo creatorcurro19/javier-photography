@@ -34,10 +34,10 @@ export default function PrintCardAction({ photo }: PrintCardActionProps) {
           trackEvent("ver_obra_print", { obra: photo.slug, slug: photo.slug });
           setModalOpen(true);
         }}
-        className="inline-flex min-h-[38px] shrink-0 whitespace-nowrap items-center gap-1.5 border border-[#C5A880]/45 px-3 py-1.5 text-xs tracking-wide text-[#EBE7DF] transition hover:border-[#C5A880] hover:bg-[#C5A880] hover:text-[#0B0C0E] cursor-pointer"
+        className="inline-flex min-h-[38px] shrink-0 whitespace-nowrap items-center gap-1.5 border border-[#D5CDBA] bg-[#FAF7F2] px-3 py-1.5 text-xs font-medium text-[#161614] transition hover:border-[#161614] hover:bg-[#161614] hover:text-[#FAF7F2] cursor-pointer"
       >
-        <span className="font-mono whitespace-nowrap">{priceLabel}</span>
-        <span className="opacity-45">·</span>
+        <span className="whitespace-nowrap">{priceLabel}</span>
+        <span className="opacity-40">·</span>
         <span className="whitespace-nowrap">{t("Copia", "Collect")}</span>
       </button>
 

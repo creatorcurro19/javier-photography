@@ -104,9 +104,9 @@ export default function DirectPrintsCatalog({
   );
 
   return (
-    <div id="catalogo-fine-art" className="mt-6 scroll-mt-24">
-      {/* Barra de Filtro abierta y lineal (sin recuadro gris ni cápsulas redondeadas) */}
-      <div className="flex flex-col gap-4 border-y border-white/[0.1] py-4">
+    <div id="catalogo-fine-art" className="mt-6 scroll-mt-24 text-[#161614]">
+      {/* Barra de Filtro abierta y lineal sobre papel algodón */}
+      <div className="flex flex-col gap-4 border-y border-[#DDD6C8] py-4">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
           <button
             type="button"
@@ -114,10 +114,10 @@ export default function DirectPrintsCatalog({
               setActiveCategory("all");
               setVisibleCount(INITIAL_BATCH);
             }}
-            className={`border-b pb-1 text-xs transition cursor-pointer ${
+            className={`border-b-2 pb-1 text-xs font-medium transition cursor-pointer ${
               activeCategory === "all"
-                ? "border-[#C5A880] text-[#F7F4EE]"
-                : "border-transparent text-[#8E8A80] hover:text-white"
+                ? "border-[#8C5A3C] text-[#161614]"
+                : "border-transparent text-[#6B665D] hover:text-[#161614]"
             }`}
           >
             {t(`Todas (${allPhotos.length})`, `All (${allPhotos.length})`)}
@@ -130,10 +130,10 @@ export default function DirectPrintsCatalog({
                 setActiveCategory(cat);
                 setVisibleCount(INITIAL_BATCH);
               }}
-              className={`border-b pb-1 text-xs transition cursor-pointer ${
+              className={`border-b-2 pb-1 text-xs font-medium transition cursor-pointer ${
                 activeCategory === cat
-                  ? "border-[#C5A880] text-[#F7F4EE]"
-                  : "border-transparent text-[#8E8A80] hover:text-white"
+                  ? "border-[#8C5A3C] text-[#161614]"
+                  : "border-transparent text-[#6B665D] hover:text-[#161614]"
               }`}
             >
               {isEn ? CATEGORY_METADATA[cat].titleEn : CATEGORY_METADATA[cat].title}
@@ -141,9 +141,8 @@ export default function DirectPrintsCatalog({
           ))}
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-white/[0.06] pt-3 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-3 border-t border-[#E7E0D3] pt-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap items-center gap-4">
-            {/* Filtro de Orientación (Horizontal / Vertical) */}
             <div
               role="group"
               aria-label={t("Filtrar por orientación", "Filter by orientation")}
@@ -173,8 +172,8 @@ export default function DirectPrintsCatalog({
                   }}
                   className={`border-b pb-0.5 transition cursor-pointer ${
                     orientationFilter === opt.id
-                      ? "border-[#C5A880] text-[#EBE7DF]"
-                      : "border-transparent text-[#8E8A80] hover:text-white"
+                      ? "border-[#8C5A3C] font-medium text-[#161614]"
+                      : "border-transparent text-[#6B665D] hover:text-[#161614]"
                   }`}
                 >
                   {t(opt.labelEs, opt.labelEn)}
@@ -182,15 +181,14 @@ export default function DirectPrintsCatalog({
               ))}
             </div>
 
-            <span className="hidden sm:inline text-white/15">|</span>
+            <span className="hidden sm:inline text-[#CBC3B5]">|</span>
 
-            {/* Filtro por Paleta de Color Dominante */}
             <div
               role="group"
               aria-label={t("Filtrar por paleta de color", "Filter by color palette")}
               className="flex flex-wrap items-center gap-2.5"
             >
-              <span className="text-xs text-[#8E8A80]">
+              <span className="text-xs text-[#6B665D]">
                 {t("Tono:", "Tone:")}
               </span>
               <button
@@ -201,8 +199,8 @@ export default function DirectPrintsCatalog({
                 }}
                 className={`border-b pb-0.5 text-xs transition cursor-pointer ${
                   colorFilter === "all"
-                    ? "border-[#C5A880] text-[#EBE7DF]"
-                    : "border-transparent text-[#8E8A80] hover:text-white"
+                    ? "border-[#8C5A3C] font-medium text-[#161614]"
+                    : "border-transparent text-[#6B665D] hover:text-[#161614]"
                 }`}
               >
                 {t("Todos", "All")}
@@ -223,14 +221,14 @@ export default function DirectPrintsCatalog({
                     }}
                     className={`inline-flex items-center gap-1.5 border-b pb-0.5 text-xs transition cursor-pointer ${
                       isSelected
-                        ? "border-[#C5A880] text-[#F7F4EE]"
-                        : "border-transparent text-[#8E8A80] hover:text-white"
+                        ? "border-[#8C5A3C] font-medium text-[#161614]"
+                        : "border-transparent text-[#6B665D] hover:text-[#161614]"
                     }`}
                   >
                     <span
                       aria-hidden="true"
                       style={{ backgroundColor: tone.swatch }}
-                      className="h-2.5 w-2.5 rounded-full ring-1 ring-white/25"
+                      className="h-2.5 w-2.5 rounded-full ring-1 ring-black/20"
                     />
                     <span className="hidden xl:inline">{label}</span>
                   </button>
@@ -239,22 +237,22 @@ export default function DirectPrintsCatalog({
             </div>
 
             <div className="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
-              <label htmlFor="prints-sort" className="text-xs text-[#8E8A80]">
+              <label htmlFor="prints-sort" className="text-xs text-[#6B665D]">
                 {t("Orden:", "Sort:")}
               </label>
               <select
                 id="prints-sort"
                 value={sortMode}
                 onChange={(e) => setSortMode(e.target.value as SortMode)}
-                className="min-w-0 max-w-full border-b border-white/20 bg-transparent px-1 py-1 text-xs text-[#EBE7DF] focus:border-[#C5A880] focus:outline-none"
+                className="min-w-0 max-w-full border-b border-[#BFB7A9] bg-transparent px-1 py-1 text-xs font-medium text-[#161614] focus:border-[#8C5A3C] focus:outline-none"
               >
-                <option value="curated" className="bg-[#0B0C0E]">
+                <option value="curated" className="bg-[#FAF7F2] text-[#161614]">
                   {t("Selección Coleccionista", "Collector Favorites")}
                 </option>
-                <option value="price-asc" className="bg-[#0B0C0E]">
+                <option value="price-asc" className="bg-[#FAF7F2] text-[#161614]">
                   {t("Precio: menor a mayor", "Price: Low to High")}
                 </option>
-                <option value="price-desc" className="bg-[#0B0C0E]">
+                <option value="price-desc" className="bg-[#FAF7F2] text-[#161614]">
                   {t("Precio: mayor a menor", "Price: High to Low")}
                 </option>
               </select>
@@ -271,7 +269,7 @@ export default function DirectPrintsCatalog({
               }}
               placeholder={t("Buscar obra o lugar...", "Search prints or places...")}
               aria-label={t("Buscar obra para comprar copia Fine Art", "Search artwork to order Fine Art print")}
-              className="w-full border-b border-white/20 bg-transparent px-1 py-1.5 text-xs text-[#EBE7DF] placeholder-[#7C7870] focus:border-[#C5A880] focus:outline-none"
+              className="w-full border-b border-[#BFB7A9] bg-transparent px-1 py-1.5 text-xs text-[#161614] placeholder-[#8A8378] focus:border-[#8C5A3C] focus:outline-none"
             />
             {searchQuery && (
               <button
@@ -280,7 +278,7 @@ export default function DirectPrintsCatalog({
                   setManualQuery("");
                   setVisibleCount(INITIAL_BATCH);
                 }}
-                className="absolute right-1 top-1/2 -translate-y-1/2 font-mono text-xs text-[#8E8A80] hover:text-white cursor-pointer"
+                className="absolute right-1 top-1/2 -translate-y-1/2 text-xs text-[#6B665D] hover:text-[#161614] cursor-pointer"
                 aria-label={t("Limpiar búsqueda", "Clear search")}
               >
                 ✕
@@ -290,10 +288,10 @@ export default function DirectPrintsCatalog({
         </div>
       </div>
 
-      {/* Cuadrícula de Obras sin tarjetas cerradas ni etiquetas encima de las fotografías */}
+      {/* Cuadrícula con paspartú cálido blanco */}
       {visiblePhotos.length === 0 ? (
-        <div className="mt-12 border-t border-white/10 py-12 text-center max-w-xl mx-auto">
-          <h3 className="font-serif text-xl text-[#EBE7DF]">
+        <div className="mt-12 border-t border-[#DDD6C8] py-12 text-center max-w-xl mx-auto">
+          <h3 className="font-serif text-xl text-[#161614]">
             {t(
               "No hay obras disponibles con este criterio",
               "No artworks match this search criteria"
@@ -308,7 +306,7 @@ export default function DirectPrintsCatalog({
               setManualQuery("");
               setVisibleCount(INITIAL_BATCH);
             }}
-            className="mt-5 border border-white/25 px-5 py-2 text-xs text-[#EBE7DF] hover:border-[#C5A880] transition cursor-pointer"
+            className="mt-5 border border-[#D5CDBA] bg-[#FAF7F2] px-5 py-2 text-xs font-medium text-[#161614] hover:border-[#161614] transition cursor-pointer"
           >
             {t("Restablecer filtros →", "Reset filters →")}
           </button>
@@ -329,30 +327,32 @@ export default function DirectPrintsCatalog({
               >
                 <Link
                   href={`/portfolio/${photo.slug}`}
-                  className="relative block w-full overflow-hidden bg-[#121316]"
+                  className="block w-full bg-white border border-[#DFD8CA] p-3 shadow-[0_8px_22px_rgba(22,22,20,0.05)] transition-shadow duration-300 group-hover:shadow-[0_14px_30px_rgba(22,22,20,0.09)]"
                 >
-                  <Image
-                    src={photo.image}
-                    alt={photo.alt}
-                    width={photo.width}
-                    height={photo.height}
-                    loading="lazy"
-                    placeholder="blur"
-                    blurDataURL="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxNicgaGVpZ2h0PScxMCc+PHJlY3Qgd2lkdGg9JzE2JyBoZWlnaHQ9JzEwJyBmaWxsPSclMjMxNTE2MTgnLz48L3N2Zz4="
-                    sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 420px"
-                    quality={85}
-                    className="h-auto w-full transition duration-700 group-hover:scale-[1.02]"
-                  />
+                  <div className="relative w-full overflow-hidden bg-[#EAE4D8]">
+                    <Image
+                      src={photo.image}
+                      alt={photo.alt}
+                      width={photo.width}
+                      height={photo.height}
+                      loading="lazy"
+                      placeholder="blur"
+                      blurDataURL="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxNicgaGVpZ2h0PScxMCc+PHJlY3Qgd2lkdGg9JzE2JyBoZWlnaHQ9JzEwJyBmaWxsPSclMjNFQUU0RDgnLz48L3N2Zz4="
+                      sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 420px"
+                      quality={85}
+                      className="h-auto w-full transition duration-700 group-hover:scale-[1.02]"
+                    />
+                  </div>
                 </Link>
 
                 <div className="mt-3 flex items-baseline justify-between gap-3">
                   <div className="min-w-0">
-                    <h3 className="font-serif text-lg font-light text-[#F7F4EE] transition group-hover:text-white">
-                      <Link href={`/portfolio/${photo.slug}`} className="hover:text-[#C5A880]">
+                    <h3 className="font-serif text-xl font-normal text-[#161614] transition group-hover:text-[#8C5A3C]">
+                      <Link href={`/portfolio/${photo.slug}`} className="hover:text-[#8C5A3C]">
                         {photo.title}
                       </Link>
                     </h3>
-                    <p className="mt-0.5 text-xs text-[#8E8A80]">
+                    <p className="mt-0.5 text-xs text-[#6B665D]">
                       {(isEn ? catMeta?.titleEn : catMeta?.title) ?? photo.category}
                       {" · "}
                       {t(`Ed. ${edTotal}`, `Ed. of ${edTotal}`)}
@@ -360,21 +360,21 @@ export default function DirectPrintsCatalog({
                   </div>
 
                   <div className="shrink-0 text-right">
-                    <span className="block whitespace-nowrap font-serif text-base text-[#C5A880]">
+                    <span className="block whitespace-nowrap font-serif text-lg font-medium text-[#161614]">
                       {t("Desde", "From")} {formatFull(baseEur)}
                     </span>
                     {currency !== "eur" && (
-                      <span className="block whitespace-nowrap font-mono text-[10px] text-[#8E8A80]">
+                      <span className="block whitespace-nowrap text-[11px] text-[#6B665D]">
                         (€{baseEur})
                       </span>
                     )}
                   </div>
                 </div>
 
-                <div className="mt-2.5 flex items-center justify-between gap-3 border-t border-white/[0.06] pt-2.5">
+                <div className="mt-2.5 flex items-center justify-between gap-3 border-t border-[#E7E0D3] pt-2.5">
                   <Link
                     href={`/portfolio/${photo.slug}#adquirir-copia`}
-                    className="text-xs text-[#8E8A80] underline underline-offset-4 decoration-white/20 transition hover:text-[#EBE7DF]"
+                    className="text-xs text-[#5E5A51] underline underline-offset-4 decoration-[#D5CDBA] transition hover:text-[#161614]"
                   >
                     {t("Ver en pared", "View on wall")}
                   </Link>
@@ -388,7 +388,7 @@ export default function DirectPrintsCatalog({
 
       {filteredPhotos.length > visibleCount && (
         <div className="mt-10 flex flex-col items-center justify-center gap-3">
-          <p className="text-xs text-[#8E8A80]">
+          <p className="text-xs text-[#6B665D]">
             {t(
               `Mostrando ${visiblePhotos.length} de ${filteredPhotos.length} láminas disponibles`,
               `Showing ${visiblePhotos.length} of ${filteredPhotos.length} limited-edition prints`
@@ -398,14 +398,14 @@ export default function DirectPrintsCatalog({
             <button
               type="button"
               onClick={() => setVisibleCount((prev) => prev + INITIAL_BATCH)}
-              className="border border-[#C5A880] bg-[#C5A880] px-7 py-2.5 text-xs uppercase tracking-[0.2em] text-[#0B0C0E] font-medium transition hover:bg-[#EBE7DF] hover:border-[#EBE7DF] cursor-pointer"
+              className="bg-[#161614] px-7 py-2.5 text-xs font-medium text-[#FAF7F2] transition hover:bg-[#8C5A3C] cursor-pointer"
             >
               {t("Ver más láminas", "Load more prints")}
             </button>
             <button
               type="button"
               onClick={() => setVisibleCount(filteredPhotos.length)}
-              className="border border-white/20 px-6 py-2.5 text-xs uppercase tracking-[0.18em] text-[#EBE7DF] transition hover:border-white cursor-pointer"
+              className="border border-[#D5CDBA] bg-[#FAF7F2] px-6 py-2.5 text-xs font-medium text-[#161614] transition hover:border-[#161614] cursor-pointer"
             >
               {t(`Ver las ${filteredPhotos.length}`, `View all ${filteredPhotos.length}`)}
             </button>
@@ -413,13 +413,12 @@ export default function DirectPrintsCatalog({
         </div>
       )}
 
-      {/* Nota discreta para coleccionistas y pilotos de Rally Histórico */}
-      <div className="mt-16 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/[0.08] pt-8">
+      <div className="mt-16 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[#DDD6C8] pt-8">
         <div>
-          <p className="font-serif text-lg text-[#EBE7DF]">
+          <p className="font-serif text-xl text-[#161614]">
             {t("Archivo Rally Histórico · Solicitud Privada", "Historic Rally Archive · Private Inquiry")}
           </p>
-          <p className="mt-1 text-xs font-light text-[#8E8A80]">
+          <p className="mt-1 text-xs font-light text-[#5E5A51]">
             {t(
               "¿Buscas una fotografía de competición o rally clásico? Pilotos, equipos y prensa pueden solicitar copias o licencias directamente.",
               "Looking for Classic & Historic Rally photographs? Drivers, teams, and collectors can request bespoke prints or licensing directly."
@@ -429,52 +428,51 @@ export default function DirectPrintsCatalog({
         <div className="flex shrink-0 flex-wrap gap-3">
           <Link
             href="/portfolio/coches-rally"
-            className="border border-white/20 px-4 py-2 text-xs text-[#EBE7DF] transition hover:border-[#C5A880]"
+            className="border border-[#D5CDBA] bg-[#FAF7F2] px-4 py-2 text-xs font-medium text-[#161614] transition hover:border-[#161614]"
           >
             {t("Ver archivo Rally", "View Rally Archive")}
           </Link>
           <Link
             href="/contact?motivo=rally"
             rel="nofollow"
-            className="border border-[#C5A880]/55 px-4 py-2 text-xs text-[#C5A880] transition hover:bg-[#C5A880] hover:text-[#0B0C0E]"
+            className="bg-[#161614] px-4 py-2 text-xs font-medium text-[#FAF7F2] transition hover:bg-[#8C5A3C]"
           >
             {t("Solicitar →", "Inquire →")}
           </Link>
         </div>
       </div>
 
-      {/* Índice SSR completo de todas las láminas en edición limitada */}
-      <details className="mt-8 border-t border-white/[0.08] pt-6">
+      <details className="mt-8 border-t border-[#DDD6C8] pt-6">
         <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="font-serif text-base text-[#EBE7DF]">
+            <p className="font-serif text-lg text-[#161614]">
               {t(`Índice completo de ediciones (${allPhotos.length})`, `Complete print edition index (${allPhotos.length})`)}
             </p>
-            <p className="mt-0.5 text-xs font-light text-[#8E8A80]">
+            <p className="mt-0.5 text-xs font-light text-[#6B665D]">
               {t(
                 "Acceso directo por título, colección y precio base a las fichas con vista en pared a escala.",
                 "Direct index by title, collection, and starting price to every limited edition sheet."
               )}
             </p>
           </div>
-          <span className="text-xs text-[#C5A880] underline underline-offset-4 decoration-white/20">
+          <span className="text-xs font-medium text-[#8C5A3C] underline underline-offset-4 decoration-[#D5CDBA]">
             {t("Desplegar listado +", "Expand list +")}
           </span>
         </summary>
 
-        <ul className="mt-6 grid grid-cols-1 gap-x-6 gap-y-2 border-t border-white/[0.08] pt-6 sm:grid-cols-2 lg:grid-cols-3 text-xs">
+        <ul className="mt-6 grid grid-cols-1 gap-x-6 gap-y-2 border-t border-[#DDD6C8] pt-6 sm:grid-cols-2 lg:grid-cols-3 text-xs">
           {allPhotos.map((raw) => {
             const p = getLocalizedPhoto(raw, lang);
             const priceEur = raw.pricing?.estudio ?? BASE_PRINT_FORMATS.estudio.defaultPrice;
             return (
-              <li key={raw.id} className="flex items-baseline justify-between gap-2 border-b border-white/[0.04] pb-1.5">
+              <li key={raw.id} className="flex items-baseline justify-between gap-2 border-b border-[#E7E0D3] pb-1.5">
                 <Link
                   href={`/portfolio/${raw.slug}`}
-                  className="truncate text-[#D4CEC3] hover:text-[#C5A880] transition"
+                  className="truncate text-[#5E5A51] hover:text-[#8C5A3C] transition"
                 >
                   {p.title}
                 </Link>
-                <span className="shrink-0 font-mono text-[10px] text-[#8E8A80]">
+                <span className="shrink-0 text-xs font-medium text-[#161614]">
                   {formatFull(priceEur)}
                 </span>
               </li>
