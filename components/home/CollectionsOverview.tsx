@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "@/components/ui/LocalizedLink";
 import ChillReveal from "@/components/ui/ChillReveal";
 import Container from "@/components/ui/Container";
+import { AndalusianStarMark } from "@/components/ui/AndalusianMotif";
 import { CATEGORY_METADATA } from "@/types/photo";
 import { useLanguage } from "@/lib/i18n";
 import type { CollectionOverviewItem } from "@/lib/home-data";
@@ -26,8 +27,9 @@ export default function CollectionsOverview({
       <Container className="relative z-10">
         <ChillReveal className="flex flex-col justify-between gap-4 pb-5 border-b border-[#DDD6C8] sm:flex-row sm:items-end">
           <div>
-            <p className="text-xs font-medium text-[#8C5A3C] mb-1.5">
-              {t("Por temas", "By subject")}
+            <p className="inline-flex items-center gap-2 text-xs font-medium text-[#8C5A3C] mb-1.5">
+              <AndalusianStarMark className="h-2.5 w-2.5 text-[#8C5A3C]/70" />
+              <span>{t("Por temas", "By subject")}</span>
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#161614] tracking-tight">
               {t("El archivo completo", "The archive")}

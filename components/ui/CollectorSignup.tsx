@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "@/components/ui/LocalizedLink";
 import Container from "@/components/ui/Container";
+import { AndalusianStarMark } from "@/components/ui/AndalusianMotif";
 import { trackEvent } from "@/lib/analytics";
 import { useLanguage } from "@/lib/i18n";
 
@@ -126,8 +127,9 @@ export default function CollectorSignup({ compact = false }: CollectorSignupProp
         <div className="pt-2">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-6">
-              <p className="mb-1.5 text-xs font-medium text-[#8C5A3C]">
-                {t("Correo, muy de vez en cuando", "Occasional notes")}
+              <p className="mb-1.5 inline-flex items-center gap-2 text-xs font-medium text-[#8C5A3C]">
+                <AndalusianStarMark className="h-2.5 w-2.5 text-[#8C5A3C]/70" />
+                <span>{t("Correo, muy de vez en cuando", "Occasional notes")}</span>
               </p>
               <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#161614] tracking-tight">
                 {t(

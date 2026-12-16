@@ -1,3 +1,5 @@
+import { AndalusianStarMark } from "@/components/ui/AndalusianMotif";
+
 type SectionHeaderProps = {
   label: string;
   title: string;
@@ -15,8 +17,9 @@ export default function SectionHeader({
 }: SectionHeaderProps) {
   return (
     <header className={className}>
-      <p className="mb-2 text-xs font-medium text-[#8C5A3C]">
-        {label}
+      <p className="mb-2 inline-flex items-center gap-2 text-xs font-medium text-[#8C5A3C]">
+        <AndalusianStarMark className="h-2.5 w-2.5 text-[#8C5A3C]/70" />
+        <span>{label}</span>
       </p>
       <h2
         id={headingId}

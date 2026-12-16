@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "@/components/ui/LocalizedLink";
 import TrabajosSection from "@/components/about/TrabajosSection";
+import { AndalusianCenefa, AndalusianStarMark } from "@/components/ui/AndalusianMotif";
 import { TRABAJOS } from "@/data/trabajos";
 import { SITE_SETTINGS } from "@/data/site-config";
 import { useLanguage } from "@/lib/i18n";
@@ -20,11 +21,14 @@ export default function AboutInteractiveStudio() {
       {/* Cabecera y retrato directo sin efectos ni cajas */}
       <section className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-7">
-          <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8C5A3C]">
-            {t(
-              "De Despeñaperros (Jaén) · Vivo en Tenerife",
-              "From Despeñaperros (Andalusia) · Living in Tenerife"
-            )}
+          <p className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.14em] uppercase text-[#8C5A3C]">
+            <AndalusianStarMark className="h-3 w-3 text-[#8C5A3C]/80" />
+            <span>
+              {t(
+                "De Despeñaperros (Jaén) · Vivo en Tenerife",
+                "From Despeñaperros (Andalusia) · Living in Tenerife"
+              )}
+            </span>
           </p>
 
           <h1 className="mt-3 font-serif text-3xl font-normal leading-[1.08] tracking-tight text-[#161614] sm:text-5xl">
@@ -153,6 +157,8 @@ export default function AboutInteractiveStudio() {
           </div>
         </div>
       </section>
+
+      <AndalusianCenefa variant="estrella" className="text-[#8C5A3C]/55" />
 
       <TrabajosSection items={TRABAJOS} />
     </div>

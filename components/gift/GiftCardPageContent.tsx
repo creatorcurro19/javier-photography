@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Container from "@/components/ui/Container";
 import JaralEmblem from "@/components/ui/JaralEmblem";
+import { AndalusianCornerOrnaments } from "@/components/ui/AndalusianMotif";
 import Link from "@/components/ui/LocalizedLink";
 import { getGiftCardFaqs, PRINT_EDITIONS_COUNT } from "@/data/gift-card";
 import { trackEvent } from "@/lib/analytics";
@@ -130,6 +131,7 @@ export default function GiftCardPageContent() {
 
           {/* Vale regalo imprimible */}
           <article className="mt-8 relative overflow-hidden border border-[#DFD8CA] bg-white p-8 sm:p-12 text-center shadow-sm print:border-neutral-800 print:bg-white print:shadow-none">
+            <AndalusianCornerOrnaments className="text-[#8C5A3C]/45" />
             <div className="pointer-events-none absolute inset-3 border border-[#DFD8CA] print:border-neutral-300" />
             <div className="relative z-10 flex flex-col items-center">
               <JaralEmblem className="h-12 w-12 text-[#161614]" />
@@ -236,6 +238,7 @@ export default function GiftCardPageContent() {
           {/* Vista previa interactiva en vivo */}
           <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-4">
             <div className="relative overflow-hidden border border-[#DFD8CA] bg-white p-7 sm:p-8 shadow-sm">
+              <AndalusianCornerOrnaments className="text-[#8C5A3C]/40" />
               <div className="pointer-events-none absolute inset-2.5 border border-[#EEEAE0]" />
               <div className="relative z-10 space-y-6">
                 <div className="flex items-center justify-between gap-3">

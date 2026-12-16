@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "@/components/ui/LocalizedLink";
 import Container from "@/components/ui/Container";
+import { AndalusianBackgroundPattern, AndalusianStarMark } from "@/components/ui/AndalusianMotif";
 import { SITE_SETTINGS } from "@/data/site-config";
 import { useLanguage } from "@/lib/i18n";
 
@@ -13,9 +14,14 @@ export default function CraftAndArtistSection() {
   return (
     <section
       aria-label={t("Sobre Javier Espinosa y el papel", "About Javier Espinosa and print craft")}
-      className="border-t border-[#DDD6C8] bg-[#F4F0E8] py-16 sm:py-24 text-[#161614]"
+      className="relative overflow-hidden border-t border-[#DDD6C8] bg-[#F4F0E8] py-16 sm:py-24 text-[#161614]"
     >
-      <Container>
+      <AndalusianBackgroundPattern
+        variant="laceria"
+        mask="edges"
+        className="text-[#161614] opacity-[0.022]"
+      />
+      <Container className="relative z-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-7 flex flex-col sm:flex-row gap-6 sm:gap-8 items-start">
             {SITE_SETTINGS.showAuthorPortrait && SITE_SETTINGS.authorPortraitUrl && (
@@ -34,11 +40,14 @@ export default function CraftAndArtistSection() {
             )}
 
             <div>
-              <p className="text-xs font-medium text-[#8C5A3C]">
-                {t(
-                  "De Despeñaperros a Tenerife",
-                  "From Andalusia to Tenerife"
-                )}
+              <p className="inline-flex items-center gap-2 text-xs font-medium text-[#8C5A3C]">
+                <AndalusianStarMark className="h-3 w-3 text-[#8C5A3C]/75" />
+                <span>
+                  {t(
+                    "De Despeñaperros a Tenerife",
+                    "From Andalusia to Tenerife"
+                  )}
+                </span>
               </p>
               <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-normal text-[#161614]">
                 {t("Quién hace esto", "Who is behind this")}

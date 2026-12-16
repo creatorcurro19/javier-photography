@@ -20,6 +20,7 @@ import { BASE_PRINT_FORMATS, formatPaperDimensions } from "@/data/formatos";
 import { WORKS_EN } from "@/data/works-en";
 import { trackEvent } from "@/lib/analytics";
 import { useLanguage } from "@/lib/i18n";
+import { AndalusianMicroCenefa } from "@/components/ui/AndalusianMotif";
 import { useCurrency } from "@/lib/currency";
 import { startExpressStripeCheckout } from "@/lib/express-checkout";
 
@@ -262,7 +263,7 @@ export default function CheckoutModal({
     >
       <div className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto border border-[#DDD6C8] bg-[#F4F0E8] p-5 sm:p-10 text-[#161614] shadow-2xl">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#DDD6C8] pb-5">
+        <div className="flex items-center justify-between pb-5">
           <div>
             <p className="text-xs font-medium text-[#8C5A3C]">
               {PAGOS_ACTIVOS
@@ -284,6 +285,8 @@ export default function CheckoutModal({
             ✕
           </button>
         </div>
+
+        <AndalusianMicroCenefa className="mb-1 text-[#8C5A3C]" />
 
         {/* Express 1-Tap Checkout Shortcut when Stripe is Active */}
         {PAGOS_ACTIVOS && (

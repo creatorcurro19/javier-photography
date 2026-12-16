@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { trackEvent } from "@/lib/analytics";
 import { clearCart, getCart } from "@/lib/cart";
+import { AndalusianCornerOrnaments } from "@/components/ui/AndalusianMotif";
 import { useLanguage } from "@/lib/i18n";
 
 export default function PaymentFeedback() {
@@ -74,6 +75,7 @@ export default function PaymentFeedback() {
         className="fixed inset-0 z-[140] flex items-center justify-center p-4 bg-[#121210]/75 backdrop-blur-md animate-fadeIn"
       >
         <div className="relative w-full max-w-xl border border-[#DDD6C8] bg-[#F4F0E8] p-6 sm:p-10 text-center text-[#161614] shadow-2xl">
+          <AndalusianCornerOrnaments className="text-[#8C5A3C]/40" />
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#8C5A3C]/35 bg-[#8C5A3C]/10 text-[#8C5A3C]">
             <svg
               className="h-7 w-7"

@@ -1,6 +1,7 @@
 "use client";
 
 import JaralEmblem from "@/components/ui/JaralEmblem";
+import { AndalusianBackgroundPattern, AndalusianStarMark } from "@/components/ui/AndalusianMotif";
 import Link from "@/components/ui/LocalizedLink";
 import { SITE_CONFIG, SITE_SETTINGS } from "@/data/site-config";
 import { openCookiePreferences } from "@/lib/cookie-consent";
@@ -11,6 +12,11 @@ export default function Footer() {
 
   return (
     <footer className="relative overflow-hidden border-t border-white/[0.08] bg-[#121210] text-[#A9A296] print:hidden">
+      <AndalusianBackgroundPattern
+        variant="sebka"
+        mask="edges"
+        className="text-[#F4F0E8] opacity-[0.032]"
+      />
       <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-10 md:px-16 lg:px-20 xl:px-24 py-14 lg:py-16">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5 space-y-4">
@@ -153,12 +159,15 @@ export default function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/[0.08] pt-6 text-xs text-[#8F897D] sm:flex-row sm:items-center">
-          <p>
-            © {new Date().getFullYear()} JARAL — Javier Espinosa Martínez.{" "}
-            {t(
-              "Archivo fotográfico original protegido por derechos de autor.",
-              "Original Fine Art photographic archive · All rights reserved."
-            )}
+          <p className="inline-flex items-center gap-2">
+            <AndalusianStarMark className="h-3 w-3 text-[#8C5A3C]/70" />
+            <span>
+              © {new Date().getFullYear()} JARAL — Javier Espinosa Martínez.{" "}
+              {t(
+                "Archivo fotográfico original protegido por derechos de autor.",
+                "Original Fine Art photographic archive · All rights reserved."
+              )}
+            </span>
           </p>
           <p className="text-[11px] text-[#A9A296]">
             {t(
