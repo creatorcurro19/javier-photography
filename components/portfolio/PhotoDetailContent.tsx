@@ -124,6 +124,7 @@ export default function PhotoDetailContent({
   const [selectedFormatId, setSelectedFormatId] = useState<PrintFormat["id"]>("estudio");
   const [quickAdded, setQuickAdded] = useState(false);
   const [quickCheckingOut, setQuickCheckingOut] = useState(false);
+  const [quickBuyError, setQuickBuyError] = useState("");
 
   const selectedFormat = formats[selectedFormatId];
   const selectedPriceEur = selectedFormat.price;
@@ -132,6 +133,7 @@ export default function PhotoDetailContent({
 
   const handleQuickAddToBag = () => {
     if (edition.isSoldOut) return;
+    setQuickBuyError("");
     addToCart({
       photoId: rawPhoto.id,
       slug: rawPhoto.slug,
@@ -150,18 +152,22 @@ export default function PhotoDetailContent({
 
   const handleQuickBuyNow = async () => {
     if (edition.isSoldOut) return;
-    const cartItem = addToCart({
-      photoId: rawPhoto.id,
-      slug: rawPhoto.slug,
-      title: rawPhoto.title,
-      image: rawPhoto.image,
-      width: rawPhoto.width,
-      height: rawPhoto.height,
-      category: rawPhoto.category,
-      format: getFormatsForPhoto(rawPhoto, "es")[selectedFormatId],
-      framed: false,
-      quantity: 1,
-    });
+    setQuickBuyError("");
+    const cartItem = addToCart(
+      {
+        photoId: rawPhoto.id,
+        slug: rawPhoto.slug,
+        title: rawPhoto.title,
+        image: rawPhoto.image,
+        width: rawPhoto.width,
+        height: rawPhoto.height,
+        category: rawPhoto.category,
+        format: getFormatsForPhoto(rawPhoto, "es")[selectedFormatId],
+        framed: false,
+        quantity: 1,
+      },
+      { openDrawer: false }
+    );
 
     if (PAGOS_ACTIVOS) {
       setQuickCheckingOut(true);
@@ -173,6 +179,10 @@ export default function PhotoDetailContent({
       });
       setQuickCheckingOut(false);
       if (res.redirected) return;
+      if (res.error) {
+        setQuickBuyError(res.error);
+        return;
+      }
     }
 
     window.dispatchEvent(new Event("open-checkout-direct"));
@@ -352,6 +362,11 @@ export default function PhotoDetailContent({
                 </div>
 
                 <div className="space-y-1.5 border-t border-[#DDD6C8] pt-3 text-xs text-[#5E5A51]">
+                  {quickBuyError && (
+                    <div role="alert" className="mb-2 border border-red-300 bg-red-50 px-3 py-2 text-xs font-medium text-red-800">
+                      {quickBuyError}
+                    </div>
+                  )}
                   <p className="font-medium text-[#8C5A3C]">
                     {t("Díptico / Tríptico: −15 % automático al llevar 2 o más láminas", "Collector Set: automatic 15% off when ordering 2+ prints")}
                   </p>

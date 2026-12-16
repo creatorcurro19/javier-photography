@@ -85,7 +85,11 @@ function upsertCartItem(
   return { updated: [...current, newItem], addedItem: newItem };
 }
 
-export function addToCart(item: NewCartItem): CartItem {
+export function addToCart(
+  item: NewCartItem,
+  options: { openDrawer?: boolean } = {}
+): CartItem {
+  const { openDrawer = true } = options;
   const { updated, addedItem } = upsertCartItem(getCart(), item);
 
   saveCart(updated);
@@ -96,7 +100,7 @@ export function addToCart(item: NewCartItem): CartItem {
     precio: addedItem.unitPrice,
   });
   // Auto open cart drawer when item is added
-  if (typeof window !== "undefined") {
+  if (openDrawer && typeof window !== "undefined") {
     window.dispatchEvent(new Event("open-cart-drawer"));
   }
 

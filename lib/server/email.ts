@@ -44,6 +44,7 @@ export async function sendWithResend(payload: ResendPayload, context: string): P
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
+      signal: AbortSignal.timeout(8000),
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
@@ -78,6 +79,7 @@ export async function relayWithFormSubmit(
   try {
     const res = await fetch(`https://formsubmit.co/ajax/${DESTINATION_EMAIL}`, {
       method: "POST",
+      signal: AbortSignal.timeout(8000),
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json",

@@ -1553,4 +1553,115 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
 
     expect(consoleErrors).toEqual([]);
   });
+
+  test("QA real de compra y móvil: cero desbordes, divisas sincronizadas y checkout con espacios", async ({
+    page,
+  }) => {
+    const consoleErrors: string[] = [];
+    const failedAssets: string[] = [];
+
+    page.on("pageerror", (err) => consoleErrors.push(err.message));
+    page.on("console", (msg) => {
+      if (msg.type() === "error") consoleErrors.push(msg.text());
+    });
+    page.on("response", (res) => {
+      if (res.status() >= 400 && !res.url().includes("/api/")) {
+        failedAssets.push(`${res.status()} ${res.url()}`);
+      }
+    });
+
+    // 1. Auditoría móvil (390×844): cero scroll horizontal y cero imágenes rotas en rutas clave
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const route of [
+      "/",
+      "/en",
+      "/prints",
+      "/en/prints",
+      "/portfolio/mirada-del-lince-boreal",
+      "/en/portfolio/mirada-del-lince-boreal",
+      "/regalar",
+      "/contact",
+      "/condiciones",
+    ]) {
+      await page.goto(route, { waitUntil: "domcontentloaded" });
+      await page.waitForTimeout(150);
+      const layoutAudit = await page.evaluate(() => {
+        const overflow =
+          document.documentElement.scrollWidth - window.innerWidth;
+        const brokenImgs = Array.from(document.querySelectorAll("img"))
+          .filter((img) => img.complete && img.naturalWidth === 0)
+          .map((img) => img.getAttribute("src"));
+        return { overflow, brokenImgs };
+      });
+      expect(layoutAudit.overflow, `Horizontal overflow on ${route}`).toBeLessThanOrEqual(1);
+      expect(layoutAudit.brokenImgs, `Broken images on ${route}`).toEqual([]);
+    }
+
+    // 2. Escritorio (1440×900): cambio de divisa USD -> GBP sincronizado en tarjetas, modal y cesta + email con espacio final
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/en/prints", { waitUntil: "domcontentloaded" });
+
+    const currencyBtn = page.getByRole("button", { name: /Switch currency/i });
+    await expect(currencyBtn).toBeVisible();
+    await currencyBtn.click(); // usd -> gbp
+    await expect(currencyBtn).toContainText("GBP");
+
+    const firstCollectBtn = page
+      .locator("#catalogo-fine-art")
+      .getByRole("button", { name: /Collect/i })
+      .first();
+    await expect(firstCollectBtn).toContainText("£");
+    await firstCollectBtn.click();
+
+    const modal = page.getByRole("dialog");
+    await expect(modal).toBeVisible();
+    await expect(modal).toContainText("£");
+    await modal.getByRole("button", { name: /Increase quantity/i }).click();
+    await expect(modal).toContainText("2");
+    await modal.getByRole("button", { name: /\+ Add to bag/i }).click();
+
+    await expect(page.getByText(/Collector Bag/i)).toBeVisible();
+    await page.getByRole("button", { name: /Request Print Order|Secure Checkout/i }).click();
+
+    // Si abre CheckoutModal en modo reserva local, validar email con espacio final (autofill móvil).
+    // Dejamos pasar POST /api/checkout al servidor real para verificar validación/divisa/Bundle,
+    // y verificamos el payload saneado en /api/order sin depender de formsubmit.co en E2E.
+    let capturedOrderEmail = "";
+    await page.route("**/api/order", async (route) => {
+      const payload = route.request().postDataJSON() as {
+        customer?: { email?: string };
+        orderId?: string;
+        subtotal?: number;
+      };
+      capturedOrderEmail = payload?.customer?.email ?? "";
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          ok: true,
+          provider: "e2e-mock",
+          orderId: payload?.orderId ?? "JE-E2E",
+          subtotal: payload?.subtotal ?? 0,
+        }),
+      });
+    });
+
+    const checkoutTitle = page.locator("#checkout-title");
+    await expect(checkoutTitle).toBeVisible();
+    await expect(page.getByText(/Billed natively in GBP/i)).toBeVisible();
+    await page.locator("#checkout-nombre").fill("QA Collector");
+    await page.locator("#checkout-email").fill("qa-buyer@example.com ");
+    await page.locator("#checkout-pais").fill("United Kingdom");
+    await page.locator("#checkout-dir").fill("350 5th Ave");
+    await page.locator("#checkout-ciudad").fill("London");
+    await page.locator("#checkout-cp").fill("SW1A 1AA");
+    await page.locator("#checkout-privacidad").check();
+    await page.getByRole("button", { name: /Confirm Order|Pay £/i }).click();
+
+    await expect(page.getByText(/Order registered/i)).toBeVisible();
+    expect(capturedOrderEmail).toBe("qa-buyer@example.com");
+
+    expect(failedAssets).toEqual([]);
+    expect(consoleErrors).toEqual([]);
+  });
 });

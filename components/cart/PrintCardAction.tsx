@@ -3,7 +3,8 @@
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import type { Photo } from "@/types/photo";
-import { formatUsdShort, useUsdRate } from "@/lib/currency";
+import { useCurrency } from "@/lib/currency";
+import { getEditionAvailability } from "@/lib/edition";
 import { useLanguage } from "@/lib/i18n";
 import { trackEvent } from "@/lib/analytics";
 
@@ -18,12 +19,13 @@ interface PrintCardActionProps {
 export default function PrintCardAction({ photo }: PrintCardActionProps) {
   const [modalOpen, setModalOpen] = useState(false);
   const { lang, t } = useLanguage();
-  const usdRate = useUsdRate(lang === "en");
+  const { formatShort } = useCurrency(lang);
+  const edition = getEditionAvailability(photo);
 
-  const priceLabel = photo.pricing
-    ? lang === "en"
-      ? formatUsdShort(photo.pricing.estudio, usdRate)
-      : `${photo.pricing.estudio}\u00A0€`
+  const priceLabel = edition.isSoldOut
+    ? t("Agotada", "Sold out")
+    : photo.pricing
+    ? formatShort(photo.pricing.estudio)
     : t("Elegir", "Collect");
 
   return (

@@ -64,8 +64,8 @@ export default function CondicionesPageContent() {
               </h2>
               <p>
                 {t(
-                  "Todas las copias Fine Art se producen bajo pedido individual sobre papel Fine Art profesional de archivo, según la obra seleccionada.",
-                  "All Fine Art prints are produced individually to order on professional archival Fine Art paper, depending on the selected photograph."
+                  "Todas las copias Fine Art se producen bajo pedido individual sobre papel algodón Fine Art mate de archivo, según la obra seleccionada.",
+                  "All prints are produced individually to order on matte archival cotton paper, depending on the selected photograph."
                 )}
               </p>
               <ul className="list-disc space-y-1.5 pl-5 text-[#5E5A51]">

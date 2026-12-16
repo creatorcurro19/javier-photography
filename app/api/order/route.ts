@@ -34,7 +34,7 @@ export async function POST(request: Request) {
     }
 
     const ip = getClientIp(request);
-    const rl = await rateLimitAsync(`order:${ip}`, 6, 10 * 60 * 1000);
+    const rl = await rateLimitAsync(`order:${ip}`, 15, 10 * 60 * 1000);
     if (!rl.ok) {
       return NextResponse.json(
         {
@@ -62,9 +62,7 @@ export async function POST(request: Request) {
     const itemsSummary = items
       .map(
         (it, idx) =>
-          `${idx + 1}. [${it.title}] — ${it.format.name} (${it.format.dimensions}) | ${
-            it.framed ? "CON MARCO MUSEO (+ UV 99%)" : "Lámina suelta"
-          } | Cantidad: ${it.quantity} | Subtotal: ${it.totalPrice} €`
+          `${idx + 1}. [${it.title}] — ${it.format.name} (${it.format.dimensions}) | Lámina sin marco (tubo rígido) | Cantidad: ${it.quantity} | Subtotal: ${it.totalPrice} €`
       )
       .join("\n");
 
@@ -94,7 +92,7 @@ export async function POST(request: Request) {
       `------------------`,
       itemsSummary,
       ``,
-      `SOPORTE: Papel Fine Art profesional de archivo.`,
+      `SOPORTE: Papel algodón Fine Art mate de archivo.`,
       `EDICIÓN: Edición limitada numerada de Javier Espinosa Martínez.`,
     ].join("\n");
 

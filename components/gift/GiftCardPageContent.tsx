@@ -276,7 +276,7 @@ export default function GiftCardPageContent() {
                 </div>
 
                 <div className="flex items-center justify-between text-[11px] font-medium text-[#6B665D]">
-                  <span>{t("Papel Fine Art", "Archival Fine Art Paper")}</span>
+                  <span>{t("Papel algodón Fine Art", "Cotton Archival Paper")}</span>
                   <span className="text-[#8C5A3C]">{t("Válida 12 meses", "Valid 12 months")}</span>
                 </div>
               </div>

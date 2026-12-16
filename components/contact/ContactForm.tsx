@@ -207,8 +207,9 @@ export default function ContactForm() {
       return;
     }
 
+    const trimmedEmail = formData.email.trim();
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!formData.email.trim() || !emailRegex.test(formData.email)) {
+    if (!trimmedEmail || !emailRegex.test(trimmedEmail)) {
       setValidationError(
         t(
           "Por favor, introduzca un correo electrónico válido.",

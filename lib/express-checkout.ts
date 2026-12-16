@@ -43,12 +43,26 @@ export async function startExpressStripeCheckout(params: {
       return { redirected: true };
     }
 
-    if (res.status === 400 && data?.error) {
-      return { redirected: false, error: String(data.error) };
+    if (!res.ok) {
+      return {
+        redirected: false,
+        error:
+          typeof data?.error === "string" && data.error.trim()
+            ? data.error
+            : lang === "en"
+            ? "Could not start secure checkout right now. Please try again or use the order form."
+            : "No pudimos abrir Stripe ahora mismo. Reintenta o usa el formulario directo.",
+      };
     }
 
     return { redirected: false };
   } catch {
-    return { redirected: false };
+    return {
+      redirected: false,
+      error:
+        lang === "en"
+          ? "Connection error starting checkout. Please try again."
+          : "Error de conexión al iniciar el pago. Inténtalo de nuevo.",
+    };
   }
 }

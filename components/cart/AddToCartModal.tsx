@@ -34,20 +34,24 @@ export default function AddToCartModal({
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
   const [checkingOut, setCheckingOut] = useState(false);
+  const [buyError, setBuyError] = useState("");
 
   if (!isOpen || typeof document === "undefined") return null;
 
   const isEn = lang === "en";
   const canonicalFormat = getFormatsForPhoto(rawPhoto, "es")[selectedFormatId];
   const currentFormat = formats[selectedFormatId];
-  const unitPrice = currentFormat.price;
-  const totalPrice = unitPrice * quantity;
-  const qualifiesFreeUsShipping = totalPrice >= FREE_INTL_SHIPPING_THRESHOLD_EUR;
   const edition = getEditionAvailability(rawPhoto);
-  const shortPaper = t("Papel Fine Art profesional · Archivo", "Professional Archival Fine Art Paper");
+  const maxQty = Math.min(10, Math.max(1, edition.remaining));
+  const clampedQty = Math.min(quantity, maxQty);
+  const unitPrice = currentFormat.price;
+  const totalPrice = unitPrice * clampedQty;
+  const qualifiesFreeUsShipping = totalPrice >= FREE_INTL_SHIPPING_THRESHOLD_EUR;
+  const shortPaper = t("Papel algodón Fine Art mate · Archivo", "Matte Archival Cotton Paper");
 
   const handleAdd = () => {
-    if (edition.isSoldOut) return;
+    if (edition.isSoldOut || currentFormat.disabled) return;
+    setBuyError("");
     addToCart({
       photoId: rawPhoto.id,
       slug: rawPhoto.slug,
@@ -58,7 +62,7 @@ export default function AddToCartModal({
       category: rawPhoto.category,
       format: canonicalFormat,
       framed: false,
-      quantity,
+      quantity: clampedQty,
     });
 
     setAdded(true);
@@ -69,19 +73,23 @@ export default function AddToCartModal({
   };
 
   const handleBuyNow = async () => {
-    if (edition.isSoldOut) return;
-    const cartItem = addToCart({
-      photoId: rawPhoto.id,
-      slug: rawPhoto.slug,
-      title: rawPhoto.title,
-      image: rawPhoto.image,
-      width: rawPhoto.width,
-      height: rawPhoto.height,
-      category: rawPhoto.category,
-      format: canonicalFormat,
-      framed: false,
-      quantity,
-    });
+    if (edition.isSoldOut || currentFormat.disabled) return;
+    setBuyError("");
+    const cartItem = addToCart(
+      {
+        photoId: rawPhoto.id,
+        slug: rawPhoto.slug,
+        title: rawPhoto.title,
+        image: rawPhoto.image,
+        width: rawPhoto.width,
+        height: rawPhoto.height,
+        category: rawPhoto.category,
+        format: canonicalFormat,
+        framed: false,
+        quantity: clampedQty,
+      },
+      { openDrawer: false }
+    );
 
     if (PAGOS_ACTIVOS) {
       setCheckingOut(true);
@@ -93,6 +101,10 @@ export default function AddToCartModal({
       });
       setCheckingOut(false);
       if (result.redirected) return;
+      if (result.error) {
+        setBuyError(result.error);
+        return;
+      }
     }
 
     onClose();
@@ -238,8 +250,8 @@ export default function AddToCartModal({
             </p>
             <p className="text-[11px] text-[#5E5A51] font-light leading-relaxed">
               {t(
-                "Impresa en 7–10 días laborables sobre papel Fine Art profesional de archivo y reposición gratuita por daño en tránsito.",
-                "Printed to order in 7–10 business days on professional archival Fine Art paper, with 30-day returns & 100% free replacement if damaged in transit."
+                "Impresa en 7–10 días laborables sobre papel algodón Fine Art mate de archivo y reposición gratuita por daño en tránsito.",
+                "Printed to order in 7–10 business days on matte archival cotton paper, with 30-day returns & 100% free replacement if damaged in transit."
               )}
             </p>
           </div>
@@ -247,44 +259,69 @@ export default function AddToCartModal({
 
         {/* Sticky Quantity & CTA Footer */}
         <div className="shrink-0 border-t border-[#DDD6C8] bg-[#FAF7F2] px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-8 sm:py-5">
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2">
-              <span className="text-xs text-[#6B665D]">
-                {t("Cantidad:", "Qty:")}
-              </span>
-              <div className="flex items-center border border-[#D5CDBA] bg-white">
-                <button
-                  type="button"
-                  onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                  className="px-2.5 py-1 text-xs text-[#5E5A51] hover:text-[#161614] cursor-pointer"
-                  aria-label={t("Reducir cantidad", "Decrease quantity")}
-                >
-                  -
-                </button>
-                <span className="px-2 text-xs font-medium text-[#161614]">{quantity}</span>
-                <button
-                  type="button"
-                  onClick={() => setQuantity(quantity + 1)}
-                  className="px-2.5 py-1 text-xs text-[#5E5A51] hover:text-[#161614] cursor-pointer"
-                  aria-label={t("Aumentar cantidad", "Increase quantity")}
-                >
-                  +
-                </button>
+          {!edition.isSoldOut && (
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <span className="text-xs text-[#6B665D]">
+                  {t("Cantidad:", "Qty:")}
+                </span>
+                <div className="flex items-center border border-[#D5CDBA] bg-white">
+                  <button
+                    type="button"
+                    disabled={clampedQty <= 1}
+                    onClick={() => {
+                      setBuyError("");
+                      setQuantity(Math.max(1, clampedQty - 1));
+                    }}
+                    className="px-2.5 py-1 text-xs text-[#5E5A51] hover:text-[#161614] disabled:opacity-40 cursor-pointer"
+                    aria-label={t("Reducir cantidad", "Decrease quantity")}
+                  >
+                    -
+                  </button>
+                  <span className="px-2 text-xs font-medium text-[#161614]">{clampedQty}</span>
+                  <button
+                    type="button"
+                    disabled={clampedQty >= maxQty}
+                    onClick={() => {
+                      setBuyError("");
+                      setQuantity(Math.min(maxQty, clampedQty + 1));
+                    }}
+                    className="px-2.5 py-1 text-xs text-[#5E5A51] hover:text-[#161614] disabled:opacity-40 cursor-pointer"
+                    aria-label={t("Aumentar cantidad", "Increase quantity")}
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+
+              <div className="text-right">
+                <span className="text-[11px] text-[#6B665D] block">
+                  {t("Total selección", "Total")}
+                </span>
+                <span className="whitespace-nowrap font-serif text-2xl font-normal text-[#161614]">
+                  {formatFull(totalPrice)}
+                </span>
               </div>
             </div>
+          )}
 
-            <div className="text-right">
-              <span className="text-[11px] text-[#6B665D] block">
-                {t("Total selección", "Total")}
-              </span>
-              <span className="whitespace-nowrap font-serif text-2xl font-normal text-[#161614]">
-                {formatFull(totalPrice)}
-              </span>
+          {buyError && (
+            <div role="alert" className="mt-3 border border-red-300 bg-red-50 px-3 py-2 text-xs font-medium text-red-800">
+              {buyError}
             </div>
-          </div>
+          )}
 
           <div className="mt-3.5 flex flex-col gap-2">
-            {PAGOS_ACTIVOS ? (
+            {edition.isSoldOut ? (
+              <Link
+                href={`/contact?motivo=print&obra=${encodeURIComponent(photo.title)}`}
+                rel="nofollow"
+                onClick={onClose}
+                className="w-full border border-[#D5CDBA] bg-white py-3 text-center text-xs font-medium text-[#161614] transition hover:border-[#161614]"
+              >
+                {t("Edición agotada · Consultar prueba de artista →", "Sold out · Inquire artist proof →")}
+              </Link>
+            ) : PAGOS_ACTIVOS ? (
               <>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   <button

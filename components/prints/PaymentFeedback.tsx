@@ -114,8 +114,8 @@ export default function PaymentFeedback() {
               <p>
                 1. <strong className="text-[#161614]">{t("Impresión profesional:", "Fine Art Printing:")}</strong>{" "}
                 {t(
-                  "Copia producida bajo demanda en papel Fine Art profesional de archivo.",
-                  "Printed to order on professional archival Fine Art paper."
+                  "Copia producida bajo demanda en papel algodón Fine Art mate de archivo.",
+                  "Printed to order on matte archival cotton paper."
                 )}
               </p>
               <p>

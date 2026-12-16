@@ -111,8 +111,8 @@ function appendLineItems(
     );
     const finishLabel =
       checkoutLang === "en"
-        ? "Unframed archival Fine Art print · Limited edition"
-        : "Lámina en papel Fine Art profesional de archivo · Edición limitada";
+        ? "Unframed matte archival cotton print · Limited edition"
+        : "Lámina en papel algodón Fine Art mate · Edición limitada";
     const bundleNote = hasBundleDiscount
       ? checkoutLang === "en"
         ? " · Collector Set -15% Applied"
@@ -173,8 +173,8 @@ function appendJaralCheckoutBranding(
   params.append(
     "custom_text[submit][message]",
     isEn
-      ? "Limited edition on archival Fine Art paper · Insured rigid-tube delivery · 30-day return guarantee."
-      : "Edición limitada en papel Fine Art profesional de archivo · Envío asegurado en tubo rígido."
+      ? "Limited edition on matte archival cotton paper · Insured rigid-tube delivery · 30-day return guarantee."
+      : "Edición limitada en papel algodón mate de archivo · Envío asegurado en tubo rígido sin marco."
   );
 }
 
@@ -200,7 +200,7 @@ export async function POST(request: Request) {
     }
 
     const ip = getClientIp(request);
-    const rl = await rateLimitAsync(`checkout:${ip}`, 10, 10 * 60 * 1000);
+    const rl = await rateLimitAsync(`checkout:${ip}`, 30, 10 * 60 * 1000);
     if (!rl.ok) {
       return NextResponse.json(
         {
@@ -287,9 +287,7 @@ export async function POST(request: Request) {
       params.append("origin_context", "web");
       params.append("submit_type", "pay");
       params.append("customer_creation", "if_required");
-      if (!expressRes.hasBundleDiscount) {
-        params.append("allow_promotion_codes", "true");
-      }
+      params.append("allow_promotion_codes", "true");
       params.append("locale", checkoutLang);
       params.append("client_reference_id", expressRes.orderId);
       params.append("phone_number_collection[enabled]", "true");
@@ -492,6 +490,7 @@ export async function POST(request: Request) {
 
       const stripeRes = await fetch("https://api.stripe.com/v1/checkout/sessions", {
         method: "POST",
+        signal: AbortSignal.timeout(12000),
         headers: {
           Authorization: `Bearer ${stripeKey}`,
           "Content-Type": "application/x-www-form-urlencoded",
@@ -507,11 +506,15 @@ export async function POST(request: Request) {
           `[checkout:express] Stripe no creó la sesión (${stripeRes.status}) para ${expressRes.orderId}:`,
           session?.error?.message ?? session
         );
-        return NextResponse.json({
-          ok: true,
-          mode: "reservation",
-          orderId: expressRes.orderId,
-        });
+        return NextResponse.json(
+          {
+            ok: false,
+            error: isEn
+              ? "Unable to open Stripe Checkout right now. Please try again or use the order form."
+              : "No pudimos abrir Stripe ahora mismo. Inténtalo de nuevo o usa el formulario directo.",
+          },
+          { status: 502 }
+        );
       }
 
       return NextResponse.json({
@@ -561,9 +564,7 @@ export async function POST(request: Request) {
     params.append("origin_context", "web");
     params.append("submit_type", "pay");
     params.append("customer_creation", "if_required");
-    if (!orderBundle.hasBundleDiscount) {
-      params.append("allow_promotion_codes", "true");
-    }
+    params.append("allow_promotion_codes", "true");
     params.append("locale", checkoutLang);
     params.append("customer_email", order.customer.email);
     params.append("client_reference_id", order.orderId);
@@ -664,6 +665,7 @@ export async function POST(request: Request) {
 
     const stripeRes = await fetch("https://api.stripe.com/v1/checkout/sessions", {
       method: "POST",
+      signal: AbortSignal.timeout(12000),
       headers: {
         Authorization: `Bearer ${stripeKey}`,
         "Content-Type": "application/x-www-form-urlencoded",
@@ -679,11 +681,15 @@ export async function POST(request: Request) {
         `[checkout] Stripe no creó la sesión (${stripeRes.status}) para ${order.orderId}:`,
         session?.error?.message ?? session
       );
-      return NextResponse.json({
-        ok: true,
-        mode: "reservation",
-        orderId: order.orderId,
-      });
+      return NextResponse.json(
+        {
+          ok: false,
+          error: isEn
+            ? "Could not start card checkout with Stripe right now. You can retry or switch to Studio invoice / reservation."
+            : "No pudimos iniciar el pago con tarjeta en Stripe ahora mismo. Puedes reintentar o elegir transferencia bancaria.",
+        },
+        { status: 502 }
+      );
     }
 
     return NextResponse.json({

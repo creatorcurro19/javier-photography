@@ -8,12 +8,14 @@ import { toggleSavedWork, useSavedWorks } from "@/components/photo/FavoriteButto
 import AddToCartModal from "@/components/cart/AddToCartModal";
 import { useLanguage } from "@/lib/i18n";
 import { getLocalizedPhoto } from "@/lib/i18n-works";
-import { formatUsdShort, useUsdRate } from "@/lib/currency";
+import { useCurrency } from "@/lib/currency";
+import { getEditionAvailability } from "@/lib/edition";
 
 export default function MobilePhotoActionBar({ photo: rawPhoto }: { photo: Photo }) {
   const { lang, t } = useLanguage();
-  const usdRate = useUsdRate(lang === "en");
+  const { formatShort } = useCurrency(lang);
   const photo = getLocalizedPhoto(rawPhoto, lang);
+  const edition = getEditionAvailability(rawPhoto);
   const savedWorks = useSavedWorks();
   const saved = savedWorks.includes(rawPhoto.title);
   const [copied, setCopied] = useState(false);
@@ -125,7 +127,7 @@ export default function MobilePhotoActionBar({ photo: rawPhoto }: { photo: Photo
         </button>
 
         {/* Primary Action */}
-        {photo.prints ? (
+        {photo.prints && !edition.isSoldOut ? (
           <button
             type="button"
             onClick={() => setBuyModalOpen(true)}
@@ -141,15 +143,19 @@ export default function MobilePhotoActionBar({ photo: rawPhoto }: { photo: Photo
                 {PAGOS_ACTIVOS ? t("Lámina · ", "Print · ") : t("Copia · ", "Print · ")}
               </span>
               {t("Desde", "From")}{" "}
-              {lang === "en"
-                ? formatUsdShort(
-                    photo.pricing?.estudio ?? BASE_PRINT_FORMATS.estudio.defaultPrice,
-                    usdRate
-                  )
-                : `${photo.pricing?.estudio ?? BASE_PRINT_FORMATS.estudio.defaultPrice}\u00A0€`}{" "}
+              {formatShort(photo.pricing?.estudio ?? BASE_PRINT_FORMATS.estudio.defaultPrice)}{" "}
               →
             </span>
           </button>
+        ) : photo.prints && edition.isSoldOut ? (
+          <a
+            href="#adquirir-copia"
+            className="flex h-11 min-w-0 flex-1 items-center justify-center gap-1 border border-[#D5CDBA] bg-white px-3 text-xs font-medium text-[#161614] transition hover:border-[#161614]"
+          >
+            <span className="truncate">
+              {t("Edición agotada · Consultar →", "Sold out · Inquire →")}
+            </span>
+          </a>
         ) : (
           <a
             href="#adquirir-copia"

@@ -106,13 +106,26 @@ export default function CheckoutModal({
       return;
     }
 
+    const trimmedCustomer: OrderCustomer = {
+      ...customer,
+      nombre: customer.nombre.trim(),
+      email: customer.email.trim(),
+      telefono: customer.telefono.trim(),
+      direccion: customer.direccion.trim(),
+      ciudad: customer.ciudad.trim(),
+      estado: (customer.estado ?? "").trim() || undefined,
+      codigoPostal: customer.codigoPostal.trim(),
+      pais: customer.pais.trim(),
+      notas: (customer.notas ?? "").trim() || undefined,
+    };
+
     if (
-      !customer.nombre.trim() ||
-      !customer.email.trim() ||
-      !customer.direccion.trim() ||
-      !customer.ciudad.trim() ||
-      !customer.codigoPostal.trim() ||
-      (isUsOrCa && !(customer.estado ?? "").trim())
+      !trimmedCustomer.nombre ||
+      !trimmedCustomer.email ||
+      !trimmedCustomer.direccion ||
+      !trimmedCustomer.ciudad ||
+      !trimmedCustomer.codigoPostal ||
+      (isUsOrCa && !trimmedCustomer.estado)
     ) {
       setError(
         t(
@@ -124,7 +137,7 @@ export default function CheckoutModal({
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(customer.email)) {
+    if (!emailRegex.test(trimmedCustomer.email)) {
       setError(
         t(
           "Por favor indique una dirección de correo electrónico válida.",
@@ -140,7 +153,7 @@ export default function CheckoutModal({
 
     const orderPayload: CartOrder = {
       orderId,
-      customer,
+      customer: trimmedCustomer,
       items,
       subtotal,
       shippingZone,
@@ -161,10 +174,23 @@ export default function CheckoutModal({
           ? await checkoutRes.json().catch(() => null)
           : null;
 
-        if (checkoutRes?.status === 400) {
+        if (!checkoutRes) {
+          setError(
+            t(
+              "Error de conexión con la pasarela de pago. Inténtalo de nuevo o elige transferencia bancaria.",
+              "Connection error starting checkout. Please try again or switch to reservation."
+            )
+          );
+          return;
+        }
+
+        if (!checkoutRes.ok || checkoutData?.ok === false) {
           setError(
             checkoutData?.error ??
-              t("Revisa los datos del pedido.", "Please check your order details.")
+              t(
+                "No pudimos iniciar el pago con tarjeta. Revisa los datos o elige transferencia bancaria.",
+                "Could not start card checkout. Please check your order details or switch to reservation."
+              )
           );
           return;
         }
@@ -399,7 +425,7 @@ export default function CheckoutModal({
             <div className="flex items-center justify-between text-[#5E5A51]">
               <span>{t(`Envío asegurado (${currentZone.label}):`, `Insured shipping (${currentZone.label}):`)}</span>
               <span className={shippingCost === 0 ? "text-[#8C5A3C] font-medium" : ""}>
-                {shippingCost === 0 ? t("GRATIS (0 €)", "FREE ($0)") : fmtMoney(shippingCost)}
+                {shippingCost === 0 ? t("GRATIS", "FREE") : fmtMoney(shippingCost)}
               </span>
             </div>
             <div className="flex items-center justify-between pt-1.5 text-sm">
@@ -410,7 +436,7 @@ export default function CheckoutModal({
             </div>
             {isEn && (
               <p className="pt-1 text-[11px] text-[#6B665D]">
-                Billed natively in USD via Stripe (zero foreign transaction fee on US cards). Promo codes supported on next step.
+                Billed natively in {currency.toUpperCase()} via Stripe. Promo &amp; gift card codes supported on next step.
               </p>
             )}
           </div>
@@ -604,13 +630,13 @@ export default function CheckoutModal({
                       {t("Tarjeta de crédito / débito, Apple Pay, Google Pay", "Credit / Debit Card, Apple Pay, Google Pay")}
                     </span>
                     <span className="text-[11px] font-medium text-[#8C5A3C] border border-[#8C5A3C]/30 px-1.5 py-0.5">
-                      {t("Pago Online Cifrado", "Stripe SSL · USD")}
+                      {t("Pago Online Cifrado", `Stripe SSL · ${currency.toUpperCase()}`)}
                     </span>
                   </div>
                   <p className="mt-1 text-[11px] text-[#5E5A51] leading-relaxed">
                     {t(
                       "Pago seguro instantáneo con tarjeta y códigos promocionales en la pasarela de Stripe. Sin recargos adicionales.",
-                      "Instant encrypted USD checkout via Stripe with Visa, Mastercard, Amex, Apple Pay, Google Pay & promo codes."
+                      `Instant encrypted ${currency.toUpperCase()} checkout via Stripe with Visa, Mastercard, Amex, Apple Pay, Google Pay & promo codes.`
                     )}
                   </p>
                 </div>

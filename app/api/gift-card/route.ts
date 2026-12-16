@@ -59,7 +59,7 @@ export async function POST(request: Request) {
     }
 
     const ip = getClientIp(request);
-    const rl = await rateLimitAsync(`gift-card:${ip}`, 8, 10 * 60 * 1000);
+    const rl = await rateLimitAsync(`gift-card:${ip}`, 20, 10 * 60 * 1000);
     if (!rl.ok) {
       return NextResponse.json(
         {
@@ -193,8 +193,10 @@ export async function POST(request: Request) {
     params.append("branding_settings[button_color]", "#161614");
     params.append("branding_settings[border_style]", "rectangular");
     params.append("branding_settings[font_family]", "inter");
-    params.append("branding_settings[icon][type]", "url");
-    params.append("branding_settings[icon][url]", `${SITE_URL}/icon-512.png`);
+    if (SITE_URL.startsWith("https://")) {
+      params.append("branding_settings[icon][type]", "url");
+      params.append("branding_settings[icon][url]", `${SITE_URL}/icon-512.png`);
+    }
     params.append(
       "custom_text[submit][message]",
       isEn
@@ -244,6 +246,7 @@ export async function POST(request: Request) {
 
     const stripeRes = await fetch("https://api.stripe.com/v1/checkout/sessions", {
       method: "POST",
+      signal: AbortSignal.timeout(12000),
       headers: {
         Authorization: `Bearer ${stripeKey}`,
         "Content-Type": "application/x-www-form-urlencoded",

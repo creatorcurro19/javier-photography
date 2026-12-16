@@ -40,6 +40,7 @@ export default function CartDrawer() {
   const [isOpen, setIsOpen] = useState(false);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [expressLoading, setExpressLoading] = useState(false);
+  const [expressError, setExpressError] = useState("");
   const [confirmedOrderId, setConfirmedOrderId] = useState<string | null>(null);
   const [enWorks, setEnWorks] = useState<Record<string, WorkTranslationEn> | null>(null);
 
@@ -90,6 +91,7 @@ export default function CartDrawer() {
   };
 
   const handleProceedCheckout = async () => {
+    setExpressError("");
     if (PAGOS_ACTIVOS) {
       setExpressLoading(true);
       const res = await startExpressStripeCheckout({
@@ -100,6 +102,10 @@ export default function CartDrawer() {
       });
       setExpressLoading(false);
       if (res.redirected) return;
+      if (res.error) {
+        setExpressError(res.error);
+        return;
+      }
     }
     setCheckoutOpen(true);
   };
@@ -357,8 +363,8 @@ export default function CartDrawer() {
               <div className="border border-[#DDD6C8] bg-[#FAF7F2] p-4 text-xs text-[#5E5A51] space-y-1.5 font-light">
                 <p>
                   {t(
-                    "Ediciones limitadas numeradas sobre papel Fine Art profesional de archivo.",
-                    "Numbered limited editions on professional archival Fine Art paper."
+                    "Ediciones limitadas numeradas sobre papel algodón Fine Art mate de archivo.",
+                    "Numbered limited editions on matte archival cotton paper."
                   )}
                 </p>
                 <p>
@@ -425,6 +431,12 @@ export default function CartDrawer() {
                   </div>
                 </div>
               </div>
+
+              {expressError && (
+                <div role="alert" className="border border-red-300 bg-red-50 px-3 py-2 text-xs font-medium text-red-800">
+                  {expressError}
+                </div>
+              )}
 
               <div className="space-y-2 pt-1">
                 <button

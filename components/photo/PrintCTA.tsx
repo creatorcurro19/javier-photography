@@ -38,6 +38,7 @@ export default function PrintCTA({
   };
   const [added, setAdded] = useState(false);
   const [checkingOut, setCheckingOut] = useState(false);
+  const [buyError, setBuyError] = useState("");
 
   const currentFormat = formats[selectedFormatId];
   const unitPrice = currentFormat.price;
@@ -45,6 +46,7 @@ export default function PrintCTA({
   const edition = getEditionAvailability(rawPhoto);
 
   const handleAddToCart = () => {
+    setBuyError("");
     addToCart({
       photoId: rawPhoto.id,
       slug: rawPhoto.slug,
@@ -63,18 +65,22 @@ export default function PrintCTA({
   };
 
   const handleBuyDirectly = async () => {
-    const cartItem = addToCart({
-      photoId: rawPhoto.id,
-      slug: rawPhoto.slug,
-      title: rawPhoto.title,
-      image: rawPhoto.image,
-      width: rawPhoto.width,
-      height: rawPhoto.height,
-      category: rawPhoto.category,
-      format: getFormatsForPhoto(rawPhoto, "es")[selectedFormatId],
-      framed: false,
-      quantity: 1,
-    });
+    setBuyError("");
+    const cartItem = addToCart(
+      {
+        photoId: rawPhoto.id,
+        slug: rawPhoto.slug,
+        title: rawPhoto.title,
+        image: rawPhoto.image,
+        width: rawPhoto.width,
+        height: rawPhoto.height,
+        category: rawPhoto.category,
+        format: getFormatsForPhoto(rawPhoto, "es")[selectedFormatId],
+        framed: false,
+        quantity: 1,
+      },
+      { openDrawer: false }
+    );
 
     if (PAGOS_ACTIVOS) {
       setCheckingOut(true);
@@ -86,6 +92,10 @@ export default function PrintCTA({
       });
       setCheckingOut(false);
       if (res.redirected) return;
+      if (res.error) {
+        setBuyError(res.error);
+        return;
+      }
     }
 
     window.dispatchEvent(new Event("open-checkout-direct"));
@@ -386,9 +396,15 @@ export default function PrintCTA({
       </div>
 
       {/* Collector Guarantees */}
+      {buyError && (
+        <div role="alert" className="mt-4 border border-red-300 bg-red-50 px-3.5 py-2 text-xs font-medium text-red-800">
+          {buyError}
+        </div>
+      )}
+
       <div className="mt-5 grid grid-cols-1 gap-2.5 border-t border-[#E7E0D3] pt-4 sm:grid-cols-3 text-xs text-[#6B665D]">
         <p>
-          {t("Ediciones limitadas numeradas en papel Fine Art", "Limited numbered editions on archival Fine Art paper")}
+          {t("Ediciones limitadas numeradas en papel algodón mate", "Limited numbered editions on matte archival cotton paper")}
         </p>
         <p>
           {t("Reposición 100% gratis por daño en envío", "100% free replacement if damaged in transit")}

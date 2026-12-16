@@ -132,7 +132,8 @@ function CuratedWallSetCard({
     : formatOptions[selectedFormatId];
 
   const isAnySoldOut = photos.some((p) => getEditionAvailability(p).isSoldOut);
-  const qualifiesFreeShipping = activeFormat.netEur >= FREE_INTL_SHIPPING_THRESHOLD_EUR;
+  const qualifiesFreeShipping =
+    activeFormat.subtotalEur >= FREE_INTL_SHIPPING_THRESHOLD_EUR;
   const discountPct = Math.round(BUNDLE_DISCOUNT_RATE * 100);
   const firstDisabledReason = PRINT_FORMAT_ORDER.map(
     (id) => formatOptions[id]
