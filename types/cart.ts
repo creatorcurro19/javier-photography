@@ -71,7 +71,7 @@ export const SHIPPING_ZONES: Record<ShippingZoneId, ShippingZone> = {
     id: "canarias",
     label: "Tenerife e Islas Canarias",
     cost: 0,
-    taxNote: "Envío en tubo rígido incluido · Reposición gratuita ante cualquier daño en tránsito",
+    taxNote: "Envío en tubo rígido incluido · Impresión bajo pedido (reposición solo por daño acreditado en transporte en 48 h)",
     deliveryDays: "7–10 días producción · 3–6 días entrega en tubo rígido",
   },
   peninsula: {
@@ -79,7 +79,7 @@ export const SHIPPING_ZONES: Record<ShippingZoneId, ShippingZone> = {
     label: "España Peninsular y Baleares",
     cost: 18,
     freeOverEur: FREE_INTL_SHIPPING_THRESHOLD_EUR,
-    taxNote: "+ 18 € envío certificado (Gratis desde 220 €) · Seguimiento y reposición gratuita por daño",
+    taxNote: "+ 18 € envío certificado (Gratis desde 220 €) · Venta final bajo pedido (reposición solo por daño acreditado en 48 h)",
     deliveryDays: "7–10 días producción · 6–10 días entrega certificada",
   },
   europa: {

@@ -707,6 +707,16 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     expect(condEnHtml).not.toContain("30-day return");
     expect(condEnHtml).not.toContain("14-day");
 
+    // Jerarquía H2 en galerías de categoría, descripción completa en /en/about y feed Merchant Center completo
+    const catArchHtml = await (await request.get("/portfolio/arquitectura-urbana")).text();
+    expect(catArchHtml).toContain("<h2");
+    const aboutEnHtml = await (await request.get("/en/about")).text();
+    expect(aboutEnHtml).toContain("Sahara, wildlife, and volcanic landscapes.");
+    const catalogXmlTxt = await (await request.get("/catalog-feed.xml")).text();
+    expect(catalogXmlTxt).toContain("<g:return_policy_label>no-returns-final-sale</g:return_policy_label>");
+    expect(catalogXmlTxt).toContain("<g:country>DE</g:country>");
+    expect(catalogXmlTxt).toContain("<g:country>ES</g:country>");
+
     // Títulos de guías/cuaderno conservan | JARAL y descripciones de serie no se truncan en preposición
     expect(await (await request.get("/guias")).text()).toContain(" | JARAL</title>");
     expect(await (await request.get("/cuaderno/observacion-fauna-600mm")).text()).toContain(" | JARAL</title>");

@@ -16,8 +16,8 @@ import {
 } from "@/lib/photos";
 
 const BASE = SITE_URL;
-const DEFAULT_CATALOG_LAST_MODIFIED = new Date("2026-12-16T17:00:00.000Z");
-const LEGAL_LAST_MODIFIED = new Date("2026-11-17T00:00:00.000Z");
+const DEFAULT_CATALOG_LAST_MODIFIED = new Date("2026-12-16T20:50:00.000Z");
+const LEGAL_LAST_MODIFIED = new Date("2026-12-16T20:50:00.000Z");
 
 function getPhotoLastModified(createdAt?: string, year?: number, nowMs = Date.now()): Date {
   if (createdAt) {

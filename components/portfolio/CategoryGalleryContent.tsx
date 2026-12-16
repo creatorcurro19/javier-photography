@@ -203,14 +203,17 @@ export default function CategoryGalleryContent({
           <CategoryNav activeCategory={category} categories={categoryCounts} />
         </div>
 
-        <div className="mt-8">
+        <section aria-labelledby="gallery-grid-heading" className="mt-8">
+          <h2 id="gallery-grid-heading" className="sr-only">
+            {t(`Obras de ${title}`, `${title} Archive`)}
+          </h2>
           <ExhibitionGallery photos={photos} />
-        </div>
+        </section>
 
         <aside className="mt-14 border-t border-[#DDD6C8] pt-8">
-          <p className="text-xs font-medium text-[#6B665D]">
+          <h2 className="font-serif text-xl font-normal text-[#161614]">
             {t(crossLinks.eyebrowEs, crossLinks.eyebrowEn)}
-          </p>
+          </h2>
           <div className="mt-4 flex flex-wrap gap-3">
             {crossLinks.links.map((item) => (
               <Link

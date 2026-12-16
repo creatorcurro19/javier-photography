@@ -76,47 +76,62 @@ export async function GET(request: Request) {
 
       const description = truncateText(
         isEn
-          ? `${photo.description} ${captureMeta} Limited edition of ${editionTotal} printed on matte archival cotton paper. Shipped unframed in a rigid protective tube worldwide (free US/EU shipping over $${freeThresholdUsd}).`
-          : `${photo.description} ${captureMeta} Edición limitada de ${editionTotal} copias en papel algodón Fine Art mate de archivo. Envío asegurado en tubo rígido sin marco.`,
+          ? `${photo.description} ${captureMeta} Made to order in a limited edition of ${editionTotal} on matte archival cotton paper (final sale; covered for verified transit damage within 48h). Shipped unframed in a rigid tube (free shipping over $${freeThresholdUsd}).`
+          : `${photo.description} ${captureMeta} Impresa bajo pedido en edición limitada de ${editionTotal} copias en papel algodón mate (venta final sin devoluciones salvo daño acreditado en 48 h). Envío asegurado en tubo rígido.`,
         1000
       );
 
       const freeIntl = minEur >= FREE_INTL_SHIPPING_THRESHOLD_EUR;
-      const usShipMajor = freeIntl ? 0 : eurToUsd(29, DEFAULT_EUR_USD_RATE);
+      const intlShipMajor = freeIntl ? 0 : eurToUsd(29, DEFAULT_EUR_USD_RATE);
+      const euShipMajor = freeIntl ? 0 : 29;
       const esShipMajor = freeIntl ? 0 : 18;
+      const esInUsd = freeIntl ? 0 : eurToUsd(18, DEFAULT_EUR_USD_RATE);
       const shippingXml = isEn
-        ? `      <g:min_handling_time>7</g:min_handling_time>
-      <g:max_handling_time>10</g:max_handling_time>
-      <g:shipping>
-        <g:country>US</g:country>
+        ? [
+            ...["US", "CA", "AU"].map(
+              (c) => `      <g:shipping>
+        <g:country>${c}</g:country>
         <g:service>Insured Rigid Tube Delivery</g:service>
-        <g:price>${usShipMajor}.00 USD</g:price>
-        <g:min_transit_time>12</g:min_transit_time>
-        <g:max_transit_time>20</g:max_transit_time>
-      </g:shipping>
-      <g:shipping>
-        <g:country>GB</g:country>
-        <g:service>Insured Rigid Tube Delivery</g:service>
-        <g:price>${usShipMajor}.00 USD</g:price>
-        <g:min_transit_time>10</g:min_transit_time>
-        <g:max_transit_time>14</g:max_transit_time>
-      </g:shipping>
-      <g:shipping>
-        <g:country>CA</g:country>
-        <g:service>Insured Rigid Tube Delivery</g:service>
-        <g:price>${usShipMajor}.00 USD</g:price>
+        <g:price>${intlShipMajor}.00 USD</g:price>
         <g:min_transit_time>12</g:min_transit_time>
         <g:max_transit_time>20</g:max_transit_time>
       </g:shipping>`
-        : `      <g:min_handling_time>7</g:min_handling_time>
-      <g:max_handling_time>10</g:max_handling_time>
-      <g:shipping>
+            ),
+            ...["GB", "DE", "FR", "IT", "NL"].map(
+              (c) => `      <g:shipping>
+        <g:country>${c}</g:country>
+        <g:service>Insured Rigid Tube Delivery</g:service>
+        <g:price>${intlShipMajor}.00 USD</g:price>
+        <g:min_transit_time>10</g:min_transit_time>
+        <g:max_transit_time>14</g:max_transit_time>
+      </g:shipping>`
+            ),
+            `      <g:shipping>
+        <g:country>ES</g:country>
+        <g:service>Insured Rigid Tube Delivery</g:service>
+        <g:price>${esInUsd}.00 USD</g:price>
+        <g:min_transit_time>6</g:min_transit_time>
+        <g:max_transit_time>10</g:max_transit_time>
+      </g:shipping>`,
+          ].join("\n")
+        : [
+            `      <g:shipping>
         <g:country>ES</g:country>
         <g:service>Envío asegurado en tubo rígido</g:service>
         <g:price>${esShipMajor}.00 EUR</g:price>
         <g:min_transit_time>6</g:min_transit_time>
         <g:max_transit_time>10</g:max_transit_time>
-      </g:shipping>`;
+      </g:shipping>`,
+            ...["PT", "FR", "DE", "IT", "GB"].map(
+              (c) => `      <g:shipping>
+        <g:country>${c}</g:country>
+        <g:service>Envío asegurado en tubo rígido</g:service>
+        <g:price>${euShipMajor}.00 EUR</g:price>
+        <g:min_transit_time>10</g:min_transit_time>
+        <g:max_transit_time>14</g:max_transit_time>
+      </g:shipping>`
+            ),
+          ].join("\n");
 
       return `    <item>
       <g:id>${escapeXml(`JE-${photo.id.toUpperCase()}`)}</g:id>
@@ -132,10 +147,13 @@ export async function GET(request: Request) {
       <g:product_type>${escapeXml(`Fine Art Prints > ${catName}`)}</g:product_type>
       <g:material>${escapeXml(isEn ? "Matte Archival Cotton Paper (285-310 gsm)" : "Papel Algodón Fine Art Mate de Archivo")}</g:material>
       <g:shipping_weight>0.6 kg</g:shipping_weight>
+      <g:return_policy_label>no-returns-final-sale</g:return_policy_label>
       <g:identifier_exists>no</g:identifier_exists>
       <g:custom_label_0>${escapeXml(photo.category)}</g:custom_label_0>
       <g:custom_label_1>${escapeXml(`Edition of ${editionTotal}`)}</g:custom_label_1>
       <g:custom_label_2>${escapeXml(photo.featured ? "Featured" : "Archive")}</g:custom_label_2>
+      <g:min_handling_time>7</g:min_handling_time>
+      <g:max_handling_time>10</g:max_handling_time>
 ${shippingXml}
     </item>`;
     })

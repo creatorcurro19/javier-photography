@@ -79,7 +79,7 @@ export function PrintsView({ lang }: { lang: SiteLang }) {
           },
           {
             q: "¿Cómo se protege la lámina y qué ocurre si sufre daños en tránsito?",
-            a: "Todas las fotografías se entregan sin marco, envueltas en papel seda libre de ácido dentro de un tubo rígido de alta densidad (3–4 mm). Si sufriera cualquier daño en el transporte, te enviamos un nuevo ejemplar de reposición sin coste.",
+            a: "Cada copia se imprime bajo pedido y es venta final (sin devoluciones ni cambios de tamaño). Viaja sin marco, en papel seda libre de ácido dentro de un tubo rígido (3–4 mm). Si el tubo y la lámina sufrieran daños físicos en el transporte, envíanos fotos claras en 48 horas para emitir una reposición.",
           },
           {
             q: "¿Por qué cada fotografía tiene un precio y soporte específico?",

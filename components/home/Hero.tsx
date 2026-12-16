@@ -102,7 +102,7 @@ export default function Hero({ slides }: { slides: HeroSlideData[] }) {
             </p>
 
             <h1 className="mt-3 font-serif text-[34px] sm:text-5xl xl:text-[54px] font-normal tracking-tight text-[#161614] leading-[1.04]">
-              {t("Fotos de luz natural,", "Natural-light photography,")}
+              {t("Fotos de luz natural,", "Natural-light photography,")}{" "}
               <span className="block italic text-[#8C5A3C]">
                 {t("impresas una a una", "printed one by one")}
               </span>

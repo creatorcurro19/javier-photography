@@ -730,10 +730,13 @@ export function generateGiftCardProductSchema(lang: SiteLang, tiersEur: number[]
     description: isEn
       ? "Digital gift card redeemable for 12 months on any numbered limited-edition print on matte archival cotton paper."
       : "Tarjeta regalo digital canjeable durante 12 meses en cualquier lámina de edición limitada en papel algodón Fine Art mate de archivo.",
-    image: [absoluteUrl("/icon-512.png")],
-    url,
     brand: { "@type": "Brand", name: "JARAL" },
     category: isEn ? "Gift Cards" : "Tarjetas Regalo",
+    url,
+    image: [
+      absoluteUrl("/images/portfolio/paisajes-documental/mar-de-dunas-al-ocaso.jpg"),
+      absoluteUrl("/images/portfolio/fauna-naturaleza/mirada-del-lince-boreal.jpg"),
+    ],
     offers: {
       "@type": "AggregateOffer",
       priceCurrency: currency,
@@ -819,12 +822,18 @@ export function generateCategoryCollectionSchema(
       numberOfItems: photos.length,
       itemListElement: photos.map((raw, index) => {
         const p = getLocalizedPhoto(raw, lang);
+        const itemUrl = absoluteUrl(localizeHref(`/portfolio/${p.slug}`, lang));
         return {
           "@type": "ListItem",
           position: index + 1,
           name: p.title,
-          url: absoluteUrl(localizeHref(`/portfolio/${p.slug}`, lang)),
-          image: absoluteUrl(p.image),
+          url: itemUrl,
+          item: {
+            "@type": "Photograph",
+            name: p.title,
+            url: itemUrl,
+            image: absoluteUrl(p.image),
+          },
         };
       }),
     },
@@ -883,12 +892,18 @@ export function generateProjectSchema(
       numberOfItems: photos.length,
       itemListElement: photos.map((raw, index) => {
         const p = getLocalizedPhoto(raw, lang);
+        const itemUrl = absoluteUrl(localizeHref(`/portfolio/${p.slug}`, lang));
         return {
           "@type": "ListItem",
           position: index + 1,
           name: p.title,
-          url: absoluteUrl(localizeHref(`/portfolio/${p.slug}`, lang)),
-          image: absoluteUrl(p.image),
+          url: itemUrl,
+          item: {
+            "@type": "Photograph",
+            name: p.title,
+            url: itemUrl,
+            image: absoluteUrl(p.image),
+          },
         };
       }),
     },
@@ -1061,13 +1076,25 @@ export function generateCollectionListSchema({
     mainEntity: {
       "@type": "ItemList",
       numberOfItems: items.length,
-      itemListElement: items.map((item, index) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        name: item.name,
-        url: absoluteUrl(localizeHref(item.path, lang)),
-        ...(item.image ? { image: absoluteUrl(item.image) } : {}),
-      })),
+      itemListElement: items.map((item, index) => {
+        const itemUrl = absoluteUrl(localizeHref(item.path, lang));
+        return {
+          "@type": "ListItem",
+          position: index + 1,
+          name: item.name,
+          url: itemUrl,
+          ...(item.image
+            ? {
+                item: {
+                  "@type": "CreativeWork",
+                  name: item.name,
+                  url: itemUrl,
+                  image: absoluteUrl(item.image),
+                },
+              }
+            : {}),
+        };
+      }),
     },
   };
 }
@@ -1170,12 +1197,20 @@ export function generateHomeShowcaseSchema(
       ? "JARAL Featured Fine Art Prints & Collections"
       : "Obras Destacadas y Láminas Fine Art de JARAL",
     numberOfItems: items.length,
-    itemListElement: items.map((item, idx) => ({
-      "@type": "ListItem",
-      position: idx + 1,
-      name: item.title,
-      url: absoluteUrl(localizeHref(`/portfolio/${item.slug}`, lang)),
-      image: absoluteUrl(item.image),
-    })),
+    itemListElement: items.map((item, idx) => {
+      const itemUrl = absoluteUrl(localizeHref(`/portfolio/${item.slug}`, lang));
+      return {
+        "@type": "ListItem",
+        position: idx + 1,
+        name: item.title,
+        url: itemUrl,
+        item: {
+          "@type": "Photograph",
+          name: item.title,
+          url: itemUrl,
+          image: absoluteUrl(item.image),
+        },
+      };
+    }),
   };
 }

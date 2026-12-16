@@ -27,7 +27,7 @@ export function getAboutMetadata(lang: SiteLang): Metadata {
         : "Javier Espinosa — Natural de Jaén, hoy en Tenerife",
     description:
       lang === "en"
-        ? "Born in Despeñaperros (Sierra Morena, Andalusia) and living in Tenerife. Javier Espinosa creates natural-light photography across wildlife, landscapes, and rallies."
+        ? "Born in Andalusia and based in Tenerife, Javier Espinosa creates natural-light photography across the Sahara, wildlife, and volcanic landscapes."
         : "Javier Espinosa, nacido en Despeñaperros (Sierra Morena, Jaén) y afincado actualmente en Tenerife. Fotografía de luz natural e impresiones Fine Art.",
     path: "/about",
     image:
