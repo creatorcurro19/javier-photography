@@ -407,7 +407,7 @@ export default function PrintCTA({
           {t("Ediciones limitadas numeradas en papel algodón mate", "Limited numbered editions on matte archival cotton paper")}
         </p>
         <p>
-          {t("Reposición 100% gratis por daño en envío", "100% free replacement if damaged in transit")}
+          {t("Bajo pedido (sin devoluciones salvo daño acreditado en envío)", "Final sale · Replaced only if damaged in transit")}
         </p>
         <p>
           {isEn

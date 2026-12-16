@@ -692,8 +692,8 @@ export default function CheckoutModal({
                 {t("Política de Privacidad", "Privacy Policy")}
               </Link>
               {t(
-                " y las condiciones de envío y devolución.",
-                " and 30-day shipping & damage-replacement terms."
+                " y que las obras impresas bajo pedido no admiten devolución salvo daño acreditado en envío.",
+                " and that made-to-order prints are final sale (covered only for verified transit damage)."
               )}
             </label>
           </div>
@@ -702,7 +702,7 @@ export default function CheckoutModal({
             <div className="text-xs text-[#6B665D] text-center sm:text-left">
               <span>
                 {PAGOS_ACTIVOS && paymentMethod === "stripe"
-                  ? t("Pasarela cifrada SSL 256 bits", "256-bit SSL encrypted · 100% damage guarantee")
+                  ? t("Pasarela cifrada SSL 256 bits", "256-bit SSL encrypted · Insured rigid-tube delivery")
                   : t("Pago seguro tras confirmación", "Secure payment after studio confirmation")}
               </span>
               <span className="block text-[11px] text-[#8A8378]">

@@ -359,7 +359,7 @@ export function buildWelcomeSubscriberEmailHtml(params: {
     ${promoBlock}
     ${wallpaperBlock}
     <p style="margin:16px 0 0 0;font-size:13px;color:#8E8A80;">
-      Orders over €220 (~$240 USD) include Free Insured Tracked Air Shipping worldwide and our 100% Free Transit-Damage Replacement Guarantee. Ordering 2+ prints unlocks an automatic 15% Collector Set discount.
+      Orders over €220 (~$240 USD) include Free Insured Tracked Air Shipping worldwide (printed to order, final sale; replaced only for verified transit damage reported within 48 hours). Ordering 2+ prints unlocks an automatic 15% Collector Set discount.
     </p>
   `
     : `

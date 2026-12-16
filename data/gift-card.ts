@@ -17,7 +17,7 @@ export function getGiftCardFaqs(lang: SiteLang): { q: string; a: string }[] {
       },
       {
         q: "How long is the gift code valid, and what about US or EU shipping?",
-        a: "Every gift code remains valid for 12 months from purchase and supports EUR (€), USD ($), and GBP (£). Orders over €220 (~$240 USD) also unlock free insured rigid-tube shipping worldwide, plus 100% free replacement if damaged in transit.",
+        a: "Every gift code remains valid for 12 months from purchase and supports EUR (€), USD ($), and GBP (£). Orders over €220 (~$240 USD) unlock free insured rigid-tube shipping worldwide (prints are final sale and replaced only for verified transit damage reported within 48 hours).",
       },
     ];
   }

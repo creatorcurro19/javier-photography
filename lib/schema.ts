@@ -52,11 +52,7 @@ export function buildMerchantReturnPolicy(lang: SiteLang) {
     "@type": "MerchantReturnPolicy",
     applicableCountry: isEn ? ["US", "CA", "GB", "ES"] : ["ES", "US", "GB", "CA"],
     returnPolicyCountry: "ES",
-    returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-    merchantReturnDays: 30,
-    returnMethod: "https://schema.org/ReturnByMail",
-    returnFees: "https://schema.org/ReturnShippingFees",
-    refundType: "https://schema.org/FullRefund",
+    returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
     merchantReturnLink: absoluteUrl(localizeHref("/condiciones", lang)),
   };
 }

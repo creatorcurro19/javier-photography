@@ -101,11 +101,11 @@ export default function PrintsPageContent({
           </span>
           <span className="hidden sm:inline text-[#CBC3B5]" aria-hidden="true">·</span>
           <span>
-            {t("Devolución 30 días", "30-day returns")}
+            {t("Impresión bajo pedido · Sin devoluciones", "Made to order · Final sale")}
           </span>
           <span className="hidden sm:inline text-[#CBC3B5]" aria-hidden="true">·</span>
           <span>
-            {t("Si el tubo llega golpeado, te mando otra", "Free replacement if damaged")}
+            {t("Reposición solo si llega dañada en transporte", "Replaced only if damaged in transit")}
           </span>
         </div>
 

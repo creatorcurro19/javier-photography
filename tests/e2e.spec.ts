@@ -508,7 +508,8 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     expect(workEsHtml).toContain('name="product:price:amount"');
     expect(workEsHtml).toContain('name="product:price:currency" content="EUR"');
     expect(workEsHtml).toContain('name="product:availability" content="in stock"');
-    expect(workEsHtml).toContain('"merchantReturnDays":30');
+    expect(workEsHtml).toContain("https://schema.org/MerchantReturnNotPermitted");
+    expect(workEsHtml).not.toContain("merchantReturnDays");
 
     const workEn = await request.get("/en/portfolio/mirada-del-lince-boreal");
     expect(workEn.status()).toBe(200);
@@ -521,7 +522,8 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     expect(workEnHtml).toContain("View to scale on wall");
     expect(workEnHtml).toContain("pinterest.com/pin/create/button/");
     expect(workEnHtml).toContain('"priceCurrency":"USD"');
-    expect(workEnHtml).toContain('"merchantReturnDays":30');
+    expect(workEnHtml).toContain("https://schema.org/MerchantReturnNotPermitted");
+    expect(workEnHtml).not.toContain("merchantReturnDays");
 
     // Feed XML debe coincidir exactamente en precio USD con SSR HTML y declarar plazos de envío
     const feedRes = await request.get("/catalog-feed.xml");
@@ -532,10 +534,10 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     expect(feedXml).toContain("<g:min_handling_time>7</g:min_handling_time>");
     expect(feedXml).toContain("<g:max_transit_time>20</g:max_transit_time>");
 
-    // Condiciones/Legal/Contacto: devoluciones transparentes 30 días sin exponer teléfono personal
+    // Condiciones/Legal/Contacto: venta final bajo pedido (sin devoluciones salvo daño acreditado) sin exponer teléfono
     const condEnHtml = await (await request.get("/en/condiciones")).text();
-    expect(condEnHtml).toContain("5–7 business days");
-    expect(condEnHtml).toContain("30 calendar days");
+    expect(condEnHtml).toContain("Final Sale");
+    expect(condEnHtml).toContain("48 hours");
     expect(condEnHtml).not.toContain("680");
 
     // Fauna sin clasificar NO debe mostrar "Conditions: Unspecified"
@@ -694,14 +696,15 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     expect(firstProduct.seller_name).toBe("JARAL");
     expect(firstProduct.enable_search).toBe(true);
     expect(firstProduct.price).toContain("USD");
-    expect(firstProduct.return_window).toBe(30);
+    expect(firstProduct.return_window).toBe(0);
 
     // Integridad global de entidad JSON-LD (#website y #organization presentes en fichas, tienda y guías)
     expect(printsEsHtml).toContain('"@type":["OnlineStore","ArtGallery"]');
     expect(printsEsHtml).toContain('"@type":["WebSite","ArtGallery"]');
     expect(workEnHtml).toContain('"@type":["OnlineStore","ArtGallery"]');
     expect(guiaHtml).toContain('"@type":["OnlineStore","ArtGallery"]');
-    expect(condEnHtml).toContain("30-day return policy");
+    expect(condEnHtml).toContain("MerchantReturnNotPermitted");
+    expect(condEnHtml).not.toContain("30-day return");
     expect(condEnHtml).not.toContain("14-day");
 
     // Títulos de guías/cuaderno conservan | JARAL y descripciones de serie no se truncan en preposición

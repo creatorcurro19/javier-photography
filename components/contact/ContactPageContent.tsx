@@ -30,12 +30,12 @@ export default function ContactPageContent() {
       ),
     },
     {
-      label: t("Envíos, Devoluciones y Garantía", "Shipping & 30-Day Returns"),
-      value: t("Devoluciones 30 días · Ver condiciones", "30-day return policy · View terms"),
+      label: t("Envíos y Política de Venta", "Shipping & Final-Sale Policy"),
+      value: t("Bajo pedido · Ver condiciones", "Made to order · View terms"),
       internalHref: "/condiciones",
       note: t(
-        "Producción 7–10 días hábiles · Reembolso en 5–7 días hábiles · Reposición gratis por daño",
-        "7–10 business days print lead time · 5–7 business days refund · 100% transit damage replacement"
+        "Producción 7–10 días hábiles · Sin devoluciones salvo daño en tránsito acreditado en 48 h",
+        "7–10 business days lead time · No returns unless damaged in transit (photo proof within 48h)"
       ),
     },
     {

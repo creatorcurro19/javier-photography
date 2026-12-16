@@ -96,15 +96,15 @@ export default function LegalPageContent() {
               <p className="text-xs text-[#6B665D]">
                 {t(
                   "Consulta también nuestras ",
-                  "See full details on pricing, insured shipping, and 30-day returns in our "
+                  "See full details on pricing, insured shipping, final-sale terms, and damage coverage in our "
                 )}
                 <Link
                   href="/condiciones"
                   className="font-medium text-[#161614] underline decoration-[#D5CDBA] underline-offset-4 hover:text-[#8C5A3C]"
                 >
                   {t(
-                    "Condiciones de Compra, Envíos y Devoluciones (30 días)",
-                    "Purchasing, Shipping & 30-Day Return Policy"
+                    "Condiciones de Compra, Envíos y Garantía por Daños",
+                    "Purchasing, Shipping & Final-Sale Terms"
                   )}
                 </Link>
                 .
@@ -406,23 +406,23 @@ export default function LegalPageContent() {
                 <span>/</span>
                 <h2>
                   {t(
-                    "Condiciones de Compra, Envío, Desistimiento y Licencias",
-                    "Purchasing, Shipping, Withdrawal & Licensing Terms"
+                    "Condiciones de Compra, Envío, Venta Final y Licencias",
+                    "Purchasing, Shipping, Final-Sale & Licensing Terms"
                   )}
                 </h2>
               </div>
               <p>
                 {t(
-                  "Consulta el detalle completo de producción, envío en tubo rígido, impuestos aplicables, derecho de desistimiento (y excepción en personalizados), devoluciones y términos de licencia en la página específica de ",
-                  "Read the complete terms covering Fine Art production, rigid tube shipping, applicable taxes, right of withdrawal (and custom order exclusions), returns, and reproduction licenses on the dedicated "
+                  "Consulta el detalle completo de producción bajo pedido, envío en tubo rígido, impuestos aplicables, ausencia de devoluciones por cambio de opinión (con excepción de reposición por daño en tránsito acreditado) y términos de licencia en la página específica de ",
+                  "Read the complete terms covering made-to-order Fine Art production, rigid tube shipping, applicable taxes, our final-sale policy (covered only for documented transit damage), and reproduction licenses on the dedicated "
                 )}
                 <Link
                   href="/condiciones"
-                  className="font-medium text-[#8C5A3C] underline underline-offset-4 decoration-[#D5CDBA] hover:text-[#161614]"
+                  className="font-medium text-[#161614] underline underline-offset-4 decoration-[#D5CDBA] hover:text-[#161614]"
                 >
                   {t(
                     "Condiciones de Compra, Envío y Licencias →",
-                    "Shipping, Returns & Licensing Terms →"
+                    "Shipping, Final-Sale & Licensing Terms →"
                   )}
                 </Link>
               </p>

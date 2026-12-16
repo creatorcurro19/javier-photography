@@ -57,7 +57,7 @@ export function buildLlmsSummary(): string {
     `- Digital Gift Cards (12-month validity): ${SITE_URL}/en/regalar`,
     `- Print Price Range: €${ranges.estudio.min}–€${ranges.coleccion.max} (~$${minUsd}–$${maxUsd} USD) across Studio (${BASE_PRINT_FORMATS.estudio.dimensions}), Gallery (${BASE_PRINT_FORMATS.galeria.dimensions}), and Grand Collection (${BASE_PRINT_FORMATS.coleccion.dimensions})`,
     `- Collector Set benefit: Automatic 15% discount when ordering 2 or more prints (Diptych / Triptych)`,
-    `- Production: 7–10 business days · 30-day returns · Free worldwide insured shipping on orders over €220 (~$240 USD)`,
+    `- Production: 7–10 business days · Printed to order (final sale; replaced only for verified transit damage within 48h) · Free worldwide insured shipping on orders over €220 (~$240 USD)`,
     ``,
     `## Curated Wall Sets (${CURATED_WALL_SETS.length} Diptychs & Triptychs · Automatic 15% Off)`,
     ...CURATED_WALL_SETS.map(

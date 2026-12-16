@@ -61,7 +61,7 @@ export function PrintsView({ lang }: { lang: SiteLang }) {
           },
           {
             q: "How are prints packaged, and what if mine arrives damaged?",
-            a: "Every print ships unframed, rolled in acid-free archival tissue inside a crush-proof 3–4 mm protective rigid tube. All shipments are 100% insured—if your tube or print arrives damaged, email a photo within 48 hours for a free replacement.",
+            a: "Every print is made to order and final sale (no returns or size exchanges once printed). Each sheet ships rolled in acid-free archival tissue inside a crush-proof 3–4 mm protective rigid tube. All shipments are insured—if both the tube and print suffer verified transit damage, email clear photos within 48 hours of delivery for a replacement print.",
           },
           {
             q: "How do I frame an unframed print in the US?",

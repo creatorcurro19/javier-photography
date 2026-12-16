@@ -173,8 +173,8 @@ function appendJaralCheckoutBranding(
   params.append(
     "custom_text[submit][message]",
     isEn
-      ? "Limited edition on matte archival cotton paper · Insured rigid-tube delivery · 30-day return guarantee."
-      : "Edición limitada en papel algodón mate de archivo · Envío asegurado en tubo rígido sin marco."
+      ? "Limited edition on matte archival cotton paper · Printed to order (final sale; covered only for verified transit damage)."
+      : "Edición limitada en papel algodón mate · Impresión bajo pedido (sin devoluciones salvo daño acreditado en envío)."
   );
 }
 

@@ -375,8 +375,8 @@ export default function CartDrawer() {
                 </p>
                 <p>
                   {t(
-                    "Reposición 100% gratuita ante cualquier daño en tránsito.",
-                    "100% free replacement if damaged in transit · 30-day returns."
+                    "Producción bajo pedido sin devoluciones (reemplazo solo por daño grave en transporte acreditado en 48 h).",
+                    "Printed to order · Final sale (replaced only for verified transit damage reported within 48 hours)."
                   )}
                 </p>
               </div>

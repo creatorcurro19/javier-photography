@@ -142,75 +142,55 @@ export default function CondicionesPageContent() {
               </ul>
             </section>
 
-            {/* 3. Desistimiento y Devoluciones */}
+            {/* 3. Política de No Devolución y Daños en Tránsito */}
             <section id="desistimiento" className="space-y-3 border-t border-[#DDD6C8] pt-10">
               <h2 className="text-xs font-medium uppercase tracking-[0.14em] text-[#8C5A3C]">
                 {t(
-                  "03 / Devoluciones (30 Días), Reembolsos y Daños en Tránsito",
-                  "03 / 30-Day Returns, Refunds & 100% Transit Damage Guarantee"
+                  "03 / Obras Bajo Pedido: Sin Devoluciones y Garantía por Daños en Tránsito",
+                  "03 / Made-to-Order Final Sale & Verified Transit Damage Policy"
                 )}
               </h2>
               <p>
                 {t(
-                  "Queremos que colecciones con total tranquilidad. De conformidad con el Real Decreto Legislativo 1/2007 (TRLGDCU) y nuestra garantía ampliada de estudio:",
-                  "We want every collector to hang their print with complete confidence:"
+                  "Todas las copias de JARAL se imprimen, revisan y numeran expresamente bajo pedido tras recibir el pago; no mantenemos stock almacenado:",
+                  "Every JARAL print is individually produced, color-checked, and hand-numbered to order after checkout; we do not hold pre-printed stock:"
                 )}
               </p>
               <ul className="list-disc space-y-1.5 pl-5 text-[#5E5A51]">
                 <li>
                   <strong className="font-semibold text-[#161614]">
                     {t(
-                      "Plazo de devolución de 30 días naturales (todos los países):",
-                      "30-Day Return & Exchange Window (Worldwide):"
+                      "Obras bajo pedido — no se admiten devoluciones ni cambios por opinión:",
+                      "Made-to-Order Editions — Final Sale (No Returns or Size Exchanges):"
                     )}
                   </strong>{" "}
                   {t(
-                    "Dispones de 30 días naturales desde la recepción del pedido para solicitar una devolución o cambio de tamaño sobre copias en formatos estándar del catálogo (España, UE, Reino Unido, EE. UU. y resto del mundo), siempre que la lámina no haya sido enmarcada ni doblada y regrese en su tubo rígido protector original sin daños.",
-                    "If a standard catalog print isn't the right fit for your space, you have 30 calendar days from delivery to request a return or size exchange (all destinations), provided the print has not been framed or creased and is returned inside its original rigid protective tube."
-                  )}
-                </li>
-                <li>
-                  <strong className="font-semibold text-[#161614]">
-                    {t("Cómo solicitarla y portes de devolución:", "How to initiate a return & return shipping costs:")}
-                  </strong>{" "}
-                  {t(
-                    `Escríbenos a ${SITE_CONFIG.contactEmail} indicando tu número de pedido (JE-...) para recibir confirmación e instrucciones de envío hacia Puerto de la Cruz (38400, Tenerife, España). En devoluciones voluntarias por cambio de opinión, no cobramos tasa de reposición (0 €) y el cliente asume únicamente el porte certificado de vuelta. Si la copia llega con defecto de laboratorio o daño en tránsito, JARAL asume el 100 % del retorno y la reposición.`,
-                    `Email ${SITE_CONFIG.contactEmail} with your order number (JE-...) within 30 days to receive return authorization and postal instructions for Puerto de la Cruz (38400, Tenerife, Spain). We charge $0 restocking fees: for voluntary change-of-mind returns, the buyer covers tracked return postage inside the original tube; for damaged deliveries or print defects, JARAL covers 100% of return and replacement shipping.`
-                  )}
-                </li>
-                <li>
-                  <strong className="font-semibold text-[#161614]">
-                    {t("Plazo y método de reembolso:", "Refund timing & method:")}
-                  </strong>{" "}
-                  {t(
-                    "Una vez recibido y verificado el tubo de retorno en el estudio, emitimos el reembolso íntegro del importe de la obra al mismo método de pago original utilizado en Stripe en un plazo máximo de 5 a 7 días hábiles.",
-                    "Once the returned print is received and inspected in its original tube, a 100% refund of the artwork price is issued back to your original Stripe payment method within 5–7 business days."
+                    "Al producirse expresamente conforme a tu elección de obra, formato y papel y tratarse de tiradas limitadas numeradas (supuesto legal del Art. 103.c del Real Decreto Legislativo 1/2007), una vez iniciada la impresión no se aceptan devoluciones, reembolsos ni cambios por cambio de opinión o error de medida. Por favor verifica bien las dimensiones de la pared antes de comprar.",
+                    "Because each edition is custom-produced for your chosen photograph and size (Art. 103.c Spanish/EU Consumer Act & international final-sale policy), all sales are final once production begins. We do not accept returns, refunds, or exchanges for change of mind or sizing errors—please check wall measurements carefully before ordering."
                   )}
                 </li>
                 <li>
                   <strong className="font-semibold text-[#161614]">
                     {t(
-                      "Excepción legal en encargos personalizados (Art. 103.c TRLGDCU):",
-                      "Exception for custom bespoke dimensions (Art. 103.c TRLGDCU):"
+                      "Única excepción cubierta — daño físico grave en transporte o defecto de impresión:",
+                      "Strict Exception Covered — Verified Transit Damage or Print Defect:"
                     )}
                   </strong>{" "}
                   {t(
-                    "El derecho de desistimiento no será aplicable a obras producidas bajo especificaciones personalizadas fuera de catálogo (medidas especiales a medida, recortes personalizados o sesiones fotográficas por encargo).",
-                    "Voluntary change-of-mind returns do not apply to non-catalog bespoke specifications (custom dimensions, custom crops, or private commission shoots)."
+                    `Solo sustituimos una copia sin coste si el pedido sufre un daño real durante el envío (tubo aplastado o roto que marque la imagen) o presenta un defecto grave de laboratorio. Para activarlo debes escribirnos en un plazo máximo de 48 horas desde la entrega a ${SITE_CONFIG.contactEmail} con tu referencia (JE-...) adjuntando fotografías nítidas tanto del embalaje/tubo exterior completo con su etiqueta de transporte como del daño en la lámina.`,
+                    `We replace a print strictly if the shipment sustains physical damage during transit (crushed or breached shipping tube affecting the image) or shows a verified print defect. You must notify ${SITE_CONFIG.contactEmail} within 48 hours of delivery quoting your order ID (JE-...) and enclosing clear photos of both the intact outer tube/shipping label and the affected print.`
                   )}
                 </li>
                 <li>
                   <strong className="font-semibold text-[#161614]">
-                    {t("Garantía por daños en tránsito:", "100% Transit damage guarantee:")}
+                    {t(
+                      "Qué no cubre la reposición:",
+                      "What is not covered:"
+                    )}
                   </strong>{" "}
                   {t(
-                    "Si el tubo rígido llegara con daños visibles de transporte que afecten a la lámina, comunícalo en 48 horas adjuntando fotografías del embalaje y de la obra a ",
-                    "Should a shipping tube arrive with visible transit damage affecting the print, notify within 48 hours enclosing photos of the packaging and artwork to "
-                  )}
-                  <span className="font-medium text-[#161614]">{SITE_CONFIG.contactEmail}</span>{" "}
-                  {t(
-                    "para enviar un nuevo ejemplar sin coste alguno.",
-                    "so a free replacement print is dispatched immediately at zero extra cost."
+                    "No se emiten reposiciones ni reembolsos sin prueba fotográfica del daño y del tubo dentro de las 48 horas posteriores a la entrega, ni por daños ocasionados al manipular o enmarcar la lámina fuera del tubo, ni por marcas leves en el margen blanco exterior pensado para quedar oculto bajo el marco o paspartú.",
+                    "No replacements or refunds are issued without photographic proof of both tube and artwork within 48 hours of delivery, for creasing or damage caused during local unrolling/framing, or for minor handling marks along the outer white border intended to sit under a mat or frame."
                   )}
                 </li>
               </ul>

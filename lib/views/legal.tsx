@@ -11,12 +11,12 @@ export function getCondicionesMetadata(lang: SiteLang): Metadata {
     lang,
     title:
       lang === "en"
-        ? "Shipping, Returns & Licensing | JARAL"
+        ? "Shipping, Final Sale & Licensing | JARAL"
         : "Condiciones de Compra y Licencias | JARAL",
     description:
       lang === "en"
-        ? "Terms for limited edition cotton prints: rigid tube shipping worldwide, applicable taxes, 30-day return policy, and image licensing."
-        : "Condiciones generales de venta de láminas en papel algodón en tubo rígido, envío, devoluciones en 30 días y cesión de licencias.",
+        ? "Terms for made-to-order cotton prints: rigid tube shipping worldwide, final-sale policy (covered for verified transit damage), taxes, and licensing."
+        : "Condiciones de venta de láminas impresas bajo pedido en tubo rígido: envío, política de no devolución salvo daño acreditado en tránsito y licencias.",
     path: "/condiciones",
   });
 }

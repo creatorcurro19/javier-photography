@@ -250,8 +250,8 @@ export default function AddToCartModal({
             </p>
             <p className="text-[11px] text-[#5E5A51] font-light leading-relaxed">
               {t(
-                "Impresa en 7–10 días laborables sobre papel algodón Fine Art mate de archivo y reposición gratuita por daño en tránsito.",
-                "Printed to order in 7–10 business days on matte archival cotton paper, with 30-day returns & 100% free replacement if damaged in transit."
+                "Impresa bajo pedido en 7–10 días laborables sobre papel algodón mate. Sin devoluciones ni cambios por opinión; reposición únicamente por daño acreditado en envío.",
+                "Printed to order in 7–10 business days on matte cotton paper. All orders are final sale; replacement applies strictly to verified transit damage reported within 48 hours."
               )}
             </p>
           </div>
