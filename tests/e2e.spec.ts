@@ -1317,4 +1317,91 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     const adminAnalyticsHtml = await adminAnalyticsPage.text();
     expect(adminAnalyticsHtml).toContain("Panel de Gestión");
   });
+
+  test("Curated Gallery Wall Sets (-15%): /prints, /en/prints y /projects/[slug] permiten añadir el set completo en un clic", async ({
+    page,
+    request,
+  }) => {
+    const consoleErrors: string[] = [];
+    page.on("pageerror", (err) => consoleErrors.push(err.message));
+
+    // 1. Verificar SSR en /prints (3 sets) y /en/prints
+    for (const url of ["/prints", "/en/prints"]) {
+      const res = await request.get(url);
+      expect(res.status()).toBe(200);
+      const html = await res.text();
+      expect(html).toContain('data-curated-set="silencio-del-desierto-trio"');
+      expect(html).toContain('data-curated-set="canarios-tenerife-diptico"');
+      expect(html).toContain('data-curated-set="marrakech-arquitectura-trio"');
+    }
+
+    // 2. Verificar SSR en las 3 series enlazadas desde Pinterest (+ serie sin set)
+    const seriesExpectations = [
+      {
+        url: "/en/projects/silencio-del-desierto",
+        expectedSet: "silencio-del-desierto-trio",
+        expectedTitle: "The Silence of the Desert",
+      },
+      {
+        url: "/en/projects/biodiversidad-canaria",
+        expectedSet: "canarios-tenerife-diptico",
+        expectedTitle: "Atlantic Canaries in Golden Light",
+      },
+      {
+        url: "/en/projects/medina-y-kasbah",
+        expectedSet: "marrakech-arquitectura-trio",
+        expectedTitle: "Marrakech Geometry &amp; Shadow",
+      },
+    ];
+
+    for (const item of seriesExpectations) {
+      const res = await request.get(item.url);
+      expect(res.status()).toBe(200);
+      const html = await res.text();
+      expect(html).toContain(`data-curated-set="${item.expectedSet}"`);
+      expect(html).toContain(item.expectedTitle);
+    }
+
+    const noSetRes = await request.get("/projects/custodios");
+    expect(noSetRes.status()).toBe(200);
+    expect(await noSetRes.text()).not.toContain("data-curated-set=");
+
+    // 3. Flujo real en navegador sobre /prints: restricción de Marrakech y 1-click set en Sáhara
+    await page.goto("/prints", { waitUntil: "domcontentloaded" });
+
+    const marrakechCard = page.locator(
+      '[data-curated-set="marrakech-arquitectura-trio"]'
+    );
+    await expect(marrakechCard).toBeVisible();
+    await expect(
+      marrakechCard.getByRole("button", { name: /Gran Colección/i })
+    ).toBeDisabled();
+
+    const saharaCard = page.locator(
+      '[data-curated-set="silencio-del-desierto-trio"]'
+    );
+    await expect(saharaCard).toBeVisible();
+    await saharaCard.getByRole("button", { name: /Estudio/i }).click();
+    // 145 + 145 + 150 = 440 -> -15% = 374 €
+    await expect(saharaCard).toContainText("374");
+
+    await saharaCard
+      .getByRole("button", { name: /Añadir set completo \(3 obras\)/i })
+      .click();
+
+    // CartDrawer se abre con los 3 ítems y el descuento de Pack Coleccionista (-15 %)
+    await expect(page.getByText(/Pack Coleccionista activo/i)).toBeVisible();
+    await expect(page.getByRole("button", { name: /Pagar|Solicitar/i })).toBeVisible();
+    const cartStorage = await page.evaluate(() =>
+      JSON.parse(localStorage.getItem("javier_fine_art_cart") || "[]")
+    );
+    expect(cartStorage).toHaveLength(3);
+    expect(cartStorage.map((i: { slug: string }) => i.slug)).toEqual([
+      "sombras-del-erg-en-vertical",
+      "curva-y-sombra-en-el-sahara",
+      "cruce-de-huellas-en-el-sahara",
+    ]);
+
+    expect(consoleErrors).toEqual([]);
+  });
 });

@@ -7,6 +7,7 @@ import {
   AndalusianCenefa,
 } from "@/components/ui/AndalusianMotif";
 import ExhibitionGallery from "@/components/portfolio/ExhibitionGallery";
+import CuratedWallSetsSection from "@/components/prints/CuratedWallSetsSection";
 import ProjectEssayContainer from "@/components/portfolio/ProjectEssayContainer";
 import { useLanguage } from "@/lib/i18n";
 import { getLocalizedProject } from "@/lib/i18n-works";
@@ -116,6 +117,11 @@ export default function ProjectDetailContent({
               <span>{t("Canon EOS R7 · Luz Natural", "Canon EOS R7 · Natural Light")}</span>
             </div>
           </header>
+
+          <CuratedWallSetsSection
+            allPhotos={projectPhotos}
+            filterProjectSlug={rawProject.slug}
+          />
 
           <AndalusianCenefa
             variant="estrella"

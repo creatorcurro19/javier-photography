@@ -50,16 +50,15 @@ export function saveCart(items: CartItem[]): void {
   }
 }
 
-export function addToCart(
-  item: Omit<CartItem, "id" | "unitPrice" | "totalPrice">
-): CartItem {
-  const current = getCart();
+type NewCartItem = Omit<CartItem, "id" | "unitPrice" | "totalPrice">;
+
+function upsertCartItem(
+  current: CartItem[],
+  item: NewCartItem
+): { updated: CartItem[]; addedItem: CartItem } {
   const unitPrice = item.format.price;
   const itemId = `${item.slug}-${item.format.id}-print`;
-
   const existingIndex = current.findIndex((i) => i.id === itemId);
-
-  let updated: CartItem[];
 
   if (existingIndex >= 0) {
     const existing = current[existingIndex];
@@ -71,32 +70,62 @@ export function addToCart(
       quantity: newQty,
       totalPrice: unitPrice * newQty,
     };
-    updated = [...current];
+    const updated = [...current];
     updated[existingIndex] = updatedItem;
-  } else {
-    const newItem: CartItem = {
-      ...item,
-      framed: false,
-      id: itemId,
-      unitPrice,
-      totalPrice: unitPrice * item.quantity,
-    };
-    updated = [...current, newItem];
+    return { updated, addedItem: updatedItem };
   }
+
+  const newItem: CartItem = {
+    ...item,
+    framed: false,
+    id: itemId,
+    unitPrice,
+    totalPrice: unitPrice * item.quantity,
+  };
+  return { updated: [...current, newItem], addedItem: newItem };
+}
+
+export function addToCart(item: NewCartItem): CartItem {
+  const { updated, addedItem } = upsertCartItem(getCart(), item);
 
   saveCart(updated);
   trackEvent("anadir_cesta", {
     obra: item.slug,
     formato: item.format.id,
-    enmarcado: item.framed,
-    precio: unitPrice,
+    enmarcado: false,
+    precio: addedItem.unitPrice,
   });
   // Auto open cart drawer when item is added
   if (typeof window !== "undefined") {
     window.dispatchEvent(new Event("open-cart-drawer"));
   }
 
-  return updated.find((i) => i.id === itemId)!;
+  return addedItem;
+}
+
+export function addManyToCart(items: NewCartItem[]): CartItem[] {
+  if (items.length === 0) return [];
+  let updated = getCart();
+  const addedItems: CartItem[] = [];
+
+  for (const item of items) {
+    const result = upsertCartItem(updated, item);
+    updated = result.updated;
+    addedItems.push(result.addedItem);
+    trackEvent("anadir_cesta", {
+      obra: item.slug,
+      formato: item.format.id,
+      enmarcado: false,
+      precio: result.addedItem.unitPrice,
+    });
+  }
+
+  saveCart(updated);
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new Event("open-cart-drawer"));
+  }
+
+  return addedItems;
 }
 
 export function removeFromCart(itemId: string): void {

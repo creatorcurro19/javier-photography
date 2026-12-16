@@ -4,6 +4,7 @@ import { Suspense, useState } from "react";
 import Link from "@/components/ui/LocalizedLink";
 import Container from "@/components/ui/Container";
 import CollectorSignup from "@/components/ui/CollectorSignup";
+import CuratedWallSetsSection from "@/components/prints/CuratedWallSetsSection";
 import DirectPrintsCatalog from "@/components/prints/DirectPrintsCatalog";
 import PaymentFeedback from "@/components/prints/PaymentFeedback";
 import { getPlazos } from "@/data/plazos";
@@ -112,8 +113,14 @@ export default function PrintsPageContent({
           </span>
         </div>
 
-        {/* Enlaces contextuales a las Guías Fine Art */}
+        {/* Enlaces contextuales a Sets y Guías Fine Art */}
         <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-[#8E8A80]">
+          <a
+            href="#sets"
+            className="text-[#E5D3B3] underline decoration-[#C5A880]/45 underline-offset-4 hover:text-white hover:decoration-[#C5A880]"
+          >
+            {t("Dípticos y Trípticos (−15 %) ↓", "Gallery Wall Sets (15% Off) ↓")}
+          </a>
           <Link
             href="/guias/guia-tamanos-sobre-sofa"
             className="underline decoration-white/20 underline-offset-4 hover:text-white hover:decoration-[#C5A880]"
@@ -221,6 +228,9 @@ export default function PrintsPageContent({
             </div>
           </div>
         )}
+
+        {/* Sets curados de pared (Dípticos y Trípticos con −15 % automático) */}
+        <CuratedWallSetsSection allPhotos={printable} />
 
         {/* Catálogo de Compra Directa 100% presente en SSR HTML */}
         <DirectPrintsCatalog allPhotos={printable} />
