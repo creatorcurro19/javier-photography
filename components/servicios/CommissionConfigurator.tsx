@@ -134,14 +134,14 @@ export default function CommissionConfigurator() {
       <div className="flex flex-col justify-between gap-4 border-b border-[#DDD6C8] pb-6 sm:flex-row sm:items-end">
         <div>
           <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#8C5A3C]">
-            {t("Planificador Interactivo de Proyecto", "Interactive Assignment Brief Builder")}
+            {t("Para ir al grano", "Quick brief builder")}
           </p>
           <h2 className="mt-2 font-serif text-3xl font-normal text-[#161614] sm:text-4xl">
-            {t("Configura el alcance de tu encargo", "Configure your commission scope")}
+            {t("Prepara los datos de lo que buscas", "Put together what you have in mind")}
           </h2>
         </div>
         <span className="text-xs font-medium text-[#6B665D]">
-          {t("Prepara tu solicitud en 3 pasos →", "Prepare your brief in 3 steps →")}
+          {t("Tres clics y lo mandas →", "Three clicks to send →")}
         </span>
       </div>
 
@@ -151,7 +151,7 @@ export default function CommissionConfigurator() {
           {/* Step 1 */}
           <div>
             <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#6B665D]">
-              {t("01 · Selecciona la Disciplina del Encargo", "01 · Select Commission Discipline")}
+              {t("01 · Qué tipo de fotos necesitas", "01 · What kind of shoot")}
             </p>
             <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               {SCOPES.map((scope) => {
@@ -264,7 +264,7 @@ export default function CommissionConfigurator() {
             <div className="mt-6 space-y-3 border-t border-[#DDD6C8] pt-5 text-xs">
               <div>
                 <span className="block text-xs font-medium uppercase tracking-[0.1em] text-[#8A8378]">
-                  {t("Despliegue Óptico Previsto", "Planned Optical Kit")}
+                  {t("Objetivo que llevaría", "Lenses I carry")}
                 </span>
                 <span className="mt-0.5 block font-medium text-[#161614]">
                   {lang === "en" ? currentScope.opticalKitEn : currentScope.opticalKitEs}
@@ -272,7 +272,7 @@ export default function CommissionConfigurator() {
               </div>
               <div>
                 <span className="block text-xs font-medium uppercase tracking-[0.1em] text-[#8A8378]">
-                  {t("Escala Temporal", "Time Scale")}
+                  {t("Tiempo de sesión", "Shoot length")}
                 </span>
                 <span className="mt-0.5 block font-medium text-[#161614]">
                   {lang === "en" ? currentDurationObj.en : currentDurationObj.es}
@@ -280,19 +280,19 @@ export default function CommissionConfigurator() {
               </div>
               <div>
                 <span className="block text-xs font-medium uppercase tracking-[0.1em] text-[#8A8378]">
-                  {t("Plazo de Entrega", "Delivery Timeline")}
+                  {t("Cuándo las tendrías", "Delivery timing")}
                 </span>
                 <span className="mt-0.5 block font-medium text-[#161614]">{currentScope.getTurnaround(lang)}</span>
               </div>
               <div>
                 <span className="block text-xs font-medium uppercase tracking-[0.1em] text-[#8A8378]">
                   {t(
-                    `Entregables Seleccionados (${selectedDeliverables.length})`,
-                    `Selected Deliverables (${selectedDeliverables.length})`
+                    `Qué incluye (${selectedDeliverables.length})`,
+                    `Included (${selectedDeliverables.length})`
                   )}
                 </span>
                 <span className="mt-0.5 block text-[#4E4A42]">
-                  {deliverableLabels.join(" · ") || t("A definir en consulta", "To be defined upon inquiry")}
+                  {deliverableLabels.join(" · ") || t("A concretar hablando", "We'll sort it by email")}
                 </span>
               </div>
             </div>
@@ -304,7 +304,7 @@ export default function CommissionConfigurator() {
               onClick={handleLaunchBrief}
               className="w-full bg-[#161614] px-6 py-3.5 text-sm font-medium text-[#FAF7F2] transition hover:bg-[#8C5A3C] cursor-pointer"
             >
-              {t("Solicitar Presupuesto con esta Ficha →", "Request Quote from this Brief →")}
+              {t("Mandar esto por correo →", "Send this by email →")}
             </button>
           </div>
         </div>

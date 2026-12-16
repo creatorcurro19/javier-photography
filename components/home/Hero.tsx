@@ -212,19 +212,22 @@ export default function Hero({ slides }: { slides: HeroSlideData[] }) {
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div className="max-w-xl text-left">
             <p className="mb-2.5 text-xs text-[#E2DAD0]/85 [text-shadow:0_1px_10px_rgba(0,0,0,0.65)]">
-              {t("Tenerife · Fotografía de Javier Espinosa", "Tenerife · Photography by Javier Espinosa")}
+              {t(
+                "Javier Espinosa · Tenerife · Luz real y naturaleza",
+                "Javier Espinosa · Tenerife · Natural light"
+              )}
             </p>
             <h1 className="font-serif text-3xl sm:text-5xl md:text-[56px] font-normal tracking-tight text-[#FAF7F2] leading-[1.04] [text-shadow:0_2px_20px_rgba(0,0,0,0.65)]">
               {t(
-                "Luz real y naturaleza, en papel de museo",
-                "Untamed Light, Crafted for Your Walls"
+                "Fotos de luz natural, impresas una a una",
+                "Natural-light photography, printed one by one"
               )}
             </h1>
 
             <p className="mt-3.5 max-w-md text-xs sm:text-sm font-light leading-relaxed text-[#F4F0E8]/88 [text-shadow:0_1px_12px_rgba(0,0,0,0.75)]">
               {t(
-                "Fauna silvestre a 600mm, paisaje volcánico y rally clásico impresos bajo pedido en papel Fine Art de archivo.",
-                "Wildlife at 600mm, Tenerife volcanic landscapes & classic rally photography on archival Fine Art paper."
+                "Fauna a 600mm, amaneceres en el Teide y coches clásicos de rally. Sin flash ni añadidos.",
+                "600mm wildlife, Teide sunrises, and classic rally cars. No flash, no AI tricks."
               )}
             </p>
 
@@ -233,14 +236,14 @@ export default function Hero({ slides }: { slides: HeroSlideData[] }) {
                 href="/prints"
                 className="inline-flex min-h-[44px] items-center gap-2 bg-[#F4F0E8] px-6 py-2.5 text-xs sm:text-[13px] font-medium text-[#161614] transition hover:bg-white"
               >
-                <span>{t("Ver láminas", "Shop prints")}</span>
+                <span>{t("Ver las láminas", "See the prints")}</span>
                 <span>→</span>
               </Link>
               <Link
                 href="/portfolio"
                 className="inline-flex min-h-[44px] items-center gap-1.5 text-xs sm:text-[13px] text-[#F4F0E8] underline underline-offset-4 decoration-[#F4F0E8]/40 transition hover:text-white hover:decoration-white"
               >
-                <span>{t("Explorar archivo", "Explore archive")}</span>
+                <span>{t("Ver todas las fotos", "See all photos")}</span>
                 <span>→</span>
               </Link>
             </div>

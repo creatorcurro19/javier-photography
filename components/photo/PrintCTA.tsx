@@ -131,17 +131,17 @@ export default function PrintCTA({
         <p className="mt-3 text-sm leading-relaxed text-[#5E5A51] font-light">
           {isMotorsport
             ? t(
-                "Para respetar los derechos de imagen de escuderías, patrocinadores y participantes, las imágenes de competición no se comercializan a través de venta abierta al público. Si eres piloto, copiloto, miembro del equipo, organizador o medio acreditado, puedes solicitar archivos máster en alta resolución (TIFF 16-bit / 32,5 MP) o copias de autor para tu escudería o patrocinadores.",
-                "To respect the image rights of teams, sponsors, and competitors, motorsport frames are not sold as open public merchandise. If you are a driver, co-driver, team member, organizer, or accredited media, you may request high-resolution master files (16-bit TIFF / 32.5 MP) or Fine Art prints for your crew or sponsors."
+                "No vendo fotos de carreras en abierto para no pasar por encima de pilotos, equipos y patrocinadores. Si corres en ese coche, estás en la asistencia o eres de prensa, escríbeme con el dorsal y te paso el archivo en grande o una copia impresa.",
+                "I don't sell rally photos openly to the public out of respect for drivers, teams, and sponsors. If you drive the car, work in the service crew, or cover the race for press, write with the car number for a full-size file or print."
               )
             : isExhibitionOnly
               ? t(
-                  "Esta escena forma parte exclusivamente del archivo documental del autor para su exhibición en portfolio y no se ofrece para venta de láminas ni cesión comercial.",
-                  "This photograph is preserved strictly as part of the photographer's documentary archive for portfolio exhibition and is not offered for commercial print sales or licensing."
+                  "Esta foto está aquí para verla en la web, pero no la tengo puesta en venta.",
+                  "This photograph is part of my portfolio on the site and isn't up for sale."
                 )
               : t(
-                  "Esta fotografía forma parte del archivo documental y no cuenta con venta automatizada en cesta. Si deseas adquirir una copia en papel Fine Art profesional o tramitar una cesión particular, contacta directamente con el autor.",
-                  "This photograph belongs to the documentary archive and is not listed for automated bag checkout. If you would like to acquire a Fine Art print on archival paper or arrange a private license, contact the studio directly."
+                  "Esta foto no está en la tienda directa, pero si te interesa en papel o para publicarla, escríbeme y lo vemos.",
+                  "This photo isn't in the direct shop, though if you'd like a print or want to publish it, write to me directly."
                 )}
         </p>
 
@@ -156,8 +156,8 @@ export default function PrintCTA({
               {isMotorsport
                 ? t("Cesión directa a pilotos y prensa", "Direct licensing for crews & press")
                 : isExhibitionOnly
-                  ? t("Explorar obras disponibles en lámina", "Explore available limited editions")
-                  : t("Consulta personalizada", "Tailored inquiry")}
+                  ? t("Ver otras fotos que sí están en venta", "See photos available as prints")
+                  : t("Trato directo conmigo", "Direct inquiry")}
             </span>
           </div>
 
@@ -177,8 +177,8 @@ export default function PrintCTA({
               >
                 <span>
                   {isMotorsport
-                    ? t("Solicitar como piloto / prensa →", "Request as driver / press →")
-                    : t("Contactar con Javier →", "Contact studio →")}
+                    ? t("Solicitar como piloto o prensa →", "Request as driver or press →")
+                    : t("Escribirme por esta foto →", "Write about this photo →")}
                 </span>
               </Link>
             )}
@@ -211,8 +211,8 @@ export default function PrintCTA({
                   `Sold out edition (${edition.total}/${edition.total})`
                 )
               : t(
-                  `Edición limitada · Quedan ${edition.remaining} de ${edition.total} · Papel Fine Art profesional`,
-                  `Limited edition · ${edition.remaining} of ${edition.total} remaining · Archival Fine Art paper`
+                  `Edición limitada · Quedan ${edition.remaining} de ${edition.total} · Papel algodón mate`,
+                  `Limited edition · ${edition.remaining} of ${edition.total} remaining · Matte archival cotton paper`
                 )}
           </p>
           <h2
@@ -220,8 +220,8 @@ export default function PrintCTA({
             className="mt-1 font-serif text-3xl font-normal text-[#161614]"
           >
             {PAGOS_ACTIVOS
-              ? t("Comprar esta lámina", "Collect this Limited Print")
-              : t("Solicitar esta copia", "Request this Print")}
+              ? t("Llévatela en papel", "Get this in print")
+              : t("Pedir esta copia", "Request this print")}
           </h2>
         </div>
         <span className="text-xs font-medium text-[#5E5A51]">

@@ -7,10 +7,10 @@ export default function GalleryTrustStrip() {
   const { t } = useLanguage();
 
   const items = [
-    t("Papel Fine Art profesional de archivo", "Archival Fine Art Paper"),
-    t("Ediciones limitadas de 12 a 30 copias", "Limited editions of 12–30"),
-    t("Reproducción calibrada de autor", "Calibrated tonal reproduction"),
-    t("Envío en tubo rígido asegurado", "Insured rigid-tube delivery"),
+    t("Papel algodón de museo", "Archival cotton paper"),
+    t("Máximo 12 a 30 copias por foto", "Strictly 12 to 30 copies per photo"),
+    t("Sin cristal, en tubo rígido", "Unframed, shipped in a rigid tube"),
+    t("Si llega doblada, mando otra gratis", "Free replacement if damaged in transit"),
   ];
 
   return (

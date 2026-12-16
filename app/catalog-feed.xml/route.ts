@@ -76,8 +76,8 @@ export async function GET(request: Request) {
 
       const description = truncateText(
         isEn
-          ? `${photo.description} ${captureMeta} Limited edition of ${editionTotal} printed on professional archival Fine Art paper. Shipped unframed in a rigid protective tube worldwide (free US/EU shipping over $${freeThresholdUsd}).`
-          : `${photo.description} ${captureMeta} Edición limitada de ${editionTotal} copias en papel Fine Art profesional de archivo. Envío asegurado en tubo rígido sin marco.`,
+          ? `${photo.description} ${captureMeta} Limited edition of ${editionTotal} printed on matte archival cotton paper. Shipped unframed in a rigid protective tube worldwide (free US/EU shipping over $${freeThresholdUsd}).`
+          : `${photo.description} ${captureMeta} Edición limitada de ${editionTotal} copias en papel algodón Fine Art mate de archivo. Envío asegurado en tubo rígido sin marco.`,
         1000
       );
 
@@ -150,8 +150,8 @@ ${shippingXml}
     <link>${escapeXml(`${SITE_URL}${localizeHref("/prints", lang)}`)}</link>
     <description>${escapeXml(
       isEn
-        ? "Museum-quality limited edition photography prints by Javier Espinosa on archival Fine Art paper."
-        : "Ediciones limitadas por Javier Espinosa sobre papel Fine Art profesional de archivo."
+        ? "Numbered limited edition photography prints by Javier Espinosa on matte archival cotton paper."
+        : "Láminas numeradas de Javier Espinosa en papel algodón Fine Art mate de archivo."
     )}</description>
 ${itemsXml}
   </channel>

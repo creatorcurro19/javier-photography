@@ -28,10 +28,10 @@ export default function CollectorFavorites({
         <div className="flex flex-col justify-between gap-4 pb-5 border-b border-[#DDD6C8] sm:flex-row sm:items-end">
           <div>
             <p className="text-xs font-medium text-[#8C5A3C] mb-1.5">
-              {t("Ediciones sobre papel algodón", "Cotton archival editions")}
+              {t("Algunas de las últimas", "Recent work on cotton paper")}
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#161614] tracking-tight">
-              {t("Obras recientes listas para pared", "Selected Print Editions")}
+              {t("Copias que ya puedes colgar", "Prints ready for your wall")}
             </h2>
           </div>
 
@@ -41,8 +41,8 @@ export default function CollectorFavorites({
           >
             <span>
               {t(
-                `Ver las ${totalPrintableCount} láminas disponibles`,
-                `Browse all ${totalPrintableCount} prints`
+                `Ver las ${totalPrintableCount} láminas`,
+                `See all ${totalPrintableCount} prints`
               )}
             </span>
             <span>→</span>

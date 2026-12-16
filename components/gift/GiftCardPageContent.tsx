@@ -210,15 +210,15 @@ export default function GiftCardPageContent() {
       <Container>
         <div className="max-w-2xl">
           <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#8C5A3C]">
-            {t("JARAL · Regalar Arte de Autor", "JARAL · Gift Fine Art")}
+            {t("Regalar una foto sin adivinar la medida", "Gift a print without guessing the size")}
           </p>
           <h1 className="mt-2 font-serif text-3xl sm:text-5xl font-normal text-[#161614]">
-            {t("Tarjeta Regalo Fine Art", "Fine Art Digital Gift Card")}
+            {t("Tarjeta regalo", "Fine Art gift card")}
           </h1>
           <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#5E5A51]">
             {t(
-              "¿Quieres regalar una fotografía de edición limitada pero prefieres que la otra persona elija su obra y tamaño exactos? Recibirás un código único activo al instante y un vale imprimible válido 12 meses.",
-              "Want to gift a limited-edition photograph while letting them choose their favorite frame and wall size? Receive an instant active code plus a printable gift voucher valid for 12 months."
+              "Si sabes que le gusta la fotografía pero no sabes qué tamaño cabe en su pared ni qué tema prefiere, regálale el vale. En cuanto pagas tienes el código personal activo por un año y un PDF por si lo quieres imprimir y dar en mano.",
+              "When you know someone would love a print but aren't sure what fits their wall, send a gift card. Right after checkout you get a 12-month personal code and a printable PDF."
             )}
           </p>
         </div>
@@ -285,20 +285,20 @@ export default function GiftCardPageContent() {
             <div className="border-t border-[#DDD6C8] pt-4 space-y-1.5 text-xs text-[#5E5A51]">
               <p>
                 {t(
-                  "Código único activado al instante en Stripe Checkout",
-                  "Unique redemption code activated instantly at Stripe Checkout"
+                  "Código personal listo nada más pagar",
+                  "Personal code activated right after payment"
                 )}
               </p>
               <p>
                 {t(
-                  "Vale PDF listo para imprimir o reenviar por email",
-                  "Printable PDF gift voucher ready immediately after payment"
+                  "Vale en PDF listo para imprimir o mandar por correo",
+                  "Printable PDF voucher ready right away"
                 )}
               </p>
               <p>
                 {t(
-                  `Válida para las ${PRINT_EDITIONS_COUNT} láminas de edición limitada y envío mundial`,
-                  `Valid across all ${PRINT_EDITIONS_COUNT} limited prints with worldwide shipping`
+                  `Válida durante un año para cualquiera de las ${PRINT_EDITIONS_COUNT} láminas`,
+                  `Valid for 12 months across all ${PRINT_EDITIONS_COUNT} prints`
                 )}
               </p>
             </div>
@@ -475,8 +475,8 @@ export default function GiftCardPageContent() {
               </h3>
               <p className="text-sm leading-relaxed text-[#5E5A51]">
                 {t(
-                  `El destinatario explora las ${PRINT_EDITIONS_COUNT} láminas, las prueba en una foto de su propia pared y recibe su copia en papel Fine Art profesional de archivo.`,
-                  `Your recipient explores all ${PRINT_EDITIONS_COUNT} limited editions, previews artwork on a photo of their own room, and receives their print on professional archival Fine Art paper in a rigid tube.`
+                  `La persona entra en la web, elige entre las ${PRINT_EDITIONS_COUNT} láminas, las prueba con una foto de su propia pared y la recibe en tubo duro en su casa.`,
+                  `Your recipient browses all ${PRINT_EDITIONS_COUNT} editions, tries them over a photo of their own wall, and receives the print unframed in a tough protective tube.`
                 )}
               </p>
             </div>

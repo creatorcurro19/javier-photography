@@ -37,9 +37,9 @@ export const CURATED_WALL_SETS: CuratedWallSet[] = [
     subtitleEs: "Erg Chebbi al alba · Tres láminas verticales en armonía",
     subtitleEn: "Erg Chebbi at dawn · Three vertical desert studies",
     descriptionEs:
-      "Trío de textura eólica en la arena, cresta dunar y cruce de huellas en el Erg Chebbi para presidir un sofá amplio, cabecero o salón.",
+      "Tres verticales del Erg Chebbi al final de la tarde: rastro del viento en la arena, cresta de duna y un viajero abajo. Pensado para paredes anchas encima de un sofá.",
     descriptionEn:
-      "Cohesive vertical triptych pairing wind-sculpted sand ripples, sculptural dune curves, and desert crossroads to anchor a wide sofa, headboard, or living-room wall.",
+      "Three vertical Erg Chebbi desert prints: wind-rippled sand, a high dune curve, and two riders below. Sized for wide living-room walls or above a sofa.",
     roomNoteEs: "Pared recomendada: 180–260 cm sobre sofá o consola",
     roomNoteEn: "Recommended wall: 70–102 in above sofa or console",
     defaultRoom: "mediterraneo",
@@ -55,9 +55,9 @@ export const CURATED_WALL_SETS: CuratedWallSet[] = [
     subtitleEs: "Tenerife silvestre · Dos formatos horizontales pareados",
     subtitleEn: "Wild Tenerife · Paired horizontal wildlife portraits",
     descriptionEs:
-      "Pareja horizontal del canario silvestre entre cañas atlánticas al atardecer. Tonos ámbar, oliva y crema para comedores o zonas de lectura.",
+      "Dos fotos horizontales de canarios silvestres entre cañas al atardecer en Tenerife. Tienen el mismo amarillo suave y fondo verde apagado.",
     descriptionEn:
-      "Paired horizontal portraits of wild Atlantic canaries bathed in warm Canary Island sunset light and olive bokeh—crafted for serene dining rooms or reading corners.",
+      "Two horizontal portraits of wild Atlantic canaries among reeds at sunset in Tenerife, matching warm amber light and muted olive tones.",
     roomNoteEs: "Pared recomendada: 140–220 cm en pareja paralela o vertical apilada",
     roomNoteEn: "Recommended wall: 55–86 in side-by-side or stacked",
     defaultRoom: "roble",
@@ -70,12 +70,12 @@ export const CURATED_WALL_SETS: CuratedWallSet[] = [
     kind: "triptych",
     titleEs: "Geometría y Piedra en Marrakech · Tríptico",
     titleEn: "Marrakech Geometry & Shadow · Triptych",
-    subtitleEs: "Arquitectura marroquí · Tres verticales cálidas de medina y kasbah",
-    subtitleEn: "Moroccan architecture · Three warm vertical stone & kasbah studies",
+    subtitleEs: "Marrakech · Tres verticales cálidas de piedra y cal",
+    subtitleEn: "Morocco · Three warm vertical stone & archway prints",
     descriptionEs:
-      "Tres estudios verticales de la arquitectura marroquí bajo luz cálida: escalinata de la kasbah, zellij tallado y arco de la medina en tonos tierra.",
+      "Tres verticales en tonos tierra de Marrakech: una escalinata de la kasbah, azulejo tallado y un arco de la medina a media tarde.",
     descriptionEn:
-      "Vertical architectural triptych pairing sunlit kasbah stone steps, carved zellij geometry, and a historic medina archway—proportioned for hallways, entryways, and earth-toned interiors.",
+      "Three vertical Marrakech prints in earthy stone tones: kasbah steps, carved zellij tilework, and a sunlit medina arch.",
     roomNoteEs: "Pared recomendada: 170–240 cm con 5–8 cm entre marcos",
     roomNoteEn: "Recommended wall: 67–95 in with 2–3 in spacing between frames",
     defaultRoom: "nordico",
@@ -88,12 +88,12 @@ export const CURATED_WALL_SETS: CuratedWallSet[] = [
     kind: "triptych",
     titleEs: "Laurisilva, Volcán y Océano · Tríptico",
     titleEn: "Laurel Mist, Volcano & Ocean · Triptych",
-    subtitleEs: "Tenerife esencial · Bosque de Anaga, Teide y costa atlántica",
-    subtitleEn: "Wild Tenerife · Cloud-forest mist, basalt spires & Atlantic light",
+    subtitleEs: "Tenerife · Anaga, Teide y costa norte",
+    subtitleEn: "Tenerife · Anaga forest mist, Teide & Atlantic coast",
     descriptionEs:
-      "Recorrido vertical por los tres paisajes icónicos de Tenerife: niebla esmeralda en la laurisilva de Anaga, agujas volcánicas de Las Cañadas y reflejo solar en orilla negra.",
+      "Tres verticales de Tenerife desde el monte hasta el mar: niebla entre laureles en Anaga, agujas de roca en el Teide y sol bajo sobre arena negra.",
     descriptionEn:
-      "Three distinct vertical landscapes of Tenerife uniting misty emerald Anaga laurel forest, golden volcanic spires on Mount Teide, and Atlantic sunset sand reflections.",
+      "Three vertical Tenerife views from high ridges to the sea: Anaga cloud mist, volcanic spires in Las Cañadas, and sunset over black Atlantic sand.",
     roomNoteEs: "Pared recomendada: 180–260 cm en salón o estudio con luz cálida",
     roomNoteEn: "Recommended wall: 70–102 in in living room or bright study",
     defaultRoom: "roble",
@@ -105,12 +105,12 @@ export const CURATED_WALL_SETS: CuratedWallSet[] = [
     kind: "diptych",
     titleEs: "Verde en Claroscuro · Díptico",
     titleEn: "Botanical Chiaroscuro & Meadow · Diptych",
-    subtitleEs: "Follaje dorado y pradera · Dos verticales 4:5 en verde profundo",
-    subtitleEn: "Lush foliage & wild stillness · Paired 4:5 emerald wall studies",
+    subtitleEs: "Follaje dorado y pradera · Dos verticales 4:5 en verde",
+    subtitleEn: "Golden leaves & meadow · Paired 4:5 deep green prints",
     descriptionEs:
-      "Diálogo en verdes profundos y luz dorada entre las hojas tropicales de poto y una cigüeña en calma sobre pradera densa. Aporta frescura orgánica a salones blancos o de madera clara.",
+      "Dos verticales muy verdes con luz de tarde: hojas de poto y una cigüeña quieta en mitad de un prado después de llover. Funcionan muy bien sobre paredes blancas o madera clara.",
     descriptionEn:
-      "Serene vertical pairing combining sunlit tropical pothos leaves and a white stork nestled in deep emerald grass—balanced to bring organic depth to bright Nordic or oak interiors.",
+      "Two deep-green vertical photographs in late afternoon light: backlit pothos leaves and a white stork standing in damp meadow grass.",
     roomNoteEs: "Pared recomendada: 120–190 cm sobre aparador, mesa o rincón de lectura",
     roomNoteEn: "Recommended wall: 47–75 in above sideboard or reading corner",
     defaultRoom: "nordico",
@@ -122,12 +122,12 @@ export const CURATED_WALL_SETS: CuratedWallSet[] = [
     kind: "diptych",
     titleEs: "Aves en Azul y Sol · Díptico",
     titleEn: "Coastal Serenity in Blue · Diptych",
-    subtitleEs: "Garza blanca y gaviota · Minimalismo en azul cobalto para dormitorio",
-    subtitleEn: "Minimalist coastal birds · Deep blue sky & sunlit white plumage",
+    subtitleEs: "Garza blanca y gaviota · Azul limpio para dormitorio",
+    subtitleEn: "White egret & gull · Clean coastal blue for quiet walls",
     descriptionEs:
-      "Pareja vertical 4:5 minimalista en tonos azul profundo y plumaje blanco iluminado al sol. Pensada específicamente para aportar calma sobre cabeceros de lino o dormitorios tranquilos.",
+      "Garza y gaviota recortadas contra cielo azul limpio y luz de mañana. Quedan tranquilas encima de un cabecero sin recargar la habitación.",
     descriptionEn:
-      "Minimalist 4:5 coastal bird diptych in deep cobalt blue and luminous warm ivory tones, designed specifically for tranquil bedrooms above a linen headboard.",
+      "A snowy egret and gull framed cleanly against deep blue sky and morning sun—calm enough to sit above a bedroom headboard without visual clutter.",
     roomNoteEs: "Pared recomendada: 120–180 cm sobre cabecero o cómoda tranquila",
     roomNoteEn: "Recommended wall: 47–70 in above linen headboard or dresser",
     defaultRoom: "dormitorio",

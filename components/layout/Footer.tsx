@@ -37,8 +37,8 @@ export default function Footer() {
 
             <p className="max-w-sm text-xs font-light leading-relaxed text-[#A9A296]">
               {t(
-                "Nacido en Despeñaperros (Sierra Morena, Jaén), viviendo actualmente en Tenerife. Ediciones limitadas impresas bajo pedido y enviadas aseguradas desde Canarias (devolución en 30 días).",
-                "Born in Despeñaperros (Sierra Morena, Andalusia), currently based in Tenerife. Limited-edition prints produced to order and shipped insured worldwide (30-day returns)."
+                "Javier Espinosa. De Despeñaperros (Jaén), viviendo en Tenerife. Hago fotos de campo sin artificios y envío copias sueltas en tubo desde Canarias. Si en 30 días no te encaja en casa, me la devuelves.",
+                "Javier Espinosa. Born in Andalusia, based in Tenerife. Natural-light field photography, printed to order and shipped unframed worldwide with 30-day returns."
               )}
             </p>
             <div className="space-y-1 text-xs text-[#F4F0E8]/85">

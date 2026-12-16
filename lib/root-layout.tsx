@@ -62,8 +62,8 @@ export function buildRootMetadata(lang: SiteLang): Metadata {
     },
 
     description: isEn
-      ? "JARAL by Javier Espinosa: numbered limited-edition wildlife, volcanic landscape & architecture Fine Art prints on archival Fine Art paper, shipped to the US."
-      : "JARAL de Javier Espinosa: ediciones limitadas numeradas de fauna, paisaje, rally histórico y arquitectura sobre papel Fine Art profesional de archivo.",
+      ? "Wildlife at 600mm, Tenerife landscapes & natural-light architecture by Javier Espinosa. Matte cotton prints (12–30 copies), shipped unframed worldwide."
+      : "Fotos de Javier Espinosa: fauna a 600mm, paisajes de Tenerife y arquitectura con luz natural. Láminas en papel algodón mate (12 a 30 copias).",
 
     applicationName: "JARAL",
 

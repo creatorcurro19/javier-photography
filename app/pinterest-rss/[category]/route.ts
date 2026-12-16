@@ -29,11 +29,11 @@ function escapeCdataHtmlAttr(value: string): string {
 }
 
 const PIN_KEYWORDS_BY_CAT: Record<PhotoCategory, string> = {
-  "fauna-naturaleza": "Wildlife Fine Art Print · 600mm Natural Light Wall Art",
-  "paisajes-documental": "Volcanic & Desert Landscape Fine Art Print · Wall Art",
-  "coches-rally": "Classic Rally & Vintage Motorsport Fine Art Print · Wall Art",
-  "arquitectura-urbana": "Architecture & Heritage Fine Art Print · Wall Art",
-  "viajes-cultura": "Documentary & Craft Fine Art Photography Print · Wall Art",
+  "fauna-naturaleza": "Wildlife Photography Print · 600mm Natural Light",
+  "paisajes-documental": "Volcanic & Desert Landscape Print · Cotton Paper",
+  "coches-rally": "Classic Rally & Vintage Motorsport Print",
+  "arquitectura-urbana": "Architecture & Stonework Natural-Light Print",
+  "viajes-cultura": "Documentary & Craft Photography Print",
 };
 
 export const dynamic = "force-dynamic";
@@ -164,8 +164,8 @@ function buildRssItemXml(entry: ScheduledEntry, useRawImages: boolean): string {
     ? `${photo.title} — ${suffix}`
     : `${photo.title} — ${CATEGORY_METADATA[photo.category].titleEn} Photography | JARAL`;
   const pinDesc = photo.prints
-    ? `${photo.description} Photographed in ${loc} (${photo.camera} · ${photo.focalLength}). Limited edition of ${editionTotal} printed on professional archival Fine Art paper. Insured worldwide & US shipping. Use code COLLECTOR10 for 10% off your first print at JARAL.`
-    : `${photo.description} Photographed in ${loc} (${photo.camera} · ${photo.focalLength}). Original motorsport & documentary photography archive by Javier Espinosa (JARAL) — collector print inquiries & editorial licensing available at jaraleditions.com.`;
+    ? `${photo.description} Photographed in ${loc} (${photo.camera} · ${photo.focalLength}). Capped at ${editionTotal} numbered copies on matte archival cotton paper. Ships unframed in a tough protective tube worldwide. Code COLLECTOR10 gives 10% off your first print at JARAL.`
+    : `${photo.description} Photographed in ${loc} (${photo.camera} · ${photo.focalLength}). Natural-light motorsport and documentary archive by Javier Espinosa (JARAL) — prints or licensing inquiries at jaraleditions.com.`;
 
   return buildItemEnvelope({
     url: `${SITE_URL}/en/portfolio/${photo.slug}`,
@@ -395,7 +395,7 @@ export async function GET(
   <channel>
     <title>${escapeXml(feedTitle)}</title>
     <link>${escapeXml(feedLink)}</link>
-    <description>Limited-edition Fine Art photography prints by Javier Espinosa (JARAL) on professional archival Fine Art paper, shipped insured to the US &amp; worldwide.</description>
+    <description>Natural-light wildlife, volcanic landscape, classic rally, and architecture photographs by Javier Espinosa (JARAL). Matte archival cotton prints shipped unframed worldwide.</description>
     <language>en-US</language>
     <ttl>60</ttl>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>

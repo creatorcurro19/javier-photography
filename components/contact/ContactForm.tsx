@@ -308,17 +308,16 @@ export default function ContactForm() {
           </svg>
         </div>
         <h3 className="mt-5 font-serif text-2xl font-normal text-[#161614]">
-          {t("Solicitud Transmitida con Éxito", "Inquiry Sent Successfully")}
+          {t("Mensaje enviado", "Message sent")}
         </h3>
         <p className="mt-3 text-sm leading-relaxed text-[#5E5A51] max-w-lg mx-auto">
-          {t("Gracias por contactar, ", "Thank you for reaching out, ")}
+          {t("Gracias por escribir, ", "Thanks for writing, ")}
           {formData.nombre}.{" "}
-          {t("Su mensaje ha sido registrado para ", "Your message has been logged for ")}
-          <strong className="text-[#161614] font-semibold">Javier Espinosa Martínez</strong>{" "}
-          {t("en ", "at ")}
-          <span className="font-medium text-[#161614]">{SITE_CONFIG.contactEmail}</span>.{" "}
-          {t("Recibirá confirmación en su correo ", "You will receive confirmation at ")}
-          <span className="font-medium text-[#161614]">{formData.email}</span>. {plazos.respuesta}
+          {t("Ya me ha llegado al correo (", "It just landed in my inbox (")}
+          <span className="font-medium text-[#161614]">{SITE_CONFIG.contactEmail}</span>
+          {t(") y te llega copia a ", ") and a copy is heading to ")}
+          <span className="font-medium text-[#161614]">{formData.email}</span>.{" "}
+          {plazos.respuesta}
         </p>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
@@ -326,7 +325,7 @@ export default function ContactForm() {
             href={mailtoLink}
             className="inline-flex border border-[#D5CDBA] bg-white px-6 py-2.5 text-sm font-medium text-[#161614] transition hover:border-[#161614]"
           >
-            {t("Abrir copia en mi gestor de correo →", "Open copy in my email client →")}
+            {t("Abrir copia en tu app de correo →", "Open copy in your email app →")}
           </a>
           <button
             type="button"
@@ -343,7 +342,7 @@ export default function ContactForm() {
             }}
             className="text-xs font-medium text-[#6B665D] underline underline-offset-4 hover:text-[#161614]"
           >
-            {t("Enviar otra consulta", "Send another inquiry")}
+            {t("Escribir otro mensaje", "Send another message")}
           </button>
         </div>
       </div>
@@ -359,12 +358,12 @@ export default function ContactForm() {
           </svg>
         </div>
         <h3 className="mt-5 font-serif text-2xl font-normal text-[#161614]">
-          {t("Envío Directo Preparado", "Direct Email Ready")}
+          {t("Tienes el correo preparado", "Your email is ready")}
         </h3>
         <p className="mt-3 text-sm leading-relaxed text-[#5E5A51] max-w-lg mx-auto">
           {t(
-            "Los datos de su consulta están listos y organizados. Para garantizar la recepción inmediata sin intermediarios técnicos, puede despacharlo directamente a ",
-            "Your inquiry details are ready and formatted. To guarantee immediate delivery without technical intermediaries, you can send it directly to "
+            "Algo falló con el envío automático, pero el texto está listo. Puedes mandarlo directo a ",
+            "The automatic relay didn't go through, so your message is formatted below to send straight to "
           )}
           <strong className="text-[#161614] font-semibold">{SITE_CONFIG.contactEmail}</strong>.
         </p>
@@ -374,7 +373,7 @@ export default function ContactForm() {
             href={mailtoLink}
             className="inline-flex bg-[#161614] px-8 py-3.5 text-sm font-medium text-[#FAF7F2] transition hover:bg-[#8C5A3C]"
           >
-            {t("Enviar por mi gestor de correo →", "Send via email client →")}
+            {t("Abrir en tu correo →", "Open in your email app →")}
           </a>
           <button
             type="button"
@@ -382,8 +381,8 @@ export default function ContactForm() {
             className="inline-flex border border-[#D5CDBA] bg-white px-6 py-3.5 text-sm font-medium text-[#161614] transition hover:border-[#161614]"
           >
             {copied
-              ? t("✓ Copiado al Portapapeles", "✓ Copied to Clipboard")
-              : t("Copiar Texto Completo", "Copy Full Text")}
+              ? t("✓ Copiado", "✓ Copied")
+              : t("Copiar texto", "Copy text")}
           </button>
         </div>
 
@@ -393,7 +392,7 @@ export default function ContactForm() {
             onClick={() => setSubmissionStatus("idle")}
             className="text-xs font-medium text-[#6B665D] hover:text-[#161614] underline underline-offset-4"
           >
-            {t("← Volver a editar el formulario", "← Back to edit form")}
+            {t("← Volver al formulario", "← Back to form")}
           </button>
         </div>
       </div>
@@ -431,7 +430,7 @@ export default function ContactForm() {
               htmlFor="nombre"
               className="block text-xs font-medium uppercase tracking-[0.12em] text-[#5E5A51]"
             >
-              {t("Nombre o Entidad", "Name or Organization")} <span className="text-[#8C5A3C]">*</span>
+              {t("Cómo te llamas", "Your name")} <span className="text-[#8C5A3C]">*</span>
             </label>
             <input
               id="nombre"
@@ -439,7 +438,7 @@ export default function ContactForm() {
               required
               value={formData.nombre}
               onChange={(e) => setFormData({ ...formData, nombre: e.target.value })}
-              placeholder={t("Ej. Ana Morales / Escudería Norte", "e.g. Sarah Miller / North Racing")}
+              placeholder={t("Ej. Ana Morales / Escudería Norte", "e.g. Sarah Miller")}
               className="mt-2 w-full border border-[#D5CDBA] bg-white px-4 py-3 text-sm text-[#161614] placeholder-[#8A8378] transition focus:border-[#8C5A3C] focus:outline-none"
             />
           </div>
@@ -449,7 +448,7 @@ export default function ContactForm() {
               htmlFor="email"
               className="block text-xs font-medium uppercase tracking-[0.12em] text-[#5E5A51]"
             >
-              {t("Correo Electrónico", "Email Address")} <span className="text-[#8C5A3C]">*</span>
+              {t("Tu correo", "Your email")} <span className="text-[#8C5A3C]">*</span>
             </label>
             <input
               id="email"
@@ -457,7 +456,7 @@ export default function ContactForm() {
               required
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              placeholder={t("contacto@ejemplo.com", "contact@example.com")}
+              placeholder={t("contacto@ejemplo.com", "you@example.com")}
               className="mt-2 w-full border border-[#D5CDBA] bg-white px-4 py-3 text-sm text-[#161614] placeholder-[#8A8378] transition focus:border-[#8C5A3C] focus:outline-none"
             />
           </div>
@@ -469,7 +468,7 @@ export default function ContactForm() {
               htmlFor="telefono"
               className="block text-xs font-medium uppercase tracking-[0.12em] text-[#5E5A51]"
             >
-              {t("Teléfono de Contacto", "Contact Phone")}{" "}
+              {t("Teléfono", "Phone")}{" "}
               <span className="text-[#8A8378] font-normal lowercase">{t("(opcional)", "(optional)")}</span>
             </label>
             <input
@@ -487,7 +486,7 @@ export default function ContactForm() {
               htmlFor="motivo"
               className="block text-xs font-medium uppercase tracking-[0.12em] text-[#5E5A51]"
             >
-              {t("Tipo de Consulta", "Inquiry Type")} <span className="text-[#8C5A3C]">*</span>
+              {t("Para qué me escribes", "What's this about")} <span className="text-[#8C5A3C]">*</span>
             </label>
             <select
               id="motivo"
@@ -497,30 +496,30 @@ export default function ContactForm() {
             >
               <option value="encargo" className="bg-white text-[#161614]">
                 {t(
-                  "Encargo Profesional (Rally / Arquitectura)",
-                  "Professional Commission (Rally / Editorial)"
+                  "Encargo de fotos (Rally / Espacios / Documental)",
+                  "Photography shoot (Rally / Spaces / Documentary)"
                 )}
               </option>
               <option value="print" className="bg-white text-[#161614]">
                 {t(
-                  "Compra de Lámina Fine Art",
-                  "Fine Art Print Acquisition"
+                  "Comprar una lámina o medida especial",
+                  "Buying a print or custom size"
                 )}
               </option>
               <option value="licencia" className="bg-white text-[#161614]">
                 {t(
-                  "Licencia Editorial / Comercial",
-                  "Image Licensing (Editorial / Brand)"
+                  "Usar una foto en prensa o editorial",
+                  "Licensing a photo for press or editorial"
                 )}
               </option>
               <option value="exposicion" className="bg-white text-[#161614]">
                 {t(
-                  "Exposición, Galería o Prensa",
-                  "Exhibition, Gallery or Press"
+                  "Exposición o galería",
+                  "Exhibition or gallery"
                 )}
               </option>
               <option value="general" className="bg-white text-[#161614]">
-                {t("Consulta General", "General Studio Inquiry")}
+                {t("Otra cosa", "Something else")}
               </option>
             </select>
           </div>
@@ -531,8 +530,8 @@ export default function ContactForm() {
             htmlFor="referencia"
             className="block text-xs font-medium uppercase tracking-[0.12em] text-[#5E5A51]"
           >
-            {t("Obra, Serie o Formato de Referencia", "Reference Work, Series or Format")}{" "}
-            <span className="text-[#8A8378] font-normal lowercase">{t("(si aplica)", "(if applicable)")}</span>
+            {t("Foto o tema", "Photo or topic")}{" "}
+            <span className="text-[#8A8378] font-normal lowercase">{t("(si ya sabes cuál)", "(if you have one in mind)")}</span>
           </label>
           <input
             id="referencia"
@@ -543,8 +542,8 @@ export default function ContactForm() {
               setFormData({ ...formData, referencia: e.target.value });
             }}
             placeholder={t(
-              "Ej. Mar de Silencio y Arena / Formato Galería 50x70 cm",
-              "e.g. Sea of Silence & Sand / Gallery 20×28 in"
+              "Ej. Mar de Silencio y Arena en 50×70 cm",
+              "e.g. Sea of Silence & Sand, 20×28 in"
             )}
             className="mt-2 w-full border border-[#D5CDBA] bg-white px-4 py-3 text-sm text-[#161614] placeholder-[#8A8378] transition focus:border-[#8C5A3C] focus:outline-none"
           />
@@ -555,7 +554,7 @@ export default function ContactForm() {
             htmlFor="mensaje"
             className="block text-xs font-medium uppercase tracking-[0.12em] text-[#5E5A51]"
           >
-            {t("Detalle del Proyecto o Consulta", "Project or Inquiry Details")}{" "}
+            {t("Cuéntame un poco", "Tell me a bit about it")}{" "}
             <span className="text-[#8C5A3C]">*</span>
           </label>
           <textarea
@@ -565,8 +564,8 @@ export default function ContactForm() {
             value={formData.mensaje}
             onChange={(e) => setFormData({ ...formData, mensaje: e.target.value })}
             placeholder={t(
-              "Describa el alcance del encargo, fechas previstas, requerimientos de entrega o especificaciones para obra impresa...",
-              "Describe the project scope, planned dates, delivery requirements, or fine art print specifications..."
+              "Dime qué necesitas, en qué fechas o dónde sería. Con dos líneas me vale para empezar.",
+              "Let me know what you're looking for, rough dates, or location. Two lines is plenty."
             )}
             className="mt-2 w-full border border-[#D5CDBA] bg-white px-4 py-3 text-sm text-[#161614] placeholder-[#8A8378] transition focus:border-[#8C5A3C] focus:outline-none"
           />
@@ -589,7 +588,7 @@ export default function ContactForm() {
             className="mt-1 h-4 w-4 accent-[#8C5A3C]"
           />
           <label htmlFor="privacidad" className="text-xs text-[#5E5A51] leading-relaxed">
-            {t("He leído y acepto la ", "I have read and accept the ")}
+            {t("He leído y acepto la ", "I've read and accept the ")}
             <Link
               href="/legal#privacidad"
               className="text-[#161614] font-medium underline decoration-[#D5CDBA] underline-offset-4 hover:text-[#8C5A3C]"
@@ -597,8 +596,8 @@ export default function ContactForm() {
               {t("Política de Privacidad (RGPD)", "Privacy Policy (GDPR)")}
             </Link>
             {t(
-              ". Los datos facilitados se emplearán exclusivamente para responder a esta solicitud.",
-              ". Submitted data will be used solely to respond to this inquiry."
+              ". Solo usaré estos datos para contestarte.",
+              ". I'll only use these details to reply to you."
             )}
           </label>
         </div>
@@ -610,8 +609,8 @@ export default function ContactForm() {
             className="inline-flex min-h-[44px] shrink-0 whitespace-nowrap items-center justify-center bg-[#161614] px-7 py-3 text-sm font-medium text-[#FAF7F2] transition hover:bg-[#8C5A3C] disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#161614] cursor-pointer"
           >
             {submitting
-              ? t("Transmitiendo solicitud...", "Sending inquiry...")
-              : t("Enviar Solicitud", "Send Inquiry")}
+              ? t("Enviando...", "Sending...")
+              : t("Enviar mensaje", "Send message")}
           </button>
 
           <p className="text-xs text-[#6B665D]">

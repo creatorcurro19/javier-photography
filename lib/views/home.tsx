@@ -24,8 +24,8 @@ export function getHomeMetadata(lang: SiteLang): Metadata {
         : "Fotografía de Naturaleza y Láminas Fine Art | JARAL",
     description:
       lang === "en"
-        ? "Wildlife, Tenerife landscape & classic rally photography by Javier Espinosa. Numbered limited-edition Fine Art prints (ed. 25), insured US delivery."
-        : "Fotografía de naturaleza de Javier Espinosa: fauna a 600mm, paisajes de Tenerife y rally clásico. Láminas Fine Art numeradas (ed. 25) con envío asegurado.",
+        ? "Wildlife at 600mm, Tenerife landscapes and classic rally by Javier Espinosa. Matte archival cotton prints (12–30 copies), shipped unframed worldwide."
+        : "Fotos de naturaleza de Javier Espinosa: fauna a 600mm, paisajes de Tenerife y rally clásico. Láminas numeradas (12 a 30 copias) en papel algodón mate.",
     path: "/",
     image: "/images/portfolio/paisajes-documental/mar-de-dunas-al-ocaso.jpg",
   });

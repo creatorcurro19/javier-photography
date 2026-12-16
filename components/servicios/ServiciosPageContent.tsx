@@ -25,137 +25,137 @@ export default function ServiciosPageContent() {
         "Automovilismo y Rally Histórico",
         "Motorsport & Historic Rally"
       ),
-      kicker: t("Competición y Motor", "Competition & Motorsport"),
+      kicker: t("Competición y motor", "Motorsport"),
       description: t(
-        "Cobertura fotográfica en tramos cronometrados, parques de asistencia y presentaciones de vehículos clásicos y de competición. Captura de la velocidad, la tensión mecánica y el factor humano en rallyes históricos.",
-        "Photographic coverage across timed special stages, service parks, and classic or competition car launches. Capturing speed, mechanical tension, and the human element in historic rallies."
+        "Voy a tramos cronometrados y al parque de asistencia. Me gusta tanto coger el coche cruzando en la curva con el 600mm como quedarme bajo la carpa cuando el mecánico revisa el coche y el piloto repasa las notas.",
+        "I shoot both trackside at special stages with the 600mm telephoto and inside the service park where mechanics tune cars under the canopy and crews check their pacenotes."
       ),
       features: [
         t(
-          "Cobertura completa en tramos cerrados y horquillas técnicas",
-          "Full coverage on closed road stages and technical hairpins"
+          "Cobertura en curvas, horquillas y salida de tramo",
+          "Coverage across hairpins, loaded bends, and stage starts"
         ),
         t(
-          "Fotografía de paddock, mecánicos, verificaciones y detalles de ingeniería",
-          "Paddock, mechanics, scrutineering, and engineering detail photography"
+          "Fotos en parque de trabajo, mecánicos y detalles de cada coche",
+          "Service park coverage, mechanics, and car detail shots"
         ),
         t(
-          "Entrega rápida para notas de prensa, equipos y patrocinadores",
-          "Fast-turnaround selection for press releases, crews, and sponsors"
+          "Adelanto rápido tras la carrera para redes, equipos o prensa",
+          "Quick post-stage selection for drivers, crews, or press"
         ),
         t(
-          "Archivos en máxima resolución optimizados para cartelería y redes sociales",
-          "Full-resolution master files optimized for print posters and social media"
+          "Archivos en máxima resolución listos para cartel o web",
+          "Full-resolution master files ready for posters or web"
         ),
       ],
       ideal: t(
-        "Equipos de competición, organizadores de rallyes, marcas y coleccionistas de vehículos clásicos.",
-        "Racing teams, rally organizers, heritage brands, and classic car collectors."
+        "Pilotos privados, escuderías pequeñas, organizadores locales y dueños de clásicos.",
+        "Privateer drivers, small rally teams, local organizers, and classic car owners."
       ),
     },
     {
       id: "arquitectura-territorio",
       landingSlug: "fotografo-arquitectura-espacio-urbano",
       title: t(
-        "Arquitectura, Espacios y Patrimonio",
-        "Architecture, Spaces & Heritage"
+        "Espacios, Casas y Arquitectura con Luz Natural",
+        "Spaces, Homes & Natural-Light Architecture"
       ),
-      kicker: t("Espacio y Memoria", "Space & Memory"),
+      kicker: t("Espacios reales", "Natural-light spaces"),
       description: t(
-        "Documentación fotográfica rigurosa de obras arquitectónicas, patrimonio histórico, intervenciones rurales y diseño de espacios. Tratamiento escrupuloso de la luz natural, la geometría y la textura de los materiales.",
-        "Disciplined photographic documentation of architectural works, historic heritage, rural interventions, and interior spaces—crafted with close attention to natural light, geometry, and material textures."
+        "Soy transparente con esto: no tengo focos ni equipo de estudio comercial. Si tienes una casa rural, una tienda, un taller o un estudio y buscas fotos con la luz real que entra por tus ventanas, sin poses forzadas ni cielos falsos, podemos trabajar bien juntos.",
+        "I'm straightforward about this: I don't carry studio strobes or artificial lighting setups. If you run a workshop, studio, shop, or rural house and want honest photographs using the natural light already in your space, we'll work well together."
       ),
       features: [
         t(
-          "Estudio previo de la orientación solar y horarios de luz óptimos",
-          "Advance study of solar orientation and optimal daylight windows"
+          "Trabajo solo con la luz natural de la hora buena del sitio",
+          "Shot purely in the natural light coming through your space"
         ),
         t(
-          "Fotografía diurna y nocturna con control estricto de perspectivas",
-          "Daylight and twilight photography with strict perspective control"
+          "Tomas de día o al anochecer cuidando líneas y proporciones",
+          "Daylight and twilight exposures keeping lines clean and natural"
         ),
         t(
-          "Detalles constructivos, materiales vernáculos y relación con el entorno",
-          "Construction details, vernacular materials, and relationship with surroundings"
+          "Detalles de piedra, madera, metal y entorno alrededor",
+          "Material detail of stone, timber, metalwork, and surroundings"
         ),
         t(
-          "Imágenes listas para publicaciones editoriales, catálogos y portfolios de arquitectos",
-          "Publication-ready imagery for architectural portfolios, books, and design press"
+          "Archivos grandes listos para tu web, portfolio o prensa",
+          "Full-resolution images ready for your website, portfolio, or press"
         ),
       ],
       ideal: t(
-        "Estudios de arquitectura, constructoras, fundaciones de patrimonio e interioristas.",
-        "Architecture studios, builders, heritage foundations, and interior designers."
+        "Talleres, pequeños estudios, casas rurales, tiendas locales o arquitectos que busquen luz natural sin postureo.",
+        "Independent architects, workshops, rural stays, local shops, or anyone wanting honest natural-light photos."
       ),
     },
     {
       id: "documental-editorial",
       landingSlug: "proyectos-documentales-fotografia-editorial",
       title: t(
-        "Proyectos Documentales y Fotografía Editorial",
-        "Documentary Projects & Editorial Photography"
+        "Documental, Oficios y Reportaje",
+        "Documentary, Crafts & Reportage"
       ),
-      kicker: t("Narrativa Visual", "Visual Narrative"),
+      kicker: t("Reportaje sin poses", "Unstaged reportage"),
       description: t(
-        "Ensayos fotográficos sobre tradiciones populares, oficios artesanales en peligro de extinción, memoria rural y territorio. Una mirada documental honesta que no busca la puesta en escena, sino la verdad de lo cotidiano.",
-        "Photographic essays on living traditions, vanishing artisan trades, rural memory, and territory—an honest documentary approach focused on unhurried presence rather than staging."
+        "Meterme en una fragua, un taller o una fiesta de pueblo sin molestar ni pedir a nadie que repita un gesto. Si una foto funciona, funciona con la luz que ya hay en la habitación.",
+        "Stepping quietly into a workshop, forge, or village street without asking anyone to pose. If a frame works, it works in the light already in the room."
       ),
       features: [
         t(
-          "Investigación etnográfica previa e inmersión sobre el terreno",
-          "Prior field research and unhurried on-location immersion"
+          "Reportajes sin flashes ni puestas en escena",
+          "Discreet shoots without flash or staged poses"
         ),
         t(
-          "Reportajes de media y larga duración para prensa y revistas",
-          "Medium- and long-form essays for magazines and cultural press"
+          "Series completas ordenadas para revistas o libros",
+          "Sequenced photo stories suited for print magazines or books"
         ),
         t(
-          "Textos de contexto y fichas testimoniales de los protagonistas",
-          "Contextual notes and subject documentation"
+          "Pies de foto y contexto real de quién aparece",
+          "Context notes and captions from each place"
         ),
         t(
-          "Capacidad para convertir el proyecto en exposición o publicación monográfica",
-          "Structured sequencing suited for exhibitions or monographic publications"
+          "Copias sueltas en papel algodón si después quieres colgar la serie",
+          "Optional cotton archival prints if the series goes on a wall"
         ),
       ],
       ideal: t(
-        "Editoriales, revistas culturales y de viajes, instituciones públicas y proyectos etnográficos.",
-        "Publishers, cultural and travel magazines, public institutions, and ethnographic archives."
+        "Revistas, editoriales independientes, asociaciones, museos locales o artesanos.",
+        "Independent magazines, publishers, local associations, museums, or craftspeople."
       ),
     },
     {
       id: "prints-interiorismo",
       landingSlug: "copias-fine-art-coleccionismo",
       title: t(
-        "Copia de Autor para Coleccionismo e Interiorismo",
-        "Fine Art Prints for Collecting & Interiors"
+        "Láminas para Viviendas y Estudios",
+        "Prints for Homes & Studios"
       ),
-      kicker: "Fine Art",
+      kicker: "Copias en papel",
       description: t(
-        "Asesoramiento y suministro de impresiones Fine Art en papel de conservación para proyectos de decoración de interiores, oficinas corporativas, hoteles con encanto y coleccionistas privados.",
-        "Advisory and supply of archival museum-grade Fine Art prints for interior architecture projects, corporate spaces, boutique hotels, and private collectors."
+        "Si te llevas varias fotos para una casa, un despacho o un pequeño alojamiento rural, miramos juntos cuáles combinan mejor en tu pared y cerramos un paquete con el 15 % ya aplicado o presupuesto directo si son muchas.",
+        "If you're ordering several prints for a home, office, or small guesthouse, we can pick pairs or triptychs that sit well together with 15% off or a straight multi-print price."
       ),
       features: [
         t(
-          "Selección personalizada de obras según la paleta y escala del espacio",
-          "Curated selection of works tailored to spatial palette and wall scale"
+          "Ayuda para elegir tamaños sobre el sofá o las paredes",
+          "Practical help picking the right size for your wall"
         ),
         t(
-          "Papel Fine Art profesional de archivo preparado para durar con fidelidad cromática",
-          "Professional archival Fine Art paper printed with fade-resistant pigment inks"
+          "Papel algodón mate de museo con tintas pigmentadas",
+          "Matte archival cotton paper with pigment inks"
         ),
         t(
-          "Copias sin enmarcar enviadas en tubo rígido protector, listas para el enmarcado que elijas",
-          "Unframed prints shipped inside rigid protective tubes, ready for custom framing"
+          "Envío sin marco en tubo duro para que no rompa cristal en el camino",
+          "Unframed delivery in a tough tube so no glass gets broken in transit"
         ),
         t(
-          "Ediciones limitadas y numeradas con control individual antes de cada envío",
-          "Limited, numbered editions inspected individually before every dispatch"
+          "Tiradas cortas numeradas entre 12 y 30 copias",
+          "Short numbered runs between 12 and 30 copies per photo"
         ),
       ],
       ideal: t(
-        "Interioristas, despachos profesionales, hoteles boutique y coleccionistas particulares.",
-        "Interior designers, architectural practices, boutique hotels, and private collectors."
+        "Cualquier casa, pequeño estudio, cafetería o alojamiento que quiera fotografía real en la pared.",
+        "Homes, design offices, cafés, and small guesthouses looking for genuine photography on the wall."
       ),
     },
   ];
@@ -212,16 +212,16 @@ export default function ServiciosPageContent() {
           <div className="flex items-center gap-2.5">
             <AndalusianStarMark className="h-3.5 w-3.5 text-[#8C5A3C]" />
             <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#8C5A3C]">
-              {t("Comercialización y Encargos", "Commissions & Services")}
+              {t("Encargos", "Commissions")}
             </p>
           </div>
           <h1 className="mt-4 font-serif text-4xl sm:text-5xl md:text-6xl font-normal tracking-tight text-[#161614]">
-            {t("Encargos y Proyectos Fotográficos", "Photography Commissions & Projects")}
+            {t("Si quieres que vaya a hacer fotos", "Working together on a shoot")}
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-[#4E4A42]">
             {t(
-              "Realizo encargos fotográficos para quienes buscan imágenes con personalidad propia y sin poses forzadas: desde la cobertura de un rally de clásicos o la documentación de una obra de arquitectura hasta reportajes editoriales y selección de copias para interiorismo.",
-              "Available for photography commissions built around authenticity and natural light: from historic rally coverage and architectural documentation to editorial essays and curated Fine Art prints for interiors."
+              "Trabajo solo, en Tenerife y desplazándome si el proyecto me encaja. No llevo equipo de iluminación de estudio ni focos: disparo con luz natural, una Canon R7 y tres objetivos. Por eso mis precios son razonables y las fotos salen como es el sitio de verdad, sin postureo.",
+              "I work solo from Tenerife and travel when a project makes sense. I don't carry heavy studio strobes or artificial backdrops: just natural light, a Canon R7, and three lenses. That keeps prices honest and photos true to how the place actually feels."
             )}
           </p>
 
@@ -384,12 +384,12 @@ export default function ServiciosPageContent() {
         {/* CTA Banner abierto */}
         <section className="mt-20 border-y border-[#DDD6C8] py-14 text-center">
           <h2 className="font-serif text-3xl font-normal text-[#161614] md:text-4xl">
-            {t("Conversemos sobre tu proyecto", "Let's discuss your project")}
+            {t("Cuéntame qué tienes pensado", "Tell me what you have in mind")}
           </h2>
           <p className="mt-4 max-w-xl mx-auto text-sm text-[#5E5A51]">
             {t(
-              "Cuéntame las fechas, la localización y el objetivo de tu encargo.",
-              "Tell me your planned dates, location, and project brief."
+              "Dime fecha, sitio y para qué necesitas las fotos. Si veo que hace falta iluminación artificial de estudio, te lo digo claro.",
+              "Send me dates, place, and what the photos are for. If your project really calls for heavy studio lighting, I'll tell you upfront."
             )}{" "}
             {plazos.respuesta}
           </p>
@@ -398,7 +398,7 @@ export default function ServiciosPageContent() {
               href="/contact"
               className="bg-[#161614] px-8 py-3 text-sm font-medium text-[#FAF7F2] transition hover:bg-[#8C5A3C]"
             >
-              {t("Iniciar conversación", "Start a Conversation")}
+              {t("Escríbeme", "Write to me")}
             </Link>
           </div>
         </section>

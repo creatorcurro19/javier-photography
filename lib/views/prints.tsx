@@ -23,8 +23,8 @@ export function getPrintsMetadata(lang: SiteLang): Metadata {
         : "Comprar Láminas Fine Art de Edición Limitada | JARAL",
     description:
       lang === "en"
-        ? "Numbered limited edition Fine Art prints (ed. of 25) on archival Fine Art paper. Insured US delivery (free over $240) + 10% welcome code."
-        : "Láminas Fine Art de edición limitada (ed. 25) en papel Fine Art profesional de archivo. Envío asegurado gratis desde 220 € · 10% bienvenida.",
+        ? "Numbered limited prints (12–30 copies) on matte archival cotton paper, shipped unframed in a rigid tube. Free delivery over $240 + 10% welcome code."
+        : "Láminas numeradas (12 a 30 copias) en papel algodón Fine Art mate, enviadas en tubo rígido sin marco. Envío gratis desde 220 € y 10% de bienvenida.",
     path: "/prints",
     image: "/images/portfolio/fauna-naturaleza/despliegue-de-alas-en-la-cresta.jpg",
   });
@@ -38,8 +38,8 @@ export function PrintsView({ lang }: { lang: SiteLang }) {
     name: lang === "en" ? "Limited Edition Fine Art Prints" : "Catálogo de Láminas Fine Art",
     description:
       lang === "en"
-        ? "Numbered limited edition Fine Art photography prints on professional archival Fine Art paper."
-        : "Ediciones limitadas y numeradas en papel Fine Art profesional de archivo.",
+        ? "Numbered limited edition prints on matte archival cotton paper."
+        : "Láminas numeradas de edición limitada en papel algodón Fine Art mate.",
     path: "/prints",
     lang,
     items: printable.map((raw) => {
@@ -69,7 +69,7 @@ export function PrintsView({ lang }: { lang: SiteLang }) {
           },
           {
             q: "Are editions truly limited and numbered?",
-            a: "Yes. Every work is strictly capped at 12 to 30 numbered prints on professional archival Fine Art paper.",
+            a: "Yes. Every work is strictly capped at 12 to 30 numbered prints on matte archival cotton paper.",
           },
         ]
       : [
@@ -83,7 +83,7 @@ export function PrintsView({ lang }: { lang: SiteLang }) {
           },
           {
             q: "¿Por qué cada fotografía tiene un precio y soporte específico?",
-            a: "Cada obra se valora según la complejidad de la captura, la tirada máxima (12 a 30 ejemplares) y su impresión en papel Fine Art profesional de archivo.",
+            a: "El precio depende de la tirada máxima (12 a 30 copias) y del papel algodón mate de archivo en el que se imprime.",
           },
           {
             q: "¿Cómo se controla la numeración de cada edición limitada?",

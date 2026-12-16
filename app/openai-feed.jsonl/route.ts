@@ -48,8 +48,8 @@ export async function GET(request: Request) {
         ? `${photo.title} — Limited Edition Fine Art Print`
         : `${photo.title} — Lámina Fine Art Edición Limitada`,
       description: isEn
-        ? `${photo.description} ${captureMeta} Numbered limited edition of ${edition.total} on professional archival Fine Art paper, shipped worldwide in a rigid protective tube.`
-        : `${photo.description} ${captureMeta} Edición limitada numerada de ${edition.total} ejemplares en papel Fine Art profesional de archivo, con envío asegurado en tubo rígido.`,
+        ? `${photo.description} ${captureMeta} Numbered limited edition of ${edition.total} on matte archival cotton paper, shipped worldwide in a rigid protective tube.`
+        : `${photo.description} ${captureMeta} Edición limitada numerada de ${edition.total} ejemplares en papel algodón Fine Art mate de archivo, con envío asegurado en tubo rígido.`,
       url: `${SITE_URL}${localizeHref(`/portfolio/${photo.slug}`, lang)}`,
       brand: "JARAL",
       seller_name: "JARAL",
@@ -61,8 +61,8 @@ export async function GET(request: Request) {
       image_url: `${SITE_URL}${photo.image}`,
       condition: "new",
       material: isEn
-        ? "Professional Archival Fine Art Paper (285–310 gsm)"
-        : "Papel Fine Art Profesional de Archivo (285–310 g/m²)",
+        ? "Matte Archival Cotton Paper (285–310 gsm)"
+        : "Papel Algodón Fine Art Mate de Archivo (285–310 g/m²)",
       size: formats.estudio.dimensions,
       category: `Fine Art Prints > ${catName}`,
       availability: edition.isSoldOut ? "out_of_stock" : "in_stock",

@@ -52,21 +52,21 @@ export default function PrintsPageContent({
             <p className="text-xs font-medium text-[#8C5A3C]">
               {PAGOS_ACTIVOS
                 ? t(
-                    `Tienda Fine Art · −15 % en 2+ obras · Envío gratis Canarias y +${freeThresholdLabel}`,
-                    `Limited Editions · 15% Off 2+ Prints · Free Shipping Over ${freeThresholdLabel}`
+                    `−15 % si te llevas 2 o más · Envío gratis en Canarias y desde ${freeThresholdLabel}`,
+                    `15% off 2+ prints · Free shipping over ${freeThresholdLabel}`
                   )
                 : t(
-                    "Copias Fine Art por encargo · Envío gratis en Canarias",
-                    `Limited Fine Art Prints · Free Shipping Over ${freeThresholdLabel}`
+                    "Copias bajo pedido · Envío gratis en Canarias",
+                    `Limited prints · Free shipping over ${freeThresholdLabel}`
                   )}
             </p>
             <h1 className="mt-2 font-serif text-4xl sm:text-5xl font-normal tracking-tight text-[#161614]">
-              {t("Comprar Láminas Fine Art", "Limited Edition Fine Art Prints")}
+              {t("Láminas en papel algodón", "Cotton archival prints")}
             </h1>
             <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-[#5E5A51] font-light">
               {isEn
-                ? "Professional archival Fine Art prints in numbered editions (12–30 copies). Printed in 7–10 business days and shipped unframed in a crush-proof rigid tube to the US (12–20 business days)."
-                : "Elige tu fotografía y tamaño (Estudio, Galería o Gran Colección). Impresión bajo pedido en papel Fine Art profesional de archivo, numerada y enviada sin marco en tubo rígido asegurado."}
+                ? "Pick a photograph and size. Each print is made to order in 7–10 business days and ships unframed in a tough protective tube (12–20 days to the US). Take two or more and 15% comes off automatically in your bag."
+                : "Elige foto y tamaño. Se imprimen de una en una cuando haces el pedido y salen en tubo duro, sin marco. Si compras dos o más, el 15 % baja solo en la cesta."}
             </p>
           </div>
 
@@ -75,7 +75,7 @@ export default function PrintsPageContent({
               href="/regalar"
               className="inline-flex min-h-[44px] shrink-0 items-center justify-center bg-[#161614] px-5 py-2.5 text-xs font-medium text-[#FAF7F2] transition hover:bg-[#8C5A3C]"
             >
-              <span>{t("Tarjeta regalo", "Gift Card")}</span>
+              <span>{t("Regalar una lámina", "Gift a print")}</span>
             </Link>
             <button
               type="button"
@@ -83,7 +83,7 @@ export default function PrintsPageContent({
               aria-expanded={guideOpen}
               className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 border border-[#D5CDBA] bg-[#FAF7F2] px-4 py-2.5 text-xs font-medium text-[#161614] transition hover:border-[#161614] cursor-pointer"
             >
-              <span>{t("Tamaños y envíos", "Sizes & delivery")}</span>
+              <span>{t("Medidas y envíos", "Sizes & delivery")}</span>
               <span className="text-[#8C5A3C]">{guideOpen ? "−" : "+"}</span>
             </button>
           </div>
@@ -91,21 +91,21 @@ export default function PrintsPageContent({
 
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-y border-[#DDD6C8] py-3 text-xs text-[#5E5A51]">
           <span className="font-medium text-[#8C5A3C]">
-            {t("Pack 2+ obras: −15 % automático", "2+ prints: automatic 15% off")}
+            {t("Pack de 2 o más: −15 %", "2+ prints: 15% off")}
           </span>
           <span className="hidden sm:inline text-[#CBC3B5]" aria-hidden="true">·</span>
           <span>
             {isEn
               ? `Free Insured US Shipping over ${freeThresholdLabel} (${formatShort(29)} under)`
-              : `Envío asegurado gratis desde ${freeThresholdLabel} (Canarias 0 €)`}
+              : `Envío gratis desde ${freeThresholdLabel} (Canarias 0 €)`}
           </span>
           <span className="hidden sm:inline text-[#CBC3B5]" aria-hidden="true">·</span>
           <span>
-            {t("Papel Fine Art profesional", "Professional archival paper")}
+            {t("Devolución 30 días", "30-day returns")}
           </span>
           <span className="hidden sm:inline text-[#CBC3B5]" aria-hidden="true">·</span>
           <span>
-            {t("Reposición gratis por daño", "Free transit-damage replacement")}
+            {t("Si el tubo llega golpeado, te mando otra", "Free replacement if damaged")}
           </span>
         </div>
 

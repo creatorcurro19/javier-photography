@@ -117,9 +117,9 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
     seoDescriptionEn:
       "Limited-edition wildlife Fine Art prints shot in natural light at 600mm: lynx, wolf, wildcat, Atlantic canary, and birds of prey on archival paper.",
     introEs:
-      "La fotografía de fauna con teleobjetivo largo (600mm) y fondos desenfocados limpia visualmente la pared y aporta una presencia serena y orgánica a salones contemporáneos y despachos. Todas nuestras capturas se realizan con luz natural, sin flash ni cebos, y detallan con transparencia su contexto documental.",
+      "Un teleobjetivo largo borra todo lo que distrae detrás del animal. Cuando cuelgas una foto así en un salón o un estudio, la pared respira mucho más que con una escena llena de ruido. Todas van sin flash ni cebos y en la ficha digo siempre si es campo abierto, reserva o santuario.",
     introEn:
-      "Long-telephoto (600mm) wildlife photography isolates wild subjects against clean, painterly natural bokeh—bringing quiet organic presence to modern living rooms and executive offices. Every frame is shot in 100% natural light with honest documentary provenance.",
+      "A long 600mm lens strips away distracting backgrounds so the bird or animal stands out calmly against soft natural color. Every shot is taken in existing light with zero flash or bait, and each page states honestly whether it was in open country, a park, or a conservation sanctuary.",
     coverImage: "/images/portfolio/fauna-naturaleza/mirada-del-lince-boreal.jpg",
     filter: {
       category: "fauna-naturaleza",
@@ -428,9 +428,9 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
     seoDescriptionEn:
       "Architectural geometry, whitewashed walls, and twilight street studies shot strictly in natural light—curated limited-edition Fine Art wall prints.",
     introEs:
-      "Las líneas limpias de la arquitectura histórica, el ritmo de una columnata, la cal contrastada al sol de Extremadura o la piedra envejecida dialogan de forma natural con estudios de arquitectura, despachos y salones de líneas depuradas. Todas las obras de esta selección se capturaron únicamente con luz natural o iluminación urbana real, respetando sombras y proporción sin deformaciones forzadas.",
+      "El cemento, la piedra y la madera quedan bien cuando las líneas de la pared respiran. Aquí tienes columnas, patios de cal al sol de Extremadura y callejones de noche hechos únicamente con la luz que había en el sitio, sin enderezar fachadas a la fuerza ni meter focos.",
     introEn:
-      "Quiet architectural lines—historic colonnades, sunlit whitewashed plaster in rural Extremadura, ancient stone lanes, and twilight lampposts—pair effortlessly with modern interiors, architecture offices, and boutique hospitality spaces. Captured strictly in existing daylight or ambient night light, these numbered prints bring structure and calm.",
+      "Stone, limewash, and ironwork look best when geometry sits naturally. These prints—colonnades, whitewashed Extremadura walls, and twilight streets—were captured strictly in the light that was already there, without studio strobes or heavy artificial correction.",
     coverImage: "/images/portfolio/arquitectura-urbana/farola-y-sombra-en-la-cal.jpg",
     filter: {
       category: "arquitectura-urbana",

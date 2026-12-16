@@ -110,66 +110,66 @@ export const SERVICE_LANDINGS_EN: Record<string, ServiceLandingTranslation> = {
     },
   },
   "fotografo-arquitectura-espacio-urbano": {
-    kicker: "Architecture · Heritage & Urban Geometry",
-    title: "Architecture, Heritage & Interior Photography",
-    seoTitle: "Architectural, Hotel & Heritage Photographer | JARAL",
+    kicker: "Architecture · Spaces & Urban Geometry",
+    title: "Architecture & Space Photography",
+    seoTitle: "Architectural & Space Photographer | JARAL",
     seoDescription:
-      "Natural-light architectural, heritage, and boutique hotel photography for design studios, publishers, and architects across Europe.",
+      "Natural-light architectural and interior photography for studios, small hotels, and editorial teams across Spain.",
     subtitle:
-      "Considered visual documentation of built architecture, heritage restoration, and interior spaces—respecting geometry, scale, and natural light.",
+      "Architecture, restored spaces, and urban geometry shot strictly in natural light—no artificial strobes or staged setups.",
     intro: [
-      "Architectural photography calls for patience with light and geometric discipline. Every building or heritage site has a brief hour when concrete, granite, timber, and shadow align cleanly without artificial distortion.",
-      "I document projects for architectural practices, heritage foundations, boutique hotels, and interior designers across the Canary Islands, Madrid, Castile and León, and Extremadura for competition panels, editorial features, and project archives.",
+      "Architectural work takes patience more than gear. Every building has a short window where concrete, stone, wood, and shadow line up on their own without forcing them.",
+      "I shoot spaces as they actually look in natural light—no artificial lighting kits or big productions—for architecture studios, small hotels, and publications across the Canary Islands, Madrid, Castile and León, and Extremadura.",
     ],
     deliverables: [
-      "Advance solar study planning daytime, blue-hour, and night exposures",
-      "Strict control of verticals, perspective alignment, and natural material color",
-      "Site-context views paired with architectural joinery and material details",
-      "Calibrated 32.5 MP master files ready for print monographs, awards, and web",
-      "Written commercial and editorial usage license tailored to the studio's scope",
+      "Timing around the hours when natural light enters and works best for the space",
+      "Clean vertical alignment and natural stone, timber, and plaster color",
+      "Wide interior and exterior views alongside practical material details",
+      "32.5 MP master files delivered ready for web, press, and print",
+      "Clear written usage license agreed up front for your studio or business",
     ],
     idealFor:
-      "Architectural practices, building engineers, design developers, boutique hotels, heritage foundations, and interior designers.",
+      "Small architecture studios, rural houses, workshops, independent shops, and boutique hotels that want honest natural-light photographs.",
     technicalSpecs: [
       { label: "Architectural wide angle", value: "Canon EF-S 10-18mm f/4.5-5.6 IS STM" },
       { label: "Detail & context lens", value: "Canon RF-S 18-150mm f/3.5-6.3 IS STM" },
-      { label: "Sensor & dynamic range", value: "Canon EOS R7 (14-bit RAW · 32.5 MP)" },
-      { label: "Regular areas", value: "Canary Islands, Madrid, Salamanca, Extremadura" },
+      { label: "Camera", value: "Canon EOS R7 (14-bit RAW · 32.5 MP)" },
+      { label: "Lighting", value: "100% natural light (no artificial strobes)" },
     ],
     process: [
       {
         step: "01",
-        title: "Drawings & Sun Orientation",
+        title: "Talk through the space",
         description:
-          "Review of elevations, facades, and materials to plan shoot timing around daylight direction.",
+          "You share a few phone photos or a quick plan and we pick the time of day when daylight works best.",
       },
       {
         step: "02",
-        title: "Daylight & Dusk Shoot",
+        title: "Unhurried natural-light shoot",
         description:
-          "Unhurried exposures working with grazing daylight and balanced twilight interiors.",
+          "Calm framing room by room working solely with the light already coming through windows and doors.",
       },
       {
         step: "03",
-        title: "Precision Post-Production",
+        title: "Clean color and geometry edit",
         description:
-          "Individual optical correction, color-cast neutralization, and faithful stone, timber, and plaster textures.",
+          "Straightened verticals and true-to-life color without over-processed HDR or fake flash fill.",
       },
       {
         step: "04",
-        title: "Delivery & Editorial License",
+        title: "Private gallery & usage terms",
         description:
-          "Private gallery download with reproduction rights configured for portfolios, press, and awards.",
+          "High-resolution and web files ready to download with agreed web, portfolio, and press usage.",
       },
     ],
     faqs: [
       {
-        q: "How are usage rights structured between the architecture studio and collaborators?",
-        a: "The agreement defines editorial and promotional usage for the commissioning practice and allows shared licensing if builders, engineers, or material suppliers also wish to use the shoot.",
+        q: "Do you bring studio strobes or flash kits for dark rooms?",
+        a: "No. I work only with available natural light and tripod exposures, so spaces look like they really feel rather than like a staged ad shoot.",
       },
       {
-        q: "Do you include blue-hour or nighttime photography?",
-        a: "Yes. Dusk transition is often essential to balance exterior sky luminance with warm interior architectural lighting.",
+        q: "Can collaborators share usage rights from the shoot?",
+        a: "Yes. We agree up front in writing who uses the images (studio, builder, carpenter, or venue) so everything stays clear.",
       },
     ],
     primaryCta: {

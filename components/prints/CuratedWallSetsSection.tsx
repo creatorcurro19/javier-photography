@@ -501,7 +501,7 @@ function CuratedWallSetCard({
                 href={`/projects/${set.projectSlug}`}
                 className="text-center text-xs font-medium text-[#6B665D] transition hover:text-[#161614]"
               >
-                {t("Explorar serie completa →", "Explore full series →")}
+                {t("Ver la serie entera →", "See the full series →")}
               </Link>
             )}
           </div>
@@ -548,23 +548,23 @@ export default function CuratedWallSetsSection({
         <div>
           <p className="text-xs font-medium text-[#8C5A3C]">
             {isProjectContext
-              ? t("Composición de pared recomendada · −15 %", "Recommended wall composition · 15% off")
-              : t("Dípticos y Trípticos Curados · −15 % Automático", "Curated Gallery Wall Sets · Automatic 15% Off")}
+              ? t("Pareja o trío recomendado · −15 %", "Paired wall composition · 15% off")
+              : t("Dípticos y trípticos (−15 %)", "Diptychs & Triptychs (15% off)")}
           </p>
           <h2
             id={isProjectContext ? "project-curated-set-heading" : "curated-sets-heading"}
             className="mt-1 font-serif text-2xl sm:text-3xl font-normal text-[#161614]"
           >
             {isProjectContext
-              ? t("Adquirir la pared completa en un clic", "Collect the coordinated wall set in one click")
-              : t("Sets listos para colgar juntos", "Gallery wall sets curated to hang together")}
+              ? t("Llévate el conjunto completo en un clic", "Add the whole set in one click")
+              : t("Fotos pensadas para ir juntas", "Photographs paired to hang together")}
           </h2>
         </div>
 
         <p className="max-w-md text-xs font-light leading-relaxed text-[#5E5A51]">
           {t(
-            "Papel Fine Art profesional de archivo · Mismo tamaño y tono cromático · Sin cristal ni marco (listo para enmarcar sin riesgo en tubo rígido asegurado).",
-            "Matched aspect ratio, color palette & museum archival paper · Shipped unframed in a crush-proof insured rigid tube with −15% bundle savings."
+            "Van al mismo tamaño y tono para que no desentonen en la pared. Sin cristal, en tubo duro.",
+            "Matched in proportion and color tone so they sit right together. Unframed, shipped in a rigid tube with 15% off."
           )}
         </p>
       </div>

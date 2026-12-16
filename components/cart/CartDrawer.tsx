@@ -203,8 +203,8 @@ export default function CartDrawer() {
             </h3>
             <p className="mt-2 text-xs leading-relaxed text-[#5E5A51] font-light max-w-xs">
               {t(
-                "Selecciona una obra en el catálogo para encargar ediciones limitadas en papel Fine Art profesional de archivo.",
-                "Choose a limited-edition artwork on professional archival Fine Art paper. Free insured US shipping on orders over $240 USD."
+                "Elige la foto que más te guste y el tamaño. Si pasas de 220 € no pagas envío a Península, Europa ni EE. UU.",
+                "Pick any print and size you like. Orders over $240 USD ship free in a tough protective tube."
               )}
             </p>
             <Link
@@ -212,7 +212,7 @@ export default function CartDrawer() {
               onClick={() => setIsOpen(false)}
               className="mt-6 inline-flex bg-[#161614] px-6 py-2.5 text-xs font-medium text-[#FAF7F2] transition hover:bg-[#8C5A3C]"
             >
-              {t("Explorar láminas Fine Art →", "Shop Limited Prints →")}
+              {t("Ver las láminas →", "See all prints →")}
             </Link>
           </div>
         ) : (

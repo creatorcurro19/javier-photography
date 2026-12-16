@@ -55,15 +55,15 @@ export default function ContactPageContent() {
         {/* Header */}
         <div className="max-w-2xl">
           <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#8C5A3C]">
-            {t("Atención directa del autor", "Direct studio correspondence")}
+            {t("Responde Javier, sin intermediarios", "Direct reply from Javier")}
           </p>
           <h1 className="mt-2 font-serif text-3xl font-normal tracking-tight text-[#161614] sm:text-5xl">
-            {t("Contacto", "Contact")}
+            {t("Escríbeme", "Contact")}
           </h1>
           <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#5E5A51]">
             {t(
-              "Escríbeme para encargar una lámina, pedir presupuesto para una sesión o hacer cualquier consulta.",
-              "Write to commission a print, request a quote for a shoot, or ask any question."
+              "Para preguntar por una lámina, pedir presupuesto para unas fotos o comentarme cualquier cosa.",
+              "Ask about a print, send details for a shoot, or get in touch directly."
             )}
           </p>
         </div>
@@ -73,7 +73,7 @@ export default function ContactPageContent() {
           {/* Main Form (8 cols) */}
           <div className="lg:col-span-8 lg:pr-8">
             <h2 className="font-serif text-xl sm:text-2xl font-normal text-[#161614]">
-              {t("Envíame un mensaje", "Send me a message")}
+              {t("Mándame un mensaje", "Send a message")}
             </h2>
 
             <div className="mt-6">

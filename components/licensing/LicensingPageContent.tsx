@@ -141,15 +141,15 @@ export default function LicensingPageContent({
         {/* Header */}
         <div className="max-w-3xl">
           <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#8C5A3C]">
-            {t("Cesión de Derechos & Uso Profesional", "Rights Clearance & Commercial Usage")}
+            {t("Uso editorial y en medios", "Editorial & media usage")}
           </p>
           <h1 className="mt-4 font-serif text-4xl font-normal tracking-tight text-[#161614] sm:text-5xl lg:text-6xl">
-            {t("Licencias de Imagen", "Image Licensing")}
+            {t("Usar una foto en un medio o proyecto", "Licensing photographs")}
           </h1>
           <p className="mt-6 text-base leading-relaxed text-[#4E4A42] sm:text-lg">
             {t(
-              "Todas las fotografías del archivo están disponibles bajo licencia para revistas, libros, prensa, proyectos culturales o campañas comerciales. Los archivos se entregan a resolución completa (32,5 MP) con revelado cuidado y datos de catalogación listos para publicación.",
-              "Every photograph in the archive is available for Rights-Managed licensing across magazines, books, cultural institutions, and commercial campaigns. Masters are delivered at full 32.5 MP resolution with color grading and press-ready IPTC cataloging."
+              "Si necesitas una imagen de este archivo para un artículo, un libro, un cartel o una web, podemos pactar el permiso directo conmigo. Te envío el archivo grande sin comprimir (32,5 MP, TIFF 16-bit o JPEG).",
+              "If you need a photograph from this archive for an article, book, poster, or website, you can license it straight from me. I send the full 32.5 MP master (16-bit TIFF or high-res JPEG) with clean captioning."
             )}
           </p>
 
@@ -161,8 +161,8 @@ export default function LicensingPageContent({
             >
               <span>
                 {t(
-                  "Solicitar Licencia Directa al Autor (Canal Principal)",
-                  "Request Direct Author License (Primary Channel)"
+                  "Pedir licencia directa por correo",
+                  "Ask me directly about a license"
                 )}
               </span>
               <span>→</span>
@@ -401,14 +401,14 @@ export default function LicensingPageContent({
           <div className="max-w-2xl">
             <h2 className="font-serif text-2xl text-[#161614] sm:text-3xl font-normal">
               {t(
-                "¿Representa a una agencia editorial o gabinete de prensa?",
-                "Representing a publishing group or press office?"
+                "¿Eres de una revista, editorial o equipo de prensa?",
+                "Working for a magazine, publisher, or press team?"
               )}
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-[#5E5A51]">
               {t(
-                "Facilitamos acuerdos marco anuales para grupos editoriales y departamentos de comunicación, así como paquetes de imágenes con derechos mundiales para campañas globales.",
-                "We arrange annual master agreements for editorial groups and communications teams, as well as multi-image bundles with worldwide rights for international campaigns."
+                "Si vais a usar varias fotos o necesitáis permiso por tiempo y país concreto, escríbeme qué medio es y dónde sale y cerramos un precio sencillo en el día.",
+                "If you need multiple photographs or specific regional and time-bound usage, drop me a line with the outlet and circulation and we'll agree on a straightforward fee the same day."
               )}
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
@@ -417,7 +417,7 @@ export default function LicensingPageContent({
                 rel="nofollow"
                 className="inline-flex bg-[#161614] px-8 py-3.5 text-sm font-medium text-[#FAF7F2] transition hover:bg-[#8C5A3C]"
               >
-                {t("Iniciar solicitud de derechos", "Start rights request")}
+                {t("Pedir permiso por formulario", "Send licensing inquiry")}
               </Link>
               <a
                 href={`mailto:${SITE_CONFIG.contactEmail}?subject=${encodeURIComponent(
@@ -425,7 +425,7 @@ export default function LicensingPageContent({
                 )}`}
                 className="inline-flex border border-[#D5CDBA] bg-[#FAF7F2] px-8 py-3.5 text-sm font-medium text-[#161614] transition hover:border-[#161614]"
               >
-                {t("Enviar briefing por email", "Email project brief")}
+                {t("Escribir directo por email", "Send straight via email")}
               </a>
             </div>
           </div>

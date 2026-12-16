@@ -127,18 +127,18 @@ export default function CollectorSignup({ compact = false }: CollectorSignupProp
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-6">
               <p className="mb-1.5 text-xs font-medium text-[#8C5A3C]">
-                {t("Avisos de estudio", "Studio dispatches")}
+                {t("Correo, muy de vez en cuando", "Occasional notes")}
               </p>
               <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#161614] tracking-tight">
                 {t(
-                  "Nuevas ediciones, 3 fondos 4K y 10 % en tu primera copia",
-                  "New editions, 3 free 4K wallpapers & 10% off"
+                  "Cuando suba fotos nuevas te aviso",
+                  "I'll email you when new prints go up"
                 )}
               </h2>
               <p className="mt-2.5 max-w-md text-xs sm:text-sm font-light leading-relaxed text-[#5E5A51]">
                 {isEn
-                  ? "Receive quiet notes when new numbered drops open, plus an instant 10% welcome code and 3 curated 4K wallpapers."
-                  : "Aviso solo cuando sale obra nueva o tirada especial, junto con un 10 % de bienvenida y descarga de 3 fondos 4K."}
+                  ? "Only when a new series drops or an edition runs low. Signing up gets you 10% off your first print and three 4K wallpapers."
+                  : "Solo escribo si saco serie nueva o alguna tirada corta. Al apuntarte te llevas un 10 % para tu primera copia y tres fondos en 4K."}
               </p>
             </div>
 
@@ -148,13 +148,13 @@ export default function CollectorSignup({ compact = false }: CollectorSignupProp
                   <div>
                     <p className="font-serif text-xl text-[#161614]">
                       {t(
-                        "Fondos 4K y código listos para descargar",
-                        "Your 4K wallpapers & 10% code are ready"
+                        "Ya los tienes",
+                        "Here you go"
                       )}
                     </p>
                     {promoCode && (
                       <p className="mt-1.5 text-xs text-[#5E5A51]">
-                        {t("Código 10 %:", "10% Code:")}{" "}
+                        {t("Código para el 10 %:", "10% code:")}{" "}
                         <span className="ml-1 font-medium text-[#8C5A3C]">
                           {promoCode}
                         </span>

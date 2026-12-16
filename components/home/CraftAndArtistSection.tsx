@@ -36,18 +36,18 @@ export default function CraftAndArtistSection() {
             <div>
               <p className="text-xs font-medium text-[#8C5A3C]">
                 {t(
-                  "Nacido en Despeñaperros (Jaén) · Residente en Tenerife",
-                  "Born in Despeñaperros, Andalusia · Living in Tenerife"
+                  "De Despeñaperros a Tenerife",
+                  "From Andalusia to Tenerife"
                 )}
               </p>
               <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-normal text-[#161614]">
-                {t("Sobre mí y cada copia", "Behind every photograph")}
+                {t("Quién hace esto", "Who is behind this")}
               </h2>
 
               <p className="mt-4 max-w-lg text-sm font-light leading-relaxed text-[#5E5A51]">
                 {isEn
-                  ? "I was born in Despeñaperros in Sierra Morena, Andalusia, and today I live in Tenerife. Every photograph in JARAL is shot strictly in natural light—no staging, no generative shortcuts—and printed individually to order on archival Fine Art paper."
-                  : "Soy Javier Espinosa, nacido en Despeñaperros (Sierra Morena, Jaén) y afincado hoy en Tenerife. Todas las imágenes de JARAL están hechas con luz natural, sin montajes ni añadidos artificiales, y se imprimen una a una bajo pedido en papel Fine Art profesional de archivo."}
+                  ? "I'm Javier Espinosa. I grew up in Despeñaperros, in Andalusia, and now live in Puerto de la Cruz, Tenerife. I don't carry studio lights, stage scenes, or add anything with AI afterward. When a shot comes out how I wanted, I print it to order on archival cotton paper."
+                  : "Soy Javier Espinosa. Nací en Despeñaperros, en Jaén, y ahora vivo en el Puerto de la Cruz. No uso focos, no monto escenas ni meto nada con IA después. Cuando una foto sale como quería, la mando a imprimir bajo pedido."}
               </p>
 
               <div className="mt-6 flex flex-wrap items-center gap-6">
@@ -55,19 +55,19 @@ export default function CraftAndArtistSection() {
                   href="/about"
                   className="text-xs font-medium text-[#161614] underline underline-offset-4 decoration-[#B5AEA1] transition hover:text-[#8C5A3C] hover:decoration-[#8C5A3C]"
                 >
-                  {t("Leer sobre mí →", "Read my story →")}
+                  {t("Más sobre mí →", "More about me →")}
                 </Link>
                 <Link
                   href="/guias"
                   className="text-xs text-[#6B665D] transition hover:text-[#161614]"
                 >
-                  {t("Guía de tamaños y enmarcado", "Sizing & framing guides")}
+                  {t("Qué tamaño elegir", "Picking the right size")}
                 </Link>
                 <Link
                   href="/guias/papel-fine-art-edicion-limitada"
                   className="text-xs text-[#6B665D] transition hover:text-[#161614]"
                 >
-                  {t("Qué es el papel Fine Art", "Archival Fine Art standard")}
+                  {t("Cómo es el papel", "About the paper")}
                 </Link>
               </div>
             </div>
@@ -76,36 +76,36 @@ export default function CraftAndArtistSection() {
           <div className="lg:col-span-5 space-y-6">
             <div className="border-t border-[#DDD6C8] pt-4">
               <h3 className="font-serif text-xl font-normal text-[#161614]">
-                {t("Papel Fine Art profesional", "Professional Archival Paper")}
+                {t("Sobre el papel", "Cotton paper and ink")}
               </h3>
               <p className="mt-1.5 text-xs font-light leading-relaxed text-[#5E5A51]">
                 {t(
-                  "Soporte fotográfico de archivo y tintas pigmentadas pensadas para conservar color y contraste a largo plazo.",
-                  "Professional Fine Art print stock produced with pigment inks built for long-term color fidelity."
+                  "Imprimo en papel algodón Fine Art mate con tintas pigmentadas para que no dé reflejos molestos delante de una ventana y aguante décadas sin amarillear.",
+                  "Prints go on matte archival cotton paper with pigment inks so window light doesn't cause harsh glare and tones hold for decades."
                 )}
               </p>
             </div>
 
             <div className="border-t border-[#DDD6C8] pt-4">
               <h3 className="font-serif text-xl font-normal text-[#161614]">
-                {t("Ediciones limitadas cortas", "Short Limited Editions")}
+                {t("Tiradas cortas", "Small runs only")}
               </h3>
               <p className="mt-1.5 text-xs font-light leading-relaxed text-[#5E5A51]">
                 {t(
-                  "Tiradas cerradas de 12 a 30 copias numeradas por obra, impresas individualmente bajo pedido.",
-                  "Strictly closed runs of 12–30 numbered prints per artwork, produced individually to order."
+                  "Cada foto lleva entre 12 y 30 copias en total. Cuando se acaban, no imprimo más de esa imagen.",
+                  "Each photograph is capped between 12 and 30 numbered copies. Once they're gone, that edition closes."
                 )}
               </p>
             </div>
 
             <div className="border-t border-[#DDD6C8] pt-4">
               <h3 className="font-serif text-xl font-normal text-[#161614]">
-                {t("Envío en tubo rígido sin cristal", "Crush-proof tube delivery")}
+                {t("Por qué van sin marco", "Why they ship unframed")}
               </h3>
               <p className="mt-1.5 text-xs font-light leading-relaxed text-[#5E5A51]">
                 {t(
-                  "Con margen blanco perimetral listo para enmarcar en tu ciudad y reposición inmediata sin coste ante cualquier daño.",
-                  "Includes a wide white framing margin ready for any custom framer, plus free replacement in transit."
+                  "Mandar cristal desde Canarias es jugársela a que llegue roto y encarece el envío una barbaridad. Las mando enrolladas en tubo duro con margen blanco para que la enmarques en tu ciudad sin complicarte.",
+                  "Shipping glass from the Canary Islands invites breakage and triples freight cost. Every print travels rolled in a tough tube with a clean white border ready for any standard or local frame."
                 )}
               </p>
             </div>

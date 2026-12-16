@@ -27,8 +27,8 @@ export function generateWebSiteSchema(lang: SiteLang = "es") {
     url: absoluteUrl(localizeHref("/", lang)),
     inLanguage: isEn ? "en-US" : "es-ES",
     description: isEn
-      ? "JARAL is the independent Fine Art print house of Javier Espinosa: numbered limited-edition wildlife, volcanic landscape, classic rally, and architecture photographs on professional archival Fine Art paper shipped worldwide."
-      : "JARAL es la casa de ediciones Fine Art de Javier Espinosa: fotografía de naturaleza, paisajes, arquitectura, motor clásico y cultura con luz natural sobre papel Fine Art profesional de archivo.",
+      ? "JARAL is the independent print shop of Javier Espinosa: numbered limited-edition wildlife, volcanic landscape, classic rally, and natural-light architecture photographs on matte cotton paper."
+      : "JARAL es la tienda de láminas de Javier Espinosa: fotografía de fauna, paisajes, arquitectura y rally clásico con luz natural en tiradas cortas sobre papel algodón mate.",
     publisher: {
       "@id": absoluteUrl("/#organization"),
     },
@@ -142,8 +142,8 @@ export function generatePersonSchema(lang: SiteLang = "es") {
       ? "Independent Fine Art & Documentary Photographer — Wildlife, Landscape, Motorsport & Architecture"
       : "Fotógrafo Independiente & Fine Art Photographer — Naturaleza, Paisajes, Arquitectura y Cultura",
     description: isEn
-      ? "Independent Fine Art and documentary photographer born in Despeñaperros (Sierra Morena, Andalusia) and currently living in Tenerife. Creates numbered limited-edition prints on professional archival Fine Art paper and Rights-Managed photography."
-      : "Soy Javier Espinosa, fotógrafo independiente nacido en Despeñaperros (Sierra Morena, Jaén) y residente actualmente en Tenerife. Trabajo la luz natural entre naturaleza, paisajes, rally histórico, arquitectura y cultura, con ediciones limitadas sobre papel Fine Art profesional de archivo.",
+      ? "Independent natural-light photographer born in Despeñaperros (Sierra Morena, Andalusia) and based in Tenerife. Matte archival cotton prints in numbered editions (12–30) and direct photography commissions."
+      : "Soy Javier Espinosa, nacido en Despeñaperros (Sierra Morena, Jaén) y afincado en Tenerife. Trabajo solo con luz natural entre fauna, paisajes, rally clásico y arquitectura, con láminas en papel algodón mate.",
     birthPlace: {
       "@type": "Place",
       name: isEn
@@ -162,24 +162,24 @@ export function generatePersonSchema(lang: SiteLang = "es") {
       addressCountry: "ES",
     },
     knowsAbout: [
-      "Landscapes: Fine Art Landscape Photography",
+      "Landscapes: Natural-Light Landscape Photography",
       "Wildlife: Wildlife & Bird Photography at 600mm",
       "Motorsport: Classic & Historic Rally Photography",
-      "Urban & Architecture: Architectural & Heritage Photography",
-      "Documentary: Cultural Crafts & Documentary Photography",
-      "Archival Fine Art Printing (Professional Fine Art Paper)",
+      "Urban & Architecture: Natural-Light Space & Architecture Photography",
+      "Documentary: Rural Crafts & Documentary Photography",
+      "Matte Archival Cotton Paper Printing",
     ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: isEn
-        ? "Fine Art Prints, Commissions & Licensing Catalog"
-        : "Catálogo de Obras y Servicios de Autor",
+        ? "Limited Edition Prints, Commissions & Licensing"
+        : "Láminas, Encargos y Licencias de Imagen",
       itemListElement: [
         {
           "@type": "OfferCatalog",
           name: isEn
-            ? "Limited Edition Archival Fine Art Prints (Worldwide & US Shipping)"
-            : "Copias en Papel Fine Art Profesional de Archivo",
+            ? "Limited Edition Matte Cotton Prints (Worldwide Shipping)"
+            : "Láminas en Papel Algodón Mate de Archivo",
           url: absoluteUrl(localizeHref("/prints", lang)),
         },
         {
@@ -345,11 +345,11 @@ export function generatePhotoSchema(rawPhoto: Photo, lang: SiteLang = "es") {
     schema.artMedium = pricing?.paper
       ? translatePaper(pricing.paper, lang)
       : isEn
-        ? "Archival Giclée print on professional archival Fine Art paper"
-        : "Impresión Giclée sobre papel Fine Art profesional de archivo";
+        ? "Archival Giclée print on matte archival cotton paper"
+        : "Impresión Giclée sobre papel algodón Fine Art mate de archivo";
     schema.surface = isEn
-      ? "Professional Archival Fine Art Paper (shipped unframed in rigid protective tube)"
-      : "Papel Fine Art profesional de archivo (entrega en tubo rígido sin marco)";
+      ? "Matte Archival Cotton Paper (shipped unframed in rigid protective tube)"
+      : "Papel algodón Fine Art mate de archivo (envío en tubo rígido sin marco)";
     schema.artEdition = isEn
       ? `Numbered limited edition of ${editionTotal} prints`
       : `Edición limitada numerada de ${editionTotal} ejemplares`;
@@ -375,8 +375,8 @@ export function generatePhotoSchema(rawPhoto: Photo, lang: SiteLang = "es") {
     schema.material = pricing?.paper
       ? translatePaper(pricing.paper, lang)
       : isEn
-        ? "Professional Archival Fine Art Paper"
-        : "Papel Fine Art profesional de archivo";
+        ? "Matte Archival Cotton Paper"
+        : "Papel algodón Fine Art mate de archivo";
     schema.brand = {
       "@type": "Brand",
       name: "JARAL",

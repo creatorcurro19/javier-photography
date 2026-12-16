@@ -80,8 +80,8 @@ export function buildPinterestCatalogCsv(lang: SiteLang): string {
 
     const description = truncateText(
       isEn
-        ? `${photo.description} ${captureMeta} Limited edition of ${editionTotal} printed on professional archival Fine Art paper. Shipped unframed in a rigid protective tube worldwide.`
-        : `${photo.description} ${captureMeta} Edición limitada de ${editionTotal} copias en papel Fine Art profesional de archivo. Envío asegurado en tubo rígido sin marco.`,
+        ? `${photo.description} ${captureMeta} Limited edition of ${editionTotal} printed on matte archival cotton paper. Shipped unframed in a rigid protective tube worldwide.`
+        : `${photo.description} ${captureMeta} Edición limitada de ${editionTotal} copias en papel algodón Fine Art mate de archivo. Envío asegurado en tubo rígido sin marco.`,
       1000
     );
 

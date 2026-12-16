@@ -27,10 +27,10 @@ export default function CollectionsOverview({
         <ChillReveal className="flex flex-col justify-between gap-4 pb-5 border-b border-[#DDD6C8] sm:flex-row sm:items-end">
           <div>
             <p className="text-xs font-medium text-[#8C5A3C] mb-1.5">
-              {t("Archivo fotográfico", "Photographic archive")}
+              {t("Por temas", "By subject")}
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#161614] tracking-tight">
-              {t("Colecciones", "Collections")}
+              {t("El archivo completo", "The archive")}
             </h2>
           </div>
 
@@ -38,7 +38,7 @@ export default function CollectionsOverview({
             href="/portfolio"
             className="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-medium text-[#161614] underline underline-offset-4 decoration-[#B5AEA1] transition hover:text-[#8C5A3C] hover:decoration-[#8C5A3C]"
           >
-            <span>{t(`Ver todo el archivo (${totalPhotos})`, `Full archive (${totalPhotos})`)}</span>
+            <span>{t(`Las ${totalPhotos} fotos`, `All ${totalPhotos} photos`)}</span>
             <span>→</span>
           </Link>
         </ChillReveal>

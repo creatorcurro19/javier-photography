@@ -138,68 +138,68 @@ export const SERVICE_LANDINGS: ServiceLanding[] = [
   {
     slug: "fotografo-arquitectura-espacio-urbano",
     serviceId: "arquitectura-territorio",
-    kicker: "Arquitectura · Patrimonio & Geometría Urbana",
-    title: "Fotografía de Arquitectura, Patrimonio e Interiorismo",
+    kicker: "Espacios y Arquitectura · Luz Natural",
+    title: "Fotografía de Espacios, Casas y Arquitectura con Luz Natural",
     seoTitle: "Fotógrafo de Arquitectura, Hoteles y Espacios | JARAL",
     seoDescription:
-      "Documentación fotográfica de arquitectura contemporánea, patrimonio histórico, hoteles y espacio urbano por Javier Espinosa Martínez.",
+      "Fotografía de espacios, viviendas rurales, tiendas y patrimonio con luz natural real, sin focos ni montajes, por Javier Espinosa.",
     subtitle:
-      "Documentación visual rigurosa de obra construida, rehabilitación patrimonial y proyectos de interiorismo con respeto absoluto por la geometría, la escala y la luz natural.",
+      "Fotos de arquitectura, talleres y espacios pequeños hechas solo con la luz natural que entra por las ventanas, cuidando las líneas sin artificios.",
     category: "arquitectura-urbana",
     heroImage: "/images/portfolio/arquitectura-urbana/ventanas-tomadas-por-el-bosque.jpg",
     intro: [
-      "La fotografía de arquitectura requiere paciencia lumínica y rigor geométrico. Cada edificio o intervención patrimonial posee una hora exacta en la que los volúmenes, el hormigón, la piedra o la madera dialogan con la atmósfera circundante sin distorsiones artificiales.",
-      "Documento proyectos para estudios de arquitectura, instituciones de patrimonio, hoteles con identidad propia e interioristas en Canarias, Madrid, Castilla y León y Extremadura, entregando reportajes listos para memoria de proyecto, publicación editorial y archivo corporativo.",
+      "Soy transparente con esto: no tengo focos ni equipo de estudio publicitario, así que no prometo acabados de revista de lujo hechos con flashes de relleno. Disparo solo con la luz que ya está en el sitio.",
+      "Si tienes una casa rural, un taller, una tienda o un proyecto de arquitectura pequeña en Canarias o península y prefieres que el lugar salga tal como es cuando entra la luz de tarde, trabajo bien contigo. Estoy ampliando esta parte del archivo, así que hablamos claro de alcance y presupuesto desde el primer mensaje.",
     ],
     deliverables: [
-      "Estudio solar previo para planificar tomas diurnas, hora azul y fotografía nocturna",
-      "Control estricto de verticales, fugas geométricas y fidelidad cromática de materiales",
-      "Vistas generales de implantación en el territorio y detalles constructivos de acabado",
-      "Archivos máster de 32,5 MP en alta resolución para imprenta, paneles de concurso y web",
-      "Licencia de uso comercial y editorial adaptada por escrito al alcance del estudio",
+      "Elegir las horas en que entra mejor luz natural en el espacio",
+      "Líneas rectas, verticales bien alineadas y colores tal como son",
+      "Vistas generales de la estancia junto a detalles de materiales reales",
+      "Archivos de 32,5 MP listos para web, dossier o prensa",
+      "Cesión de uso por escrito adaptada a lo que necesite tu estudio o negocio",
     ],
     idealFor:
-      "Estudios de arquitectura, arquitectos técnicos, promotoras de diseño, hoteles boutique, fundaciones de patrimonio histórico e interioristas.",
+      "Estudios pequeños, casas rurales, talleres, tiendas y hoteles que busquen fotos honestas con luz natural.",
     technicalSpecs: [
-      { label: "Angular arquitectónico", value: "Canon EF-S 10-18mm f/4.5-5.6 IS STM" },
-      { label: "Óptica de detalle y escala", value: "Canon RF-S 18-150mm f/3.5-6.3 IS STM" },
-      { label: "Sensor y rango dinámico", value: "Canon EOS R7 (RAW 14-bit · 32,5 MP)" },
-      { label: "Zonas habituales", value: "Canarias, Madrid, Salamanca, Extremadura" },
+      { label: "Angular de espacios", value: "Canon EF-S 10-18mm f/4.5-5.6 IS STM" },
+      { label: "Detalles y plano medio", value: "Canon RF-S 18-150mm f/3.5-6.3 IS STM" },
+      { label: "Cámara", value: "Canon EOS R7 (RAW 14-bit · 32,5 MP)" },
+      { label: "Iluminación", value: "100% luz natural (sin focos ni flashes)" },
     ],
     process: [
       {
         step: "01",
-        title: "Lectura de Planos y Orientación",
+        title: "Ver el espacio y la hora",
         description:
-          "Revisión de las fachadas, alzados y materiales del proyecto para fijar la carta solar de la jornada de rodaje.",
+          "Me mandas unas fotos rápidas con el móvil o un croquis y buscamos la hora del día con mejor luz.",
       },
       {
         step: "02",
-        title: "Sesión Diurna y Crepuscular",
+        title: "Sesión con calma y luz natural",
         description:
-          "Tomas pausadas aprovechando la incidencia lateral de la luz natural y el equilibrio con la iluminación interior al anochecer.",
+          "Encuadres cuidados habitación por habitación, trabajando solo con la luz que entra por puertas y ventanas.",
       },
       {
         step: "03",
-        title: "Revelado de Precisión",
+        title: "Revelado limpio y fiel",
         description:
-          "Corrección óptica individual, neutralización de dominantes parasitarias y preservación de la textura real del material.",
+          "Corrección de perspectiva y color natural sin HDR exagerados ni rellenos artificiales.",
       },
       {
         step: "04",
-        title: "Entrega y Cesión Editorial",
+        title: "Galería privada y entrega",
         description:
-          "Entrega mediante galería privada de selección con licencia de reproducción para dossieres, premios y prensa arquitectónica.",
+          "Descarga en alta resolución y versión web con el uso acordado por escrito.",
       },
     ],
     faqs: [
       {
-        q: "¿Cómo se gestionan los derechos de uso entre el estudio de arquitectura y otros colaboradores?",
-        a: "El contrato especifica claramente los derechos de comunicación pública y editorial del estudio, y permite acordar licencias compartidas si constructoras, ingenierías o fabricantes de materiales desean adquirir el reportaje.",
+        q: "¿Llevas focos o flashes para estancias oscuras?",
+        a: "No. Trabajo solo con la luz natural disponible y trípode, para que el sitio salga tal como se siente en persona y no como un catálogo artificial.",
       },
       {
-        q: "¿Incluyes fotografía nocturna o en hora azul?",
-        a: "Sí. La transición crepuscular es fundamental en arquitectura para equilibrar la luminancia del cielo con la iluminación artificial interior y exterior del edificio.",
+        q: "¿Se pueden compartir las fotos con carpinteros, interioristas o colaboradores?",
+        a: "Sí. Dejamos acordado por escrito quién puede usar las imágenes (estudio, propiedad o proveedores) para que todo quede claro.",
       },
     ],
     primaryCta: {
@@ -358,58 +358,58 @@ export const SERVICE_LANDINGS: ServiceLanding[] = [
   {
     slug: "copias-fine-art-coleccionismo",
     serviceId: "prints-interiorismo",
-    kicker: "Ediciones Limitadas · Papel Fine Art Profesional",
-    title: "Obra Gráfica Fine Art para Coleccionismo e Interiorismo",
-    seoTitle: "Láminas Fine Art para Coleccionismo e Interiorismo | JARAL",
+    kicker: "Ediciones Limitadas · Papel Algodón Mate",
+    title: "Láminas en Papel Algodón para Casas y Estudios",
+    seoTitle: "Láminas Fine Art para Coleccionismo y Decoración | JARAL",
     seoDescription:
-      "Impresiones Fine Art de edición limitada en papel Fine Art profesional de archivo para coleccionistas, interioristas y hoteles.",
+      "Láminas numeradas en tiradas cortas sobre papel algodón mate de archivo para casas, interioristas y hoteles pequeños.",
     subtitle:
-      "Ediciones limitadas y numeradas sobre papel Fine Art profesional de archivo, producidas para coleccionistas privados, estudios de interiorismo y espacios corporativos.",
+      "Copias numeradas de 12 a 30 unidades en papel algodón mate, pensadas para colgar en casa o en estudios sin brillos ni tiradas industriales.",
     category: "paisajes-documental",
     heroImage: "/images/portfolio/paisajes-documental/cumbre-nevada-al-alba.jpg",
     intro: [
-      "Cada copia Fine Art se concibe como un objeto físico perdurable. Se imprime por encargo individual mediante tintas pigmentadas de archivo sobre papel Fine Art profesional de conservación.",
-      "Colaboro con estudios de interiorismo, despachos profesionales, hoteles boutique y coleccionistas particulares para comisariar obras individuales, dípticos o series completas adaptadas a la escala arquitectónica y temperatura lumínica de cada estancia.",
+      "Cada copia se imprime bajo pedido con tintas pigmentadas sobre papel algodón mate de archivo. Sin barnices ni reflejos que molesten cuando le da la luz lateral de una ventana.",
+      "Si estás amueblando una casa, un estudio pequeño o un hotel rural y quieres elegir una foto suelta o un juego de dos o tres para la misma pared, me mandas una foto del espacio y te digo qué tamaños funcionan mejor.",
     ],
     deliverables: [
-      `Valoración individualizada por obra: Estudio (${FORMAT_RANGES.estudio.min}–${FORMAT_RANGES.estudio.max} €), Galería (${FORMAT_RANGES.galeria.min}–${FORMAT_RANGES.galeria.max} €) y Gran Colección (${FORMAT_RANGES.coleccion.min}–${FORMAT_RANGES.coleccion.max} €)`,
-      "Impresión profesional sobre papel Fine Art de archivo seleccionado para cada fotografía",
-      "Ediciones limitadas y numeradas (máximo 12 a 30 copias por obra)",
-      "Asesoramiento visual y simulación a escala real en sala (/prints)",
-      "Expedición exclusiva en tubo rígido de alta densidad (sin enmarcar) con papel tisú libre de ácido y envío asegurado",
+      `Precios claros según tamaño: Estudio (${FORMAT_RANGES.estudio.min}–${FORMAT_RANGES.estudio.max} €), Galería (${FORMAT_RANGES.galeria.min}–${FORMAT_RANGES.galeria.max} €) y Gran Colección (${FORMAT_RANGES.coleccion.min}–${FORMAT_RANGES.coleccion.max} €)`,
+      "Papel algodón mate de archivo (285–310 g/m²) elegido para cada fotografía",
+      "Tiradas cortas y numeradas (máximo 12 a 30 copias por foto)",
+      "Prueba visual a escala en la pared en la propia tienda (/prints)",
+      "Envío asegurado sin marco dentro de tubo rígido con papel tisú libre de ácido",
     ],
     idealFor:
-      "Coleccionistas de fotografía contemporánea, estudios de diseño de interiores, arquitectos, hoteles con encanto y sedes corporativas.",
+      "Personas que buscan una lámina de verdad para su casa, interioristas, pequeños hoteles y estudios de arquitectura.",
     technicalSpecs: [
-      { label: "Papel", value: "Papel Fine Art profesional de archivo" },
+      { label: "Papel", value: "Papel algodón Fine Art mate de archivo" },
       { label: "Tintas", value: "Tintas pigmentadas profesionales de archivo" },
-      { label: "Tiradas máximas", value: "12 a 30 ejemplares totales por obra (Objeto de Arte Original)" },
-      { label: "Modalidad de entrega", value: "Impresión Fine Art con margen blanco · Envío en tubo rígido" },
+      { label: "Tiradas máximas", value: "12 a 30 copias por foto" },
+      { label: "Cómo llega", value: "Con margen blanco, sin marco · Tubo rígido asegurado" },
     ],
     process: [
       {
         step: "01",
-        title: "Comisariado y Simulación en Sala",
+        title: "Elegir foto y tamaño",
         description:
-          "Selección de la obra o díptico en el simulador interactivo de escala (/prints) o mediante asesoramiento directo según tu espacio.",
+          "Puedes ver la escala real en el simulador de /prints o escribirme si tienes dudas entre dos fotos para una misma pared.",
       },
       {
         step: "02",
-        title: "Prueba de Color e Impresión",
+        title: "Impresión bajo pedido",
         description:
-          "Impresión bajo perfil ICC específico para papel Fine Art profesional de archivo en laboratorio especializado.",
+          "Imprimo cada copia por encargo con el perfil de color calibrado para papel algodón mate.",
       },
       {
         step: "03",
-        title: "Numeración y Registro de Edición",
+        title: "Numeración de la tirada",
         description:
-          "Registro en el libro de ediciones del autor y numeración de la copia dentro de su serie limitada.",
+          "Apunto tu copia en el registro de ediciones y queda numerada dentro de su tirada limitada.",
       },
       {
         step: "04",
-        title: "Envío Asegurado en Tubo Rígido",
+        title: "Tubo rígido hasta tu puerta",
         description:
-          "Expedición de la lámina protegida con papel tisú neutro dentro de un tubo rígido indeformable de alta densidad.",
+          "Sale enrollada en tubo rígido con tisú neutro y seguimiento; si llega dañada, se repone sin coste.",
       },
     ],
     faqs: [

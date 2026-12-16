@@ -103,10 +103,10 @@ export default function LicenseConfigurator() {
       <div className="flex flex-col justify-between gap-4 border-b border-[#DDD6C8] pb-5 sm:flex-row sm:items-end">
         <div>
           <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#8C5A3C]">
-            {t("Calculadora de Derechos de Reproducción", "Reproduction Rights Estimator")}
+            {t("Para prensa y proyectos", "For press & editorial use")}
           </p>
           <h2 className="mt-2 font-serif text-3xl font-normal text-[#161614]">
-            {t("Configurador de Licencia Comercial y Editorial", "Editorial & Commercial License Configurator")}
+            {t("Calcula qué permiso necesitas", "Work out what license you need")}
           </h2>
         </div>
         <a
@@ -115,7 +115,7 @@ export default function LicenseConfigurator() {
           rel="noopener noreferrer"
           className="text-xs font-medium text-[#6B665D] underline decoration-[#D5CDBA] underline-offset-4 hover:text-[#161614]"
         >
-          {t("¿Licencia estándar inmediata? Ir a Getty Images / iStock ↗", "Need an instant standard license? Getty Images / iStock ↗")}
+          {t("¿La quieres ya mismo estándar? En Getty / iStock ↗", "Need instant stock checkout? Getty / iStock ↗")}
         </a>
       </div>
 
@@ -127,7 +127,7 @@ export default function LicenseConfigurator() {
               htmlFor="license-work-select"
               className="block text-xs font-medium uppercase tracking-[0.12em] text-[#6B665D]"
             >
-              {t("00 · Obra del Archivo a Licenciar", "00 · Archive Photograph to License")}
+              {t("00 · Qué foto te interesa", "00 · Which photograph")}
             </label>
             <select
               id="license-work-select"
@@ -231,7 +231,7 @@ export default function LicenseConfigurator() {
         <div className="flex flex-col justify-between border border-[#DFD8CA] bg-white p-6 sm:p-8 lg:col-span-5">
           <div>
             <div className="flex items-center justify-between border-b border-[#DDD6C8] pb-3 text-xs font-medium uppercase tracking-[0.12em] text-[#8C5A3C]">
-              <span>{t("Certificado de Entrega", "Delivery Specification")}</span>
+              <span>{t("Resumen del archivo", "File summary")}</span>
               <span>32.5 MP MASTER</span>
             </div>
 
@@ -245,13 +245,13 @@ export default function LicenseConfigurator() {
             <div className="mt-5 space-y-2.5 border-t border-[#DDD6C8] pt-4 text-xs">
               <div>
                 <span className="block text-xs font-medium uppercase tracking-[0.1em] text-[#8A8378]">
-                  {t("Obra Seleccionada", "Selected Artwork")}
+                  {t("Foto elegida", "Selected work")}
                 </span>
                 <span className="mt-0.5 block font-medium text-[#161614]">{selectedWorkDisplay}</span>
               </div>
               <div>
                 <span className="block text-xs font-medium uppercase tracking-[0.1em] text-[#8A8378]">
-                  {t("Tarifa Base Orientativa", "Indicative Base Fee")}
+                  {t("Precio orientativo", "Starting fee")}
                 </span>
                 <span className="mt-0.5 block font-semibold text-[#8C5A3C]">
                   {lang === "en" ? currentUsage.priceFromEn : currentUsage.priceFromEs}
@@ -259,7 +259,7 @@ export default function LicenseConfigurator() {
               </div>
               <div>
                 <span className="block text-xs font-medium uppercase tracking-[0.1em] text-[#8A8378]">
-                  {t("Archivo Entregado (Unificado TIFF 16-bit)", "Delivered File (Unified 16-bit TIFF)")}
+                  {t("Qué te mando", "File delivered")}
                 </span>
                 <span className="mt-0.5 block font-medium text-[#161614]">
                   {lang === "en" ? currentUsage.formatEn : currentUsage.formatEs}
@@ -268,7 +268,7 @@ export default function LicenseConfigurator() {
               <div className="flex justify-between pt-1">
                 <div>
                   <span className="block text-xs font-medium uppercase tracking-[0.1em] text-[#8A8378]">
-                    {t("Territorio", "Territory")}
+                    {t("Dónde", "Where")}
                   </span>
                   <span className="mt-0.5 block font-medium text-[#161614]">
                     {lang === "en" ? currentTerritory.en : currentTerritory.es}
@@ -276,7 +276,7 @@ export default function LicenseConfigurator() {
                 </div>
                 <div>
                   <span className="block text-xs font-medium uppercase tracking-[0.1em] text-[#8A8378]">
-                    {t("Vigencia", "Duration")}
+                    {t("Tiempo", "Term")}
                   </span>
                   <span className="mt-0.5 block font-medium text-[#161614]">
                     {lang === "en" ? currentDuration.en : currentDuration.es}
@@ -292,7 +292,7 @@ export default function LicenseConfigurator() {
               onClick={handleRequestLicense}
               className="w-full bg-[#161614] px-5 py-3 text-sm font-medium text-[#FAF7F2] transition hover:bg-[#8C5A3C] cursor-pointer"
             >
-              {t("Solicitar Cotización Directa →", "Request Direct Quote →")}
+              {t("Pedir presupuesto para esta foto →", "Ask for a quote on this photo →")}
             </button>
             <a
               href={SITE_CONFIG.social.getty}

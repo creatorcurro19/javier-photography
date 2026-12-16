@@ -78,7 +78,7 @@ export async function GET() {
   <channel>
     <title>JARAL — Ediciones Fine Art de Javier Espinosa · Tenerife</title>
     <link>${escapeXml(SITE_URL)}</link>
-    <description>JARAL de Javier Espinosa Martínez: fauna salvaje, paisajes, rally histórico, arquitectura y documental. Láminas en papel Fine Art profesional de archivo.</description>
+    <description>Fotos de Javier Espinosa: fauna en libertad, paisajes de Tenerife y el Sáhara, rally clásico y arquitectura con luz natural. Láminas en papel algodón mate.</description>
     <language>es-ES</language>
     <lastBuildDate>${latestBuildDate}</lastBuildDate>
     <atom:link href="${escapeXml(`${SITE_URL}/feed.xml`)}" rel="self" type="application/rss+xml" />

@@ -77,16 +77,15 @@ export default function PortfolioPageContent({
       <Container className="relative z-10">
         <header className="max-w-3xl">
           <p className="text-xs font-medium text-[#8C5A3C]">
-            {t("Galería fotográfica", "Photography gallery")} · {photos.length}{" "}
-            {t("fotos", "photos")}
+            {photos.length} {t("fotos", "photos")}
           </p>
           <h1 className="mt-2 font-serif text-4xl sm:text-5xl font-normal tracking-tight text-[#161614]">
-            {t("Todas las fotos", "All photos")}
+            {t("Todo el archivo", "All photos")}
           </h1>
           <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#5E5A51] font-light">
             {t(
-              "Elige un tema abajo, busca por lugar o especie, o toca cualquier foto para abrir su ficha completa.",
-              "Choose a theme below, search by place or subject, or select any photograph to open its full sheet."
+              "Filtra por tema o busca un sitio, un animal o un objetivo. Toca cualquier foto para ver cómo la hice y si tiene copia en papel.",
+              "Filter by theme or search by place, animal, or lens. Open any photo to read how it was taken and order a print."
             )}
           </p>
 
