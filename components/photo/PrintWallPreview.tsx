@@ -3,6 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { BASE_PRINT_FORMATS, type PrintFormatId } from "@/data/formatos";
+import {
+  MOCKUP_ROOMS,
+  MOCKUP_ROOM_MAP,
+  type MockupRoomId,
+} from "@/data/wall-mockups";
 import type { SiteLang } from "@/lib/i18n-helpers";
 import type { PrintFormat } from "@/types/cart";
 import type { Photo } from "@/types/photo";
@@ -16,7 +21,6 @@ interface PrintWallPreviewProps {
 }
 
 const WALL_WIDTH_CM = 260;
-const CONSOLE_WIDTH_CM = 180;
 
 function parsePaperCm(dimensions: string, fallbackId: PrintFormatId): [number, number] {
   const nums = dimensions.match(/\d+(?:[.,]\d+)?/g);
@@ -41,8 +45,9 @@ export default function PrintWallPreview({
   lang,
 }: PrintWallPreviewProps) {
   const [open, setOpen] = useState(true);
-  const [wallTone, setWallTone] = useState<"light" | "dark">("light");
+  const [roomId, setRoomId] = useState<MockupRoomId>("nordico");
   const [frameStyle, setFrameStyle] = useState<FramePreviewStyle>("unframed");
+  const activeRoom = MOCKUP_ROOM_MAP[roomId];
 
   // Modo «Pruébala en TU propia pared» (100 % local en el navegador, sin subir datos al servidor)
   const [customWallUrl, setCustomWallUrl] = useState<string | null>(null);
@@ -98,7 +103,6 @@ export default function PrintWallPreview({
   const paperHeightCm = isLandscape ? Math.min(dimA, dimB) : Math.max(dimA, dimB);
 
   const printWidthPct = (paperWidthCm / WALL_WIDTH_CM) * 100;
-  const consoleWidthPct = (CONSOLE_WIDTH_CM / WALL_WIDTH_CM) * 100;
   // En CSS los % de padding se calculan sobre el ancho del bloque contenedor (WALL_WIDTH_CM)
   const matPaddingPct = (spec.marginCm / WALL_WIDTH_CM) * 100;
 
@@ -158,36 +162,34 @@ export default function PrintWallPreview({
               ))}
             </div>
 
-            {/* Selector de pared o foto propia */}
+            {/* Selector de salón arquitectónico o foto propia */}
             <div className="flex flex-wrap items-center gap-1">
-              <button
-                type="button"
-                onClick={() => {
-                  handleClearCustomWall();
-                  setWallTone("light");
-                }}
-                className={`rounded-md px-2.5 py-1 transition cursor-pointer ${
-                  !customWallUrl && wallTone === "light"
-                    ? "bg-[#EAE5DC] text-[#0B0C0E] font-semibold"
-                    : "border border-white/10 text-[#A39E93] hover:text-white"
-                }`}
-              >
-                {t("Pared galería", "Gallery light")}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  handleClearCustomWall();
-                  setWallTone("dark");
-                }}
-                className={`rounded-md px-2.5 py-1 transition cursor-pointer ${
-                  !customWallUrl && wallTone === "dark"
-                    ? "bg-[#C5A880] text-[#0B0C0E] font-semibold"
-                    : "border border-white/10 text-[#A39E93] hover:text-white"
-                }`}
-              >
-                {t("Estudio oscuro", "Studio dark")}
-              </button>
+              {MOCKUP_ROOMS.map((room) => {
+                const isSelected = !customWallUrl && roomId === room.id;
+                return (
+                  <button
+                    key={room.id}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => {
+                      handleClearCustomWall();
+                      setRoomId(room.id);
+                    }}
+                    className={`inline-flex items-center gap-1.5 rounded-md px-2 py-1 transition cursor-pointer ${
+                      isSelected
+                        ? "bg-[#C5A880] text-[#0B0C0E] font-semibold"
+                        : "border border-white/10 text-[#A39E93] hover:border-white/30 hover:text-white"
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      style={{ backgroundColor: room.swatchColor }}
+                      className="h-2 w-2 rounded-full ring-1 ring-black/25"
+                    />
+                    <span>{lang === "en" ? room.labelEn : room.labelEs}</span>
+                  </button>
+                );
+              })}
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
@@ -212,11 +214,7 @@ export default function PrintWallPreview({
           <div
             ref={stageRef}
             className={`relative mx-auto w-full aspect-[3/2] overflow-hidden rounded-lg border transition-colors duration-300 ${
-              customWallUrl
-                ? "border-[#C5A880]/40 bg-[#0B0C0E]"
-                : wallTone === "light"
-                ? "border-[#D6CFC3] bg-gradient-to-b from-[#F1EDE5] via-[#E7E2D7] to-[#D7D0C3]"
-                : "border-white/10 bg-gradient-to-b from-[#1C1E24] via-[#15161B] to-[#0E0F12]"
+              customWallUrl ? "border-[#C5A880]/40 bg-[#0B0C0E]" : "border-white/12 bg-[#111215]"
             }`}
           >
             {customWallUrl ? (
@@ -284,14 +282,23 @@ export default function PrintWallPreview({
               </>
             ) : (
               <>
-                {/* Iluminación cenital sutil de galería */}
+                {/* Escena arquitectónica real 3:2 */}
+                <Image
+                  src={activeRoom.image}
+                  alt={lang === "en" ? activeRoom.labelEn : activeRoom.labelEs}
+                  fill
+                  sizes="(max-width: 768px) 95vw, 680px"
+                  quality={85}
+                  className="object-cover select-none pointer-events-none"
+                />
+
+                {/* Iluminación cenital sutil para integrar el marco en el espacio */}
                 <div
                   className="pointer-events-none absolute inset-0"
                   style={{
-                    background:
-                      wallTone === "light"
-                        ? "radial-gradient(ellipse 70% 55% at 50% 24%, rgba(255,255,255,0.65) 0%, rgba(0,0,0,0.08) 100%)"
-                        : "radial-gradient(ellipse 70% 55% at 50% 24%, rgba(197,168,128,0.16) 0%, rgba(0,0,0,0.48) 100%)",
+                    background: activeRoom.isDarkWall
+                      ? "radial-gradient(ellipse 68% 50% at 50% 24%, rgba(255,255,255,0.06) 0%, rgba(0,0,0,0.28) 100%)"
+                      : "radial-gradient(ellipse 75% 55% at 50% 28%, rgba(255,255,255,0.04) 0%, rgba(0,0,0,0.08) 100%)",
                   }}
                 />
 
@@ -302,8 +309,14 @@ export default function PrintWallPreview({
                   </div>
                 )}
 
-                {/* Lámina Fine Art a escala real centrada sobre el aparador/sofá */}
-                <div className="absolute inset-x-0 bottom-[30%] top-[6%] flex items-center justify-center">
+                {/* Lámina Fine Art a escala real centrada sobre el sofá / aparador */}
+                <div
+                  style={{
+                    top: "6%",
+                    bottom: `${activeRoom.artworkBottomPct}%`,
+                  }}
+                  className="absolute inset-x-0 flex items-center justify-center"
+                >
                   <div
                     style={{
                       width: `${printWidthPct}%`,
@@ -330,37 +343,11 @@ export default function PrintWallPreview({
                   </div>
                 </div>
 
-                {/* Zócalo / Aparador minimalista de referencia de 180 cm */}
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center">
-                  <div
-                    style={{ width: `${consoleWidthPct}%` }}
-                    className="flex flex-col items-center"
-                  >
-                    <div
-                      className={`relative h-9 sm:h-12 w-full rounded-t-[3px] border-t border-x transition-colors ${
-                        wallTone === "light"
-                          ? "border-[#7E7466]/45 bg-gradient-to-b from-[#45413C] to-[#34312D] shadow-[0_-6px_22px_rgba(0,0,0,0.12)]"
-                          : "border-white/12 bg-gradient-to-b from-[#252830] to-[#1A1C22] shadow-[0_-6px_24px_rgba(0,0,0,0.42)]"
-                      }`}
-                    >
-                      <div className="flex h-full items-center justify-center">
-                        <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-white/60">
-                          {t("Referencia: aparador 180 cm", "Reference: 180 cm / 70.9 in console")}
-                        </span>
-                      </div>
-                    </div>
-                    <div className="flex w-[88%] justify-between">
-                      <span className={`h-2.5 w-1.5 ${wallTone === "light" ? "bg-[#2C2A27]" : "bg-[#121318]"}`} />
-                      <span className={`h-2.5 w-1.5 ${wallTone === "light" ? "bg-[#2C2A27]" : "bg-[#121318]"}`} />
-                    </div>
-                  </div>
-                  <div
-                    className={`h-3 sm:h-4 w-full border-t ${
-                      wallTone === "light"
-                        ? "border-[#BFB5A5] bg-gradient-to-b from-[#CFC6B8] to-[#C1B7A7]"
-                        : "border-white/[0.06] bg-[#090A0C]"
-                    }`}
-                  />
+                {/* Pie de referencia de escala de la estancia */}
+                <div className="pointer-events-none absolute bottom-2.5 left-3 right-3 z-10 flex items-center justify-between gap-2">
+                  <span className="rounded bg-[#0B0C0E]/75 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-[#EBE7DF] backdrop-blur-sm">
+                    {lang === "en" ? activeRoom.furnitureRefEn : activeRoom.furnitureRefEs}
+                  </span>
                 </div>
               </>
             )}

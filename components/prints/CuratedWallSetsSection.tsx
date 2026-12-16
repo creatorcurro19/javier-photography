@@ -13,6 +13,11 @@ import {
   PRINT_FORMAT_ORDER,
   type PrintFormatId,
 } from "@/data/formatos";
+import {
+  MOCKUP_ROOMS,
+  MOCKUP_ROOM_MAP,
+  type MockupRoomId,
+} from "@/data/wall-mockups";
 import { useLanguage } from "@/lib/i18n";
 import { getLocalizedPhoto } from "@/lib/i18n-works";
 import { useCurrency } from "@/lib/currency";
@@ -58,7 +63,9 @@ function CuratedWallSetCard({
   const isEn = lang === "en";
   const { currency, formatFull } = useCurrency(lang);
   const [selectedFormatId, setSelectedFormatId] = useState<PrintFormatId>(set.defaultFormat);
+  const [selectedRoomId, setSelectedRoomId] = useState<MockupRoomId>(set.defaultRoom);
   const [addedFeedback, setAddedFeedback] = useState(false);
+  const activeRoom = MOCKUP_ROOM_MAP[selectedRoomId];
 
   const formatOptions = useMemo<Record<PrintFormatId, ResolvedFormatOption>>(() => {
     const byId = {} as Record<PrintFormatId, ResolvedFormatOption>;
@@ -161,13 +168,13 @@ function CuratedWallSetCard({
         isProjectContext ? "lg:grid lg:grid-cols-12 lg:items-stretch" : ""
       }`}
     >
-      {/* Wall Triptych / Diptych Visual Preview */}
+      {/* Wall Triptych / Diptych Visual Preview inside Architectural Salons */}
       <div
-        className={`relative border-b border-white/[0.08] bg-[#16181C] p-4 sm:p-6 ${
-          isProjectContext ? "lg:col-span-7 lg:border-b-0 lg:border-r flex flex-col justify-center" : ""
+        className={`relative border-b border-white/[0.08] bg-[#16181C] flex flex-col justify-between ${
+          isProjectContext ? "lg:col-span-7 lg:border-b-0 lg:border-r" : ""
         }`}
       >
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-4 pt-4 pb-2.5 sm:px-5">
           <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C5A880]">
             {badgeLabel}
           </span>
@@ -176,44 +183,113 @@ function CuratedWallSetCard({
           </span>
         </div>
 
-        <div
-          className={`grid items-center gap-2.5 sm:gap-3.5 ${
-            photos.length === 2 ? "grid-cols-2" : "grid-cols-3"
-          }`}
-        >
-          {photos.map((rawPhoto) => {
-            const locPhoto = getLocalizedPhoto(rawPhoto, lang);
-            return (
-              <Link
-                key={rawPhoto.id}
-                href={`/portfolio/${rawPhoto.slug}`}
-                aria-label={`${locPhoto.title} (${t("Ver obra", "View print")})`}
-                className="group block bg-[#F5F2EB] p-1.5 sm:p-2 shadow-lg ring-1 ring-black/40 transition hover:-translate-y-0.5"
-              >
-                <div
-                  className="relative w-full overflow-hidden bg-[#0E1012]"
-                  style={{ aspectRatio: `${rawPhoto.width} / ${rawPhoto.height}` }}
-                >
-                  <Image
-                    src={rawPhoto.image}
-                    alt={locPhoto.alt}
-                    width={rawPhoto.width}
-                    height={rawPhoto.height}
-                    sizes={
-                      isProjectContext
-                        ? "(max-width: 768px) 30vw, 210px"
-                        : "(max-width: 768px) 30vw, 140px"
-                    }
-                    quality={80}
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
-                  />
-                </div>
-              </Link>
-            );
-          })}
+        <div className="relative w-full aspect-[3/2] overflow-hidden bg-[#121316]">
+          <Image
+            src={activeRoom.image}
+            alt={isEn ? activeRoom.labelEn : activeRoom.labelEs}
+            fill
+            sizes={
+              isProjectContext
+                ? "(max-width: 1024px) 95vw, 680px"
+                : "(max-width: 1024px) 95vw, 420px"
+            }
+            quality={85}
+            className="object-cover select-none"
+          />
+
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background: activeRoom.isDarkWall
+                ? "radial-gradient(ellipse 68% 52% at 50% 24%, rgba(255,255,255,0.05) 0%, rgba(0,0,0,0.28) 100%)"
+                : "radial-gradient(ellipse 72% 52% at 50% 28%, rgba(255,255,255,0.04) 0%, rgba(0,0,0,0.08) 100%)",
+            }}
+          />
+
+          <div
+            style={{
+              top: "7%",
+              bottom: `${activeRoom.artworkBottomPct}%`,
+            }}
+            className="absolute inset-x-0 flex items-center justify-center px-3 sm:px-6"
+          >
+            <div
+              className={`grid items-center gap-2 sm:gap-3 ${
+                photos.length === 2 ? "w-[66%] grid-cols-2" : "w-[74%] grid-cols-3"
+              }`}
+            >
+              {photos.map((rawPhoto) => {
+                const locPhoto = getLocalizedPhoto(rawPhoto, lang);
+                return (
+                  <Link
+                    key={rawPhoto.id}
+                    href={`/portfolio/${rawPhoto.slug}`}
+                    aria-label={`${locPhoto.title} (${t("Ver obra", "View print")})`}
+                    className="group block bg-[#1B1917] p-[2.2%] shadow-[0_14px_26px_rgba(0,0,0,0.45)] ring-1 ring-black/35 transition hover:-translate-y-0.5"
+                  >
+                    <div className="bg-[#F6F3EC] p-[8%] shadow-[inset_0_0_0_1px_rgba(0,0,0,0.07)]">
+                      <div
+                        className="relative w-full overflow-hidden bg-[#0E1012] ring-1 ring-black/15"
+                        style={{ aspectRatio: `${rawPhoto.width} / ${rawPhoto.height}` }}
+                      >
+                        <Image
+                          src={rawPhoto.image}
+                          alt={locPhoto.alt}
+                          width={rawPhoto.width}
+                          height={rawPhoto.height}
+                          sizes={
+                            isProjectContext
+                              ? "(max-width: 768px) 26vw, 180px"
+                              : "(max-width: 768px) 24vw, 115px"
+                          }
+                          quality={80}
+                          className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                        />
+                      </div>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
         </div>
 
-        <p className="mt-3 text-[11px] text-[#8E8A80] font-light">{roomNote}</p>
+        {/* Selector de estancia / salón del mock up */}
+        <div className="space-y-2 px-4 py-3 sm:px-5">
+          <div
+            role="group"
+            aria-label={t("Cambiar salón de vista previa", "Change preview room")}
+            className="flex flex-wrap items-center gap-1"
+          >
+            <span className="mr-1 font-mono text-[9px] uppercase tracking-[0.14em] text-[#8E8A80]">
+              {t("Salón:", "Room:")}
+            </span>
+            {MOCKUP_ROOMS.map((room) => {
+              const isSelected = selectedRoomId === room.id;
+              return (
+                <button
+                  key={room.id}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => setSelectedRoomId(room.id)}
+                  className={`inline-flex items-center gap-1 rounded px-2 py-0.5 font-mono text-[10px] transition cursor-pointer ${
+                    isSelected
+                      ? "bg-[#C5A880] text-[#0B0C0E] font-medium"
+                      : "border border-white/10 text-[#A39E93] hover:border-white/30 hover:text-white"
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    style={{ backgroundColor: room.swatchColor }}
+                    className="h-2 w-2 rounded-full ring-1 ring-black/25"
+                  />
+                  <span>{isEn ? room.labelEn : room.labelEs}</span>
+                </button>
+              );
+            })}
+          </div>
+          <p className="text-[11px] text-[#8E8A80] font-light">{roomNote}</p>
+        </div>
       </div>
 
       {/* Set Details, Format Switcher & 1-Click Add CTA */}

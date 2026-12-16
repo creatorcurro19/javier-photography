@@ -1382,12 +1382,21 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     // 420 + 420 + 395 = 1235 -> -15% = 1050 €
     await expect(marrakechCard).toContainText(/1\.?050/);
 
+    // Cambiar de salón en el mockup del set (Dormitorio -> Galería oscura)
+    await marrakechCard.getByRole("button", { name: /Dormitorio/i }).click();
+    await expect(marrakechCard.locator('img[src*="dormitorio-lino"]')).toBeVisible();
+    await marrakechCard.getByRole("button", { name: /Galería oscura/i }).click();
+    await expect(marrakechCard.locator('img[src*="galeria-oscura"]')).toBeVisible();
+
     const saharaCard = page.locator(
       '[data-curated-set="silencio-del-desierto-trio"]'
     );
     await expect(saharaCard).toBeVisible();
     await expect(saharaCard).toContainText("Caligrafía del Viento");
-    await saharaCard.getByRole("button", { name: /Estudio/i }).click();
+    await saharaCard
+      .getByRole("group", { name: /Seleccionar formato del set/i })
+      .getByRole("button", { name: /Estudio/i })
+      .click();
     // 145 + 145 + 150 = 440 -> -15% = 374 €
     await expect(saharaCard).toContainText("374");
 
@@ -1407,6 +1416,26 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
       "curva-y-sombra-en-el-sahara",
       "cruce-de-huellas-en-el-sahara",
     ]);
+
+    // 4. Probador individual en ficha de obra con los 5 salones arquitectónicos + WebPs optimizados 200
+    for (const roomSlug of [
+      "salon-nordico",
+      "salon-mediterraneo",
+      "estudio-roble",
+      "dormitorio-lino",
+      "galeria-oscura",
+    ]) {
+      const optRes = await request.get(`/_opt/800/images/mockups/${roomSlug}.webp`);
+      expect(optRes.status()).toBe(200);
+    }
+
+    await page.goto("/portfolio/surcos-del-viento-en-la-arena#adquirir-copia", {
+      waitUntil: "domcontentloaded",
+    });
+    await page.getByRole("button", { name: /Villa terracota/i }).click();
+    await expect(page.locator('img[src*="salon-mediterraneo"]')).toBeVisible();
+    await page.getByRole("button", { name: /Estudio roble/i }).click();
+    await expect(page.locator('img[src*="estudio-roble"]')).toBeVisible();
 
     expect(consoleErrors).toEqual([]);
   });

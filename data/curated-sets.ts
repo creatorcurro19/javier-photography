@@ -1,4 +1,5 @@
 import type { PrintFormatId } from "@/data/formatos";
+import type { MockupRoomId } from "@/data/wall-mockups";
 import type { Photo } from "@/types/photo";
 
 export type CuratedSetKind = "diptych" | "triptych";
@@ -15,6 +16,7 @@ export interface CuratedWallSet {
   descriptionEn: string;
   roomNoteEs: string;
   roomNoteEn: string;
+  defaultRoom: MockupRoomId;
   defaultFormat: PrintFormatId;
   photoIds: string[];
 }
@@ -38,6 +40,7 @@ export const CURATED_WALL_SETS: CuratedWallSet[] = [
       "Cohesive vertical triptych pairing wind-sculpted sand ripples, sculptural dune curves, and desert crossroads to anchor a wide sofa, headboard, or living-room wall.",
     roomNoteEs: "Pared recomendada: 180–260 cm sobre sofá o consola",
     roomNoteEn: "Recommended wall: 70–102 in above sofa or console",
+    defaultRoom: "mediterraneo",
     defaultFormat: "galeria",
     photoIds: ["pd-07", "pd-21", "pd-22"],
   },
@@ -55,6 +58,7 @@ export const CURATED_WALL_SETS: CuratedWallSet[] = [
       "Paired horizontal portraits of wild Atlantic canaries bathed in warm Canary Island sunset light and olive bokeh—crafted for serene dining rooms or reading corners.",
     roomNoteEs: "Pared recomendada: 140–220 cm en pareja paralela o vertical apilada",
     roomNoteEn: "Recommended wall: 55–86 in side-by-side or stacked",
+    defaultRoom: "roble",
     defaultFormat: "galeria",
     photoIds: ["fn-43", "fn-31"],
   },
@@ -72,6 +76,7 @@ export const CURATED_WALL_SETS: CuratedWallSet[] = [
       "Vertical architectural triptych pairing sunlit kasbah stone steps, carved zellij geometry, and a historic medina archway—proportioned for hallways, entryways, and earth-toned interiors.",
     roomNoteEs: "Pared recomendada: 170–240 cm con 5–8 cm entre marcos",
     roomNoteEn: "Recommended wall: 67–95 in with 2–3 in spacing between frames",
+    defaultRoom: "nordico",
     defaultFormat: "galeria",
     photoIds: ["vc-36", "vc-29", "au-08"],
   },
