@@ -142,13 +142,7 @@ export function SiteRootShell({
       lang={lang}
       className={`${dmSans.variable} ${cormorantGaramond.variable} ${jetbrainsMono.variable}`}
     >
-      <body
-        className={
-          hideChrome
-            ? "font-sans antialiased bg-[#0B0C0E] text-[#EBE7DF] leading-relaxed tracking-[0.015em] selection:bg-white/20 selection:text-white"
-            : "font-sans antialiased bg-[#F4F0E8] text-[#161614] leading-relaxed tracking-[0.005em] selection:bg-[#8C5A3C]/20 selection:text-[#161614]"
-        }
-      >
+      <body className="font-sans antialiased bg-[#F4F0E8] text-[#161614] leading-relaxed tracking-[0.005em] selection:bg-[#8C5A3C]/20 selection:text-[#161614]">
         <LangProvider lang={lang}>
           {hideChrome ? (
             <main id="main-content">{children}</main>
