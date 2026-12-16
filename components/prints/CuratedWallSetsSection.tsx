@@ -27,6 +27,7 @@ import {
   exportAndShareSetWall,
   type ShareResultStatus,
 } from "@/lib/share-wall-mockup";
+import { trackWallMetric } from "@/lib/analytics";
 import {
   BUNDLE_DISCOUNT_RATE,
   FREE_INTL_SHIPPING_THRESHOLD_EUR,
@@ -153,6 +154,11 @@ function CuratedWallSetCard({
         quantity: 1,
       }))
     );
+    trackWallMetric({
+      kind: "set_add",
+      setId: set.id,
+      roomId: selectedRoomId,
+    });
     setAddedFeedback(true);
     setTimeout(() => setAddedFeedback(false), 1800);
   };
@@ -277,7 +283,14 @@ function CuratedWallSetCard({
                   key={room.id}
                   type="button"
                   aria-pressed={isSelected}
-                  onClick={() => setSelectedRoomId(room.id)}
+                  onClick={() => {
+                    setSelectedRoomId(room.id);
+                    trackWallMetric({
+                      kind: "room_switch",
+                      setId: set.id,
+                      roomId: room.id,
+                    });
+                  }}
                   className={`inline-flex items-center gap-1 rounded px-2 py-0.5 font-mono text-[10px] transition cursor-pointer ${
                     isSelected
                       ? "bg-[#C5A880] text-[#0B0C0E] font-medium"
@@ -318,6 +331,13 @@ function CuratedWallSetCard({
                     lang,
                   });
                   setShareState(res);
+                  if (res === "shared" || res === "downloaded") {
+                    trackWallMetric({
+                      kind: "wall_share",
+                      setId: set.id,
+                      roomId: activeRoom.id,
+                    });
+                  }
                   setTimeout(() => setShareState("idle"), 2000);
                 } catch {
                   setShareState("idle");

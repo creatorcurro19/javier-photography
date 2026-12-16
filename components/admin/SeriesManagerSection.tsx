@@ -4,6 +4,8 @@ import React, { useMemo, useState } from "react";
 import Image from "next/image";
 import type { Photo, PhotoCategory, Project } from "@/types/photo";
 import { PHOTO_CATEGORIES, CATEGORY_METADATA } from "@/types/photo";
+import { CURATED_WALL_SETS } from "@/data/curated-sets";
+import { MOCKUP_ROOM_MAP } from "@/data/wall-mockups";
 import { CloseIcon, CheckIcon, EditIcon, ExternalLinkIcon, PlusIcon, TrashIcon } from "./AdminIcons";
 import { slugifyTitle } from "./categoryEditorConfig";
 import SeriesPhotoPickerModal from "./SeriesPhotoPickerModal";
@@ -270,6 +272,97 @@ export default function SeriesManagerSection({
             </div>
           );
         })}
+      </div>
+
+      {/* Resumen en vivo de Sets Curados de Pared (Dípticos y Trípticos −15 %) */}
+      <div className="rounded-2xl border border-[#24262E] bg-[#131418] p-4 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#202228] pb-3">
+          <div>
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[#C5A880]">
+              Pack Coleccionista −15 % · Validado por check:sets
+            </span>
+            <h3 className="mt-0.5 font-serif text-lg text-[#EBE7DF]">
+              Sets Curados de Pared Activos ({CURATED_WALL_SETS.length})
+            </h3>
+          </div>
+          <a
+            href="/prints#sets"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#C5A880]/40 bg-[#181920] px-3 py-1.5 text-xs text-[#C5A880] hover:bg-[#C5A880] hover:text-[#0B0C0E] transition"
+          >
+            <span>Ver en tienda</span>
+            <ExternalLinkIcon className="h-3.5 w-3.5" />
+          </a>
+        </div>
+
+        <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+          {CURATED_WALL_SETS.map((set) => {
+            const setWorks = set.photoIds
+              .map((id) => works.find((w) => w.id === id))
+              .filter((w): w is Photo => Boolean(w));
+            const roomSpec = MOCKUP_ROOM_MAP[set.defaultRoom];
+            const isMaxGaleria = setWorks.some(
+              (w) =>
+                w.maxRecommendedFormat === "galeria" ||
+                w.maxRecommendedFormat === "estudio" ||
+                (w.iso !== undefined && w.iso >= 3200) ||
+                Boolean(w.camera && w.camera.includes("750D"))
+            );
+            return (
+              <div
+                key={set.id}
+                className="flex flex-col justify-between rounded-xl border border-[#202228] bg-[#17181E] p-3.5"
+              >
+                <div>
+                  <div className="flex items-center gap-1.5 mb-2.5">
+                    {setWorks.map((w) => (
+                      <div
+                        key={w.id}
+                        className="relative h-14 flex-1 overflow-hidden rounded border border-[#262830] bg-[#0B0C0E]"
+                      >
+                        <Image
+                          src={w.image}
+                          alt={w.title}
+                          fill
+                          sizes="96px"
+                          className="object-cover"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                  <div className="flex items-center justify-between gap-2 text-[10px] font-mono text-[#8E8A81]">
+                    <span className="uppercase text-[#C5A880]">
+                      {set.kind === "triptych" ? "Tríptico" : "Díptico"} · {setWorks.length} obras
+                    </span>
+                    <span>{roomSpec?.labelEs ?? set.defaultRoom}</span>
+                  </div>
+                  <h4 className="mt-1 font-serif text-sm font-medium text-[#EBE7DF]">
+                    {set.titleEs}
+                  </h4>
+                  <p className="mt-1 text-[11px] text-[#8E8A81]">
+                    {setWorks.map((w) => w.title).join(" · ")}
+                  </p>
+                </div>
+
+                <div className="mt-3 flex items-center justify-between border-t border-[#22242C] pt-2.5 text-[10px] font-mono">
+                  <span className="text-[#A39E93]">
+                    {isMaxGaleria ? "Hasta Galería (50×70)" : "Hasta Gran Colección"}
+                  </span>
+                  <a
+                    href={`/prints#${set.id}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 text-[#C5A880] hover:underline"
+                  >
+                    <span>Abrir</span>
+                    <ExternalLinkIcon className="h-3 w-3" />
+                  </a>
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </div>
 
       {/* Modal Editor / Creador de Serie */}

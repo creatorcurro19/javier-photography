@@ -18,6 +18,12 @@ interface PrintIntentEventDetail {
   slug?: string;
 }
 
+interface WallMetricEventDetail {
+  kind?: "set_add" | "wall_share" | "room_switch";
+  setId?: string;
+  roomId?: string;
+}
+
 function getOrCreateSessionId(): string {
   try {
     const existing = window.sessionStorage.getItem(SESSION_KEY);
@@ -131,6 +137,8 @@ export default function ImpressionTracker() {
     const sentPageRef = { sent: false };
     const sentCards = new Set<string>();
     const pendingSlugs = new Set<string>();
+    const sentSets = new Set<string>();
+    const pendingSetIds = new Set<string>();
     const dwellTimers = new Map<string, number>();
 
     let pageviewTimer: number | null = null;
@@ -160,23 +168,26 @@ export default function ImpressionTracker() {
 
     const flushPendingCards = (preferBeacon: boolean) => {
       clearFlushTimer();
-      if (pendingSlugs.size === 0) return;
+      if (pendingSlugs.size === 0 && pendingSetIds.size === 0) return;
 
       const cardSlugs = Array.from(pendingSlugs);
+      const setImprIds = Array.from(pendingSetIds);
       pendingSlugs.clear();
+      pendingSetIds.clear();
 
       sendImpressionPayload(
         {
           sessionId,
           pathname: currentPath,
-          cardSlugs,
+          ...(cardSlugs.length > 0 ? { cardSlugs } : {}),
+          ...(setImprIds.length > 0 ? { setImprIds } : {}),
         },
         preferBeacon
       );
     };
 
     const scheduleFlush = () => {
-      if (pendingSlugs.size >= MAX_BATCH_SIZE) {
+      if (pendingSlugs.size + pendingSetIds.size >= MAX_BATCH_SIZE) {
         flushPendingCards(false);
         return;
       }
@@ -218,34 +229,36 @@ export default function ImpressionTracker() {
       }, PAGEVIEW_DWELL_MS);
     };
 
-    const startCardTimer = (slug: string) => {
+    const startTargetTimer = (timerKey: string, isSet: boolean, value: string) => {
+      const sentRegistry = isSet ? sentSets : sentCards;
+      const pendingRegistry = isSet ? pendingSetIds : pendingSlugs;
       if (
         disposed ||
-        !slug ||
-        sentCards.has(slug) ||
-        pendingSlugs.has(slug) ||
-        dwellTimers.has(slug) ||
+        !value ||
+        sentRegistry.has(value) ||
+        pendingRegistry.has(value) ||
+        dwellTimers.has(timerKey) ||
         document.visibilityState !== "visible"
       ) {
         return;
       }
       const timerId = window.setTimeout(() => {
-        dwellTimers.delete(slug);
-        if (disposed || sentCards.has(slug) || document.visibilityState !== "visible") {
+        dwellTimers.delete(timerKey);
+        if (disposed || sentRegistry.has(value) || document.visibilityState !== "visible") {
           return;
         }
-        sentCards.add(slug);
-        pendingSlugs.add(slug);
+        sentRegistry.add(value);
+        pendingRegistry.add(value);
         scheduleFlush();
       }, CARD_DWELL_MS);
-      dwellTimers.set(slug, timerId);
+      dwellTimers.set(timerKey, timerId);
     };
 
-    const cancelCardTimer = (slug: string) => {
-      const timerId = dwellTimers.get(slug);
+    const cancelTargetTimer = (timerKey: string) => {
+      const timerId = dwellTimers.get(timerKey);
       if (timerId !== undefined) {
         window.clearTimeout(timerId);
-        dwellTimers.delete(slug);
+        dwellTimers.delete(timerKey);
       }
     };
 
@@ -255,17 +268,21 @@ export default function ImpressionTracker() {
             (entries) => {
               if (disposed) return;
               for (const entry of entries) {
-                const slug = (entry.target as HTMLElement).getAttribute(
-                  "data-track-photo"
-                );
-                if (!slug) continue;
-                if (
+                const el = entry.target as HTMLElement;
+                const photoSlug = el.getAttribute("data-track-photo");
+                const setId = el.getAttribute("data-curated-set");
+                const visible =
                   entry.isIntersecting &&
-                  entry.intersectionRatio >= CARD_VISIBLE_THRESHOLD
-                ) {
-                  startCardTimer(slug);
-                } else {
-                  cancelCardTimer(slug);
+                  entry.intersectionRatio >= CARD_VISIBLE_THRESHOLD;
+                if (photoSlug) {
+                  const key = `p:${photoSlug}`;
+                  if (visible) startTargetTimer(key, false, photoSlug);
+                  else cancelTargetTimer(key);
+                }
+                if (setId) {
+                  const key = `s:${setId}`;
+                  if (visible) startTargetTimer(key, true, setId);
+                  else cancelTargetTimer(key);
                 }
               }
             },
@@ -277,7 +294,7 @@ export default function ImpressionTracker() {
 
     const observeTargets = () => {
       if (!observer) return;
-      const nodes = document.querySelectorAll("[data-track-photo]");
+      const nodes = document.querySelectorAll("[data-track-photo], [data-curated-set]");
       for (const el of nodes) {
         if (!observedElements.has(el)) {
           observedElements.add(el);
@@ -293,13 +310,16 @@ export default function ImpressionTracker() {
             for (const mutation of mutations) {
               if (
                 mutation.type === "attributes" &&
-                mutation.attributeName === "data-track-photo" &&
+                (mutation.attributeName === "data-track-photo" ||
+                  mutation.attributeName === "data-curated-set") &&
                 mutation.target instanceof Element
               ) {
                 const targetEl = mutation.target;
                 observer.unobserve(targetEl);
-                const nextSlug = targetEl.getAttribute("data-track-photo");
-                if (nextSlug) {
+                if (
+                  targetEl.getAttribute("data-track-photo") ||
+                  targetEl.getAttribute("data-curated-set")
+                ) {
                   observedElements.add(targetEl);
                   observer.observe(targetEl);
                 }
@@ -317,7 +337,7 @@ export default function ImpressionTracker() {
         childList: true,
         subtree: true,
         attributes: true,
-        attributeFilter: ["data-track-photo"],
+        attributeFilter: ["data-track-photo", "data-curated-set"],
       });
     }
 
@@ -325,7 +345,7 @@ export default function ImpressionTracker() {
       if (document.visibilityState === "visible") {
         schedulePageview();
         if (observer) {
-          const nodes = document.querySelectorAll("[data-track-photo]");
+          const nodes = document.querySelectorAll("[data-track-photo], [data-curated-set]");
           for (const el of nodes) {
             observer.unobserve(el);
             observer.observe(el);
@@ -365,9 +385,30 @@ export default function ImpressionTracker() {
       );
     };
 
+    const handleWallMetric = (event: Event) => {
+      if (disposed || shouldSkipEnvironment(currentPath)) return;
+      const customEvent = event as CustomEvent<WallMetricEventDetail>;
+      const detail = customEvent.detail;
+      if (!detail || !detail.kind) return;
+
+      sendImpressionPayload(
+        {
+          sessionId,
+          pathname: currentPath,
+          setEvent: {
+            kind: detail.kind,
+            ...(detail.setId ? { setId: detail.setId } : {}),
+            ...(detail.roomId ? { roomId: detail.roomId } : {}),
+          },
+        },
+        false
+      );
+    };
+
     document.addEventListener("visibilitychange", handleVisibilityChange);
     window.addEventListener("pagehide", handlePageHide);
     window.addEventListener("jaral:print-intent", handlePrintIntent);
+    window.addEventListener("jaral:wall-metric", handleWallMetric);
 
     return () => {
       disposed = true;
@@ -377,6 +418,7 @@ export default function ImpressionTracker() {
       document.removeEventListener("visibilitychange", handleVisibilityChange);
       window.removeEventListener("pagehide", handlePageHide);
       window.removeEventListener("jaral:print-intent", handlePrintIntent);
+      window.removeEventListener("jaral:wall-metric", handleWallMetric);
       observer?.disconnect();
       mutationObserver?.disconnect();
     };

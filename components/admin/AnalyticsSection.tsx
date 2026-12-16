@@ -67,6 +67,27 @@ interface RankedMetricItem {
   legacyCount: number;
 }
 
+interface CuratedSetAnalyticsRow {
+  id: string;
+  title: string;
+  kind: "diptych" | "triptych";
+  photoCount: number;
+  defaultRoom: string;
+  defaultRoomLabel: string;
+  impressions: number;
+  shares: number;
+  adds: number;
+  ctrPercent: number | null;
+  images: string[];
+}
+
+interface MockupRoomAnalyticsRow {
+  id: string;
+  label: string;
+  swatchColor: string;
+  count: number;
+}
+
 interface AnalyticsReport {
   range: AnalyticsRange;
   startDate: string;
@@ -87,11 +108,17 @@ interface AnalyticsReport {
     cardImpressions: number;
     workViews: number;
     printIntents: number;
+    setImpressions: number;
+    setAdds: number;
+    wallShares: number;
+    roomSwitches: number;
     langEs: number;
     langEn: number;
   };
   dailySeries: DailyAnalyticsPoint[];
   works: WorkAnalyticsRow[];
+  curatedSets: CuratedSetAnalyticsRow[];
+  mockupRooms: MockupRoomAnalyticsRow[];
   categories: Array<{
     category: PhotoCategory;
     title: string;
@@ -887,6 +914,156 @@ export default function AnalyticsSection({ onToast }: AnalyticsSectionProps) {
                 </button>
               </div>
             )}
+          </div>
+
+          {/* Sets Curados (Dípticos y Trípticos), Salones y Compartidos */}
+          <div className="rounded-2xl border border-[#24262E] bg-[#131418] p-4 sm:p-5">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h3 className="font-serif text-xl text-[#EBE7DF]">
+                  Sets curados, salones del mockup y compartidos
+                </h3>
+                <p className="mt-0.5 text-xs text-[#8E8A81]">
+                  Conversión por díptico/tríptico, estancia más probada y paredes enviadas por WhatsApp/descarga
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center font-mono">
+                <div className="rounded-xl border border-[#24262E] bg-[#171920] px-3 py-2">
+                  <span className="block text-[10px] uppercase tracking-wider text-[#8E8A81]">
+                    Vistas sets
+                  </span>
+                  <span className="text-sm font-semibold text-[#EBE7DF]">
+                    {formatNumber(report.summary.setImpressions)}
+                  </span>
+                </div>
+                <div className="rounded-xl border border-[#C5A880]/30 bg-[#181713] px-3 py-2">
+                  <span className="block text-[10px] uppercase tracking-wider text-[#C5A880]">
+                    Altas set −15%
+                  </span>
+                  <span className="text-sm font-semibold text-[#C5A880]">
+                    {formatNumber(report.summary.setAdds)}
+                  </span>
+                </div>
+                <div className="rounded-xl border border-[#24262E] bg-[#171920] px-3 py-2">
+                  <span className="block text-[10px] uppercase tracking-wider text-[#8E8A81]">
+                    Compartidos
+                  </span>
+                  <span className="text-sm font-semibold text-[#EBE7DF]">
+                    {formatNumber(report.summary.wallShares)}
+                  </span>
+                </div>
+                <div className="rounded-xl border border-[#24262E] bg-[#171920] px-3 py-2">
+                  <span className="block text-[10px] uppercase tracking-wider text-[#8E8A81]">
+                    Salones
+                  </span>
+                  <span className="text-sm font-semibold text-[#EBE7DF]">
+                    {formatNumber(report.summary.roomSwitches)}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-12">
+              <div className="overflow-x-auto lg:col-span-8">
+                <table className="w-full text-left text-xs">
+                  <thead>
+                    <tr className="border-b border-[#24262E] font-mono text-[10px] uppercase tracking-wider text-[#8E8A81]">
+                      <th className="py-2 pr-3">Set curado</th>
+                      <th className="py-2 px-2">Salón base</th>
+                      <th className="py-2 px-2 text-right">Vistas</th>
+                      <th className="py-2 px-2 text-right">Compartidos</th>
+                      <th className="py-2 pl-2 text-right">Altas carrito</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#1D1F26]">
+                    {report.curatedSets.map((s) => (
+                      <tr key={s.id} className="hover:bg-[#17181E]/70">
+                        <td className="py-2.5 pr-3">
+                          <div className="flex items-center gap-2.5">
+                            <div className="flex -space-x-1.5 flex-shrink-0">
+                              {s.images.slice(0, 3).map((imgUrl, idx) => (
+                                <div
+                                  key={`${s.id}-${idx}`}
+                                  className="relative h-9 w-7 overflow-hidden rounded border border-[#262830] bg-[#0F1014]"
+                                >
+                                  <Image
+                                    src={imgUrl}
+                                    alt={s.title}
+                                    fill
+                                    sizes="28px"
+                                    className="object-cover"
+                                  />
+                                </div>
+                              ))}
+                            </div>
+                            <div className="min-w-0">
+                              <p className="truncate font-medium text-[#EBE7DF] max-w-[240px]">
+                                {s.title}
+                              </p>
+                              <p className="font-mono text-[10px] text-[#8E8A81]">
+                                {s.kind === "triptych" ? "Trío" : "Díptico"} ({s.photoCount})
+                                {s.ctrPercent !== null ? ` · Conv. ${s.ctrPercent.toFixed(1)}%` : ""}
+                              </p>
+                            </div>
+                          </div>
+                        </td>
+                        <td className="py-2.5 px-2 text-[11px] text-[#A39E93] whitespace-nowrap">
+                          {s.defaultRoomLabel}
+                        </td>
+                        <td className="py-2.5 px-2 text-right font-mono text-[#D8D3C8]">
+                          {formatNumber(s.impressions)}
+                        </td>
+                        <td className="py-2.5 px-2 text-right font-mono text-[#A39E93]">
+                          {formatNumber(s.shares)}
+                        </td>
+                        <td className="py-2.5 pl-2 text-right font-mono font-semibold text-[#C5A880]">
+                          {formatNumber(s.adds)}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              {/* Salones más probados */}
+              <div className="rounded-xl border border-[#22242C] bg-[#16171C] p-4 lg:col-span-4">
+                <h4 className="font-mono text-[11px] uppercase tracking-wider text-[#C5A880]">
+                  Salones más probados
+                </h4>
+                <div className="mt-3 space-y-2.5">
+                  {report.mockupRooms.map((rm) => {
+                    const maxRoomCount = Math.max(
+                      1,
+                      ...report.mockupRooms.map((item) => item.count)
+                    );
+                    const pct = Math.max(4, Math.round((rm.count / maxRoomCount) * 100));
+                    return (
+                      <div key={rm.id}>
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="inline-flex items-center gap-2 text-[#EBE7DF]">
+                            <span
+                              style={{ backgroundColor: rm.swatchColor }}
+                              className="h-2.5 w-2.5 rounded-full ring-1 ring-white/25"
+                            />
+                            <span>{rm.label}</span>
+                          </span>
+                          <span className="font-mono text-[#A39E93]">
+                            {formatNumber(rm.count)}
+                          </span>
+                        </div>
+                        <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-[#101116]">
+                          <div
+                            className="h-full rounded-full bg-[#C5A880]/75"
+                            style={{ width: rm.count > 0 ? `${pct}%` : "0%" }}
+                          />
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
           </div>
 
           {/* Desgloses inferiores: Categorías, Páginas, Países/Orígenes, Idioma/Dispositivos */}

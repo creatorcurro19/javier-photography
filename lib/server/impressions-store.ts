@@ -22,6 +22,8 @@ import {
   LEGACY_REFERRERS_FULL,
 } from "@/data/analytics-baseline";
 import { CATEGORY_METADATA, PHOTO_CATEGORIES, type PhotoCategory } from "@/types/photo";
+import { CURATED_WALL_SETS } from "@/data/curated-sets";
+import { MOCKUP_ROOMS, MOCKUP_ROOM_MAP } from "@/data/wall-mockups";
 
 export type AnalyticsRange = "today" | "7d" | "30d" | "90d" | "all";
 
@@ -41,7 +43,13 @@ export interface RecordImpressionInput {
   referrer?: string;
   pageView?: boolean;
   cardSlugs?: string[];
+  setImprIds?: string[];
   printIntentSlug?: string;
+  setEvent?: {
+    kind: "set_add" | "wall_share" | "room_switch";
+    setId?: string;
+    roomId?: string;
+  };
 }
 
 export interface RecordImpressionResult {
@@ -53,6 +61,10 @@ export interface RecordImpressionResult {
     workViews: number;
     cardImpressions: number;
     printIntents: number;
+    setImpressions: number;
+    setAdds: number;
+    wallShares: number;
+    roomSwitches: number;
   };
 }
 
@@ -95,6 +107,27 @@ export interface RankedMetricItem {
   legacyCount: number;
 }
 
+export interface CuratedSetAnalyticsRow {
+  id: string;
+  title: string;
+  kind: "diptych" | "triptych";
+  photoCount: number;
+  defaultRoom: string;
+  defaultRoomLabel: string;
+  impressions: number;
+  shares: number;
+  adds: number;
+  ctrPercent: number | null;
+  images: string[];
+}
+
+export interface MockupRoomAnalyticsRow {
+  id: string;
+  label: string;
+  swatchColor: string;
+  count: number;
+}
+
 export interface AnalyticsReport {
   range: AnalyticsRange;
   startDate: string;
@@ -115,11 +148,17 @@ export interface AnalyticsReport {
     cardImpressions: number;
     workViews: number;
     printIntents: number;
+    setImpressions: number;
+    setAdds: number;
+    wallShares: number;
+    roomSwitches: number;
     langEs: number;
     langEn: number;
   };
   dailySeries: DailyAnalyticsPoint[];
   works: WorkAnalyticsRow[];
+  curatedSets: CuratedSetAnalyticsRow[];
+  mockupRooms: MockupRoomAnalyticsRow[];
   categories: Array<{
     category: PhotoCategory;
     title: string;
@@ -144,6 +183,10 @@ interface DayMemoryBucket {
   workViews: number;
   cardImpressions: number;
   printIntents: number;
+  setImpressions: number;
+  setAdds: number;
+  wallShares: number;
+  roomSwitches: number;
   es: number;
   en: number;
   mobile: number;
@@ -152,6 +195,10 @@ interface DayMemoryBucket {
   workViewsBySlug: Map<string, number>;
   cardImprBySlug: Map<string, number>;
   intentsBySlug: Map<string, number>;
+  setImprById: Map<string, number>;
+  setAddsById: Map<string, number>;
+  setSharesById: Map<string, number>;
+  roomsById: Map<string, number>;
   cats: Map<string, number>;
   paths: Map<string, number>;
   countries: Map<string, number>;
@@ -252,6 +299,10 @@ function getOrCreateMemoryDay(day: string): DayMemoryBucket {
       workViews: 0,
       cardImpressions: 0,
       printIntents: 0,
+      setImpressions: 0,
+      setAdds: 0,
+      wallShares: 0,
+      roomSwitches: 0,
       es: 0,
       en: 0,
       mobile: 0,
@@ -260,6 +311,10 @@ function getOrCreateMemoryDay(day: string): DayMemoryBucket {
       workViewsBySlug: new Map(),
       cardImprBySlug: new Map(),
       intentsBySlug: new Map(),
+      setImprById: new Map(),
+      setAddsById: new Map(),
+      setSharesById: new Map(),
+      roomsById: new Map(),
       cats: new Map(),
       paths: new Map(),
       countries: new Map(),
@@ -331,6 +386,10 @@ export async function recordImpressions(
     workViews: 0,
     cardImpressions: 0,
     printIntents: 0,
+    setImpressions: 0,
+    setAdds: 0,
+    wallShares: 0,
+    roomSwitches: 0,
   };
 
   const ua = request.headers.get("user-agent") || "";
@@ -375,6 +434,22 @@ export async function recordImpressions(
     )
   ).slice(0, MAX_BATCH_SLUGS);
 
+  const knownSetIds = new Set(CURATED_WALL_SETS.map((s) => s.id));
+  const uniqueSetIds = Array.from(
+    new Set(
+      (Array.isArray(input.setImprIds) ? input.setImprIds : [])
+        .map((s) => String(s || "").trim())
+        .filter((s) => knownSetIds.has(s))
+    )
+  ).slice(0, MAX_BATCH_SLUGS);
+
+  const validRoomId = (raw?: string): string | null => {
+    if (!raw) return null;
+    const clean = raw.trim().toLowerCase();
+    if (clean === "custom" || clean in MOCKUP_ROOM_MAP) return clean;
+    return null;
+  };
+
   const cleanPrintSlug =
     typeof input.printIntentSlug === "string" &&
     worksBySlug.has(input.printIntentSlug.trim().toLowerCase())
@@ -395,7 +470,11 @@ export async function recordImpressions(
     | { kind: "pv"; key: string }
     | { kind: "wv"; key: string; slug: string; category: PhotoCategory }
     | { kind: "ci"; key: string; slug: string; category: PhotoCategory }
-    | { kind: "pi"; key: string; slug: string; category: PhotoCategory };
+    | { kind: "pi"; key: string; slug: string; category: PhotoCategory }
+    | { kind: "si"; key: string; setId: string }
+    | { kind: "sa"; key: string; setId: string; roomId?: string }
+    | { kind: "ws"; key: string; setId?: string; roomId: string }
+    | { kind: "rs"; key: string; roomId: string };
 
   const dedupOps: DedupEntry[] = [];
   if (input.pageView) {
@@ -423,6 +502,13 @@ export async function recordImpressions(
       category: work.category,
     });
   }
+  for (const setId of uniqueSetIds) {
+    dedupOps.push({
+      kind: "si",
+      key: `je:imp:dedup:${sessionHash}:si:${setId}`,
+      setId,
+    });
+  }
   if (cleanPrintSlug) {
     const work = worksBySlug.get(cleanPrintSlug);
     if (work) {
@@ -431,6 +517,32 @@ export async function recordImpressions(
         key: `je:imp:dedup:${sessionHash}:pi:${cleanPrintSlug}`,
         slug: cleanPrintSlug,
         category: work.category,
+      });
+    }
+  }
+  if (input.setEvent) {
+    const evt = input.setEvent;
+    const sId = evt.setId && knownSetIds.has(evt.setId) ? evt.setId : undefined;
+    const rId = validRoomId(evt.roomId) ?? "nordico";
+    if (evt.kind === "set_add" && sId) {
+      dedupOps.push({
+        kind: "sa",
+        key: `je:imp:dedup:${sessionHash}:sa:${sId}`,
+        setId: sId,
+        roomId: rId,
+      });
+    } else if (evt.kind === "wall_share") {
+      dedupOps.push({
+        kind: "ws",
+        key: `je:imp:dedup:${sessionHash}:ws:${sId ?? "single"}:${rId}`,
+        setId: sId,
+        roomId: rId,
+      });
+    } else if (evt.kind === "room_switch") {
+      dedupOps.push({
+        kind: "rs",
+        key: `je:imp:dedup:${sessionHash}:rs:${rId}`,
+        roomId: rId,
       });
     }
   }
@@ -458,6 +570,10 @@ export async function recordImpressions(
     let wvDelta = 0;
     let ciDelta = 0;
     let piDelta = 0;
+    let siDelta = 0;
+    let saDelta = 0;
+    let wsDelta = 0;
+    let rsDelta = 0;
 
     for (const op of accepted) {
       if (op.kind === "pv") {
@@ -501,6 +617,26 @@ export async function recordImpressions(
         writeCmds.push(["ZINCRBY", `je:imp:d:intents:${day}`, 1, op.slug]);
         writeCmds.push(["ZINCRBY", "je:imp:cats:intents", 1, op.category]);
         writeCmds.push(["ZINCRBY", `je:imp:d:cats_intents:${day}`, 1, op.category]);
+      } else if (op.kind === "si") {
+        siDelta += 1;
+        writeCmds.push(["ZINCRBY", "je:imp:sets:impr", 1, op.setId]);
+        writeCmds.push(["ZINCRBY", `je:imp:d:set_impr:${day}`, 1, op.setId]);
+      } else if (op.kind === "sa") {
+        saDelta += 1;
+        writeCmds.push(["ZINCRBY", "je:imp:sets:adds", 1, op.setId]);
+        writeCmds.push(["ZINCRBY", `je:imp:d:set_adds:${day}`, 1, op.setId]);
+      } else if (op.kind === "ws") {
+        wsDelta += 1;
+        if (op.setId) {
+          writeCmds.push(["ZINCRBY", "je:imp:sets:shares", 1, op.setId]);
+          writeCmds.push(["ZINCRBY", `je:imp:d:set_shares:${day}`, 1, op.setId]);
+        }
+        writeCmds.push(["ZINCRBY", "je:imp:rooms", 1, op.roomId]);
+        writeCmds.push(["ZINCRBY", `je:imp:d:rooms:${day}`, 1, op.roomId]);
+      } else if (op.kind === "rs") {
+        rsDelta += 1;
+        writeCmds.push(["ZINCRBY", "je:imp:rooms", 1, op.roomId]);
+        writeCmds.push(["ZINCRBY", `je:imp:d:rooms:${day}`, 1, op.roomId]);
       }
     }
 
@@ -520,6 +656,22 @@ export async function recordImpressions(
       writeCmds.push(["HINCRBY", "je:imp:totals", "printIntents", piDelta]);
       writeCmds.push(["HINCRBY", `je:imp:day:${day}`, "printIntents", piDelta]);
     }
+    if (siDelta > 0) {
+      writeCmds.push(["HINCRBY", "je:imp:totals", "setImpressions", siDelta]);
+      writeCmds.push(["HINCRBY", `je:imp:day:${day}`, "setImpressions", siDelta]);
+    }
+    if (saDelta > 0) {
+      writeCmds.push(["HINCRBY", "je:imp:totals", "setAdds", saDelta]);
+      writeCmds.push(["HINCRBY", `je:imp:day:${day}`, "setAdds", saDelta]);
+    }
+    if (wsDelta > 0) {
+      writeCmds.push(["HINCRBY", "je:imp:totals", "wallShares", wsDelta]);
+      writeCmds.push(["HINCRBY", `je:imp:day:${day}`, "wallShares", wsDelta]);
+    }
+    if (rsDelta > 0) {
+      writeCmds.push(["HINCRBY", "je:imp:totals", "roomSwitches", rsDelta]);
+      writeCmds.push(["HINCRBY", `je:imp:day:${day}`, "roomSwitches", rsDelta]);
+    }
     writeCmds.push(["PFADD", `je:imp:uv:${day}`, sessionHash]);
     writeCmds.push(["PFADD", "je:imp:uv:all", `${day}:${sessionHash}`]);
 
@@ -533,6 +685,10 @@ export async function recordImpressions(
         workViews: wvDelta,
         cardImpressions: ciDelta,
         printIntents: piDelta,
+        setImpressions: siDelta,
+        setAdds: saDelta,
+        wallShares: wsDelta,
+        roomSwitches: rsDelta,
       },
     };
   }
@@ -550,6 +706,10 @@ export async function recordImpressions(
   let wvDelta = 0;
   let ciDelta = 0;
   let piDelta = 0;
+  let siDelta = 0;
+  let saDelta = 0;
+  let wsDelta = 0;
+  let rsDelta = 0;
 
   for (const op of accepted) {
     if (op.kind === "pv") {
@@ -587,6 +747,23 @@ export async function recordImpressions(
       bucket.printIntents += 1;
       incMap(bucket.intentsBySlug, op.slug, 1);
       incMap(bucket.cats, `pi:${op.category}`, 1);
+    } else if (op.kind === "si") {
+      siDelta += 1;
+      bucket.setImpressions += 1;
+      incMap(bucket.setImprById, op.setId, 1);
+    } else if (op.kind === "sa") {
+      saDelta += 1;
+      bucket.setAdds += 1;
+      incMap(bucket.setAddsById, op.setId, 1);
+    } else if (op.kind === "ws") {
+      wsDelta += 1;
+      bucket.wallShares += 1;
+      if (op.setId) incMap(bucket.setSharesById, op.setId, 1);
+      incMap(bucket.roomsById, op.roomId, 1);
+    } else if (op.kind === "rs") {
+      rsDelta += 1;
+      bucket.roomSwitches += 1;
+      incMap(bucket.roomsById, op.roomId, 1);
     }
   }
 
@@ -598,6 +775,10 @@ export async function recordImpressions(
       workViews: wvDelta,
       cardImpressions: ciDelta,
       printIntents: piDelta,
+      setImpressions: siDelta,
+      setAdds: saDelta,
+      wallShares: wsDelta,
+      roomSwitches: rsDelta,
     },
   };
 }
@@ -634,6 +815,10 @@ export async function getAnalyticsReport(options: {
       workViews: number;
       cardImpressions: number;
       printIntents: number;
+      setImpressions: number;
+      setAdds: number;
+      wallShares: number;
+      roomSwitches: number;
       es: number;
       en: number;
       mobile: number;
@@ -646,6 +831,10 @@ export async function getAnalyticsReport(options: {
   let liveWorkViews = 0;
   let liveCardImpressions = 0;
   let livePrintIntents = 0;
+  let liveSetImpressions = 0;
+  let liveSetAdds = 0;
+  let liveWallShares = 0;
+  let liveRoomSwitches = 0;
   let liveEs = 0;
   let liveEn = 0;
   let liveMobile = 0;
@@ -654,6 +843,10 @@ export async function getAnalyticsReport(options: {
   let liveWorkViewsMap: Record<string, number> = {};
   let liveWorkImprMap: Record<string, number> = {};
   let liveWorkIntentsMap: Record<string, number> = {};
+  let liveSetImprMap: Record<string, number> = {};
+  let liveSetAddsMap: Record<string, number> = {};
+  let liveSetSharesMap: Record<string, number> = {};
+  let liveRoomsMap: Record<string, number> = {};
   let livePathsMap: Record<string, number> = {};
   let liveCountriesMap: Record<string, number> = {};
   let liveReferrersMap: Record<string, number> = {};
@@ -701,6 +894,10 @@ export async function getAnalyticsReport(options: {
             workViews: h.workViews ?? 0,
             cardImpressions: h.cardImpressions ?? 0,
             printIntents: h.printIntents ?? 0,
+            setImpressions: h.setImpressions ?? 0,
+            setAdds: h.setAdds ?? 0,
+            wallShares: h.wallShares ?? 0,
+            roomSwitches: h.roomSwitches ?? 0,
             es: h.es ?? 0,
             en: h.en ?? 0,
             mobile: h.mobile ?? 0,
@@ -716,6 +913,10 @@ export async function getAnalyticsReport(options: {
       liveWorkViews = lifeTotals.workViews ?? 0;
       liveCardImpressions = lifeTotals.cardImpressions ?? 0;
       livePrintIntents = lifeTotals.printIntents ?? 0;
+      liveSetImpressions = lifeTotals.setImpressions ?? 0;
+      liveSetAdds = lifeTotals.setAdds ?? 0;
+      liveWallShares = lifeTotals.wallShares ?? 0;
+      liveRoomSwitches = lifeTotals.roomSwitches ?? 0;
       liveEs = lifeTotals["lang:es"] ?? 0;
       liveEn = lifeTotals["lang:en"] ?? 0;
       liveMobile = lifeTotals["device:mobile"] ?? 0;
@@ -734,6 +935,10 @@ export async function getAnalyticsReport(options: {
           ["ZREVRANGE", "je:imp:cats:views", 0, -1, "WITHSCORES"],
           ["ZREVRANGE", "je:imp:cats:impr", 0, -1, "WITHSCORES"],
           ["ZREVRANGE", "je:imp:cats:intents", 0, -1, "WITHSCORES"],
+          ["ZREVRANGE", "je:imp:sets:impr", 0, -1, "WITHSCORES"],
+          ["ZREVRANGE", "je:imp:sets:adds", 0, -1, "WITHSCORES"],
+          ["ZREVRANGE", "je:imp:sets:shares", 0, -1, "WITHSCORES"],
+          ["ZREVRANGE", "je:imp:rooms", 0, -1, "WITHSCORES"],
         ],
         3500
       );
@@ -748,6 +953,10 @@ export async function getAnalyticsReport(options: {
         liveCatWvMap = pairsToNumberRecord(lifeRes[7]?.result);
         liveCatCiMap = pairsToNumberRecord(lifeRes[8]?.result);
         liveCatPiMap = pairsToNumberRecord(lifeRes[9]?.result);
+        liveSetImprMap = pairsToNumberRecord(lifeRes[10]?.result);
+        liveSetAddsMap = pairsToNumberRecord(lifeRes[11]?.result);
+        liveSetSharesMap = pairsToNumberRecord(lifeRes[12]?.result);
+        liveRoomsMap = pairsToNumberRecord(lifeRes[13]?.result);
       }
     } else if (activeInWindow.length > 0) {
       for (const row of liveByDay.values()) {
@@ -755,6 +964,10 @@ export async function getAnalyticsReport(options: {
         liveWorkViews += row.workViews;
         liveCardImpressions += row.cardImpressions;
         livePrintIntents += row.printIntents;
+        liveSetImpressions += row.setImpressions;
+        liveSetAdds += row.setAdds;
+        liveWallShares += row.wallShares;
+        liveRoomSwitches += row.roomSwitches;
         liveEs += row.es;
         liveEn += row.en;
         liveMobile += row.mobile;
@@ -775,6 +988,10 @@ export async function getAnalyticsReport(options: {
         detailCmds.push(["ZREVRANGE", `je:imp:d:cats_views:${d}`, 0, -1, "WITHSCORES"]);
         detailCmds.push(["ZREVRANGE", `je:imp:d:cats_impr:${d}`, 0, -1, "WITHSCORES"]);
         detailCmds.push(["ZREVRANGE", `je:imp:d:cats_intents:${d}`, 0, -1, "WITHSCORES"]);
+        detailCmds.push(["ZREVRANGE", `je:imp:d:set_impr:${d}`, 0, -1, "WITHSCORES"]);
+        detailCmds.push(["ZREVRANGE", `je:imp:d:set_adds:${d}`, 0, -1, "WITHSCORES"]);
+        detailCmds.push(["ZREVRANGE", `je:imp:d:set_shares:${d}`, 0, -1, "WITHSCORES"]);
+        detailCmds.push(["ZREVRANGE", `je:imp:d:rooms:${d}`, 0, -1, "WITHSCORES"]);
       }
       const detRes = await kvPipeline(detailCmds, 3500);
       if (detRes) {
@@ -785,7 +1002,7 @@ export async function getAnalyticsReport(options: {
           }
         };
         for (let i = 0; i < activeInWindow.length; i += 1) {
-          const baseIdx = 1 + i * 10;
+          const baseIdx = 1 + i * 14;
           mergeInto(liveWorkViewsMap, detRes[baseIdx]?.result);
           mergeInto(liveWorkImprMap, detRes[baseIdx + 1]?.result);
           mergeInto(liveWorkIntentsMap, detRes[baseIdx + 2]?.result);
@@ -796,6 +1013,10 @@ export async function getAnalyticsReport(options: {
           mergeInto(liveCatWvMap, detRes[baseIdx + 7]?.result);
           mergeInto(liveCatCiMap, detRes[baseIdx + 8]?.result);
           mergeInto(liveCatPiMap, detRes[baseIdx + 9]?.result);
+          mergeInto(liveSetImprMap, detRes[baseIdx + 10]?.result);
+          mergeInto(liveSetAddsMap, detRes[baseIdx + 11]?.result);
+          mergeInto(liveSetSharesMap, detRes[baseIdx + 12]?.result);
+          mergeInto(liveRoomsMap, detRes[baseIdx + 13]?.result);
         }
       }
     }
@@ -824,6 +1045,10 @@ export async function getAnalyticsReport(options: {
         workViews: b.workViews,
         cardImpressions: b.cardImpressions,
         printIntents: b.printIntents,
+        setImpressions: b.setImpressions,
+        setAdds: b.setAdds,
+        wallShares: b.wallShares,
+        roomSwitches: b.roomSwitches,
         es: b.es,
         en: b.en,
         mobile: b.mobile,
@@ -833,6 +1058,10 @@ export async function getAnalyticsReport(options: {
       liveWorkViews += b.workViews;
       liveCardImpressions += b.cardImpressions;
       livePrintIntents += b.printIntents;
+      liveSetImpressions += b.setImpressions;
+      liveSetAdds += b.setAdds;
+      liveWallShares += b.wallShares;
+      liveRoomSwitches += b.roomSwitches;
       liveEs += b.es;
       liveEn += b.en;
       liveMobile += b.mobile;
@@ -842,6 +1071,10 @@ export async function getAnalyticsReport(options: {
       addRecord(liveWorkViewsMap, b.workViewsBySlug);
       addRecord(liveWorkImprMap, b.cardImprBySlug);
       addRecord(liveWorkIntentsMap, b.intentsBySlug);
+      addRecord(liveSetImprMap, b.setImprById);
+      addRecord(liveSetAddsMap, b.setAddsById);
+      addRecord(liveSetSharesMap, b.setSharesById);
+      addRecord(liveRoomsMap, b.roomsById);
       addRecord(livePathsMap, b.paths);
       addRecord(liveCountriesMap, b.countries);
       addRecord(liveReferrersMap, b.referrers);
@@ -1026,6 +1259,45 @@ export async function getAnalyticsReport(options: {
     }
   }
 
+  const worksByIdMap = new Map(currentWorks.map((w) => [w.id, w]));
+  const curatedSets: CuratedSetAnalyticsRow[] = CURATED_WALL_SETS.map((set) => {
+    const impr = liveSetImprMap[set.id] ?? 0;
+    const shares = liveSetSharesMap[set.id] ?? 0;
+    const adds = liveSetAddsMap[set.id] ?? 0;
+    const ctrPercent = impr > 0 ? Math.round((adds / impr) * 1000) / 10 : null;
+    const roomSpec = MOCKUP_ROOM_MAP[set.defaultRoom];
+    return {
+      id: set.id,
+      title: set.titleEs,
+      kind: set.kind,
+      photoCount: set.photoIds.length,
+      defaultRoom: set.defaultRoom,
+      defaultRoomLabel: roomSpec?.labelEs ?? set.defaultRoom,
+      impressions: impr,
+      shares,
+      adds,
+      ctrPercent,
+      images: set.photoIds
+        .map((id) => worksByIdMap.get(id)?.image)
+        .filter((img): img is string => Boolean(img)),
+    };
+  }).sort((a, b) => b.adds - a.adds || b.shares - a.shares || b.impressions - a.impressions);
+
+  const mockupRooms: MockupRoomAnalyticsRow[] = [
+    ...MOCKUP_ROOMS.map((room) => ({
+      id: room.id,
+      label: room.labelEs,
+      swatchColor: room.swatchColor,
+      count: liveRoomsMap[room.id] ?? 0,
+    })),
+    {
+      id: "custom",
+      label: "Foto propia del cliente",
+      swatchColor: "#C5A880",
+      count: liveRoomsMap.custom ?? 0,
+    },
+  ].sort((a, b) => b.count - a.count);
+
   return {
     range,
     startDate,
@@ -1046,11 +1318,17 @@ export async function getAnalyticsReport(options: {
       cardImpressions: liveCardImpressions,
       workViews: liveWorkViews,
       printIntents: livePrintIntents,
+      setImpressions: liveSetImpressions,
+      setAdds: liveSetAdds,
+      wallShares: liveWallShares,
+      roomSwitches: liveRoomSwitches,
       langEs: liveEs + legacyEsCount,
       langEn: liveEn + legacyEnCount,
     },
     dailySeries,
     works: worksRows,
+    curatedSets,
+    mockupRooms,
     categories,
     topPaths,
     countries,

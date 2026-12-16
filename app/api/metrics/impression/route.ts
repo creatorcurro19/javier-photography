@@ -49,8 +49,25 @@ export async function POST(request: Request) {
     const cardSlugs = Array.isArray(body.cardSlugs)
       ? body.cardSlugs.filter((s): s is string => typeof s === "string")
       : undefined;
+    const setImprIds = Array.isArray(body.setImprIds)
+      ? body.setImprIds.filter((s): s is string => typeof s === "string")
+      : undefined;
     const printIntentSlug =
       typeof body.printIntentSlug === "string" ? body.printIntentSlug : undefined;
+
+    const rawSetEvent = body.setEvent as Record<string, unknown> | undefined;
+    const setEvent =
+      rawSetEvent &&
+      typeof rawSetEvent === "object" &&
+      (rawSetEvent.kind === "set_add" ||
+        rawSetEvent.kind === "wall_share" ||
+        rawSetEvent.kind === "room_switch")
+        ? {
+            kind: rawSetEvent.kind as "set_add" | "wall_share" | "room_switch",
+            setId: typeof rawSetEvent.setId === "string" ? rawSetEvent.setId : undefined,
+            roomId: typeof rawSetEvent.roomId === "string" ? rawSetEvent.roomId : undefined,
+          }
+        : undefined;
 
     const result = await recordImpressions(request, {
       sessionId,
@@ -58,7 +75,9 @@ export async function POST(request: Request) {
       referrer,
       pageView,
       cardSlugs,
+      setImprIds,
       printIntentSlug,
+      setEvent,
     });
 
     return NextResponse.json(

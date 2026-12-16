@@ -12,6 +12,7 @@ import {
   exportAndShareSingleWall,
   type ShareResultStatus,
 } from "@/lib/share-wall-mockup";
+import { trackWallMetric } from "@/lib/analytics";
 import type { SiteLang } from "@/lib/i18n-helpers";
 import type { PrintFormat } from "@/types/cart";
 import type { Photo } from "@/types/photo";
@@ -78,6 +79,7 @@ export default function PrintWallPreview({
     });
     setCustomPos({ x: 50, y: 42 });
     setCustomScale(34);
+    trackWallMetric({ kind: "room_switch", roomId: "custom" });
     e.target.value = "";
   };
 
@@ -179,6 +181,7 @@ export default function PrintWallPreview({
                     onClick={() => {
                       handleClearCustomWall();
                       setRoomId(room.id);
+                      trackWallMetric({ kind: "room_switch", roomId: room.id });
                     }}
                     className={`inline-flex items-center gap-1.5 rounded-md px-2 py-1 transition cursor-pointer ${
                       isSelected
@@ -459,6 +462,12 @@ export default function PrintWallPreview({
                       lang,
                     });
                     setShareState(res);
+                    if (res === "shared" || res === "downloaded") {
+                      trackWallMetric({
+                        kind: "wall_share",
+                        roomId: customWallUrl ? "custom" : activeRoom.id,
+                      });
+                    }
                     setTimeout(() => setShareState("idle"), 2000);
                   } catch {
                     setShareState("idle");

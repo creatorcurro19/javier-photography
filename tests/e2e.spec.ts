@@ -1196,7 +1196,13 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
           referrer: "https://www.google.com/",
           pageView: true,
           cardSlugs: ["vuelvepiedras-en-la-orilla-volcanica"],
+          setImprIds: ["silencio-del-desierto-trio"],
           printIntentSlug: "mirada-del-lince-boreal",
+          setEvent: {
+            kind: "room_switch",
+            setId: "silencio-del-desierto-trio",
+            roomId: "mediterraneo",
+          },
         },
       });
       expect(realHitRes.status()).toBe(200);
@@ -1208,6 +1214,8 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
           workViews: 1,
           cardImpressions: 1,
           printIntents: 1,
+          setImpressions: 1,
+          roomSwitches: 1,
         },
       });
 
@@ -1229,6 +1237,54 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
         ok: true,
         recorded: false,
         skippedReason: "dedup",
+      });
+
+      const shareHitRes = await anonCtx.post("/api/metrics/impression", {
+        headers: {
+          "User-Agent": realUa,
+          "Content-Type": "application/json",
+        },
+        data: {
+          sessionId,
+          pathname: "/prints",
+          setEvent: {
+            kind: "wall_share",
+            setId: "silencio-del-desierto-trio",
+            roomId: "mediterraneo",
+          },
+        },
+      });
+      expect(shareHitRes.status()).toBe(200);
+      expect(await shareHitRes.json()).toMatchObject({
+        ok: true,
+        recorded: true,
+        applied: {
+          wallShares: 1,
+        },
+      });
+
+      const setAddHitRes = await anonCtx.post("/api/metrics/impression", {
+        headers: {
+          "User-Agent": realUa,
+          "Content-Type": "application/json",
+        },
+        data: {
+          sessionId,
+          pathname: "/prints",
+          setEvent: {
+            kind: "set_add",
+            setId: "silencio-del-desierto-trio",
+            roomId: "mediterraneo",
+          },
+        },
+      });
+      expect(setAddHitRes.status()).toBe(200);
+      expect(await setAddHitRes.json()).toMatchObject({
+        ok: true,
+        recorded: true,
+        applied: {
+          setAdds: 1,
+        },
       });
     } finally {
       await anonCtx.dispose();
@@ -1271,6 +1327,24 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     expect(cleanBody.report.summary.cardImpressions).toBeGreaterThanOrEqual(1);
     expect(cleanBody.report.summary.workViews).toBeGreaterThanOrEqual(1);
     expect(cleanBody.report.summary.printIntents).toBeGreaterThanOrEqual(1);
+    expect(cleanBody.report.summary.setImpressions).toBeGreaterThanOrEqual(1);
+    expect(cleanBody.report.summary.setAdds).toBeGreaterThanOrEqual(1);
+    expect(cleanBody.report.summary.wallShares).toBeGreaterThanOrEqual(1);
+    expect(cleanBody.report.summary.roomSwitches).toBeGreaterThanOrEqual(1);
+
+    const setRow = cleanBody.report.curatedSets.find(
+      (s: { id: string }) => s.id === "silencio-del-desierto-trio"
+    );
+    expect(setRow).toBeTruthy();
+    expect(setRow.impressions).toBeGreaterThanOrEqual(1);
+    expect(setRow.shares).toBeGreaterThanOrEqual(1);
+    expect(setRow.adds).toBeGreaterThanOrEqual(1);
+
+    const medRoom = cleanBody.report.mockupRooms.find(
+      (r: { id: string }) => r.id === "mediterraneo"
+    );
+    expect(medRoom).toBeTruthy();
+    expect(medRoom.count).toBeGreaterThanOrEqual(1);
 
     const linceRow = cleanBody.report.works.find(
       (w: { slug: string }) => w.slug === "mirada-del-lince-boreal"
@@ -1311,11 +1385,16 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
       "jaral_author_ignore=0"
     );
 
-    // 5. La ruta SSR /admin?tab=analytics responde 200 autenticado y sin errores
+    // 5. Las rutas SSR /admin?tab=analytics y /admin?tab=series responden 200 autenticado y sin errores
     const adminAnalyticsPage = await request.get("/admin?tab=analytics");
     expect(adminAnalyticsPage.status()).toBe(200);
     const adminAnalyticsHtml = await adminAnalyticsPage.text();
     expect(adminAnalyticsHtml).toContain("Panel de Gestión");
+
+    const adminSeriesPage = await request.get("/admin?tab=series");
+    expect(adminSeriesPage.status()).toBe(200);
+    const adminSeriesHtml = await adminSeriesPage.text();
+    expect(adminSeriesHtml).toContain("Panel de Gestión");
   });
 
   test("Curated Gallery Wall Sets (-15%): /prints, /en/prints y /projects/[slug] permiten añadir el set completo en un clic", async ({

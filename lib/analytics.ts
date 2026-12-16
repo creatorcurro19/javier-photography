@@ -16,7 +16,36 @@ export type ConversionEvent =
   | "anadir_cesta"
   | "portal_cliente_acceso"
   | "portal_cliente_seleccion"
-  | "ver_obra_print";
+  | "ver_obra_print"
+  | "anadir_set_completo"
+  | "compartir_pared"
+  | "cambiar_salon_mockup";
+
+export type WallMetricKind = "set_add" | "wall_share" | "room_switch";
+
+export interface WallMetricDetail {
+  kind: WallMetricKind;
+  setId?: string;
+  roomId?: string;
+}
+
+export function trackWallMetric(detail: WallMetricDetail): void {
+  const eventMap: Record<WallMetricKind, ConversionEvent> = {
+    set_add: "anadir_set_completo",
+    wall_share: "compartir_pared",
+    room_switch: "cambiar_salon_mockup",
+  };
+  trackEvent(eventMap[detail.kind], {
+    ...(detail.setId ? { set: detail.setId } : {}),
+    ...(detail.roomId ? { salon: detail.roomId } : {}),
+  });
+  if (typeof window === "undefined") return;
+  try {
+    window.dispatchEvent(new CustomEvent("jaral:wall-metric", { detail }));
+  } catch {
+    // Ignorar si CustomEvent no está disponible
+  }
+}
 
 type EventProps = Record<string, string | number | boolean | null>;
 
