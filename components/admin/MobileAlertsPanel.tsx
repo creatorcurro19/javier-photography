@@ -184,30 +184,30 @@ export default function MobileAlertsPanel({
   return (
     <div className="space-y-6">
       {/* 1. Estado Global & Prueba en Vivo */}
-      <section className="rounded-2xl border border-[#24262E] bg-[#131418] p-5 sm:p-6 space-y-5">
+      <section className="rounded-2xl border border-[#DDD6C8] bg-[#FAF7F2] p-5 sm:p-6 space-y-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
-              <h2 className="font-serif text-lg font-medium text-[#EBE7DF]">
+              <h2 className="font-serif text-lg font-medium text-[#161614]">
                 Estado de Avisos y Canales
               </h2>
               {status ? (
                 <span
                   className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider ${
                     allMainChannelsReady
-                      ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-300"
-                      : "border-[#C5A880]/40 bg-[#C5A880]/10 text-[#C5A880]"
+                      ? "border-emerald-300 bg-emerald-50 text-emerald-800"
+                      : "border-[#8C5A3C]/40 bg-[#8C5A3C]/10 text-[#8C5A3C]"
                   }`}
                 >
                   {allMainChannelsReady ? "✓ Todo activo" : "Estado parcial"}
                 </span>
               ) : (
-                <span className="rounded-full border border-white/10 bg-[#1B1D24] px-2.5 py-0.5 font-mono text-[10px] text-[#A39E93]">
+                <span className="rounded-full border border-[#DDD6C8] bg-[#EAE4D8] px-2.5 py-0.5 font-mono text-[10px] text-[#5E5A51]">
                   Comprobando…
                 </span>
               )}
             </div>
-            <p className="mt-1 text-xs text-[#A39E93] leading-relaxed">
+            <p className="mt-1 text-xs text-[#5E5A51] leading-relaxed">
               {status?.mobilePush.ready
                 ? "Cada compra con Stripe, consulta o nuevo suscriptor envía aviso inmediato a tu Telegram, push al móvil y correo por Resend."
                 : "Estado en tiempo real de tus avisos al iPhone, correo transaccional y pasarela de pago."}
@@ -218,9 +218,9 @@ export default function MobileAlertsPanel({
             type="button"
             disabled={isTesting}
             onClick={handleSendTestPush}
-            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#C5A880] to-[#A88C64] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#0B0C0E] shadow-lg transition hover:opacity-95 disabled:opacity-50 cursor-pointer"
+            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#161614] hover:bg-[#8C5A3C] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#FAF7F2] shadow-lg transition hover:opacity-95 disabled:opacity-50 cursor-pointer"
           >
-            <BellIcon className="h-4 w-4 text-[#0B0C0E]" />
+            <BellIcon className="h-4 w-4 text-[#161614]" />
             <span>{isTesting ? "Enviando…" : "Enviar notificación de prueba"}</span>
           </button>
         </div>
@@ -229,8 +229,8 @@ export default function MobileAlertsPanel({
           <div
             className={`rounded-xl border px-4 py-3 text-xs ${
               testResult.ok
-                ? "border-emerald-500/40 bg-emerald-950/25 text-emerald-200"
-                : "border-amber-500/40 bg-amber-950/25 text-amber-200"
+                ? "border-emerald-300 bg-emerald-50 text-emerald-800"
+                : "border-amber-300 bg-amber-50 text-amber-900"
             }`}
           >
             {testResult.message}
@@ -238,12 +238,12 @@ export default function MobileAlertsPanel({
         )}
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-xl border border-[#252730] bg-[#16171C] p-4">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-[#8E8A81]">
+          <div className="rounded-xl border border-[#DDD6C8] bg-[#FFFFFF] p-4">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[#5E5A51]">
               Bot de Telegram
             </span>
             <div className="mt-1.5 flex items-center justify-between">
-              <span className="text-sm font-medium text-[#EBE7DF]">
+              <span className="text-sm font-medium text-[#161614]">
                 {!status
                   ? "Comprobando…"
                   : status.mobilePush.telegramConfigured
@@ -251,23 +251,23 @@ export default function MobileAlertsPanel({
                   : "Pendiente"}
               </span>
               {status?.mobilePush.telegramConfigured ? (
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-50 text-emerald-800">
                   <CheckIcon className="h-4 w-4" />
                 </span>
               ) : status ? (
-                <span className="rounded-full bg-amber-500/15 px-2 py-0.5 font-mono text-[10px] text-amber-300">
+                <span className="rounded-full bg-amber-50 px-2 py-0.5 font-mono text-[10px] text-amber-900">
                   Pendiente
                 </span>
               ) : null}
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#252730] bg-[#16171C] p-4">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-[#8E8A81]">
+          <div className="rounded-xl border border-[#DDD6C8] bg-[#FFFFFF] p-4">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[#5E5A51]">
               Respaldo Push · ntfy
             </span>
             <div className="mt-1.5 flex items-center justify-between">
-              <span className="text-sm font-medium text-[#EBE7DF]">
+              <span className="text-sm font-medium text-[#161614]">
                 {!status
                   ? "Comprobando…"
                   : status.mobilePush.ntfyConfigured
@@ -275,23 +275,23 @@ export default function MobileAlertsPanel({
                   : "Inactivo"}
               </span>
               {status?.mobilePush.ntfyConfigured ? (
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-50 text-emerald-800">
                   <CheckIcon className="h-4 w-4" />
                 </span>
               ) : status ? (
-                <span className="rounded-full bg-[#22242B] px-2 py-0.5 font-mono text-[10px] text-[#8E8A81]">
+                <span className="rounded-full bg-[#DDD6C8] px-2 py-0.5 font-mono text-[10px] text-[#5E5A51]">
                   Opcional
                 </span>
               ) : null}
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#252730] bg-[#16171C] p-4">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-[#8E8A81]">
+          <div className="rounded-xl border border-[#DDD6C8] bg-[#FFFFFF] p-4">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[#5E5A51]">
               Correo · Resend
             </span>
             <div className="mt-1.5 flex items-center justify-between">
-              <span className="text-sm font-medium text-[#EBE7DF]">
+              <span className="text-sm font-medium text-[#161614]">
                 {!status
                   ? "Comprobando…"
                   : status.email.resendConfigured
@@ -299,23 +299,23 @@ export default function MobileAlertsPanel({
                   : "FormSubmit"}
               </span>
               {status?.email.resendConfigured ? (
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-50 text-emerald-800">
                   <CheckIcon className="h-4 w-4" />
                 </span>
               ) : status ? (
-                <span className="rounded-full bg-[#22242B] px-2 py-0.5 font-mono text-[10px] text-[#C5A880]">
+                <span className="rounded-full bg-[#DDD6C8] px-2 py-0.5 font-mono text-[10px] text-[#8C5A3C]">
                   Respaldo
                 </span>
               ) : null}
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#252730] bg-[#16171C] p-4">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-[#8E8A81]">
+          <div className="rounded-xl border border-[#DDD6C8] bg-[#FFFFFF] p-4">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[#5E5A51]">
               Pagos · Stripe
             </span>
             <div className="mt-1.5 flex items-center justify-between">
-              <span className="text-sm font-medium text-[#EBE7DF]">
+              <span className="text-sm font-medium text-[#161614]">
                 {!status
                   ? "Comprobando…"
                   : status.stripe.ready
@@ -325,23 +325,23 @@ export default function MobileAlertsPanel({
                   : "Pendiente"}
               </span>
               {status?.stripe.ready ? (
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-50 text-emerald-800">
                   <CheckIcon className="h-4 w-4" />
                 </span>
               ) : status ? (
-                <span className="rounded-full bg-amber-500/15 px-2 py-0.5 font-mono text-[10px] text-amber-300">
+                <span className="rounded-full bg-amber-50 px-2 py-0.5 font-mono text-[10px] text-amber-900">
                   Revisar
                 </span>
               ) : null}
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#252730] bg-[#16171C] p-4">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-[#8E8A81]">
+          <div className="rounded-xl border border-[#DDD6C8] bg-[#FFFFFF] p-4">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[#5E5A51]">
               Protección · Redis
             </span>
             <div className="mt-1.5 flex items-center justify-between">
-              <span className="text-sm font-medium text-[#EBE7DF]">
+              <span className="text-sm font-medium text-[#161614]">
                 {!status
                   ? "Comprobando…"
                   : status.security.distributedRateLimit
@@ -349,11 +349,11 @@ export default function MobileAlertsPanel({
                   : "Memoria local"}
               </span>
               {status?.security.distributedRateLimit ? (
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-50 text-emerald-800">
                   <CheckIcon className="h-4 w-4" />
                 </span>
               ) : status ? (
-                <span className="rounded-full bg-[#22242B] px-2 py-0.5 font-mono text-[10px] text-[#8E8A81]">
+                <span className="rounded-full bg-[#DDD6C8] px-2 py-0.5 font-mono text-[10px] text-[#5E5A51]">
                   Opcional
                 </span>
               ) : null}
@@ -363,17 +363,17 @@ export default function MobileAlertsPanel({
       </section>
 
       {/* 2. Estado de la App en iPhone (PWA) */}
-      <section className="rounded-2xl border border-[#24262E] bg-[#131418] p-5 sm:p-6">
+      <section className="rounded-2xl border border-[#DDD6C8] bg-[#FAF7F2] p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-start gap-3.5">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#C5A880]/40 bg-[#C5A880]/10 text-[#C5A880]">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#8C5A3C]/40 bg-[#8C5A3C]/10 text-[#8C5A3C]">
               <BellIcon className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="font-serif text-lg font-medium text-[#EBE7DF]">
+              <h3 className="font-serif text-lg font-medium text-[#161614]">
                 App Estudio en iPhone (PWA)
               </h3>
-              <p className="mt-1 text-xs leading-relaxed text-[#A39E93]">
+              <p className="mt-1 text-xs leading-relaxed text-[#5E5A51]">
                 {isStandalone
                   ? "Usando la app instalada en pantalla completa. Al abrirla entra directa en tus consultas y sincroniza el contador."
                   : "Accesible como app de pantalla de inicio en iOS sin barras del navegador."}
@@ -384,8 +384,8 @@ export default function MobileAlertsPanel({
           <span
             className={`shrink-0 rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-wider ${
               isStandalone
-                ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-300"
-                : "border-[#2B2D36] bg-[#191B22] text-[#A39E93]"
+                ? "border-emerald-300 bg-emerald-50 text-emerald-800"
+                : "border-[#DDD6C8] bg-[#FFFFFF] text-[#5E5A51]"
             }`}
           >
             {isStandalone ? "✓ App iOS Activa" : "Navegador Web"}
@@ -393,19 +393,19 @@ export default function MobileAlertsPanel({
         </div>
 
         {!isStandalone && (
-          <details className="mt-4 rounded-xl border border-[#22242C] bg-[#0E0F12]/80 px-4 py-3 text-xs text-[#D4CEC3]">
-            <summary className="cursor-pointer font-mono text-[10px] uppercase tracking-wider text-[#C5A880] hover:text-white transition">
+          <details className="mt-4 rounded-xl border border-[#DDD6C8] bg-[#F4F0E8]/80 px-4 py-3 text-xs text-[#161614]">
+            <summary className="cursor-pointer font-mono text-[10px] uppercase tracking-wider text-[#8C5A3C] hover:text-[#161614] transition">
               Cómo instalar o reinstalar el icono en iPhone (opcional) →
             </summary>
-            <ol className="mt-3 list-decimal list-inside space-y-1.5 text-[#A39E93]">
+            <ol className="mt-3 list-decimal list-inside space-y-1.5 text-[#5E5A51]">
               <li>
-                Abre <strong className="text-[#EBE7DF]">www.jaraleditions.com/admin</strong> en{" "}
-                <strong className="text-[#EBE7DF]">Safari</strong> desde el iPhone.
+                Abre <strong className="text-[#161614]">www.jaraleditions.com/admin</strong> en{" "}
+                <strong className="text-[#161614]">Safari</strong> desde el iPhone.
               </li>
               <li>
-                Toca <strong className="text-[#EBE7DF]">Compartir</strong> →{" "}
-                <strong className="text-[#EBE7DF]">Añadir a pantalla de inicio</strong> → nombre{" "}
-                <span className="font-mono text-[#EBE7DF]">J.E. Admin</span> → <strong className="text-[#EBE7DF]">Añadir</strong>.
+                Toca <strong className="text-[#161614]">Compartir</strong> →{" "}
+                <strong className="text-[#161614]">Añadir a pantalla de inicio</strong> → nombre{" "}
+                <span className="font-mono text-[#161614]">J.E. Admin</span> → <strong className="text-[#161614]">Añadir</strong>.
               </li>
             </ol>
           </details>
@@ -414,13 +414,13 @@ export default function MobileAlertsPanel({
 
       {/* 3. Asistente Telegram: abierto solo si falta configurar; plegado si ya está conectado */}
       {status && !status.mobilePush.telegramConfigured ? (
-        <section className="rounded-2xl border border-[#2B2E38] bg-[#0E0F12] p-5 sm:p-6 space-y-4">
+        <section className="rounded-2xl border border-[#DDD6C8] bg-[#F4F0E8] p-5 sm:p-6 space-y-4">
           <div>
-            <span className="block font-mono text-[10px] uppercase tracking-wider text-[#C5A880]">
+            <span className="block font-mono text-[10px] uppercase tracking-wider text-[#8C5A3C]">
               Detector automático de Chat ID (Telegram)
             </span>
-            <p className="mt-1 text-xs text-[#A39E93] leading-relaxed">
-              1. Crea tu bot en <strong className="text-[#EBE7DF]">@BotFather</strong> (<code className="text-[#EBE7DF]">/newbot</code>) y copia el token. 2. Abre tu nuevo bot en Telegram y envíale «hola». 3. Pega el token aquí para sacar tu <code className="text-[#C5A880]">TELEGRAM_CHAT_ID</code> y probarlo:
+            <p className="mt-1 text-xs text-[#5E5A51] leading-relaxed">
+              1. Crea tu bot en <strong className="text-[#161614]">@BotFather</strong> (<code className="text-[#161614]">/newbot</code>) y copia el token. 2. Abre tu nuevo bot en Telegram y envíale «hola». 3. Pega el token aquí para sacar tu <code className="text-[#8C5A3C]">TELEGRAM_CHAT_ID</code> y probarlo:
             </p>
           </div>
 
@@ -430,46 +430,46 @@ export default function MobileAlertsPanel({
               value={tgToken}
               onChange={(e) => setTgToken(e.target.value)}
               placeholder="Pega aquí el token de @BotFather (ej. 7845123456:AAH...)"
-              className="flex-1 rounded-lg border border-[#2A2D36] bg-[#15161B] px-3.5 py-2.5 font-mono text-xs text-[#EBE7DF] placeholder-[#68645C] focus:border-[#C5A880] focus:outline-none"
+              className="flex-1 rounded-lg border border-[#DDD6C8] bg-[#FAF7F2] px-3.5 py-2.5 font-mono text-xs text-[#161614] placeholder-[#6B665D] focus:border-[#8C5A3C] focus:outline-none"
             />
             <button
               type="submit"
               disabled={tgLoading}
-              className="shrink-0 rounded-lg border border-[#C5A880]/60 bg-[#C5A880]/15 px-4 py-2.5 font-mono text-xs uppercase tracking-wider font-semibold text-[#C5A880] hover:bg-[#C5A880] hover:text-[#0B0C0E] disabled:opacity-50 transition cursor-pointer"
+              className="shrink-0 rounded-lg border border-[#8C5A3C]/60 bg-[#8C5A3C]/15 px-4 py-2.5 font-mono text-xs uppercase tracking-wider font-semibold text-[#8C5A3C] hover:bg-[#161614] hover:text-[#FAF7F2] disabled:opacity-50 transition cursor-pointer"
             >
               {tgLoading ? "Buscando…" : "Detectar Chat ID y Probar"}
             </button>
           </form>
 
           {tgError && (
-            <p className="rounded-lg border border-amber-500/35 bg-amber-950/20 px-3.5 py-2.5 text-xs text-amber-200">
+            <p className="rounded-lg border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-900">
               {tgError}
             </p>
           )}
 
           {tgDetected && (
-            <div className="rounded-lg border border-emerald-500/40 bg-emerald-950/20 p-3.5 text-xs text-emerald-200 space-y-2">
+            <div className="rounded-lg border border-emerald-300 bg-emerald-50 p-3.5 text-xs text-emerald-800 space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span>
                   ✓ Chat encontrado:{" "}
-                  <strong className="text-white">{tgDetected.chatLabel}</strong>
+                  <strong className="text-[#161614]">{tgDetected.chatLabel}</strong>
                   {tgDetected.botUsername ? ` via @${tgDetected.botUsername}` : ""}
                 </span>
                 {tgDetected.testSent && (
-                  <span className="font-mono text-[10px] text-emerald-300">
+                  <span className="font-mono text-[10px] text-emerald-800">
                     ✓ Mensaje de prueba enviado a tu Telegram
                   </span>
                 )}
               </div>
               <div className="flex flex-wrap items-center gap-2 font-mono">
-                <span className="text-[#A39E93]">TELEGRAM_CHAT_ID =</span>
-                <code className="rounded bg-black/50 px-2.5 py-1 text-sm font-bold text-[#C5A880] select-all">
+                <span className="text-[#5E5A51]">TELEGRAM_CHAT_ID =</span>
+                <code className="rounded bg-[#EAE4D8] border border-[#D5CDBA] px-2.5 py-1 text-sm font-bold text-[#161614] select-all">
                   {tgDetected.chatId}
                 </code>
               </div>
-              <p className="text-[11px] text-emerald-200/80">
-                Pega <code className="text-white">TELEGRAM_BOT_TOKEN</code> y{" "}
-                <code className="text-white">TELEGRAM_CHAT_ID</code> en{" "}
+              <p className="text-[11px] text-emerald-800">
+                Pega <code className="font-semibold text-[#161614]">TELEGRAM_BOT_TOKEN</code> y{" "}
+                <code className="font-semibold text-[#161614]">TELEGRAM_CHAT_ID</code> en{" "}
                 <strong>Vercel → Settings → Environment Variables</strong> y haz{" "}
                 <strong>Redeploy</strong>.
               </p>
@@ -477,51 +477,51 @@ export default function MobileAlertsPanel({
           )}
         </section>
       ) : status?.mobilePush.telegramConfigured ? (
-        <details className="rounded-2xl border border-[#22242B] bg-[#101115] p-4 sm:p-5 text-xs">
+        <details className="rounded-2xl border border-[#DDD6C8] bg-[#F4F0E8] p-4 sm:p-5 text-xs">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-3">
             <div>
-              <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-400">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-800">
                 ✓ Bot de Telegram ya conectado
               </span>
-              <p className="mt-0.5 text-xs text-[#8E8A81]">
+              <p className="mt-0.5 text-xs text-[#5E5A51]">
                 Opciones avanzadas · Pulsa aquí solo si cambias de bot o de cuenta de Telegram
               </p>
             </div>
-            <span className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-[#C5A880]">
+            <span className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-[#8C5A3C]">
               Reconfigurar ▾
             </span>
           </summary>
 
-          <div className="mt-4 border-t border-[#22242B] pt-4 space-y-3">
+          <div className="mt-4 border-t border-[#DDD6C8] pt-4 space-y-3">
             <form onSubmit={handleDetectTelegramChat} className="flex flex-col gap-2.5 sm:flex-row">
               <input
                 type="password"
                 value={tgToken}
                 onChange={(e) => setTgToken(e.target.value)}
                 placeholder="Deja vacío para usar el token actual en Vercel o pega otro..."
-                className="flex-1 rounded-lg border border-[#2A2D36] bg-[#15161B] px-3.5 py-2.5 font-mono text-xs text-[#EBE7DF] placeholder-[#68645C] focus:border-[#C5A880] focus:outline-none"
+                className="flex-1 rounded-lg border border-[#DDD6C8] bg-[#FAF7F2] px-3.5 py-2.5 font-mono text-xs text-[#161614] placeholder-[#6B665D] focus:border-[#8C5A3C] focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={tgLoading}
-                className="shrink-0 rounded-lg border border-[#C5A880]/60 bg-[#C5A880]/15 px-4 py-2.5 font-mono text-xs uppercase tracking-wider font-semibold text-[#C5A880] hover:bg-[#C5A880] hover:text-[#0B0C0E] disabled:opacity-50 transition cursor-pointer"
+                className="shrink-0 rounded-lg border border-[#8C5A3C]/60 bg-[#8C5A3C]/15 px-4 py-2.5 font-mono text-xs uppercase tracking-wider font-semibold text-[#8C5A3C] hover:bg-[#161614] hover:text-[#FAF7F2] disabled:opacity-50 transition cursor-pointer"
               >
                 {tgLoading ? "Buscando…" : "Detectar nuevo Chat ID"}
               </button>
             </form>
 
             {tgError && (
-              <p className="rounded-lg border border-amber-500/35 bg-amber-950/20 px-3.5 py-2.5 text-xs text-amber-200">
+              <p className="rounded-lg border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-900">
                 {tgError}
               </p>
             )}
 
             {tgDetected && (
-              <div className="rounded-lg border border-emerald-500/40 bg-emerald-950/20 p-3.5 text-xs text-emerald-200 space-y-2">
+              <div className="rounded-lg border border-emerald-300 bg-emerald-50 p-3.5 text-xs text-emerald-800 space-y-2">
                 <span>
                   ✓ Chat encontrado:{" "}
-                  <strong className="text-white">{tgDetected.chatLabel}</strong> (
-                  <code className="text-[#C5A880] select-all">{tgDetected.chatId}</code>)
+                  <strong className="text-[#161614]">{tgDetected.chatLabel}</strong> (
+                  <code className="text-[#8C5A3C] select-all">{tgDetected.chatId}</code>)
                 </span>
               </div>
             )}

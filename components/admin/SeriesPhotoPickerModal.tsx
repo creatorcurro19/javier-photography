@@ -72,16 +72,16 @@ export default function SeriesPhotoPickerModal({
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-[100] flex items-center justify-center p-2 sm:p-4 bg-black/85 backdrop-blur-md"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-2 sm:p-4 bg-[#121210]/70 backdrop-blur-md"
     >
-      <div className="relative flex h-[92vh] w-full max-w-5xl flex-col rounded-2xl border border-[#2B2E36] bg-[#121316] text-[#EBE7DF] shadow-2xl overflow-hidden">
+      <div className="relative flex h-[92vh] w-full max-w-5xl flex-col rounded-2xl border border-[#DDD6C8] bg-[#FAF7F2] text-[#161614] shadow-2xl overflow-hidden">
         {/* Cabecera */}
-        <div className="flex items-center justify-between border-b border-[#22242B] px-4 py-3 sm:px-6 bg-[#16171B]">
+        <div className="flex items-center justify-between border-b border-[#DDD6C8] px-4 py-3 sm:px-6 bg-[#FFFFFF]">
           <div className="min-w-0 pr-3">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-[#C5A880]">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[#8C5A3C]">
               Selector Visual de Obras para Colección
             </span>
-            <h2 className="truncate font-serif text-lg sm:text-xl font-medium text-[#EBE7DF]">
+            <h2 className="truncate font-serif text-lg sm:text-xl font-medium text-[#161614]">
               {seriesTitle || "Colección"}
             </h2>
           </div>
@@ -89,30 +89,30 @@ export default function SeriesPhotoPickerModal({
           <button
             type="button"
             onClick={onClose}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-[#A39E93] hover:bg-[#202228] hover:text-[#EBE7DF] transition cursor-pointer"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-[#5E5A51] hover:bg-[#DDD6C8] hover:text-[#161614] transition cursor-pointer"
           >
             <CloseIcon className="h-5 w-5" />
           </button>
         </div>
 
         {/* Barra de Filtros y Búsqueda */}
-        <div className="border-b border-[#202227] bg-[#141519] p-3 sm:p-4 space-y-3">
+        <div className="border-b border-[#DDD6C8] bg-[#FAF7F2] p-3 sm:p-4 space-y-3">
           <div className="flex flex-col sm:flex-row gap-2.5 sm:items-center justify-between">
             {/* Buscador */}
             <div className="relative flex-1">
-              <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8E8A81]" />
+              <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#5E5A51]" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Buscar obra por título, ID o ubicación…"
-                className="w-full rounded-xl border border-[#2A2C34] bg-[#18191F] py-2 pl-9 pr-8 font-mono text-xs text-[#EBE7DF] placeholder-[#66635C] focus:border-[#C5A880] focus:outline-none"
+                className="w-full rounded-xl border border-[#DDD6C8] bg-[#FFFFFF] py-2 pl-9 pr-8 font-mono text-xs text-[#161614] placeholder-[#6B665D] focus:border-[#8C5A3C] focus:outline-none"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#8E8A81] hover:text-[#EBE7DF] p-1"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#5E5A51] hover:text-[#161614] p-1"
                 >
                   <CloseIcon className="h-3.5 w-3.5" />
                 </button>
@@ -124,14 +124,14 @@ export default function SeriesPhotoPickerModal({
               <button
                 type="button"
                 onClick={selectAllVisible}
-                className="rounded-lg border border-[#2D3038] bg-[#191B21] px-2.5 py-1.5 font-mono text-[11px] text-[#A39E93] hover:text-[#EBE7DF] hover:border-[#C5A880] transition cursor-pointer"
+                className="rounded-lg border border-[#D5CDBA] bg-[#FFFFFF] px-2.5 py-1.5 font-mono text-[11px] text-[#5E5A51] hover:text-[#161614] hover:border-[#8C5A3C] transition cursor-pointer"
               >
                 + Marcar visibles ({filteredWorks.length})
               </button>
               <button
                 type="button"
                 onClick={deselectAllVisible}
-                className="rounded-lg border border-[#2D3038] bg-[#191B21] px-2.5 py-1.5 font-mono text-[11px] text-[#A39E93] hover:text-red-400 hover:border-red-500/40 transition cursor-pointer"
+                className="rounded-lg border border-[#D5CDBA] bg-[#FFFFFF] px-2.5 py-1.5 font-mono text-[11px] text-[#5E5A51] hover:text-red-700 hover:border-red-300 transition cursor-pointer"
               >
                 ✕ Desmarcar
               </button>
@@ -140,8 +140,8 @@ export default function SeriesPhotoPickerModal({
                 onClick={() => setShowOnlySelected(!showOnlySelected)}
                 className={`rounded-lg px-2.5 py-1.5 font-mono text-[11px] transition cursor-pointer ${
                   showOnlySelected
-                    ? "bg-[#C5A880] text-[#0B0C0E] font-semibold"
-                    : "border border-[#2D3038] bg-[#191B21] text-[#A39E93] hover:text-[#EBE7DF]"
+                    ? "bg-[#161614] text-[#FAF7F2] font-semibold"
+                    : "border border-[#D5CDBA] bg-[#FFFFFF] text-[#5E5A51] hover:text-[#FAF7F2]"
                 }`}
               >
                 {showOnlySelected ? "Mostrando seleccionadas" : "Solo seleccionadas"} ({selectedSet.size})
@@ -156,8 +156,8 @@ export default function SeriesPhotoPickerModal({
               onClick={() => setCategoryFilter("all")}
               className={`rounded-full px-3 py-1 font-mono text-[11px] whitespace-nowrap transition cursor-pointer ${
                 categoryFilter === "all"
-                  ? "bg-[#C5A880] text-[#0B0C0E] font-semibold"
-                  : "border border-[#282A31] bg-[#18191E] text-[#8E8A81] hover:text-[#EBE7DF]"
+                  ? "bg-[#161614] text-[#FAF7F2] font-semibold"
+                  : "border border-[#DDD6C8] bg-[#FFFFFF] text-[#5E5A51] hover:text-[#FAF7F2]"
               }`}
             >
               Todas ({works.length})
@@ -171,8 +171,8 @@ export default function SeriesPhotoPickerModal({
                   onClick={() => setCategoryFilter(cat)}
                   className={`rounded-full px-3 py-1 font-mono text-[11px] whitespace-nowrap transition cursor-pointer ${
                     categoryFilter === cat
-                      ? "bg-[#C5A880] text-[#0B0C0E] font-semibold"
-                      : "border border-[#282A31] bg-[#18191E] text-[#8E8A81] hover:text-[#EBE7DF]"
+                      ? "bg-[#161614] text-[#FAF7F2] font-semibold"
+                      : "border border-[#DDD6C8] bg-[#FFFFFF] text-[#5E5A51] hover:text-[#FAF7F2]"
                   }`}
                 >
                   {CATEGORY_METADATA[cat]?.title} ({count})
@@ -186,7 +186,7 @@ export default function SeriesPhotoPickerModal({
         <div className="flex-1 overflow-y-auto p-3 sm:p-5">
           {filteredWorks.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-16 text-center">
-              <p className="font-mono text-xs uppercase tracking-wider text-[#8E8A81]">
+              <p className="font-mono text-xs uppercase tracking-wider text-[#5E5A51]">
                 No se encontraron fotografías con el criterio actual.
               </p>
               <button
@@ -196,7 +196,7 @@ export default function SeriesPhotoPickerModal({
                   setCategoryFilter("all");
                   setShowOnlySelected(false);
                 }}
-                className="mt-3 rounded-lg border border-[#C5A880]/40 px-3.5 py-1.5 font-mono text-xs text-[#C5A880] hover:bg-[#C5A880]/15 transition cursor-pointer"
+                className="mt-3 rounded-lg border border-[#8C5A3C]/40 px-3.5 py-1.5 font-mono text-xs text-[#8C5A3C] hover:bg-[#8C5A3C]/15 transition cursor-pointer"
               >
                 Restablecer filtros
               </button>
@@ -213,12 +213,12 @@ export default function SeriesPhotoPickerModal({
                     onClick={() => togglePhoto(w.id)}
                     className={`group relative flex flex-col justify-between overflow-hidden rounded-xl border p-2 transition cursor-pointer select-none ${
                       isSelected
-                        ? "border-[#C5A880] bg-[#1A1A22] shadow-lg shadow-[#C5A880]/10 ring-1 ring-[#C5A880]"
-                        : "border-[#24262E] bg-[#141519] hover:border-[#383B46] hover:bg-[#181920]"
+                        ? "border-[#8C5A3C] bg-[#FAF7F2] shadow-lg shadow-[#8C5A3C]/10 ring-1 ring-[#8C5A3C]"
+                        : "border-[#DDD6C8] bg-[#FAF7F2] hover:border-[#D5CDBA] hover:bg-[#FFFFFF]"
                     }`}
                   >
                     {/* Miniatura */}
-                    <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-lg bg-[#0B0C0E] p-1">
+                    <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-lg bg-[#F4F0E8] p-1">
                       {thumbSrc.startsWith("data:") ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
@@ -241,25 +241,25 @@ export default function SeriesPhotoPickerModal({
                       <div
                         className={`absolute top-1.5 right-1.5 flex h-6 w-6 items-center justify-center rounded-full transition ${
                           isSelected
-                            ? "bg-[#C5A880] text-[#0B0C0E] shadow-md"
-                            : "border border-white/40 bg-black/60 text-transparent group-hover:border-[#C5A880]"
+                            ? "bg-[#161614] text-[#FAF7F2] shadow-md"
+                            : "border border-white/60 bg-[#121210]/65 text-transparent group-hover:border-[#8C5A3C]"
                         }`}
                       >
                         <CheckIcon className="h-3.5 w-3.5 stroke-[3]" />
                       </div>
 
                       {/* ID de la obra */}
-                      <div className="absolute bottom-1.5 left-1.5 rounded bg-black/80 px-1.5 py-0.5 font-mono text-[9px] text-[#C5A880]">
+                      <div className="absolute bottom-1.5 left-1.5 rounded bg-[#121210]/80 px-1.5 py-0.5 font-mono text-[9px] text-[#FAF7F2]">
                         {w.id}
                       </div>
                     </div>
 
                     {/* Info */}
                     <div className="mt-2 min-w-0">
-                      <p className="truncate font-serif text-xs font-medium text-[#EBE7DF]">
+                      <p className="truncate font-serif text-xs font-medium text-[#161614]">
                         {w.title}
                       </p>
-                      <p className="mt-0.5 truncate font-mono text-[10px] text-[#8E8A81]">
+                      <p className="mt-0.5 truncate font-mono text-[10px] text-[#5E5A51]">
                         {CATEGORY_METADATA[w.category]?.title} · {w.year}
                       </p>
                     </div>
@@ -271,23 +271,23 @@ export default function SeriesPhotoPickerModal({
         </div>
 
         {/* Pie de acción */}
-        <div className="flex items-center justify-between border-t border-[#22242B] px-4 py-3 sm:px-6 bg-[#16171B]">
-          <span className="font-mono text-xs text-[#A39E93]">
-            <strong className="text-[#C5A880]">{selectedSet.size}</strong> fotografías asignadas a esta colección
+        <div className="flex items-center justify-between border-t border-[#DDD6C8] px-4 py-3 sm:px-6 bg-[#FFFFFF]">
+          <span className="font-mono text-xs text-[#5E5A51]">
+            <strong className="text-[#8C5A3C]">{selectedSet.size}</strong> fotografías asignadas a esta colección
           </span>
 
           <div className="flex items-center gap-2.5">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl border border-[#2D3038] bg-[#181920] px-4 py-2 font-mono text-xs text-[#A39E93] hover:text-[#EBE7DF] transition cursor-pointer"
+              className="rounded-xl border border-[#D5CDBA] bg-[#FFFFFF] px-4 py-2 font-mono text-xs text-[#5E5A51] hover:text-[#161614] transition cursor-pointer"
             >
               Cancelar
             </button>
             <button
               type="button"
               onClick={handleApply}
-              className="flex items-center gap-1.5 rounded-xl border border-[#C5A880]/60 bg-gradient-to-r from-[#C5A880] to-[#A88C64] px-5 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#0B0C0E] shadow-lg shadow-[#C5A880]/20 hover:opacity-95 transition cursor-pointer"
+              className="flex items-center gap-1.5 rounded-xl bg-[#161614] hover:bg-[#8C5A3C] px-5 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#FAF7F2] shadow-lg shadow-[#8C5A3C]/20 hover:opacity-95 transition cursor-pointer"
             >
               <CheckIcon className="h-4 w-4" />
               <span>Guardar selección ({selectedSet.size})</span>

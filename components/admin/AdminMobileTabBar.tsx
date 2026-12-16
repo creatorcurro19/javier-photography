@@ -78,7 +78,7 @@ export default function AdminMobileTabBar({
   return (
     <nav
       aria-label="Navegación principal del Estudio Admin"
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-[#252730] bg-[#101114]/95 backdrop-blur-xl md:hidden pb-[max(0.5rem,env(safe-area-inset-bottom))]"
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-[#DDD6C8] bg-[#F4F0E8]/95 backdrop-blur-xl md:hidden pb-[max(0.5rem,env(safe-area-inset-bottom))]"
     >
       <div className="mx-auto grid max-w-lg grid-cols-6 px-1 pt-1.5">
         {items.map((item) => {
@@ -95,20 +95,20 @@ export default function AdminMobileTabBar({
               }}
               className={`relative flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[10px] font-medium transition cursor-pointer ${
                 active
-                  ? "bg-[#C5A880]/12 text-[#C5A880]"
-                  : "text-[#8E8A81] hover:text-[#EBE7DF]"
+                  ? "bg-[#8C5A3C]/12 text-[#8C5A3C] font-semibold"
+                  : "text-[#5E5A51] hover:text-[#161614]"
               }`}
             >
               <span className="relative flex h-6 w-6 items-center justify-center">
                 {item.icon}
                 {typeof item.badge === "number" && item.badge > 0 && (
-                  <span className="absolute -right-2.5 -top-1 flex min-w-[18px] items-center justify-center rounded-full bg-[#C5A880] px-1 py-0.5 font-mono text-[9px] font-bold leading-none text-[#0B0C0E]">
+                  <span className="absolute -right-2.5 -top-1 flex min-w-[18px] items-center justify-center rounded-full bg-[#8C5A3C] px-1 py-0.5 font-mono text-[9px] font-bold leading-none text-[#FAF7F2]">
                     {item.badge > 99 ? "99+" : item.badge}
                   </span>
                 )}
                 {item.dot && (
                   <span
-                    className="absolute -right-1 top-0 h-2 w-2 rounded-full bg-amber-400"
+                    className="absolute -right-1 top-0 h-2 w-2 rounded-full bg-amber-600"
                     title="Falta configurar aviso push"
                   />
                 )}

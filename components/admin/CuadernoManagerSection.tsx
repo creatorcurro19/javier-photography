@@ -30,9 +30,9 @@ interface CuadernoManagerSectionProps {
 type ModalTab = "es" | "en" | "seo";
 
 const inputClass =
-  "w-full rounded-xl border border-[#2D3036] bg-[#17181D] px-3.5 py-2.5 text-sm text-[#EBE7DF] placeholder-[#5E5A53] focus:border-[#C5A880] focus:outline-none";
+  "w-full rounded-xl border border-[#D5CDBA] bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#161614] placeholder-[#6B665D] focus:border-[#8C5A3C] focus:outline-none";
 const labelClass =
-  "block text-[11px] font-mono uppercase tracking-wider text-[#A39E93] mb-1.5";
+  "block text-[11px] font-mono uppercase tracking-wider text-[#5E5A51] mb-1.5";
 
 function countWords(paragraphs: string[]): number {
   const joined = paragraphs.join(" ").trim();
@@ -238,19 +238,19 @@ export default function CuadernoManagerSection({
   return (
     <div className="space-y-5">
       {/* Cabecera de control rápido */}
-      <section className="rounded-2xl border border-[#24262E] bg-[#131418] p-4 sm:p-6">
+      <section className="rounded-2xl border border-[#DDD6C8] bg-[#FAF7F2] p-4 sm:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <BookOpenIcon className="h-5 w-5 text-[#C5A880]" />
-              <h2 className="font-serif text-xl sm:text-2xl font-medium text-[#EBE7DF]">
+              <BookOpenIcon className="h-5 w-5 text-[#8C5A3C]" />
+              <h2 className="font-serif text-xl sm:text-2xl font-medium text-[#161614]">
                 Cuaderno de Campo
               </h2>
-              <span className="rounded-full bg-[#C5A880]/15 px-2.5 py-0.5 font-mono text-[11px] text-[#C5A880]">
+              <span className="rounded-full bg-[#8C5A3C]/15 px-2.5 py-0.5 font-mono text-[11px] text-[#8C5A3C]">
                 {publishedCount}/{posts.length} publicados
               </span>
             </div>
-            <p className="text-xs text-[#A39E93] leading-relaxed">
+            <p className="text-xs text-[#5E5A51] leading-relaxed">
               Edita tus artículos en español e inglés, cambia portadas y publica en 1 solo clic. Cada guardado actualiza la web y el sitemap SEO.
             </p>
           </div>
@@ -259,8 +259,8 @@ export default function CuadernoManagerSection({
             <label
               className={`inline-flex min-h-[42px] items-center gap-2.5 rounded-xl border px-3.5 py-2 text-xs font-medium transition cursor-pointer ${
                 settings.showCuaderno
-                  ? "border-emerald-500/35 bg-emerald-950/25 text-emerald-200"
-                  : "border-[#2D3038] bg-[#181A20] text-[#A39E93]"
+                  ? "border-emerald-300 bg-emerald-50 text-emerald-800"
+                  : "border-[#D5CDBA] bg-[#FFFFFF] text-[#5E5A51]"
               }`}
             >
               <input
@@ -268,7 +268,7 @@ export default function CuadernoManagerSection({
                 disabled={isSaving}
                 checked={settings.showCuaderno}
                 onChange={(e) => handleToggleShowCuaderno(e.target.checked)}
-                className="h-4 w-4 accent-[#C5A880]"
+                className="h-4 w-4 accent-[#8C5A3C]"
               />
               <span>
                 {settings.showCuaderno
@@ -281,7 +281,7 @@ export default function CuadernoManagerSection({
               type="button"
               disabled={isSaving}
               onClick={openNewPost}
-              className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-gradient-to-r from-[#C5A880] to-[#A88C64] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#0B0C0E] shadow-lg shadow-[#C5A880]/10 hover:opacity-95 disabled:opacity-50 transition cursor-pointer"
+              className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[#161614] hover:bg-[#8C5A3C] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#FAF7F2] shadow-lg shadow-[#8C5A3C]/10 hover:opacity-95 disabled:opacity-50 transition cursor-pointer"
             >
               <PlusIcon className="h-4 w-4" />
               <span>Nuevo artículo</span>
@@ -292,17 +292,17 @@ export default function CuadernoManagerSection({
 
       {/* Lista visual de artículos con miniatura de portada */}
       {posts.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#2B2D36] bg-[#131418] p-10 text-center space-y-3">
-          <p className="font-serif text-lg text-[#EBE7DF]">
+        <div className="rounded-2xl border border-dashed border-[#DDD6C8] bg-[#FAF7F2] p-10 text-center space-y-3">
+          <p className="font-serif text-lg text-[#161614]">
             Aún no hay artículos en tu Cuaderno
           </p>
-          <p className="text-xs text-[#8E8A81]">
+          <p className="text-xs text-[#5E5A51]">
             Crea tu primer artículo de campo con fotografías reales del archivo.
           </p>
           <button
             type="button"
             onClick={openNewPost}
-            className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[#C5A880] px-5 text-xs font-semibold uppercase tracking-wider text-[#0B0C0E] cursor-pointer"
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[#8C5A3C] px-5 text-xs font-semibold uppercase tracking-wider text-[#FAF7F2] cursor-pointer"
           >
             <PlusIcon className="h-4 w-4" />
             <span>Crear primer artículo</span>
@@ -318,13 +318,13 @@ export default function CuadernoManagerSection({
             return (
               <article
                 key={post.slug}
-                className="flex flex-col sm:flex-row gap-4 rounded-2xl border border-[#22242C] bg-[#131418] p-4 transition hover:border-[#C5A880]/40"
+                className="flex flex-col sm:flex-row gap-4 rounded-2xl border border-[#DDD6C8] bg-[#FAF7F2] p-4 transition hover:border-[#8C5A3C]/40"
               >
                 {/* Portada */}
                 <button
                   type="button"
                   onClick={() => openEditPost(post)}
-                  className="relative h-40 sm:h-32 sm:w-44 flex-shrink-0 overflow-hidden rounded-xl border border-[#2A2C34] bg-[#0B0C0E] cursor-pointer group"
+                  className="relative h-40 sm:h-32 sm:w-44 flex-shrink-0 overflow-hidden rounded-xl border border-[#DDD6C8] bg-[#F4F0E8] cursor-pointer group"
                 >
                   {coverWork ? (
                     <Image
@@ -335,11 +335,11 @@ export default function CuadernoManagerSection({
                       className="object-cover transition duration-300 group-hover:scale-105"
                     />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center text-[#5E5A53]">
+                    <div className="flex h-full w-full items-center justify-center text-[#6B665D]">
                       <BookOpenIcon className="h-7 w-7" />
                     </div>
                   )}
-                  <span className="absolute left-2 top-2 rounded-md bg-[#0B0C0E]/85 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#C5A880] backdrop-blur-sm">
+                  <span className="absolute left-2 top-2 rounded-md bg-[#F4F0E8]/85 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#8C5A3C] backdrop-blur-sm">
                     N.º {post.number}
                   </span>
                 </button>
@@ -351,32 +351,32 @@ export default function CuadernoManagerSection({
                       <span
                         className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase ${
                           isPublished
-                            ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
-                            : "bg-amber-500/15 text-amber-300 border border-amber-500/30"
+                            ? "bg-emerald-50 text-emerald-800 border border-emerald-300"
+                            : "bg-amber-50 text-amber-900 border border-amber-300"
                         }`}
                       >
                         {isPublished ? "Publicado · SEO activo" : "Borrador · Oculto"}
                       </span>
-                      <span className="text-xs text-[#A39E93]">
+                      <span className="text-xs text-[#5E5A51]">
                         {post.categoryLabel}
                       </span>
-                      <span className="font-mono text-[10px] text-[#7A766E]">
+                      <span className="font-mono text-[10px] text-[#6B665D]">
                         {post.date}
                       </span>
                       {post.en?.title && (
-                        <span className="rounded border border-[#C5A880]/30 bg-[#C5A880]/10 px-1.5 py-0.5 font-mono text-[10px] text-[#C5A880]">
+                        <span className="rounded border border-[#8C5A3C]/30 bg-[#8C5A3C]/10 px-1.5 py-0.5 font-mono text-[10px] text-[#8C5A3C]">
                           ES + EN
                         </span>
                       )}
                     </div>
 
-                    <h3 className="mt-1.5 font-serif text-lg font-medium text-[#EBE7DF] leading-snug">
+                    <h3 className="mt-1.5 font-serif text-lg font-medium text-[#161614] leading-snug">
                       {post.title}
                     </h3>
-                    <p className="mt-1 line-clamp-2 text-xs text-[#9C978C] leading-relaxed">
+                    <p className="mt-1 line-clamp-2 text-xs text-[#5E5A51] leading-relaxed">
                       {post.subtitle}
                     </p>
-                    <p className="mt-1.5 font-mono text-[10px] text-[#706C64]">
+                    <p className="mt-1.5 font-mono text-[10px] text-[#6B665D]">
                       {post.body.length} párrafos · {words} palabras · /cuaderno/{post.slug}
                     </p>
                   </div>
@@ -385,7 +385,7 @@ export default function CuadernoManagerSection({
                     <button
                       type="button"
                       onClick={() => openEditPost(post)}
-                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[#C5A880] px-4 py-1.5 text-xs font-semibold text-[#0B0C0E] hover:opacity-90 transition cursor-pointer"
+                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[#8C5A3C] px-4 py-1.5 text-xs font-semibold text-[#FAF7F2] hover:opacity-90 transition cursor-pointer"
                     >
                       <EditIcon className="h-3.5 w-3.5" />
                       <span>Editar artículo</span>
@@ -395,7 +395,7 @@ export default function CuadernoManagerSection({
                       type="button"
                       disabled={isSaving}
                       onClick={() => handleQuickToggleStatus(post)}
-                      className="inline-flex min-h-[38px] items-center rounded-xl border border-[#2D303A] bg-[#181920] px-3 py-1.5 text-xs text-[#EBE7DF] hover:border-[#C5A880] disabled:opacity-50 transition cursor-pointer"
+                      className="inline-flex min-h-[38px] items-center rounded-xl border border-[#D5CDBA] bg-[#FFFFFF] px-3 py-1.5 text-xs text-[#161614] hover:border-[#8C5A3C] disabled:opacity-50 transition cursor-pointer"
                     >
                       {isPublished ? "Pasar a borrador" : "Publicar ahora"}
                     </button>
@@ -404,7 +404,7 @@ export default function CuadernoManagerSection({
                       href={`/cuaderno/${post.slug}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[#2B2D36] bg-[#15161B] px-3 py-1.5 text-xs text-[#A39E93] hover:text-[#EBE7DF] hover:border-[#C5A880] transition"
+                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[#DDD6C8] bg-[#FAF7F2] px-3 py-1.5 text-xs text-[#5E5A51] hover:text-[#161614] hover:border-[#8C5A3C] transition"
                     >
                       <span>Ver en web</span>
                       <ExternalLinkIcon className="h-3.5 w-3.5" />
@@ -414,7 +414,7 @@ export default function CuadernoManagerSection({
                       type="button"
                       disabled={isSaving}
                       onClick={() => setDeletingPost(post)}
-                      className="ml-auto inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-xl border border-red-500/25 bg-red-950/20 px-2.5 text-red-300 hover:bg-red-600 hover:text-white disabled:opacity-50 transition cursor-pointer"
+                      className="ml-auto inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-xl border border-red-300 bg-red-50 px-2.5 text-red-700 hover:bg-red-600 hover:text-white disabled:opacity-50 transition cursor-pointer"
                       title="Eliminar artículo"
                     >
                       <TrashIcon className="h-4 w-4" />
@@ -429,22 +429,22 @@ export default function CuadernoManagerSection({
 
       {/* Modal con 3 pestañas limpias y guardado directo en 1 clic */}
       {editingPost && (
-        <div className="fixed inset-0 z-[95] flex items-center justify-center p-2 sm:p-4 bg-black/80 backdrop-blur-md">
-          <div className="relative flex max-h-[94dvh] w-full max-w-3xl flex-col rounded-2xl border border-[#2B2E36] bg-[#121316] text-[#EBE7DF] shadow-2xl overflow-hidden">
+        <div className="fixed inset-0 z-[95] flex items-center justify-center p-2 sm:p-4 bg-[#121210]/70 backdrop-blur-md">
+          <div className="relative flex max-h-[94dvh] w-full max-w-3xl flex-col rounded-2xl border border-[#DDD6C8] bg-[#FAF7F2] text-[#161614] shadow-2xl overflow-hidden">
             {/* Cabecera del modal */}
-            <div className="flex items-center justify-between border-b border-[#22242B] px-4 py-3.5 sm:px-6 bg-[#16171B]">
+            <div className="flex items-center justify-between border-b border-[#DDD6C8] px-4 py-3.5 sm:px-6 bg-[#FFFFFF]">
               <div className="min-w-0 pr-3">
-                <span className="font-mono text-[10px] uppercase tracking-wider text-[#C5A880]">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-[#8C5A3C]">
                   Cuaderno · Entrada N.º {editingPost.number}
                 </span>
-                <h3 className="truncate font-serif text-lg font-medium text-[#EBE7DF]">
+                <h3 className="truncate font-serif text-lg font-medium text-[#161614]">
                   {editingPost.title || (isNewPost ? "Nuevo artículo" : "Sin título")}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setEditingPost(null)}
-                className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg text-[#A39E93] hover:bg-[#202228] hover:text-[#EBE7DF] transition cursor-pointer"
+                className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg text-[#5E5A51] hover:bg-[#DDD6C8] hover:text-[#161614] transition cursor-pointer"
                 aria-label="Cerrar editor de artículo"
               >
                 <CloseIcon className="h-5 w-5" />
@@ -452,7 +452,7 @@ export default function CuadernoManagerSection({
             </div>
 
             {/* Pestañas internas del artículo */}
-            <div className="flex border-b border-[#22242B] bg-[#15161A] px-3 sm:px-6 gap-1 overflow-x-auto">
+            <div className="flex border-b border-[#DDD6C8] bg-[#FAF7F2] px-3 sm:px-6 gap-1 overflow-x-auto">
               {(
                 [
                   { id: "es", label: "1. Español (ES)" },
@@ -466,8 +466,8 @@ export default function CuadernoManagerSection({
                   onClick={() => setModalTab(tab.id)}
                   className={`min-h-[44px] whitespace-nowrap border-b-2 px-3.5 text-xs font-medium uppercase tracking-wider transition cursor-pointer ${
                     modalTab === tab.id
-                      ? "border-[#C5A880] text-[#C5A880]"
-                      : "border-transparent text-[#8E8A81] hover:text-[#EBE7DF]"
+                      ? "border-[#8C5A3C] text-[#8C5A3C]"
+                      : "border-transparent text-[#5E5A51] hover:text-[#161614]"
                   }`}
                 >
                   {tab.label}
@@ -485,7 +485,7 @@ export default function CuadernoManagerSection({
                     <div>
                       <div className="flex items-center justify-between">
                         <label className={labelClass}>Título del artículo *</label>
-                        <span className="font-mono text-[10px] text-[#8E8A81]">
+                        <span className="font-mono text-[10px] text-[#5E5A51]">
                           {editingPost.title.length} car. (ideal 40–65)
                         </span>
                       </div>
@@ -506,7 +506,7 @@ export default function CuadernoManagerSection({
                         <label className={labelClass}>
                           Subtítulo y resumen SEO (Google) *
                         </label>
-                        <span className="font-mono text-[10px] text-[#8E8A81]">
+                        <span className="font-mono text-[10px] text-[#5E5A51]">
                           {editingPost.subtitle.length} car. (ideal 110–155)
                         </span>
                       </div>
@@ -530,7 +530,7 @@ export default function CuadernoManagerSection({
                         <label className={labelClass}>
                           Texto del artículo (deja una línea en blanco entre párrafos) *
                         </label>
-                        <span className="font-mono text-[10px] text-[#C5A880]">
+                        <span className="font-mono text-[10px] text-[#8C5A3C]">
                           {draftEsParagraphs} párrafos · {draftEsWords} palabras
                         </span>
                       </div>
@@ -548,8 +548,8 @@ export default function CuadernoManagerSection({
 
                 {modalTab === "en" && (
                   <>
-                    <p className="rounded-xl border border-[#262832] bg-[#16171C] px-3.5 py-2.5 text-xs text-[#A39E93]">
-                      Esta versión se muestra en <span className="font-mono text-[#C5A880]">/en/cuaderno/{editingPost.slug || "..."}</span>. Si dejas algún campo vacío, usará el español automáticamente.
+                    <p className="rounded-xl border border-[#DDD6C8] bg-[#FFFFFF] px-3.5 py-2.5 text-xs text-[#5E5A51]">
+                      Esta versión se muestra en <span className="font-mono text-[#8C5A3C]">/en/cuaderno/{editingPost.slug || "..."}</span>. Si dejas algún campo vacío, usará el español automáticamente.
                     </p>
 
                     <div>
@@ -716,13 +716,13 @@ export default function CuadernoManagerSection({
                     </div>
 
                     {/* Portada con vista previa */}
-                    <div className="rounded-xl border border-[#24262E] bg-[#16171C] p-3.5 space-y-3">
+                    <div className="rounded-xl border border-[#DDD6C8] bg-[#FFFFFF] p-3.5 space-y-3">
                       <label className={labelClass}>
                         Fotografía de portada del artículo
                       </label>
                       <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
                         {previewCoverWork && (
-                          <div className="relative h-20 w-28 flex-shrink-0 overflow-hidden rounded-lg border border-[#2E303A] bg-[#0B0C0E]">
+                          <div className="relative h-20 w-28 flex-shrink-0 overflow-hidden rounded-lg border border-[#D5CDBA] bg-[#F4F0E8]">
                             <Image
                               src={previewCoverWork.image}
                               alt={previewCoverWork.title}
@@ -789,18 +789,18 @@ export default function CuadernoManagerSection({
               </div>
 
               {/* Pie del modal: guardado directo en 1 clic */}
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#25272F] bg-[#16171B] px-4 py-3.5 sm:px-6">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#DDD6C8] bg-[#FFFFFF] px-4 py-3.5 sm:px-6">
                 <button
                   type="button"
                   onClick={() => setEditingPost(null)}
-                  className="min-h-[44px] rounded-xl border border-[#30333C] px-4 text-xs font-medium text-[#A39E93] hover:text-[#EBE7DF] transition cursor-pointer"
+                  className="min-h-[44px] rounded-xl border border-[#D5CDBA] px-4 text-xs font-medium text-[#5E5A51] hover:text-[#161614] transition cursor-pointer"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-gradient-to-r from-[#C5A880] to-[#A88C64] px-5 text-xs font-semibold uppercase tracking-wider text-[#0B0C0E] shadow-lg hover:opacity-95 disabled:opacity-50 transition cursor-pointer"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#161614] hover:bg-[#8C5A3C] px-5 text-xs font-semibold uppercase tracking-wider text-[#FAF7F2] shadow-lg hover:opacity-95 disabled:opacity-50 transition cursor-pointer"
                 >
                   <CheckIcon className="h-4 w-4" />
                   <span>
@@ -817,19 +817,19 @@ export default function CuadernoManagerSection({
 
       {/* Modal de confirmación de borrado */}
       {deletingPost && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-          <div className="w-full max-w-md rounded-2xl border border-red-500/30 bg-[#14151A] p-6 space-y-4 shadow-2xl">
-            <h3 className="font-serif text-lg font-medium text-[#EBE7DF]">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#121210]/70 backdrop-blur-md">
+          <div className="w-full max-w-md rounded-2xl border border-red-300 bg-[#FAF7F2] p-6 space-y-4 shadow-2xl">
+            <h3 className="font-serif text-lg font-medium text-[#161614]">
               ¿Eliminar este artículo del Cuaderno?
             </h3>
-            <p className="text-xs text-[#A39E93] leading-relaxed">
-              Se eliminará <strong className="text-[#EBE7DF]">{deletingPost.title}</strong> de la web y del sitemap SEO al confirmar.
+            <p className="text-xs text-[#5E5A51] leading-relaxed">
+              Se eliminará <strong className="text-[#161614]">{deletingPost.title}</strong> de la web y del sitemap SEO al confirmar.
             </p>
             <div className="flex items-center justify-end gap-2 pt-2">
               <button
                 type="button"
                 onClick={() => setDeletingPost(null)}
-                className="min-h-[40px] rounded-xl border border-[#2E3039] px-4 text-xs text-[#A39E93] hover:text-[#EBE7DF] cursor-pointer"
+                className="min-h-[40px] rounded-xl border border-[#D5CDBA] px-4 text-xs text-[#5E5A51] hover:text-[#161614] cursor-pointer"
               >
                 Cancelar
               </button>

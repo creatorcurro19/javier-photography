@@ -32,8 +32,8 @@ export const sharedViewport: Viewport = {
 };
 
 export const adminViewport: Viewport = {
-  themeColor: "#0B0C0E",
-  colorScheme: "dark",
+  themeColor: "#F4F0E8",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",

@@ -40,8 +40,8 @@ const DEFAULT_DIMENSIONS = {
 };
 
 const inputClass =
-  "w-full rounded-lg border border-[#2D3036] bg-[#17181D] px-3.5 py-2.5 text-sm text-[#EBE7DF] placeholder-[#5E5A53] focus:border-[#C5A880] focus:outline-none";
-const labelClass = "block text-xs font-mono uppercase tracking-wider text-[#A39E93] mb-1";
+  "w-full rounded-lg border border-[#D5CDBA] bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#161614] placeholder-[#6B665D] focus:border-[#8C5A3C] focus:outline-none";
+const labelClass = "block text-xs font-mono uppercase tracking-wider text-[#5E5A51] mb-1";
 
 export default function WorkEditorModal({
   photo,
@@ -258,12 +258,12 @@ export default function WorkEditorModal({
   const previewSrc = uploadedDataUrl || formData.image;
 
   return (
-    <div className="fixed inset-0 z-[90] flex items-center justify-center p-2 sm:p-4 bg-black/80 backdrop-blur-md">
-      <div className="relative flex max-h-[94vh] w-full max-w-4xl flex-col rounded-2xl border border-[#2B2E36] bg-[#121316] text-[#EBE7DF] shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-[90] flex items-center justify-center p-2 sm:p-4 bg-[#121210]/70 backdrop-blur-md">
+      <div className="relative flex max-h-[94vh] w-full max-w-4xl flex-col rounded-2xl border border-[#DDD6C8] bg-[#FAF7F2] text-[#161614] shadow-2xl overflow-hidden">
         {/* Cabecera */}
-        <div className="flex items-center justify-between border-b border-[#22242B] px-4 py-3 sm:px-6 sm:py-4 bg-[#16171B]">
+        <div className="flex items-center justify-between border-b border-[#DDD6C8] px-4 py-3 sm:px-6 sm:py-4 bg-[#FFFFFF]">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="relative h-12 w-14 flex-shrink-0 overflow-hidden rounded-lg border border-[#30333C] bg-[#0B0C0E] p-0.5 flex items-center justify-center">
+            <div className="relative h-12 w-14 flex-shrink-0 overflow-hidden rounded-lg border border-[#D5CDBA] bg-[#F4F0E8] p-0.5 flex items-center justify-center">
               {previewSrc ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -272,19 +272,19 @@ export default function WorkEditorModal({
                   className="max-h-full max-w-full h-auto w-auto object-contain"
                 />
               ) : (
-                <UploadIcon className="h-5 w-5 text-[#C5A880]" />
+                <UploadIcon className="h-5 w-5 text-[#8C5A3C]" />
               )}
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <span className="font-mono text-[10px] text-[#C5A880] uppercase tracking-wider bg-[#C5A880]/10 px-1.5 py-0.5 rounded">
+                <span className="font-mono text-[10px] text-[#8C5A3C] uppercase tracking-wider bg-[#8C5A3C]/10 px-1.5 py-0.5 rounded">
                   {isNew ? `NUEVA · ${formData.id}` : formData.id}
                 </span>
-                <span className="text-xs text-[#8E8A81]">
+                <span className="text-xs text-[#5E5A51]">
                   {CATEGORY_METADATA[formData.category]?.title}
                 </span>
               </div>
-              <h2 className="truncate font-serif text-lg font-medium text-[#EBE7DF] sm:text-xl">
+              <h2 className="truncate font-serif text-lg font-medium text-[#161614] sm:text-xl">
                 {formData.title || (isNew ? "Añadir nueva fotografía" : "Sin título")}
               </h2>
             </div>
@@ -296,7 +296,7 @@ export default function WorkEditorModal({
                 href={`/portfolio/${photo.slug}`}
                 target="_blank"
                 rel="noreferrer"
-                className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-[#2D3038] px-3 py-1.5 text-xs text-[#A39E93] hover:text-[#EBE7DF] hover:border-[#C5A880] transition"
+                className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-[#D5CDBA] px-3 py-1.5 text-xs text-[#5E5A51] hover:text-[#161614] hover:border-[#8C5A3C] transition"
               >
                 <span>Ver en la web</span>
                 <ExternalLinkIcon className="h-3.5 w-3.5" />
@@ -304,7 +304,7 @@ export default function WorkEditorModal({
             )}
             <button
               onClick={onClose}
-              className="flex h-11 w-11 items-center justify-center rounded-lg text-[#A39E93] hover:bg-[#202228] hover:text-[#EBE7DF] transition cursor-pointer"
+              className="flex h-11 w-11 items-center justify-center rounded-lg text-[#5E5A51] hover:bg-[#DDD6C8] hover:text-[#161614] transition cursor-pointer"
               aria-label="Cerrar"
             >
               <CloseIcon className="h-5 w-5" />
@@ -313,7 +313,7 @@ export default function WorkEditorModal({
         </div>
 
         {/* Pestañas */}
-        <div className="flex border-b border-[#22242B] bg-[#151619] px-2 sm:px-6 overflow-x-auto">
+        <div className="flex border-b border-[#DDD6C8] bg-[#FAF7F2] px-2 sm:px-6 overflow-x-auto">
           {tabs.map((tab) => (
             <button
               key={tab.id}
@@ -321,8 +321,8 @@ export default function WorkEditorModal({
               onClick={() => setActiveTab(tab.id)}
               className={`min-h-[44px] whitespace-nowrap px-4 text-xs font-medium uppercase tracking-wider transition-colors border-b-2 cursor-pointer ${
                 activeTab === tab.id
-                  ? "border-[#C5A880] text-[#C5A880]"
-                  : "border-transparent text-[#8E8A81] hover:text-[#EBE7DF]"
+                  ? "border-[#8C5A3C] text-[#8C5A3C]"
+                  : "border-transparent text-[#5E5A51] hover:text-[#161614]"
               }`}
             >
               {tab.label}
@@ -335,7 +335,7 @@ export default function WorkEditorModal({
           {activeTab === "general" && (
             <div className="space-y-4">
               {/* Selector de archivo de foto */}
-              <div className="rounded-xl border border-dashed border-[#C5A880]/40 bg-[#16171C] p-4">
+              <div className="rounded-xl border border-dashed border-[#8C5A3C]/40 bg-[#FFFFFF] p-4">
                 <input
                   ref={fileInputRef}
                   type="file"
@@ -346,7 +346,7 @@ export default function WorkEditorModal({
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="flex items-center gap-3.5 min-w-0">
                     {uploadedDataUrl ? (
-                      <div className="relative flex h-16 w-20 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#C5A880]/40 bg-[#0B0C0E] p-0.5">
+                      <div className="relative flex h-16 w-20 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#8C5A3C]/40 bg-[#F4F0E8] p-0.5">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={uploadedDataUrl}
@@ -355,7 +355,7 @@ export default function WorkEditorModal({
                         />
                       </div>
                     ) : !isNew && formData.image ? (
-                      <div className="relative flex h-16 w-20 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#2D3038] bg-[#0B0C0E] p-0.5">
+                      <div className="relative flex h-16 w-20 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#D5CDBA] bg-[#F4F0E8] p-0.5">
                         <Image
                           src={formData.image}
                           alt={formData.title}
@@ -366,19 +366,19 @@ export default function WorkEditorModal({
                         />
                       </div>
                     ) : (
-                      <div className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-xl bg-[#C5A880]/15 text-[#C5A880]">
+                      <div className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-xl bg-[#8C5A3C]/15 text-[#8C5A3C]">
                         <UploadIcon className="h-6 w-6" />
                       </div>
                     )}
                     <div className="min-w-0">
-                      <span className="block text-sm font-medium text-[#EBE7DF]">
+                      <span className="block text-sm font-medium text-[#161614]">
                         {uploadedDataUrl
                           ? `Foto lista (${formData.width} × ${formData.height} px)`
                           : isNew
                           ? "Selecciona la fotografía desde tu móvil u ordenador"
                           : "Cambiar archivo de imagen (opcional)"}
                       </span>
-                      <span className="block text-xs text-[#8E8A81]">
+                      <span className="block text-xs text-[#5E5A51]">
                         {uploadedDataUrl
                           ? "Se optimizará y subirá automáticamente al guardar."
                           : "Lee automáticamente los datos EXIF de la cámara y ajusta las medidas."}
@@ -389,7 +389,7 @@ export default function WorkEditorModal({
                     type="button"
                     disabled={processingImage}
                     onClick={() => fileInputRef.current?.click()}
-                    className="inline-flex min-h-[44px] flex-shrink-0 items-center justify-center gap-2 rounded-lg bg-[#C5A880] px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#0B0C0E] transition hover:opacity-90 cursor-pointer"
+                    className="inline-flex min-h-[44px] flex-shrink-0 items-center justify-center gap-2 rounded-lg bg-[#8C5A3C] px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#FAF7F2] transition hover:opacity-90 cursor-pointer"
                   >
                     <UploadIcon className="h-4 w-4" />
                     <span>
@@ -402,7 +402,7 @@ export default function WorkEditorModal({
                   </button>
                 </div>
                 {fileError && (
-                  <p className="mt-2.5 text-xs text-red-400">{fileError}</p>
+                  <p className="mt-2.5 text-xs text-red-700">{fileError}</p>
                 )}
               </div>
 
@@ -433,7 +433,7 @@ export default function WorkEditorModal({
                     ))}
                   </select>
                   {categoryChanged && (
-                    <p className="mt-1.5 text-[11px] text-[#C5A880]">
+                    <p className="mt-1.5 text-[11px] text-[#8C5A3C]">
                       Has cambiado la categoría: los campos y las series se han ajustado.
                       {photo.category === "fauna-naturaleza" &&
                         " Los datos de fauna se eliminarán al guardar."}
@@ -476,8 +476,8 @@ export default function WorkEditorModal({
               </div>
 
               {/* Control de Portadas, Carrusel Hero y Visibilidad (#3) */}
-              <div className="rounded-xl border border-[#C5A880]/25 bg-[#16171C] p-4 space-y-3">
-                <span className="text-xs font-mono uppercase tracking-wider text-[#C5A880]">
+              <div className="rounded-xl border border-[#8C5A3C]/25 bg-[#FFFFFF] p-4 space-y-3">
+                <span className="text-xs font-mono uppercase tracking-wider text-[#8C5A3C]">
                   Portada y Venta
                 </span>
 
@@ -532,57 +532,57 @@ export default function WorkEditorModal({
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                  <label className="flex min-h-[42px] items-center gap-3 rounded-lg border border-[#25272F] bg-[#191B21] px-3 cursor-pointer">
+                  <label className="flex min-h-[42px] items-center gap-3 rounded-lg border border-[#DDD6C8] bg-[#FFFFFF] px-3 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={formData.featured}
                       onChange={(e) => setField("featured", e.target.checked)}
-                      className="h-4 w-4 accent-[#C5A880]"
+                      className="h-4 w-4 accent-[#8C5A3C]"
                     />
-                    <span className="text-xs text-[#EBE7DF]">
+                    <span className="text-xs text-[#161614]">
                       Destacada en portada (Obras Seleccionadas)
                     </span>
                   </label>
 
-                  <label className="flex min-h-[42px] items-center gap-3 rounded-lg border border-[#25272F] bg-[#191B21] px-3 cursor-pointer">
+                  <label className="flex min-h-[42px] items-center gap-3 rounded-lg border border-[#DDD6C8] bg-[#FFFFFF] px-3 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={Boolean(formData.categoryCover)}
                       onChange={(e) => setField("categoryCover", e.target.checked)}
-                      className="h-4 w-4 accent-[#C5A880]"
+                      className="h-4 w-4 accent-[#8C5A3C]"
                     />
-                    <span className="text-xs text-[#EBE7DF]">
+                    <span className="text-xs text-[#161614]">
                       Portada de «{CATEGORY_METADATA[formData.category]?.title}»
                     </span>
                   </label>
 
-                  <div className="flex flex-col justify-center rounded-lg border border-[#25272F] bg-[#191B21] px-3 py-2">
+                  <div className="flex flex-col justify-center rounded-lg border border-[#DDD6C8] bg-[#FFFFFF] px-3 py-2">
                     <label className="flex items-center gap-3 cursor-pointer">
                       <input
                         type="checkbox"
                         checked={formData.prints}
                         onChange={(e) => setField("prints", e.target.checked)}
-                        className="h-4 w-4 accent-[#C5A880]"
+                        className="h-4 w-4 accent-[#8C5A3C]"
                       />
-                      <span className="text-xs text-[#EBE7DF]">
+                      <span className="text-xs text-[#161614]">
                         A la venta como lámina
                       </span>
                     </label>
                     {formData.category === "coches-rally" && (
-                      <p className="mt-1.5 text-[10px] leading-relaxed text-[#8E8A81]">
-                        <strong className="text-[#C5A880]">Motorsport / Rally:</strong> Desactivado por defecto. Se muestra en el portfolio como archivo documental con botón de solicitud directa para pilotos, equipos y prensa. Actívalo solo si dispones de autorización expresa de la escudería o es un plano detalle sin marcas identificables.
+                      <p className="mt-1.5 text-[10px] leading-relaxed text-[#5E5A51]">
+                        <strong className="text-[#8C5A3C]">Motorsport / Rally:</strong> Desactivado por defecto. Se muestra en el portfolio como archivo documental con botón de solicitud directa para pilotos, equipos y prensa. Actívalo solo si dispones de autorización expresa de la escudería o es un plano detalle sin marcas identificables.
                       </p>
                     )}
                   </div>
 
-                  <label className="flex min-h-[42px] items-center gap-3 rounded-lg border border-[#25272F] bg-[#191B21] px-3 cursor-pointer">
+                  <label className="flex min-h-[42px] items-center gap-3 rounded-lg border border-[#DDD6C8] bg-[#FFFFFF] px-3 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={Boolean(formData.licensing)}
                       onChange={(e) => setField("licensing", e.target.checked)}
-                      className="h-4 w-4 accent-[#C5A880]"
+                      className="h-4 w-4 accent-[#8C5A3C]"
                     />
-                    <span className="text-xs text-[#EBE7DF]">
+                    <span className="text-xs text-[#161614]">
                       Disponible para licencias
                     </span>
                   </label>
@@ -590,12 +590,12 @@ export default function WorkEditorModal({
               </div>
 
               {/* Series de la categoría */}
-              <div className="rounded-xl border border-[#24262E] bg-[#16171C] p-4">
-                <span className="text-xs font-mono uppercase tracking-wider text-[#C5A880]">
+              <div className="rounded-xl border border-[#DDD6C8] bg-[#FFFFFF] p-4">
+                <span className="text-xs font-mono uppercase tracking-wider text-[#8C5A3C]">
                   Series en las que aparece (y portada de serie)
                 </span>
                 {relevantSeries.length === 0 ? (
-                  <p className="mt-2 text-xs text-[#8E8A81]">
+                  <p className="mt-2 text-xs text-[#5E5A51]">
                     No hay series de {CATEGORY_METADATA[formData.category]?.title}.
                   </p>
                 ) : (
@@ -606,16 +606,16 @@ export default function WorkEditorModal({
                       return (
                         <div
                           key={s.slug}
-                          className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#2A2C33] bg-[#1A1C21] px-3 py-2"
+                          className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#DDD6C8] bg-[#FFFFFF] px-3 py-2"
                         >
                           <label className="flex min-h-[36px] items-center gap-3 cursor-pointer">
                             <input
                               type="checkbox"
                               checked={isMember}
                               onChange={() => toggleSeries(s.slug)}
-                              className="h-4 w-4 accent-[#C5A880]"
+                              className="h-4 w-4 accent-[#8C5A3C]"
                             />
-                            <span className="text-xs text-[#EBE7DF]">{s.title}</span>
+                            <span className="text-xs text-[#161614]">{s.title}</span>
                           </label>
 
                           <button
@@ -623,8 +623,8 @@ export default function WorkEditorModal({
                             onClick={() => toggleSeriesCover(s.slug)}
                             className={`rounded-md px-2.5 py-1 font-mono text-[10px] transition cursor-pointer ${
                               isSeriesCover
-                                ? "bg-[#C5A880] text-[#0B0C0E] font-semibold"
-                                : "border border-[#2E313A] bg-[#14151A] text-[#A39E93] hover:border-[#C5A880]"
+                                ? "bg-[#161614] text-[#FAF7F2] font-semibold"
+                                : "border border-[#D5CDBA] bg-[#FAF7F2] text-[#5E5A51] hover:border-[#8C5A3C]"
                             }`}
                           >
                             {isSeriesCover ? "★ Portada de esta serie" : "Hacer portada de serie"}
@@ -636,8 +636,8 @@ export default function WorkEditorModal({
                 )}
               </div>
 
-              <details className="rounded-xl border border-[#22242B] bg-[#141519] p-4">
-                <summary className="cursor-pointer text-xs font-mono uppercase tracking-wider text-[#8E8A81]">
+              <details className="rounded-xl border border-[#DDD6C8] bg-[#FAF7F2] p-4">
+                <summary className="cursor-pointer text-xs font-mono uppercase tracking-wider text-[#5E5A51]">
                   Avanzado (URL e imagen)
                 </summary>
                 <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -715,7 +715,7 @@ export default function WorkEditorModal({
           {activeTab === "precios" && (
             <div className="space-y-4">
               {!formData.prints && (
-                <p className="rounded-lg border border-[#C5A880]/30 bg-[#C5A880]/10 px-3 py-2 text-xs text-[#E5D3B3]">
+                <p className="rounded-lg border border-[#8C5A3C]/30 bg-[#8C5A3C]/10 px-3 py-2 text-xs text-[#73482E]">
                   Esta foto no está a la venta. Actívala en «General → A la venta» para que los precios se muestren en la web.
                 </p>
               )}
@@ -733,9 +733,9 @@ export default function WorkEditorModal({
                   return (
                     <div
                       key={fmt.key}
-                      className={`rounded-lg border border-[#2C2E36] bg-[#1A1C22] p-3.5 ${disabledBySize ? "opacity-50" : ""}`}
+                      className={`rounded-lg border border-[#DDD6C8] bg-[#FFFFFF] p-3.5 ${disabledBySize ? "opacity-50" : ""}`}
                     >
-                      <span className="block font-mono text-[10px] uppercase text-[#A39E93]">
+                      <span className="block font-mono text-[10px] uppercase text-[#5E5A51]">
                         {fmt.label} · {dims[fmt.key]}
                       </span>
                       <div className="mt-2 flex items-center gap-1.5">
@@ -745,12 +745,12 @@ export default function WorkEditorModal({
                           min={1}
                           value={formData.pricing?.[fmt.key] ?? ""}
                           onChange={(e) => handlePricingChange(fmt.key, parseInt(e.target.value, 10) || 0)}
-                          className="w-28 rounded border border-[#3A3D46] bg-[#131418] px-2.5 py-2 font-mono text-base font-semibold text-[#EBE7DF] focus:border-[#C5A880] focus:outline-none"
+                          className="w-28 rounded border border-[#D5CDBA] bg-[#FAF7F2] px-2.5 py-2 font-mono text-base font-semibold text-[#161614] focus:border-[#8C5A3C] focus:outline-none"
                         />
-                        <span className="font-mono text-sm text-[#C5A880]">€</span>
+                        <span className="font-mono text-sm text-[#8C5A3C]">€</span>
                       </div>
                       {disabledBySize && (
-                        <p className="mt-1.5 text-[10px] text-[#8E8A81]">Supera el tamaño máximo recomendado</p>
+                        <p className="mt-1.5 text-[10px] text-[#5E5A51]">Supera el tamaño máximo recomendado</p>
                       )}
                     </div>
                   );
@@ -850,8 +850,8 @@ export default function WorkEditorModal({
               </div>
 
               {config.showWildlife && (
-                <div className="rounded-xl border border-[#C5A880]/20 bg-[#16171C] p-4 space-y-4">
-                  <span className="text-xs font-mono uppercase tracking-wider text-[#C5A880]">
+                <div className="rounded-xl border border-[#8C5A3C]/20 bg-[#FFFFFF] p-4 space-y-4">
+                  <span className="text-xs font-mono uppercase tracking-wider text-[#8C5A3C]">
                     Datos del avistamiento
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -887,8 +887,8 @@ export default function WorkEditorModal({
                 </div>
               )}
 
-              <div className="rounded-xl border border-[#22242B] bg-[#15161A] p-4 space-y-3">
-                <span className="text-xs font-mono uppercase tracking-wider text-[#A39E93]">
+              <div className="rounded-xl border border-[#DDD6C8] bg-[#FAF7F2] p-4 space-y-3">
+                <span className="text-xs font-mono uppercase tracking-wider text-[#5E5A51]">
                   Datos de la cámara (EXIF)
                 </span>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -902,23 +902,23 @@ export default function WorkEditorModal({
                     ] as const
                   ).map((f) => (
                     <div key={f.field}>
-                      <label className="block text-[10px] font-mono text-[#8E8A81] uppercase mb-0.5">{f.label}</label>
+                      <label className="block text-[10px] font-mono text-[#5E5A51] uppercase mb-0.5">{f.label}</label>
                       <input
                         type="text"
                         value={formData[f.field]}
                         onChange={(e) => setField(f.field, e.target.value)}
-                        className="w-full rounded border border-[#2D3036] bg-[#191A20] px-2.5 py-2 font-mono text-xs text-[#EBE7DF]"
+                        className="w-full rounded border border-[#D5CDBA] bg-[#FFFFFF] px-2.5 py-2 font-mono text-xs text-[#161614]"
                       />
                     </div>
                   ))}
                   <div>
-                    <label className="block text-[10px] font-mono text-[#8E8A81] uppercase mb-0.5">ISO</label>
+                    <label className="block text-[10px] font-mono text-[#5E5A51] uppercase mb-0.5">ISO</label>
                     <input
                       type="number"
                       inputMode="numeric"
                       value={formData.iso}
                       onChange={(e) => setField("iso", parseInt(e.target.value, 10) || photo.iso)}
-                      className="w-full rounded border border-[#2D3036] bg-[#191A20] px-2.5 py-2 font-mono text-xs text-[#EBE7DF]"
+                      className="w-full rounded border border-[#D5CDBA] bg-[#FFFFFF] px-2.5 py-2 font-mono text-xs text-[#161614]"
                     />
                   </div>
                 </div>
@@ -927,12 +927,12 @@ export default function WorkEditorModal({
           )}
 
           {/* Barra de acciones */}
-          <div className="sticky bottom-0 -mx-4 -mb-5 sm:-mx-6 sm:-mb-6 flex items-center justify-between gap-2 border-t border-[#25272F] bg-[#16171B]/95 p-4 backdrop-blur-md">
+          <div className="sticky bottom-0 -mx-4 -mb-5 sm:-mx-6 sm:-mb-6 flex items-center justify-between gap-2 border-t border-[#DDD6C8] bg-[#FFFFFF]/95 p-4 backdrop-blur-md">
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={onClose}
-                className="min-h-[44px] rounded-lg border border-[#30333C] px-4 text-xs font-medium text-[#A39E93] hover:text-[#EBE7DF] hover:bg-[#1F2127] transition cursor-pointer"
+                className="min-h-[44px] rounded-lg border border-[#D5CDBA] px-4 text-xs font-medium text-[#5E5A51] hover:text-[#161614] hover:bg-[#FFFFFF] transition cursor-pointer"
               >
                 Cancelar
               </button>
@@ -940,7 +940,7 @@ export default function WorkEditorModal({
                 <button
                   type="button"
                   onClick={() => onDelete(photo)}
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-red-500/30 bg-red-950/20 px-3.5 text-xs font-medium text-red-300 hover:bg-red-950/50 hover:border-red-500/50 transition cursor-pointer"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-red-300 bg-red-50 px-3.5 text-xs font-medium text-red-700 hover:bg-red-50 hover:border-red-300 transition cursor-pointer"
                   title="Eliminar fotografía del catálogo"
                 >
                   <TrashIcon className="h-4 w-4" />
@@ -951,16 +951,16 @@ export default function WorkEditorModal({
             <button
               type="submit"
               disabled={isSaving || processingImage}
-              className="flex min-h-[44px] items-center gap-2 rounded-lg bg-gradient-to-r from-[#C5A880] to-[#A88C64] px-5 text-xs font-semibold tracking-wider text-[#0B0C0E] uppercase shadow-md transition hover:opacity-90 disabled:opacity-50 cursor-pointer"
+              className="flex min-h-[44px] items-center gap-2 rounded-lg bg-[#161614] hover:bg-[#8C5A3C] px-5 text-xs font-semibold tracking-wider text-[#FAF7F2] uppercase shadow-md transition hover:opacity-90 disabled:opacity-50 cursor-pointer"
             >
               {isSaving ? (
                 <>
-                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#0B0C0E] border-t-transparent" />
+                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#DDD6C8] border-t-transparent" />
                   <span>{isNew ? "Subiendo…" : "Guardando…"}</span>
                 </>
               ) : (
                 <>
-                  <CheckIcon className="h-4 w-4 text-[#0B0C0E]" />
+                  <CheckIcon className="h-4 w-4 text-[#161614]" />
                   <span>{isNew ? "Publicar fotografía" : "Guardar cambios"}</span>
                 </>
               )}

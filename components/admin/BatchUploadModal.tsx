@@ -37,8 +37,8 @@ interface BatchUploadModalProps {
 }
 
 const inputClass =
-  "w-full rounded-lg border border-[#2D3036] bg-[#17181D] px-3.5 py-2.5 text-sm text-[#EBE7DF] placeholder-[#5E5A53] focus:border-[#C5A880] focus:outline-none";
-const labelClass = "block text-xs font-mono uppercase tracking-wider text-[#A39E93] mb-1";
+  "w-full rounded-lg border border-[#D5CDBA] bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#161614] placeholder-[#6B665D] focus:border-[#8C5A3C] focus:outline-none";
+const labelClass = "block text-xs font-mono uppercase tracking-wider text-[#5E5A51] mb-1";
 
 export default function BatchUploadModal({
   initialCategory,
@@ -192,22 +192,22 @@ export default function BatchUploadModal({
   };
 
   return (
-    <div className="fixed inset-0 z-[90] flex items-center justify-center p-2 sm:p-4 bg-black/80 backdrop-blur-md">
-      <div className="relative flex max-h-[94vh] w-full max-w-4xl flex-col rounded-2xl border border-[#2B2E36] bg-[#121316] text-[#EBE7DF] shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-[90] flex items-center justify-center p-2 sm:p-4 bg-[#121210]/70 backdrop-blur-md">
+      <div className="relative flex max-h-[94vh] w-full max-w-4xl flex-col rounded-2xl border border-[#DDD6C8] bg-[#FAF7F2] text-[#161614] shadow-2xl overflow-hidden">
         {/* Cabecera */}
-        <div className="flex items-center justify-between border-b border-[#22242B] px-4 py-3.5 sm:px-6 bg-[#16171B]">
+        <div className="flex items-center justify-between border-b border-[#DDD6C8] px-4 py-3.5 sm:px-6 bg-[#FFFFFF]">
           <div>
-            <span className="font-mono text-[10px] uppercase tracking-wider text-[#C5A880]">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[#8C5A3C]">
               Subida Múltiple con Lectura EXIF Automática
             </span>
-            <h2 className="font-serif text-lg sm:text-xl font-medium text-[#EBE7DF]">
+            <h2 className="font-serif text-lg sm:text-xl font-medium text-[#161614]">
               Subir varias fotografías en lote
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="flex h-11 w-11 items-center justify-center rounded-lg text-[#A39E93] hover:bg-[#202228] hover:text-[#EBE7DF] transition cursor-pointer"
+            className="flex h-11 w-11 items-center justify-center rounded-lg text-[#5E5A51] hover:bg-[#DDD6C8] hover:text-[#161614] transition cursor-pointer"
           >
             <CloseIcon className="h-5 w-5" />
           </button>
@@ -215,7 +215,7 @@ export default function BatchUploadModal({
 
         <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto px-4 py-5 sm:px-6 space-y-5">
           {/* Selector múltiple de archivos */}
-          <div className="rounded-xl border border-dashed border-[#C5A880]/50 bg-[#16171C] p-5 text-center">
+          <div className="rounded-xl border border-dashed border-[#8C5A3C]/50 bg-[#FFFFFF] p-5 text-center">
             <input
               ref={fileInputRef}
               type="file"
@@ -224,18 +224,18 @@ export default function BatchUploadModal({
               onChange={handleFilesSelected}
               className="hidden"
             />
-            <UploadIcon className="mx-auto h-8 w-8 text-[#C5A880]" />
-            <p className="mt-2 text-sm font-medium text-[#EBE7DF]">
+            <UploadIcon className="mx-auto h-8 w-8 text-[#8C5A3C]" />
+            <p className="mt-2 text-sm font-medium text-[#161614]">
               Selecciona todas las fotos que quieras subir a la vez
             </p>
-            <p className="mt-1 text-xs text-[#8E8A81]">
+            <p className="mt-1 text-xs text-[#5E5A51]">
               Cada foto se optimiza a 2200 px, lee su cámara/objetivo/ISO automáticamente y recibe su código correlativo.
             </p>
             <button
               type="button"
               disabled={processingCount > 0}
               onClick={() => fileInputRef.current?.click()}
-              className="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#C5A880] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#0B0C0E] hover:opacity-90 transition cursor-pointer"
+              className="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#161614] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#FAF7F2] hover:bg-[#8C5A3C] hover:opacity-90 transition cursor-pointer"
             >
               <UploadIcon className="h-4 w-4" />
               <span>
@@ -246,12 +246,12 @@ export default function BatchUploadModal({
                   : "Seleccionar fotos del móvil u ordenador"}
               </span>
             </button>
-            {error && <p className="mt-2 text-xs text-red-400">{error}</p>}
+            {error && <p className="mt-2 text-xs text-red-700">{error}</p>}
           </div>
 
           {/* Ajustes comunes del lote */}
-          <div className="rounded-xl border border-[#24262E] bg-[#15161B] p-4 space-y-4">
-            <span className="text-xs font-mono uppercase tracking-wider text-[#C5A880]">
+          <div className="rounded-xl border border-[#DDD6C8] bg-[#FAF7F2] p-4 space-y-4">
+            <span className="text-xs font-mono uppercase tracking-wider text-[#8C5A3C]">
               Datos comunes para todo el lote
             </span>
 
@@ -351,21 +351,21 @@ export default function BatchUploadModal({
                 />
               </div>
               <div className="flex flex-col justify-end">
-                <label className="flex min-h-[42px] w-full items-center gap-2.5 rounded-lg border border-[#2D3036] bg-[#17181D] px-3 cursor-pointer">
+                <label className="flex min-h-[42px] w-full items-center gap-2.5 rounded-lg border border-[#D5CDBA] bg-[#FFFFFF] px-3 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={printsEnabled}
                     onChange={(e) => setPrintsEnabled(e.target.checked)}
-                    className="h-4 w-4 accent-[#C5A880]"
+                    className="h-4 w-4 accent-[#8C5A3C]"
                   />
-                  <span className="text-xs text-[#EBE7DF]">Venta activa</span>
+                  <span className="text-xs text-[#161614]">Venta activa</span>
                 </label>
               </div>
             </div>
 
             {category === "coches-rally" && (
-              <p className="rounded-lg border border-[#3A3D46] bg-[#17181D] px-3 py-2 text-[11px] text-[#A39E93] leading-relaxed">
-                <strong className="text-[#C5A880]">Aviso Motorsport / Rally:</strong> Venta directa desmarcada por defecto. Las imágenes se publicarán en el portfolio como archivo documental con botón de contacto y solicitud privada para pilotos, escuderías y prensa acreditada.
+              <p className="rounded-lg border border-[#D5CDBA] bg-[#FFFFFF] px-3 py-2 text-[11px] text-[#5E5A51] leading-relaxed">
+                <strong className="text-[#8C5A3C]">Aviso Motorsport / Rally:</strong> Venta directa desmarcada por defecto. Las imágenes se publicarán en el portfolio como archivo documental con botón de contacto y solicitud privada para pilotos, escuderías y prensa acreditada.
               </p>
             )}
 
@@ -376,13 +376,13 @@ export default function BatchUploadModal({
                   {categorySeries.map((s) => (
                     <label
                       key={s.slug}
-                      className="flex min-h-[38px] items-center gap-2 rounded-lg border border-[#2A2C33] bg-[#1A1C21] px-3 text-xs text-[#EBE7DF] cursor-pointer"
+                      className="flex min-h-[38px] items-center gap-2 rounded-lg border border-[#DDD6C8] bg-[#FFFFFF] px-3 text-xs text-[#161614] cursor-pointer"
                     >
                       <input
                         type="checkbox"
                         checked={selectedSeries.includes(s.slug)}
                         onChange={() => toggleSeries(s.slug)}
-                        className="h-4 w-4 accent-[#C5A880]"
+                        className="h-4 w-4 accent-[#8C5A3C]"
                       />
                       <span>{s.title}</span>
                     </label>
@@ -396,13 +396,13 @@ export default function BatchUploadModal({
           {items.length > 0 && (
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs uppercase tracking-wider text-[#C5A880]">
+                <span className="font-mono text-xs uppercase tracking-wider text-[#8C5A3C]">
                   Fotografías preparadas ({items.length})
                 </span>
                 <button
                   type="button"
                   onClick={() => setItems([])}
-                  className="text-xs text-red-300 hover:text-red-200 cursor-pointer"
+                  className="text-xs text-red-700 hover:text-red-700 cursor-pointer"
                 >
                   Vaciar lista
                 </button>
@@ -412,13 +412,13 @@ export default function BatchUploadModal({
                 {items.map((it, idx) => (
                   <div
                     key={it.tempId}
-                    className="flex flex-col sm:flex-row sm:items-center gap-3 rounded-xl border border-[#25272F] bg-[#16171C] p-3"
+                    className="flex flex-col sm:flex-row sm:items-center gap-3 rounded-xl border border-[#DDD6C8] bg-[#FFFFFF] p-3"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <span className="font-mono text-xs text-[#8E8A81] w-5">
+                      <span className="font-mono text-xs text-[#5E5A51] w-5">
                         {idx + 1}.
                       </span>
-                      <div className="relative flex h-16 w-20 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#2D3038] bg-[#0B0C0E] p-0.5">
+                      <div className="relative flex h-16 w-20 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#D5CDBA] bg-[#F4F0E8] p-0.5">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={it.dataUrl}
@@ -446,13 +446,13 @@ export default function BatchUploadModal({
                     </div>
 
                     <div className="flex items-center justify-between sm:justify-end gap-2">
-                      <span className="font-mono text-[10px] text-[#8E8A81] whitespace-nowrap">
+                      <span className="font-mono text-[10px] text-[#5E5A51] whitespace-nowrap">
                         {it.exifPatch.focalLength || "35mm"} · ISO {it.exifPatch.iso || 400}
                       </span>
                       <button
                         type="button"
                         onClick={() => removeItem(it.tempId)}
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-red-500/25 bg-red-950/20 text-red-300 hover:bg-red-600 hover:text-white transition cursor-pointer"
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-red-300 bg-red-50 text-red-700 hover:bg-red-600 hover:text-white transition cursor-pointer"
                         title="Quitar del lote"
                       >
                         <TrashIcon className="h-4 w-4" />
@@ -465,27 +465,27 @@ export default function BatchUploadModal({
           )}
 
           {/* Barra inferior */}
-          <div className="sticky bottom-0 -mx-4 -mb-5 sm:-mx-6 flex items-center justify-between gap-2 border-t border-[#25272F] bg-[#16171B]/95 p-4 backdrop-blur-md">
+          <div className="sticky bottom-0 -mx-4 -mb-5 sm:-mx-6 flex items-center justify-between gap-2 border-t border-[#DDD6C8] bg-[#FFFFFF]/95 p-4 backdrop-blur-md">
             <button
               type="button"
               onClick={onClose}
-              className="min-h-[44px] rounded-lg border border-[#30333C] px-4 text-xs font-medium text-[#A39E93] hover:text-[#EBE7DF] transition cursor-pointer"
+              className="min-h-[44px] rounded-lg border border-[#D5CDBA] px-4 text-xs font-medium text-[#5E5A51] hover:text-[#161614] transition cursor-pointer"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={isSaving || processingCount > 0 || items.length === 0}
-              className="flex min-h-[44px] items-center gap-2 rounded-lg bg-gradient-to-r from-[#C5A880] to-[#A88C64] px-5 text-xs font-semibold tracking-wider text-[#0B0C0E] uppercase shadow-md transition hover:opacity-90 disabled:opacity-50 cursor-pointer"
+              className="flex min-h-[44px] items-center gap-2 rounded-lg bg-[#161614] hover:bg-[#8C5A3C] px-5 text-xs font-semibold tracking-wider text-[#FAF7F2] uppercase shadow-md transition hover:opacity-90 disabled:opacity-50 cursor-pointer"
             >
               {isSaving ? (
                 <>
-                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#0B0C0E] border-t-transparent" />
+                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#DDD6C8] border-t-transparent" />
                   <span>Subiendo {items.length} fotos…</span>
                 </>
               ) : (
                 <>
-                  <CheckIcon className="h-4 w-4 text-[#0B0C0E]" />
+                  <CheckIcon className="h-4 w-4 text-[#161614]" />
                   <span>Publicar {items.length || ""} fotografías</span>
                 </>
               )}

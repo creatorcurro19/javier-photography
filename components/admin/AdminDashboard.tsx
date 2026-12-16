@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo, useEffect } from "react";
 import Image from "next/image";
+import JaralEmblem from "@/components/ui/JaralEmblem";
 import type { Photo, PhotoCategory, Project } from "@/types/photo";
 import { PHOTO_CATEGORIES, CATEGORY_METADATA } from "@/types/photo";
 import WorkEditorModal from "./WorkEditorModal";
@@ -660,44 +661,44 @@ export default function AdminDashboard({
       : "fauna-naturaleza";
 
   return (
-    <div className="min-h-[100dvh] bg-[#0B0C0E] text-[#EBE7DF] pb-28 md:pb-20">
+    <div className="min-h-[100dvh] bg-[#F4F0E8] text-[#161614] pb-28 md:pb-20">
       {/* Toast Flotante */}
       {toastMessage && (
-        <div className="fixed top-6 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-[105] flex items-center gap-3 rounded-xl border border-[#C5A880]/40 bg-[#16171B]/95 px-5 py-3.5 shadow-2xl backdrop-blur-md animate-fadeIn">
+        <div className="fixed top-6 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-[105] flex items-center gap-3 rounded-xl border border-[#8C5A3C]/40 bg-[#FFFFFF]/95 px-5 py-3.5 shadow-2xl backdrop-blur-md animate-fadeIn">
           {toastMessage.type === "success" ? (
-            <div className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400">
+            <div className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-50 text-emerald-800">
               <CheckIcon className="h-4 w-4" />
             </div>
           ) : toastMessage.type === "warning" ? (
-            <div className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-amber-500/20 text-amber-300 font-bold text-sm">
+            <div className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-amber-50 text-amber-900 font-bold text-sm">
               !
             </div>
           ) : (
-            <div className="flex h-6 w-6 items-center justify-center rounded-full bg-red-500/20 text-red-400">
+            <div className="flex h-6 w-6 items-center justify-center rounded-full bg-red-50 text-red-700">
               <CloseIcon className="h-4 w-4" />
             </div>
           )}
-          <span className="text-xs font-medium text-[#EBE7DF]">{toastMessage.text}</span>
+          <span className="text-xs font-medium text-[#161614]">{toastMessage.text}</span>
         </div>
       )}
 
       {/* Barra Superior de Control (App Header con safe area para iPhone) */}
-      <header className="sticky top-0 z-40 border-b border-[#202227] bg-[#121316]/95 backdrop-blur-md pt-[env(safe-area-inset-top)]">
+      <header className="sticky top-0 z-40 border-b border-[#DDD6C8] bg-[#FAF7F2]/95 backdrop-blur-md pt-[env(safe-area-inset-top)]">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#C5A880]/30 bg-[#181A1F] text-[#C5A880] font-serif font-bold text-sm">
-              JE
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center border border-[#DDD6C8] bg-[#FAF7F2] text-[#161614]">
+              <JaralEmblem className="h-5 w-5 text-[#161614]" label="JARAL" />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <span className="truncate font-serif text-sm font-medium text-[#EBE7DF] sm:text-base">
-                  Panel de Autor
+                <span className="truncate font-serif text-base font-medium tracking-[0.06em] text-[#161614] sm:text-lg">
+                  JARAL<span className="hidden sm:inline"> · Panel de Autor</span>
                 </span>
-                <span className="hidden sm:inline-block rounded-full bg-[#C5A880]/15 px-2 py-0.5 font-mono text-[10px] text-[#C5A880]">
+                <span className="hidden sm:inline-block rounded-full bg-[#8C5A3C]/12 px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#8C5A3C]">
                   {stats.total} obras
                 </span>
               </div>
-              <p className="hidden sm:block truncate text-[11px] text-[#8E8A81]">
+              <p className="hidden sm:block truncate text-[11px] text-[#635E54]">
                 Sesión: {user}
               </p>
             </div>
@@ -709,7 +710,7 @@ export default function AdminDashboard({
                 type="button"
                 disabled={isRestoring}
                 onClick={handleUndoLastAction}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-amber-400/40 bg-amber-500/15 px-3 py-1.5 text-xs font-medium text-amber-200 hover:bg-amber-500/25 transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-medium text-amber-900 hover:bg-amber-50 transition cursor-pointer"
                 title={`Deshacer: ${undoHistory[0].label}`}
               >
                 <span>↩</span>
@@ -725,10 +726,10 @@ export default function AdminDashboard({
                 type="button"
                 onClick={onReloadAll}
                 disabled={isReloading}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#2B2D35] px-2.5 sm:px-3 py-1.5 text-xs text-[#A39E93] hover:text-[#EBE7DF] hover:border-[#C5A880] disabled:opacity-50 transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDD6C8] px-2.5 sm:px-3 py-1.5 text-xs text-[#5E5A51] hover:text-[#161614] hover:border-[#8C5A3C] disabled:opacity-50 transition cursor-pointer"
                 title="Recargar catálogo, pedidos y artículos"
               >
-                <RefreshIcon className={`h-3.5 w-3.5 ${isReloading ? "animate-spin text-[#C5A880]" : ""}`} />
+                <RefreshIcon className={`h-3.5 w-3.5 ${isReloading ? "animate-spin text-[#8C5A3C]" : ""}`} />
                 <span className="hidden lg:inline">Actualizar</span>
               </button>
             )}
@@ -737,7 +738,7 @@ export default function AdminDashboard({
               href="/"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#2B2D35] px-2.5 sm:px-3 py-1.5 text-xs text-[#A39E93] hover:text-[#EBE7DF] hover:border-[#C5A880] transition"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDD6C8] px-2.5 sm:px-3 py-1.5 text-xs text-[#5E5A51] hover:text-[#161614] hover:border-[#8C5A3C] transition"
               title="Ver web pública"
             >
               <span className="hidden sm:inline">Ver Web</span>
@@ -746,13 +747,13 @@ export default function AdminDashboard({
 
             <button
               onClick={() => setIsSyncModalOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#2B2D35] bg-[#17181D] px-3 py-1.5 text-xs text-[#EBE7DF] hover:border-[#C5A880] transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDD6C8] bg-[#FFFFFF] px-3 py-1.5 text-xs text-[#161614] hover:border-[#8C5A3C] transition cursor-pointer"
               title="Estado de sincronización y descarga de respaldo"
             >
               {githubConfigured ? (
-                <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                <span className="h-2 w-2 rounded-full bg-emerald-600" />
               ) : (
-                <GitHubIcon className="h-3.5 w-3.5 text-[#C5A880]" />
+                <GitHubIcon className="h-3.5 w-3.5 text-[#8C5A3C]" />
               )}
               <span className="hidden sm:inline">
                 {githubConfigured ? "Conectado" : "Sincronizar"}
@@ -761,7 +762,7 @@ export default function AdminDashboard({
 
             <button
               onClick={onLogout}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-red-500/20 bg-red-950/20 px-3 py-1.5 text-xs text-red-300 hover:bg-red-950/40 hover:border-red-500/40 transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-red-300 bg-red-50 px-3 py-1.5 text-xs text-red-700 hover:bg-red-50 hover:border-red-300 transition cursor-pointer"
             >
               <LogOutIcon className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Cerrar Sesión</span>
@@ -772,7 +773,7 @@ export default function AdminDashboard({
 
       <main className="mx-auto max-w-7xl px-4 pt-6 sm:px-6">
         {!githubConfigured && !githubToken.trim() && (
-          <div className="mb-6 rounded-xl border border-amber-500/30 bg-amber-950/20 px-4 py-3 text-xs leading-relaxed text-amber-200">
+          <div className="mb-6 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs leading-relaxed text-amber-900">
             <strong className="font-semibold">Publicación pendiente de activar:</strong> puedes editar, pero los
             cambios no llegarán a la web pública hasta conectar GitHub (botón «Sincronizar»).
           </div>
@@ -780,15 +781,15 @@ export default function AdminDashboard({
 
         {/* Barra de Deshacer Destacada si hay cambios recientes (#7) */}
         {undoHistory.length > 0 && (
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-500/30 bg-amber-950/20 px-4 py-2.5 text-xs text-amber-200">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-2.5 text-xs text-amber-900">
             <span>
-              Último cambio: <strong className="text-[#EBE7DF]">{undoHistory[0].label}</strong>
+              Último cambio: <strong className="text-[#161614]">{undoHistory[0].label}</strong>
             </span>
             <button
               type="button"
               disabled={isRestoring}
               onClick={handleUndoLastAction}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-amber-400 px-3 py-1.5 font-semibold text-[#0B0C0E] hover:bg-amber-300 disabled:opacity-50 transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#8C5A3C] px-3 py-1.5 font-semibold text-[#FAF7F2] hover:bg-[#161614] disabled:opacity-50 transition cursor-pointer"
             >
               <span>↩</span>
               <span>{isRestoring ? "Restaurando…" : "Deshacer este cambio / recuperar"}</span>
@@ -815,8 +816,8 @@ export default function AdminDashboard({
               onClick={() => selectSection(tab.id)}
               className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium transition cursor-pointer ${
                 activeSection === tab.id
-                  ? "bg-[#C5A880] text-[#0B0C0E] font-semibold"
-                  : "border border-[#262830] bg-[#141519] text-[#A39E93]"
+                  ? "bg-[#161614] text-[#FAF7F2] font-semibold"
+                  : "border border-[#DDD6C8] bg-[#FAF7F2] text-[#5E5A51]"
               }`}
             >
               {tab.label}
@@ -825,14 +826,14 @@ export default function AdminDashboard({
         </div>
 
         {/* Conmutador principal de escritorio (6 secciones claras con iconos) */}
-        <div className="mb-6 hidden md:flex flex-wrap items-center gap-2 border-b border-[#22242B] pb-3.5">
+        <div className="mb-6 hidden md:flex flex-wrap items-center gap-2 border-b border-[#DDD6C8] pb-3.5">
           <button
             type="button"
             onClick={() => selectSection("photos")}
             className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium transition cursor-pointer ${
               activeSection === "photos"
-                ? "bg-[#C5A880] text-[#0B0C0E] font-semibold shadow-lg shadow-[#C5A880]/10"
-                : "border border-[#262830] bg-[#141519] text-[#A39E93] hover:text-[#EBE7DF] hover:border-[#3A3D49]"
+                ? "bg-[#161614] text-[#FAF7F2] font-semibold shadow-lg shadow-[#8C5A3C]/10"
+                : "border border-[#DDD6C8] bg-[#FAF7F2] text-[#5E5A51] hover:text-[#FAF7F2] hover:border-[#D5CDBA]"
             }`}
           >
             <PhotoGridIcon className="h-4 w-4" />
@@ -843,8 +844,8 @@ export default function AdminDashboard({
             onClick={() => selectSection("series")}
             className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium transition cursor-pointer ${
               activeSection === "series"
-                ? "bg-[#C5A880] text-[#0B0C0E] font-semibold shadow-lg shadow-[#C5A880]/10"
-                : "border border-[#262830] bg-[#141519] text-[#A39E93] hover:text-[#EBE7DF] hover:border-[#3A3D49]"
+                ? "bg-[#161614] text-[#FAF7F2] font-semibold shadow-lg shadow-[#8C5A3C]/10"
+                : "border border-[#DDD6C8] bg-[#FAF7F2] text-[#5E5A51] hover:text-[#FAF7F2] hover:border-[#D5CDBA]"
             }`}
           >
             <LayersIcon className="h-4 w-4" />
@@ -855,8 +856,8 @@ export default function AdminDashboard({
             onClick={() => selectSection("analytics")}
             className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium transition cursor-pointer ${
               activeSection === "analytics"
-                ? "bg-[#C5A880] text-[#0B0C0E] font-semibold shadow-lg shadow-[#C5A880]/10"
-                : "border border-[#262830] bg-[#141519] text-[#A39E93] hover:text-[#EBE7DF] hover:border-[#3A3D49]"
+                ? "bg-[#161614] text-[#FAF7F2] font-semibold shadow-lg shadow-[#8C5A3C]/10"
+                : "border border-[#DDD6C8] bg-[#FAF7F2] text-[#5E5A51] hover:text-[#FAF7F2] hover:border-[#D5CDBA]"
             }`}
           >
             <BarChartIcon className="h-4 w-4" />
@@ -867,8 +868,8 @@ export default function AdminDashboard({
             onClick={() => selectSection("cuaderno")}
             className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium transition cursor-pointer ${
               activeSection === "cuaderno"
-                ? "bg-[#C5A880] text-[#0B0C0E] font-semibold shadow-lg shadow-[#C5A880]/10"
-                : "border border-[#262830] bg-[#141519] text-[#A39E93] hover:text-[#EBE7DF] hover:border-[#3A3D49]"
+                ? "bg-[#161614] text-[#FAF7F2] font-semibold shadow-lg shadow-[#8C5A3C]/10"
+                : "border border-[#DDD6C8] bg-[#FAF7F2] text-[#5E5A51] hover:text-[#FAF7F2] hover:border-[#D5CDBA]"
             }`}
           >
             <BookOpenIcon className="h-4 w-4" />
@@ -876,7 +877,7 @@ export default function AdminDashboard({
             {siteSettings.showCuaderno && (
               <span
                 className={`h-2 w-2 rounded-full ${
-                  activeSection === "cuaderno" ? "bg-[#0B0C0E]" : "bg-emerald-400"
+                  activeSection === "cuaderno" ? "bg-[#F4F0E8]" : "bg-emerald-400"
                 }`}
                 title="Visible en la web"
               />
@@ -887,8 +888,8 @@ export default function AdminDashboard({
             onClick={() => selectSection("inbox")}
             className={`relative inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium transition cursor-pointer ${
               activeSection === "inbox"
-                ? "bg-[#C5A880] text-[#0B0C0E] font-semibold shadow-lg shadow-[#C5A880]/10"
-                : "border border-[#262830] bg-[#141519] text-[#A39E93] hover:text-[#EBE7DF] hover:border-[#3A3D49]"
+                ? "bg-[#161614] text-[#FAF7F2] font-semibold shadow-lg shadow-[#8C5A3C]/10"
+                : "border border-[#DDD6C8] bg-[#FAF7F2] text-[#5E5A51] hover:text-[#FAF7F2] hover:border-[#D5CDBA]"
             }`}
           >
             <InboxIcon className="h-4 w-4" />
@@ -896,10 +897,10 @@ export default function AdminDashboard({
             <span
               className={`rounded-full px-2 py-0.5 text-[10px] font-mono font-semibold ${
                 activeSection === "inbox"
-                  ? "bg-[#0B0C0E] text-[#C5A880]"
+                  ? "bg-[#F4F0E8] text-[#8C5A3C]"
                   : inboxItems.filter((i) => i.status === "pendiente").length > 0
-                  ? "bg-[#C5A880] text-[#0B0C0E]"
-                  : "bg-[#22242B] text-[#8E8A81]"
+                  ? "bg-[#161614] text-[#FAF7F2]"
+                  : "bg-[#DDD6C8] text-[#5E5A51]"
               }`}
             >
               {inboxItems.filter((i) => i.status === "pendiente").length}
@@ -910,17 +911,17 @@ export default function AdminDashboard({
             onClick={() => selectSection("alerts")}
             className={`relative inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium transition cursor-pointer ${
               activeSection === "alerts"
-                ? "bg-[#C5A880] text-[#0B0C0E] font-semibold shadow-lg shadow-[#C5A880]/10"
-                : "border border-[#262830] bg-[#141519] text-[#A39E93] hover:text-[#EBE7DF] hover:border-[#3A3D49]"
+                ? "bg-[#161614] text-[#FAF7F2] font-semibold shadow-lg shadow-[#8C5A3C]/10"
+                : "border border-[#DDD6C8] bg-[#FAF7F2] text-[#5E5A51] hover:text-[#FAF7F2] hover:border-[#D5CDBA]"
             }`}
           >
             <BellIcon className="h-4 w-4" />
             <span>App y Avisos Móvil</span>
             {alertsReady === true && (
-              <span className="h-2 w-2 rounded-full bg-emerald-400" />
+              <span className="h-2 w-2 rounded-full bg-emerald-600" />
             )}
             {alertsReady === false && (
-              <span className="h-2 w-2 rounded-full bg-amber-400" />
+              <span className="h-2 w-2 rounded-full bg-amber-600" />
             )}
           </button>
           <button
@@ -928,8 +929,8 @@ export default function AdminDashboard({
             onClick={() => selectSection("settings")}
             className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium transition cursor-pointer ${
               activeSection === "settings"
-                ? "bg-[#C5A880] text-[#0B0C0E] font-semibold shadow-lg shadow-[#C5A880]/10"
-                : "border border-[#262830] bg-[#141519] text-[#A39E93] hover:text-[#EBE7DF] hover:border-[#3A3D49]"
+                ? "bg-[#161614] text-[#FAF7F2] font-semibold shadow-lg shadow-[#8C5A3C]/10"
+                : "border border-[#DDD6C8] bg-[#FAF7F2] text-[#5E5A51] hover:text-[#FAF7F2] hover:border-[#D5CDBA]"
             }`}
           >
             <SlidersIcon className="h-4 w-4" />
@@ -944,96 +945,96 @@ export default function AdminDashboard({
               <button
                 type="button"
                 onClick={() => selectSection("photos")}
-                className="flex items-center justify-between gap-2 rounded-2xl border border-[#24262E] bg-[#14151A] p-3.5 text-left hover:border-[#C5A880]/50 transition cursor-pointer"
+                className="flex items-center justify-between gap-2 rounded-2xl border border-[#DDD6C8] bg-[#FAF7F2] p-3.5 text-left hover:border-[#8C5A3C]/50 transition cursor-pointer"
               >
                 <div className="min-w-0">
-                  <span className="block font-mono text-[10px] uppercase tracking-wider text-[#8E8A81]">
+                  <span className="block font-mono text-[10px] uppercase tracking-wider text-[#5E5A51]">
                     Catálogo
                   </span>
-                  <span className="mt-0.5 block font-serif text-lg text-[#EBE7DF]">
+                  <span className="mt-0.5 block font-serif text-lg text-[#161614]">
                     {works.length} obras
                   </span>
-                  <span className="block text-[11px] text-[#C5A880]">
+                  <span className="block text-[11px] text-[#8C5A3C]">
                     {stats.prints} a la venta →
                   </span>
                 </div>
-                <PhotoGridIcon className="h-5 w-5 flex-shrink-0 text-[#C5A880]/70" />
+                <PhotoGridIcon className="h-5 w-5 flex-shrink-0 text-[#8C5A3C]/70" />
               </button>
 
               <button
                 type="button"
                 onClick={() => selectSection("series")}
-                className="flex items-center justify-between gap-2 rounded-2xl border border-[#24262E] bg-[#14151A] p-3.5 text-left hover:border-[#C5A880]/50 transition cursor-pointer"
+                className="flex items-center justify-between gap-2 rounded-2xl border border-[#DDD6C8] bg-[#FAF7F2] p-3.5 text-left hover:border-[#8C5A3C]/50 transition cursor-pointer"
               >
                 <div className="min-w-0">
-                  <span className="block font-mono text-[10px] uppercase tracking-wider text-[#8E8A81]">
+                  <span className="block font-mono text-[10px] uppercase tracking-wider text-[#5E5A51]">
                     Colecciones
                   </span>
-                  <span className="mt-0.5 block font-serif text-lg text-[#EBE7DF]">
+                  <span className="mt-0.5 block font-serif text-lg text-[#161614]">
                     {series.length} series
                   </span>
-                  <span className="block text-[11px] text-[#C5A880]">
+                  <span className="block text-[11px] text-[#8C5A3C]">
                     Editar portadas →
                   </span>
                 </div>
-                <LayersIcon className="h-5 w-5 flex-shrink-0 text-[#C5A880]/70" />
+                <LayersIcon className="h-5 w-5 flex-shrink-0 text-[#8C5A3C]/70" />
               </button>
 
               <button
                 type="button"
                 onClick={() => selectSection("cuaderno")}
-                className="flex items-center justify-between gap-2 rounded-2xl border border-[#C5A880]/30 bg-[#171612] p-3.5 text-left hover:border-[#C5A880] transition cursor-pointer"
+                className="flex items-center justify-between gap-2 rounded-2xl border border-[#8C5A3C]/30 bg-[#FFFFFF] p-3.5 text-left hover:border-[#8C5A3C] transition cursor-pointer"
               >
                 <div className="min-w-0">
-                  <span className="block font-mono text-[10px] uppercase tracking-wider text-[#C5A880]">
+                  <span className="block font-mono text-[10px] uppercase tracking-wider text-[#8C5A3C]">
                     Cuaderno SEO
                   </span>
-                  <span className="mt-0.5 block font-serif text-lg text-[#EBE7DF]">
+                  <span className="mt-0.5 block font-serif text-lg text-[#161614]">
                     {cuadernoPosts.length} artículos
                   </span>
-                  <span className="block text-[11px] text-emerald-300">
+                  <span className="block text-[11px] text-emerald-800">
                     Editar textos →
                   </span>
                 </div>
-                <BookOpenIcon className="h-5 w-5 flex-shrink-0 text-[#C5A880]" />
+                <BookOpenIcon className="h-5 w-5 flex-shrink-0 text-[#8C5A3C]" />
               </button>
 
               <button
                 type="button"
                 onClick={() => selectSection("settings")}
-                className="flex items-center justify-between gap-2 rounded-2xl border border-[#24262E] bg-[#14151A] p-3.5 text-left hover:border-[#C5A880]/50 transition cursor-pointer"
+                className="flex items-center justify-between gap-2 rounded-2xl border border-[#DDD6C8] bg-[#FAF7F2] p-3.5 text-left hover:border-[#8C5A3C]/50 transition cursor-pointer"
               >
                 <div className="min-w-0">
-                  <span className="block font-mono text-[10px] uppercase tracking-wider text-[#8E8A81]">
+                  <span className="block font-mono text-[10px] uppercase tracking-wider text-[#5E5A51]">
                     Web y Tarifas
                   </span>
-                  <span className="mt-0.5 block font-serif text-lg text-[#EBE7DF]">
+                  <span className="mt-0.5 block font-serif text-lg text-[#161614]">
                     Ajustes
                   </span>
-                  <span className="block text-[11px] text-[#C5A880]">
+                  <span className="block text-[11px] text-[#8C5A3C]">
                     Retrato y precios →
                   </span>
                 </div>
-                <SlidersIcon className="h-5 w-5 flex-shrink-0 text-[#C5A880]/70" />
+                <SlidersIcon className="h-5 w-5 flex-shrink-0 text-[#8C5A3C]/70" />
               </button>
 
               <button
                 type="button"
                 onClick={() => selectSection("analytics")}
-                className="col-span-2 sm:col-span-1 flex items-center justify-between gap-2 rounded-2xl border border-[#C5A880]/30 bg-[#171612] p-3.5 text-left hover:border-[#C5A880] transition cursor-pointer"
+                className="col-span-2 sm:col-span-1 flex items-center justify-between gap-2 rounded-2xl border border-[#8C5A3C]/30 bg-[#FFFFFF] p-3.5 text-left hover:border-[#8C5A3C] transition cursor-pointer"
               >
                 <div className="min-w-0">
-                  <span className="block font-mono text-[10px] uppercase tracking-wider text-[#C5A880]">
+                  <span className="block font-mono text-[10px] uppercase tracking-wider text-[#8C5A3C]">
                     Audiencia
                   </span>
-                  <span className="mt-0.5 block font-serif text-lg text-[#EBE7DF]">
+                  <span className="mt-0.5 block font-serif text-lg text-[#161614]">
                     Estadísticas
                   </span>
-                  <span className="block text-[11px] text-[#C5A880]">
+                  <span className="block text-[11px] text-[#8C5A3C]">
                     Qué se ve más →
                   </span>
                 </div>
-                <BarChartIcon className="h-5 w-5 flex-shrink-0 text-[#C5A880]" />
+                <BarChartIcon className="h-5 w-5 flex-shrink-0 text-[#8C5A3C]" />
               </button>
             </section>
 
@@ -1089,7 +1090,7 @@ export default function AdminDashboard({
               <button
                 type="button"
                 onClick={() => setIsBatchModalOpen(true)}
-                className="flex min-h-[46px] items-center justify-center gap-2 rounded-2xl border border-[#C5A880]/50 bg-gradient-to-r from-[#C5A880] to-[#A88C64] px-3.5 py-2.5 text-[11px] sm:text-sm font-semibold uppercase tracking-wider text-[#0B0C0E] shadow-lg shadow-[#C5A880]/10 transition hover:opacity-95 cursor-pointer"
+                className="flex min-h-[46px] items-center justify-center gap-2 rounded-2xl bg-[#161614] hover:bg-[#8C5A3C] px-3.5 py-2.5 text-[11px] sm:text-sm font-semibold uppercase tracking-wider text-[#FAF7F2] shadow-lg shadow-[#8C5A3C]/10 transition hover:opacity-95 cursor-pointer"
               >
                 <UploadIcon className="h-4 w-4 sm:h-5 sm:w-5 flex-shrink-0" />
                 <span className="truncate">Subir fotos</span>
@@ -1098,9 +1099,9 @@ export default function AdminDashboard({
               <button
                 type="button"
                 onClick={() => setIsBulkPricesOpen(true)}
-                className="flex min-h-[46px] items-center justify-center gap-2 rounded-2xl border border-[#2D303A] bg-[#14151A] px-3.5 py-2.5 text-[11px] sm:text-sm font-medium uppercase tracking-wider text-[#EBE7DF] transition hover:border-[#C5A880] hover:text-[#C5A880] cursor-pointer"
+                className="flex min-h-[46px] items-center justify-center gap-2 rounded-2xl border border-[#D5CDBA] bg-[#FAF7F2] px-3.5 py-2.5 text-[11px] sm:text-sm font-medium uppercase tracking-wider text-[#161614] transition hover:border-[#8C5A3C] hover:text-[#8C5A3C] cursor-pointer"
               >
-                <TagIcon className="h-4 w-4 text-[#C5A880] flex-shrink-0" />
+                <TagIcon className="h-4 w-4 text-[#8C5A3C] flex-shrink-0" />
                 <span className="sm:hidden">Precios lote</span>
                 <span className="hidden sm:inline">Cambiar precios en bloque</span>
               </button>
@@ -1118,14 +1119,14 @@ export default function AdminDashboard({
                 }}
                 className={`flex items-center justify-between rounded-xl border px-3 py-2 text-left transition cursor-pointer ${
                   !filterPrintsOnly && !filterFeaturedOnly && !filterCoversOnly && !filterStoryOnly
-                    ? "border-[#C5A880]/60 bg-[#191815]"
-                    : "border-[#22242B] bg-[#141519] hover:border-[#343742]"
+                    ? "border-[#8C5A3C]/60 bg-[#FFFFFF]"
+                    : "border-[#DDD6C8] bg-[#FAF7F2] hover:border-[#D5CDBA]"
                 }`}
               >
-                <span className="font-mono text-[10px] uppercase tracking-wider text-[#8E8A81]">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-[#5E5A51]">
                   Total
                 </span>
-                <span className="font-serif text-lg font-medium text-[#EBE7DF]">
+                <span className="font-serif text-lg font-medium text-[#161614]">
                   {stats.total}
                 </span>
               </button>
@@ -1135,14 +1136,14 @@ export default function AdminDashboard({
                 onClick={() => setFilterPrintsOnly((v) => !v)}
                 className={`flex items-center justify-between rounded-xl border px-3 py-2 text-left transition cursor-pointer ${
                   filterPrintsOnly
-                    ? "border-emerald-400/60 bg-emerald-950/30"
-                    : "border-[#22242B] bg-[#141519] hover:border-[#343742]"
+                    ? "border-emerald-300 bg-emerald-50"
+                    : "border-[#DDD6C8] bg-[#FAF7F2] hover:border-[#D5CDBA]"
                 }`}
               >
-                <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-300/90">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-800">
                   En venta
                 </span>
-                <span className="font-serif text-lg font-medium text-[#C5A880]">
+                <span className="font-serif text-lg font-medium text-[#8C5A3C]">
                   {stats.prints}
                 </span>
               </button>
@@ -1152,14 +1153,14 @@ export default function AdminDashboard({
                 onClick={() => setFilterFeaturedOnly((v) => !v)}
                 className={`flex items-center justify-between rounded-xl border px-3 py-2 text-left transition cursor-pointer ${
                   filterFeaturedOnly
-                    ? "border-[#C5A880]/60 bg-[#C5A880]/12"
-                    : "border-[#22242B] bg-[#141519] hover:border-[#343742]"
+                    ? "border-[#8C5A3C]/60 bg-[#8C5A3C]/12"
+                    : "border-[#DDD6C8] bg-[#FAF7F2] hover:border-[#D5CDBA]"
                 }`}
               >
-                <span className="font-mono text-[10px] uppercase tracking-wider text-[#C5A880]">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-[#8C5A3C]">
                   Portada
                 </span>
-                <span className="font-serif text-lg font-medium text-[#EBE7DF]">
+                <span className="font-serif text-lg font-medium text-[#161614]">
                   {stats.featured}
                 </span>
               </button>
@@ -1169,36 +1170,36 @@ export default function AdminDashboard({
                 onClick={() => setFilterStoryOnly((v) => !v)}
                 className={`flex items-center justify-between rounded-xl border px-3 py-2 text-left transition cursor-pointer ${
                   filterStoryOnly
-                    ? "border-[#C5A880]/60 bg-[#C5A880]/12"
-                    : "border-[#22242B] bg-[#141519] hover:border-[#343742]"
+                    ? "border-[#8C5A3C]/60 bg-[#8C5A3C]/12"
+                    : "border-[#DDD6C8] bg-[#FAF7F2] hover:border-[#D5CDBA]"
                 }`}
               >
-                <span className="font-mono text-[10px] uppercase tracking-wider text-[#A39E93]">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-[#5E5A51]">
                   Con historia
                 </span>
-                <span className="font-serif text-lg font-medium text-[#EBE7DF]">
+                <span className="font-serif text-lg font-medium text-[#161614]">
                   {stats.withStory}
                 </span>
               </button>
             </section>
 
             {/* Barra compacta de Búsqueda, Categorías y Filtros Avanzados */}
-            <section className="mb-4 space-y-2.5 rounded-2xl border border-[#202227] bg-[#131418] p-3.5 sm:p-4">
+            <section className="mb-4 space-y-2.5 rounded-2xl border border-[#DDD6C8] bg-[#FAF7F2] p-3.5 sm:p-4">
               <div className="flex items-center gap-2">
                 <div className="relative flex-1">
-                  <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8E8A81]" />
+                  <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#5E5A51]" />
                   <input
                     type="text"
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     placeholder="Buscar obra, lugar, cámara o etiqueta…"
-                    className="w-full rounded-xl border border-[#2A2C34] bg-[#18191F] py-2 pl-9 pr-8 text-xs sm:text-sm text-[#EBE7DF] placeholder-[#66635C] transition focus:border-[#C5A880] focus:outline-none"
+                    className="w-full rounded-xl border border-[#DDD6C8] bg-[#FFFFFF] py-2 pl-9 pr-8 text-xs sm:text-sm text-[#161614] placeholder-[#6B665D] transition focus:border-[#8C5A3C] focus:outline-none"
                   />
                   {searchTerm && (
                     <button
                       type="button"
                       onClick={() => setSearchTerm("")}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#8E8A81] hover:text-[#EBE7DF] p-1 cursor-pointer"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#5E5A51] hover:text-[#161614] p-1 cursor-pointer"
                     >
                       <CloseIcon className="h-4 w-4" />
                     </button>
@@ -1213,8 +1214,8 @@ export default function AdminDashboard({
                     selectedPhotoIds.length > 0 ||
                     sortBy !== "id" ||
                     filterCoversOnly
-                      ? "border-[#C5A880]/50 bg-[#C5A880]/12 text-[#C5A880]"
-                      : "border-[#2A2C34] bg-[#18191F] text-[#A39E93] hover:text-[#EBE7DF]"
+                      ? "border-[#8C5A3C]/50 bg-[#8C5A3C]/12 text-[#8C5A3C] font-semibold"
+                      : "border-[#DDD6C8] bg-[#FFFFFF] text-[#5E5A51] hover:text-[#161614]"
                   }`}
                 >
                   <SlidersIcon className="h-3.5 w-3.5" />
@@ -1230,8 +1231,8 @@ export default function AdminDashboard({
                   onClick={() => setSelectedCategory("todas")}
                   className={`rounded-full px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                     selectedCategory === "todas"
-                      ? "bg-[#C5A880] text-[#0B0C0E] font-semibold"
-                      : "border border-[#282A31] bg-[#17181D] text-[#8E8A81] hover:text-[#EBE7DF]"
+                      ? "bg-[#161614] text-[#FAF7F2] font-semibold"
+                      : "border border-[#DDD6C8] bg-[#FFFFFF] text-[#5E5A51] hover:text-[#FAF7F2]"
                   }`}
                 >
                   Todas ({works.length})
@@ -1247,8 +1248,8 @@ export default function AdminDashboard({
                       onClick={() => setSelectedCategory(cat)}
                       className={`rounded-full px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                         selectedCategory === cat
-                          ? "bg-[#C5A880] text-[#0B0C0E] font-semibold"
-                          : "border border-[#282A31] bg-[#17181D] text-[#8E8A81] hover:text-[#EBE7DF]"
+                          ? "bg-[#161614] text-[#FAF7F2] font-semibold"
+                          : "border border-[#DDD6C8] bg-[#FFFFFF] text-[#5E5A51] hover:text-[#FAF7F2]"
                       }`}
                     >
                       {title} ({count})
@@ -1262,16 +1263,16 @@ export default function AdminDashboard({
                 selectedPhotoIds.length > 0 ||
                 sortBy !== "id" ||
                 filterCoversOnly) && (
-                <div className="space-y-3 border-t border-[#1F2126] pt-3 text-xs">
+                <div className="space-y-3 border-t border-[#FFFFFF] pt-3 text-xs">
                   <div className="flex flex-wrap items-center gap-3">
                     <div className="flex items-center gap-2">
-                      <label className="text-[11px] font-mono uppercase text-[#8E8A81] whitespace-nowrap">
+                      <label className="text-[11px] font-mono uppercase text-[#5E5A51] whitespace-nowrap">
                         Ordenar:
                       </label>
                       <select
                         value={sortBy}
                         onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-                        className="rounded-lg border border-[#2A2C34] bg-[#18191F] px-2.5 py-1.5 text-xs text-[#EBE7DF] focus:border-[#C5A880] focus:outline-none"
+                        className="rounded-lg border border-[#DDD6C8] bg-[#FFFFFF] px-2.5 py-1.5 text-xs text-[#161614] focus:border-[#8C5A3C] focus:outline-none"
                       >
                         <option value="id">Catálogo (ID)</option>
                         <option value="featuredOrder">Orden en Portada (1º, 2º…)</option>
@@ -1281,22 +1282,22 @@ export default function AdminDashboard({
                       </select>
                     </div>
 
-                    <label className="flex items-center gap-2 cursor-pointer text-[#A39E93] hover:text-[#EBE7DF]">
+                    <label className="flex items-center gap-2 cursor-pointer text-[#5E5A51] hover:text-[#161614]">
                       <input
                         type="checkbox"
                         checked={filterCoversOnly}
                         onChange={(e) => setFilterCoversOnly(e.target.checked)}
-                        className="h-3.5 w-3.5 accent-[#C5A880]"
+                        className="h-3.5 w-3.5 accent-[#8C5A3C]"
                       />
                       <span>Solo Portadas (Hero)</span>
                     </label>
 
-                    <span className="ml-auto font-mono text-[11px] text-[#8E8A81]">
+                    <span className="ml-auto font-mono text-[11px] text-[#5E5A51]">
                       Mostrando {filteredWorks.length} de {works.length}
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#23252D] bg-[#15161B] px-3 py-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#DDD6C8] bg-[#FAF7F2] px-3 py-2">
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
@@ -1317,8 +1318,8 @@ export default function AdminDashboard({
                         }}
                         className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-mono text-[11px] transition cursor-pointer ${
                           selectedPhotoIds.length > 0
-                            ? "border border-[#C5A880]/50 bg-[#C5A880]/15 text-[#C5A880]"
-                            : "border border-[#2D3038] bg-[#1A1C22] text-[#A39E93] hover:text-[#EBE7DF]"
+                            ? "border border-[#8C5A3C]/50 bg-[#8C5A3C]/15 text-[#8C5A3C]"
+                            : "border border-[#D5CDBA] bg-[#FFFFFF] text-[#5E5A51] hover:text-[#161614]"
                         }`}
                       >
                         <CheckIcon className="h-3.5 w-3.5" />
@@ -1334,14 +1335,14 @@ export default function AdminDashboard({
                         <button
                           type="button"
                           onClick={() => setSelectedPhotoIds([])}
-                          className="font-mono text-[11px] text-[#8E8A81] hover:text-red-400 transition cursor-pointer"
+                          className="font-mono text-[11px] text-[#5E5A51] hover:text-red-700 transition cursor-pointer"
                         >
                           Limpiar ({selectedPhotoIds.length})
                         </button>
                       )}
                     </div>
 
-                    <span className="font-mono text-[11px] text-[#8E8A81]">
+                    <span className="font-mono text-[11px] text-[#5E5A51]">
                       {selectedPhotoIds.length > 0
                         ? `✓ ${selectedPhotoIds.length} marcada(s) para lote`
                         : "Marca el recuadro de las fotos para acciones en lote"}
@@ -1353,8 +1354,8 @@ export default function AdminDashboard({
 
             {/* Cuadrícula de Obras */}
             {filteredWorks.length === 0 ? (
-              <div className="rounded-2xl border border-[#22242B] bg-[#131418] py-16 text-center">
-                <p className="text-sm text-[#A39E93]">No se encontraron obras con los filtros aplicados.</p>
+              <div className="rounded-2xl border border-[#DDD6C8] bg-[#FAF7F2] py-16 text-center">
+                <p className="text-sm text-[#5E5A51]">No se encontraron obras con los filtros aplicados.</p>
                 <button
                   onClick={() => {
                     setSearchTerm("");
@@ -1364,7 +1365,7 @@ export default function AdminDashboard({
                     setFilterCoversOnly(false);
                     setFilterStoryOnly(false);
                   }}
-                  className="mt-3 rounded-lg border border-[#C5A880]/30 px-4 py-2 text-xs text-[#C5A880] hover:bg-[#C5A880]/10 transition"
+                  className="mt-3 rounded-lg border border-[#8C5A3C]/30 px-4 py-2 text-xs text-[#8C5A3C] hover:bg-[#8C5A3C]/10 transition"
                 >
                   Restablecer todos los filtros
                 </button>
@@ -1382,16 +1383,16 @@ export default function AdminDashboard({
                   return (
                     <div
                       key={photo.id}
-                      className={`group relative flex flex-col justify-between rounded-xl border p-4 transition-all hover:bg-[#16171D] hover:shadow-xl ${
+                      className={`group relative flex flex-col justify-between rounded-xl border p-4 transition-all hover:bg-[#FFFFFF] hover:shadow-xl ${
                         isSelected
-                          ? "border-[#C5A880] bg-[#161720] ring-1 ring-[#C5A880]/50"
-                          : "border-[#202228] bg-[#131418] hover:border-[#C5A880]/40"
+                          ? "border-[#8C5A3C] bg-[#FFFFFF] ring-1 ring-[#8C5A3C]/50"
+                          : "border-[#DDD6C8] bg-[#FAF7F2] hover:border-[#8C5A3C]/40"
                       }`}
                     >
                       <div>
                         {/* Top fila: Miniatura + Info básica */}
                         <div className="flex gap-3.5">
-                          <div className="relative flex h-20 w-24 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#262830] bg-[#0B0C0E] p-1">
+                          <div className="relative flex h-20 w-24 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#DDD6C8] bg-[#F4F0E8] p-1">
                             {/* Checkbox de Selección Múltiple */}
                             <button
                               type="button"
@@ -1401,8 +1402,8 @@ export default function AdminDashboard({
                               }}
                               className={`absolute top-1.5 left-1.5 z-10 flex h-5 w-5 items-center justify-center rounded border transition cursor-pointer ${
                                 isSelected
-                                  ? "bg-[#C5A880] text-[#0B0C0E] border-[#C5A880] shadow"
-                                  : "bg-black/70 border-white/40 text-transparent hover:border-[#C5A880]"
+                                  ? "bg-[#161614] text-[#FAF7F2] border-[#8C5A3C] shadow"
+                                  : "bg-[#121210]/70 border-white/60 text-transparent hover:border-[#8C5A3C]"
                               }`}
                               title={isSelected ? "Deseleccionar" : "Seleccionar"}
                             >
@@ -1428,7 +1429,7 @@ export default function AdminDashboard({
                             )}
                             {photo.featured && (
                               <div
-                                className="absolute top-1 right-1 rounded bg-[#0B0C0E]/80 p-0.5 text-[#C5A880]"
+                                className="absolute top-1 right-1 rounded bg-[#F4F0E8]/80 p-0.5 text-[#8C5A3C]"
                                 title="Destacada en portada"
                               >
                                 <StarIcon className="h-3 w-3" filled />
@@ -1438,19 +1439,19 @@ export default function AdminDashboard({
 
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-1.5 flex-wrap">
-                              <span className="font-mono text-[10px] text-[#C5A880] bg-[#C5A880]/10 px-1.5 py-0.5 rounded">
+                              <span className="font-mono text-[10px] text-[#8C5A3C] bg-[#8C5A3C]/10 px-1.5 py-0.5 rounded">
                                 {photo.id}
                               </span>
-                              <span className="truncate text-[10px] text-[#8E8A81] uppercase tracking-wider">
+                              <span className="truncate text-[10px] text-[#5E5A51] uppercase tracking-wider">
                                 {CATEGORY_METADATA[photo.category]?.title || photo.category}
                               </span>
                             </div>
 
-                            <h3 className="mt-1 truncate font-serif text-base font-medium text-[#EBE7DF]">
+                            <h3 className="mt-1 truncate font-serif text-base font-medium text-[#161614]">
                               {photo.title}
                             </h3>
 
-                            <p className="truncate text-xs text-[#8E8A81]">
+                            <p className="truncate text-xs text-[#5E5A51]">
                               {photo.location || photo.country || "España"} &middot; {photo.year}
                             </p>
 
@@ -1460,14 +1461,14 @@ export default function AdminDashboard({
                                 photoSeriesList.map((s) => (
                                   <span
                                     key={s.slug}
-                                    className="inline-flex items-center gap-1 rounded bg-[#C5A880]/15 border border-[#C5A880]/30 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[#C5A880]"
+                                    className="inline-flex items-center gap-1 rounded bg-[#8C5A3C]/15 border border-[#8C5A3C]/30 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[#8C5A3C]"
                                     title={`En la colección: ${s.title}`}
                                   >
                                     <span>📁 {s.title}</span>
                                   </span>
                                 ))
                               ) : (
-                                <span className="font-mono text-[9px] text-[#716C62]">
+                                <span className="font-mono text-[9px] text-[#6B665D]">
                                   Sin colección
                                 </span>
                               )}
@@ -1477,17 +1478,17 @@ export default function AdminDashboard({
                             {(photo.heroOrder || photo.categoryCover || seriesCover) && (
                               <div className="mt-1.5 flex flex-wrap gap-1">
                                 {photo.heroOrder && (
-                                  <span className="rounded bg-[#C5A880] px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase text-[#0B0C0E]">
+                                  <span className="rounded bg-[#8C5A3C] px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase text-[#FAF7F2]">
                                     Portada 0{photo.heroOrder}
                                   </span>
                                 )}
                                 {photo.categoryCover && (
-                                  <span className="rounded border border-[#C5A880]/40 bg-[#C5A880]/15 px-1.5 py-0.5 font-mono text-[9px] uppercase text-[#C5A880]">
+                                  <span className="rounded border border-[#8C5A3C]/40 bg-[#8C5A3C]/15 px-1.5 py-0.5 font-mono text-[9px] uppercase text-[#8C5A3C]">
                                     Portada Categoría
                                   </span>
                                 )}
                                 {seriesCover && (
-                                  <span className="rounded border border-white/20 bg-white/10 px-1.5 py-0.5 font-mono text-[9px] uppercase text-[#EBE7DF]">
+                                  <span className="rounded border border-white/20 bg-white/10 px-1.5 py-0.5 font-mono text-[9px] uppercase text-[#161614]">
                                     Portada Serie
                                   </span>
                                 )}
@@ -1497,48 +1498,48 @@ export default function AdminDashboard({
                         </div>
 
                         {/* Descripción (oculta en tarjeta minimalista) */}
-                        <p className="mt-3 line-clamp-2 text-xs text-[#A39E93] leading-relaxed">
+                        <p className="mt-3 line-clamp-2 text-xs text-[#5E5A51] leading-relaxed">
                           {photo.description}
                         </p>
 
                         {/* Fila de Precios Fine Art o Archivo */}
                         {photo.prints ? (
-                          <div className="mt-3 flex items-center justify-between rounded-lg border border-[#202228] bg-[#17181E] px-2.5 py-1.5 font-mono text-[11px]">
+                          <div className="mt-3 flex items-center justify-between rounded-lg border border-[#DDD6C8] bg-[#FFFFFF] px-2.5 py-1.5 font-mono text-[11px]">
                             <div className="text-center">
-                              <span className="block text-[9px] text-[#716C62] uppercase">Estudio</span>
-                              <span className="whitespace-nowrap font-semibold text-[#EBE7DF]">{estudioPrice}&nbsp;€</span>
+                              <span className="block text-[9px] text-[#6B665D] uppercase">Estudio</span>
+                              <span className="whitespace-nowrap font-semibold text-[#161614]">{estudioPrice}&nbsp;€</span>
                             </div>
-                            <div className="h-6 w-px bg-[#262830]" />
+                            <div className="h-6 w-px bg-[#DDD6C8]" />
                             <div className="text-center">
-                              <span className="block text-[9px] text-[#716C62] uppercase">Galería</span>
-                              <span className="whitespace-nowrap font-semibold text-[#C5A880]">{galeriaPrice}&nbsp;€</span>
+                              <span className="block text-[9px] text-[#6B665D] uppercase">Galería</span>
+                              <span className="whitespace-nowrap font-semibold text-[#8C5A3C]">{galeriaPrice}&nbsp;€</span>
                             </div>
-                            <div className="h-6 w-px bg-[#262830]" />
+                            <div className="h-6 w-px bg-[#DDD6C8]" />
                             <div className="text-center">
-                              <span className="block text-[9px] text-[#716C62] uppercase">Colección</span>
-                              <span className="whitespace-nowrap font-semibold text-[#EBE7DF]">{coleccionPrice}&nbsp;€</span>
+                              <span className="block text-[9px] text-[#6B665D] uppercase">Colección</span>
+                              <span className="whitespace-nowrap font-semibold text-[#161614]">{coleccionPrice}&nbsp;€</span>
                             </div>
                           </div>
                         ) : (
-                          <div className="mt-3 flex items-center justify-between rounded-lg border border-[#202228] bg-[#131418] px-2.5 py-1.5 font-mono text-[10px] text-[#8E8A81]">
+                          <div className="mt-3 flex items-center justify-between rounded-lg border border-[#DDD6C8] bg-[#FAF7F2] px-2.5 py-1.5 font-mono text-[10px] text-[#5E5A51]">
                             <span className="truncate">
                               Sin venta directa
                             </span>
-                            <span className="shrink-0 ml-1 rounded bg-[#1F2128] px-1.5 py-0.5 text-[#A39E93]">Venta OFF</span>
+                            <span className="shrink-0 ml-1 rounded bg-[#FFFFFF] px-1.5 py-0.5 text-[#5E5A51]">Venta OFF</span>
                           </div>
                         )}
                       </div>
 
                       {/* Acciones y Toggles Rápidos */}
-                      <div className="mt-3.5 pt-3 border-t border-[#1E2026] flex flex-wrap items-center justify-between gap-2">
+                      <div className="mt-3.5 pt-3 border-t border-[#FFFFFF] flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-1.5">
                           <button
                             type="button"
                             onClick={(e) => handleQuickTogglePrints(photo, e)}
                             className={`inline-flex min-h-[38px] items-center rounded-lg px-2.5 py-1.5 text-[10px] font-mono transition cursor-pointer ${
                               photo.prints
-                                ? "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"
-                                : "bg-[#202228] text-[#716C62] border border-transparent"
+                                ? "bg-emerald-50 text-emerald-800 border border-emerald-300"
+                                : "bg-[#DDD6C8] text-[#6B665D] border border-transparent"
                             }`}
                             title="Activar/desactivar venta Fine Art"
                           >
@@ -1550,8 +1551,8 @@ export default function AdminDashboard({
                             onClick={(e) => handleQuickToggleFeatured(photo, e)}
                             className={`inline-flex min-h-[38px] items-center rounded-lg px-2.5 py-1.5 text-[10px] font-mono transition cursor-pointer ${
                               photo.featured
-                                ? "bg-[#C5A880]/20 text-[#C5A880] border border-[#C5A880]/40"
-                                : "bg-[#202228] text-[#716C62] border border-transparent"
+                                ? "bg-[#8C5A3C]/20 text-[#8C5A3C] border border-[#8C5A3C]/40"
+                                : "bg-[#DDD6C8] text-[#6B665D] border border-transparent"
                             }`}
                             title="Destacar en portada principal"
                           >
@@ -1566,7 +1567,7 @@ export default function AdminDashboard({
                           <button
                             type="button"
                             onClick={() => setQuickAssignPhoto(photo)}
-                            className="inline-flex min-h-[38px] items-center gap-1 rounded-lg border border-[#2B2D36] bg-[#16171E] px-2.5 py-1.5 text-xs font-mono text-[#A39E93] hover:border-[#C5A880] hover:text-[#C5A880] transition cursor-pointer"
+                            className="inline-flex min-h-[38px] items-center gap-1 rounded-lg border border-[#DDD6C8] bg-[#FFFFFF] px-2.5 py-1.5 text-xs font-mono text-[#5E5A51] hover:border-[#8C5A3C] hover:text-[#8C5A3C] transition cursor-pointer"
                             title="Gestionar colecciones de esta obra"
                           >
                             <span>📁 Colecciones</span>
@@ -1578,7 +1579,7 @@ export default function AdminDashboard({
                               setIsCreatingNew(false);
                               setEditingPhoto(photo);
                             }}
-                            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#C5A880]/30 bg-[#1A1C22] px-3 py-1.5 text-xs font-medium text-[#C5A880] hover:bg-[#C5A880] hover:text-[#0B0C0E] transition cursor-pointer"
+                            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#8C5A3C]/30 bg-[#FFFFFF] px-3 py-1.5 text-xs font-medium text-[#8C5A3C] hover:bg-[#161614] hover:text-[#FAF7F2] transition cursor-pointer"
                           >
                             <EditIcon className="h-3.5 w-3.5" />
                             <span>Editar</span>
@@ -1590,7 +1591,7 @@ export default function AdminDashboard({
                               e.stopPropagation();
                               setDeletingPhoto(photo);
                             }}
-                            className="inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-lg border border-red-500/25 bg-red-950/20 px-2.5 py-1.5 text-red-300 hover:bg-red-600 hover:border-red-500 hover:text-white transition cursor-pointer"
+                            className="inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-lg border border-red-300 bg-red-50 px-2.5 py-1.5 text-red-700 hover:bg-red-600 hover:border-red-500 hover:text-white transition cursor-pointer"
                             title={`Eliminar "${photo.title}"`}
                             aria-label={`Eliminar "${photo.title}"`}
                           >
@@ -1606,19 +1607,19 @@ export default function AdminDashboard({
 
             {/* Barra Flotante de Acciones en Lote */}
             {selectedPhotoIds.length > 0 && (
-              <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] w-[95vw] max-w-4xl rounded-2xl border border-[#C5A880]/60 bg-[#121316]/95 p-3 sm:p-4 text-[#EBE7DF] shadow-2xl backdrop-blur-xl animate-in fade-in slide-in-from-bottom-4 duration-300">
+              <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] w-[95vw] max-w-4xl rounded-2xl border border-[#8C5A3C]/60 bg-[#FAF7F2]/95 p-3 sm:p-4 text-[#161614] shadow-2xl backdrop-blur-xl animate-in fade-in slide-in-from-bottom-4 duration-300">
                 <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
                   <div className="flex items-center gap-2.5">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#C5A880] font-mono text-xs font-bold text-[#0B0C0E]">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#8C5A3C] font-mono text-xs font-bold text-[#FAF7F2]">
                       {selectedPhotoIds.length}
                     </span>
-                    <span className="font-mono text-xs text-[#EBE7DF]">
+                    <span className="font-mono text-xs text-[#161614]">
                       fotos seleccionadas
                     </span>
                     <button
                       type="button"
                       onClick={() => setSelectedPhotoIds([])}
-                      className="ml-2 font-mono text-xs text-[#8E8A81] hover:text-white transition cursor-pointer underline"
+                      className="ml-2 font-mono text-xs text-[#5E5A51] hover:text-[#161614] transition cursor-pointer underline"
                     >
                       Deseleccionar
                     </button>
@@ -1630,7 +1631,7 @@ export default function AdminDashboard({
                       <select
                         value={bulkTargetSeries}
                         onChange={(e) => setBulkTargetSeries(e.target.value)}
-                        className="rounded-lg border border-[#2E313A] bg-[#181920] px-2.5 py-1.5 font-mono text-xs text-[#EBE7DF] focus:border-[#C5A880] focus:outline-none"
+                        className="rounded-lg border border-[#D5CDBA] bg-[#FFFFFF] px-2.5 py-1.5 font-mono text-xs text-[#161614] focus:border-[#8C5A3C] focus:outline-none"
                       >
                         <option value="">Colección destino…</option>
                         {series.map((s) => (
@@ -1651,7 +1652,7 @@ export default function AdminDashboard({
                           });
                           setBulkTargetSeries("");
                         }}
-                        className="rounded-lg border border-[#C5A880]/50 bg-[#C5A880]/20 px-2.5 py-1.5 font-mono text-xs font-semibold text-[#C5A880] hover:bg-[#C5A880] hover:text-[#0B0C0E] disabled:opacity-40 transition cursor-pointer"
+                        className="rounded-lg border border-[#8C5A3C]/50 bg-[#8C5A3C]/20 px-2.5 py-1.5 font-mono text-xs font-semibold text-[#8C5A3C] hover:bg-[#161614] hover:text-[#FAF7F2] disabled:opacity-40 transition cursor-pointer"
                       >
                         + Asignar
                       </button>
@@ -1662,7 +1663,7 @@ export default function AdminDashboard({
                       <select
                         value={bulkTargetCategory}
                         onChange={(e) => setBulkTargetCategory(e.target.value as PhotoCategory | "")}
-                        className="rounded-lg border border-[#2E313A] bg-[#181920] px-2.5 py-1.5 font-mono text-xs text-[#EBE7DF] focus:border-[#C5A880] focus:outline-none"
+                        className="rounded-lg border border-[#D5CDBA] bg-[#FFFFFF] px-2.5 py-1.5 font-mono text-xs text-[#161614] focus:border-[#8C5A3C] focus:outline-none"
                       >
                         <option value="">Categoría…</option>
                         {PHOTO_CATEGORIES.map((cat) => (
@@ -1683,14 +1684,14 @@ export default function AdminDashboard({
                           });
                           setBulkTargetCategory("");
                         }}
-                        className="rounded-lg border border-[#2E313A] bg-[#181920] px-2.5 py-1.5 font-mono text-xs text-[#A39E93] hover:text-[#EBE7DF] disabled:opacity-40 transition cursor-pointer"
+                        className="rounded-lg border border-[#D5CDBA] bg-[#FFFFFF] px-2.5 py-1.5 font-mono text-xs text-[#5E5A51] hover:text-[#161614] disabled:opacity-40 transition cursor-pointer"
                       >
                         Cambiar
                       </button>
                     </div>
 
                     {/* Venta ON / OFF */}
-                    <div className="flex items-center gap-1 border-l border-[#262830] pl-2">
+                    <div className="flex items-center gap-1 border-l border-[#DDD6C8] pl-2">
                       <button
                         type="button"
                         disabled={isSaving}
@@ -1701,7 +1702,7 @@ export default function AdminDashboard({
                             printsValue: true,
                           })
                         }
-                        className="rounded-lg border border-emerald-500/30 bg-emerald-950/30 px-2 py-1.5 font-mono text-[11px] text-emerald-300 hover:bg-emerald-600 hover:text-white transition cursor-pointer"
+                        className="rounded-lg border border-emerald-300 bg-emerald-50 px-2 py-1.5 font-mono text-[11px] text-emerald-800 hover:bg-emerald-600 hover:text-white transition cursor-pointer"
                         title="Activar venta Fine Art en seleccionadas"
                       >
                         Venta: ON
@@ -1716,7 +1717,7 @@ export default function AdminDashboard({
                             printsValue: false,
                           })
                         }
-                        className="rounded-lg border border-[#2E313A] bg-[#181920] px-2 py-1.5 font-mono text-[11px] text-[#A39E93] hover:text-[#EBE7DF] transition cursor-pointer"
+                        className="rounded-lg border border-[#D5CDBA] bg-[#FFFFFF] px-2 py-1.5 font-mono text-[11px] text-[#5E5A51] hover:text-[#161614] transition cursor-pointer"
                         title="Pausar venta en seleccionadas"
                       >
                         Venta: OFF
@@ -1724,7 +1725,7 @@ export default function AdminDashboard({
                     </div>
 
                     {/* Portada */}
-                    <div className="flex items-center gap-1 border-l border-[#262830] pl-2">
+                    <div className="flex items-center gap-1 border-l border-[#DDD6C8] pl-2">
                       <button
                         type="button"
                         disabled={isSaving}
@@ -1735,7 +1736,7 @@ export default function AdminDashboard({
                             featuredValue: true,
                           })
                         }
-                        className="rounded-lg border border-[#C5A880]/40 bg-[#C5A880]/15 px-2 py-1.5 font-mono text-[11px] text-[#C5A880] hover:bg-[#C5A880] hover:text-[#0B0C0E] transition cursor-pointer"
+                        className="rounded-lg border border-[#8C5A3C]/40 bg-[#8C5A3C]/15 px-2 py-1.5 font-mono text-[11px] text-[#8C5A3C] hover:bg-[#161614] hover:text-[#FAF7F2] transition cursor-pointer"
                         title="Destacar en portada principal"
                       >
                         ★ Portada
@@ -1743,7 +1744,7 @@ export default function AdminDashboard({
                     </div>
 
                     {/* Eliminar en bloque */}
-                    <div className="border-l border-[#262830] pl-2">
+                    <div className="border-l border-[#DDD6C8] pl-2">
                       <button
                         type="button"
                         disabled={isSaving}
@@ -1753,7 +1754,7 @@ export default function AdminDashboard({
                             actionType: "delete",
                           })
                         }
-                        className="rounded-lg border border-red-500/30 bg-red-950/40 px-2 py-1.5 font-mono text-[11px] text-red-300 hover:bg-red-600 hover:text-white transition cursor-pointer"
+                        className="rounded-lg border border-red-300 bg-red-50 px-2 py-1.5 font-mono text-[11px] text-red-700 hover:bg-red-600 hover:text-white transition cursor-pointer"
                         title="Eliminar las fotos seleccionadas"
                       >
                         🗑️ Eliminar
@@ -1823,10 +1824,10 @@ export default function AdminDashboard({
 
       {/* Modal de Confirmación de Eliminación */}
       {deletingPhoto && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-          <div className="w-full max-w-md rounded-2xl border border-red-500/30 bg-[#121316] p-6 text-[#EBE7DF] shadow-2xl">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#121210]/70 backdrop-blur-md">
+          <div className="w-full max-w-md rounded-2xl border border-red-300 bg-[#FAF7F2] p-6 text-[#161614] shadow-2xl">
             <div className="flex items-center gap-3.5">
-              <div className="relative flex h-16 w-20 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#2D3038] bg-[#0B0C0E] p-0.5">
+              <div className="relative flex h-16 w-20 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#D5CDBA] bg-[#F4F0E8] p-0.5">
                 {previewMap[deletingPhoto.id] ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -1846,16 +1847,16 @@ export default function AdminDashboard({
                 )}
               </div>
               <div className="min-w-0">
-                <span className="font-mono text-[10px] uppercase tracking-wider text-red-400">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-red-700">
                   Eliminar fotografía · {deletingPhoto.id}
                 </span>
-                <h3 className="truncate font-serif text-lg font-medium text-[#EBE7DF]">
+                <h3 className="truncate font-serif text-lg font-medium text-[#161614]">
                   {deletingPhoto.title}
                 </h3>
               </div>
             </div>
 
-            <p className="mt-4 text-xs leading-relaxed text-[#A39E93]">
+            <p className="mt-4 text-xs leading-relaxed text-[#5E5A51]">
               ¿Seguro que quieres eliminar esta fotografía? Se quitará del catálogo, de las series y de la web pública (podrás recuperarla con el botón «Deshacer»).
             </p>
 
@@ -1864,7 +1865,7 @@ export default function AdminDashboard({
                 type="button"
                 disabled={isDeleting}
                 onClick={() => setDeletingPhoto(null)}
-                className="min-h-[44px] rounded-lg border border-[#30333C] px-4 text-xs font-medium text-[#A39E93] hover:text-[#EBE7DF] hover:bg-[#1F2127] transition cursor-pointer"
+                className="min-h-[44px] rounded-lg border border-[#D5CDBA] px-4 text-xs font-medium text-[#5E5A51] hover:text-[#161614] hover:bg-[#FFFFFF] transition cursor-pointer"
               >
                 Cancelar
               </button>
@@ -1893,27 +1894,27 @@ export default function AdminDashboard({
 
       {/* Modal de Sincronización y Respaldo */}
       {isSyncModalOpen && (
-        <div className="fixed inset-0 z-[95] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
-          <div className="relative w-full max-w-lg rounded-2xl border border-[#2B2E36] bg-[#121316] p-6 text-[#EBE7DF] shadow-2xl">
-            <div className="flex items-center justify-between border-b border-[#22242B] pb-4">
+        <div className="fixed inset-0 z-[95] flex items-center justify-center p-4 bg-[#121210]/70 backdrop-blur-md animate-fadeIn">
+          <div className="relative w-full max-w-lg rounded-2xl border border-[#DDD6C8] bg-[#FAF7F2] p-6 text-[#161614] shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[#DDD6C8] pb-4">
               <div className="flex items-center gap-2.5">
-                <GitHubIcon className="h-5 w-5 text-[#C5A880]" />
-                <h3 className="font-serif text-lg font-medium text-[#EBE7DF]">
+                <GitHubIcon className="h-5 w-5 text-[#8C5A3C]" />
+                <h3 className="font-serif text-lg font-medium text-[#161614]">
                   Sincronización y Respaldo del Archivo
                 </h3>
               </div>
               <button
                 onClick={() => setIsSyncModalOpen(false)}
-                className="text-[#8E8A81] hover:text-[#EBE7DF] p-1 cursor-pointer"
+                className="text-[#5E5A51] hover:text-[#161614] p-1 cursor-pointer"
               >
                 <CloseIcon className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="mt-4 space-y-4 text-xs text-[#A39E93] leading-relaxed">
+            <div className="mt-4 space-y-4 text-xs text-[#5E5A51] leading-relaxed">
               {githubConfigured ? (
-                <div className="rounded-xl border border-emerald-500/30 bg-emerald-950/20 p-4 text-emerald-200 space-y-1.5">
-                  <span className="block font-mono text-[10px] uppercase tracking-wider text-emerald-400">
+                <div className="rounded-xl border border-emerald-300 bg-emerald-50 p-4 text-emerald-800 space-y-1.5">
+                  <span className="block font-mono text-[10px] uppercase tracking-wider text-emerald-800">
                     ✓ Sincronización Automática Activa
                   </span>
                   <p>
@@ -1921,8 +1922,8 @@ export default function AdminDashboard({
                   </p>
                 </div>
               ) : (
-                <div className="rounded-xl border border-[#252830] bg-[#16171D] p-4 space-y-3">
-                  <span className="block font-mono text-[10px] uppercase tracking-wider text-[#C5A880]">
+                <div className="rounded-xl border border-[#DDD6C8] bg-[#FFFFFF] p-4 space-y-3">
+                  <span className="block font-mono text-[10px] uppercase tracking-wider text-[#8C5A3C]">
                     Sincronización directa con GitHub (Despliegue Vercel)
                   </span>
                   <p>
@@ -1933,22 +1934,22 @@ export default function AdminDashboard({
                     value={githubToken}
                     onChange={(e) => setGithubToken(e.target.value)}
                     placeholder="ghp_xxxxxxxxxxxxxxxxxxxx"
-                    className="w-full rounded-lg border border-[#2D3038] bg-[#121316] px-3 py-2 font-mono text-xs text-[#EBE7DF] focus:border-[#C5A880] focus:outline-none"
+                    className="w-full rounded-lg border border-[#D5CDBA] bg-[#FAF7F2] px-3 py-2 font-mono text-xs text-[#161614] focus:border-[#8C5A3C] focus:outline-none"
                   />
                 </div>
               )}
 
-              <div className="rounded-xl border border-[#252830] bg-[#16171D] p-4 flex items-center justify-between">
+              <div className="rounded-xl border border-[#DDD6C8] bg-[#FFFFFF] p-4 flex items-center justify-between">
                 <div>
-                  <span className="block font-medium text-[#EBE7DF]">Descargar data/works.ts</span>
-                  <span className="text-[11px] text-[#716C62]">
+                  <span className="block font-medium text-[#161614]">Descargar data/works.ts</span>
+                  <span className="text-[11px] text-[#6B665D]">
                     Descarga el archivo TypeScript completo con todas las fotos actualizadas.
                   </span>
                 </div>
                 <a
                   href="/api/admin/export"
                   download="works.ts"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#C5A880]/40 bg-[#C5A880]/10 px-3.5 py-2 text-xs font-medium text-[#C5A880] hover:bg-[#C5A880] hover:text-[#0B0C0E] transition"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#8C5A3C]/40 bg-[#8C5A3C]/10 px-3.5 py-2 text-xs font-medium text-[#8C5A3C] hover:bg-[#161614] hover:text-[#FAF7F2] transition"
                 >
                   <DownloadIcon className="h-3.5 w-3.5" />
                   <span>Descargar</span>
@@ -1960,7 +1961,7 @@ export default function AdminDashboard({
               <button
                 type="button"
                 onClick={() => setIsSyncModalOpen(false)}
-                className="rounded-lg bg-[#1F2127] px-4 py-2 text-xs font-medium text-[#EBE7DF] hover:bg-[#2B2E37] transition cursor-pointer"
+                className="rounded-lg bg-[#FFFFFF] px-4 py-2 text-xs font-medium text-[#161614] hover:bg-[#DDD6C8] transition cursor-pointer"
               >
                 Cerrar
               </button>

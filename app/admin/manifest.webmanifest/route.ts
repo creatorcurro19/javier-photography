@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 export function GET() {
   const manifest = {
     id: "/admin",
-    name: "Estudio Javier Espinosa · Admin",
+    name: "JARAL · Estudio Admin",
     short_name: "J.E. Admin",
     description:
       "App privada de gestión de consultas, pedidos Fine Art, series y catálogo.",
@@ -11,8 +11,8 @@ export function GET() {
     scope: "/admin",
     display: "standalone",
     orientation: "portrait",
-    background_color: "#0B0C0E",
-    theme_color: "#0B0C0E",
+    background_color: "#F4F0E8",
+    theme_color: "#F4F0E8",
     lang: "es",
     icons: [
       {

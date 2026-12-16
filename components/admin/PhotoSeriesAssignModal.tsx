@@ -50,16 +50,16 @@ export default function PhotoSeriesAssignModal({
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-[100] flex items-center justify-center p-3 bg-black/80 backdrop-blur-md"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-3 bg-[#121210]/70 backdrop-blur-md"
     >
-      <div className="relative flex w-full max-w-lg flex-col rounded-2xl border border-[#2B2E36] bg-[#121316] text-[#EBE7DF] shadow-2xl overflow-hidden">
+      <div className="relative flex w-full max-w-lg flex-col rounded-2xl border border-[#DDD6C8] bg-[#FAF7F2] text-[#161614] shadow-2xl overflow-hidden">
         {/* Cabecera */}
-        <div className="flex items-center justify-between border-b border-[#22242B] px-5 py-3.5 bg-[#16171B]">
+        <div className="flex items-center justify-between border-b border-[#DDD6C8] px-5 py-3.5 bg-[#FFFFFF]">
           <div>
-            <span className="font-mono text-[10px] uppercase tracking-wider text-[#C5A880]">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[#8C5A3C]">
               Asignación Rápida a Colecciones
             </span>
-            <h2 className="truncate font-serif text-lg font-medium text-[#EBE7DF]">
+            <h2 className="truncate font-serif text-lg font-medium text-[#161614]">
               {photo.title}
             </h2>
           </div>
@@ -67,15 +67,15 @@ export default function PhotoSeriesAssignModal({
           <button
             type="button"
             onClick={onClose}
-            className="flex h-9 w-9 items-center justify-center rounded-lg text-[#A39E93] hover:bg-[#202228] hover:text-[#EBE7DF] transition cursor-pointer"
+            className="flex h-9 w-9 items-center justify-center rounded-lg text-[#5E5A51] hover:bg-[#DDD6C8] hover:text-[#161614] transition cursor-pointer"
           >
             <CloseIcon className="h-5 w-5" />
           </button>
         </div>
 
         {/* Info de la obra */}
-        <div className="flex items-center gap-3.5 border-b border-[#202227] bg-[#141519] p-4">
-          <div className="relative flex h-14 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#2B2D36] bg-black p-0.5">
+        <div className="flex items-center gap-3.5 border-b border-[#DDD6C8] bg-[#FAF7F2] p-4">
+          <div className="relative flex h-14 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#DDD6C8] bg-[#EAE4D8] p-0.5">
             {imgSrc.startsWith("data:") ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={imgSrc} alt={photo.title} className="max-h-full max-w-full h-auto w-auto object-contain" />
@@ -84,10 +84,10 @@ export default function PhotoSeriesAssignModal({
             )}
           </div>
           <div className="min-w-0 flex-1">
-            <span className="font-mono text-[10px] text-[#C5A880] bg-[#C5A880]/15 px-1.5 py-0.5 rounded">
+            <span className="font-mono text-[10px] text-[#8C5A3C] bg-[#8C5A3C]/15 px-1.5 py-0.5 rounded">
               {photo.id}
             </span>
-            <p className="mt-1 font-mono text-xs text-[#8E8A81]">
+            <p className="mt-1 font-mono text-xs text-[#5E5A51]">
               Categoría: {CATEGORY_METADATA[photo.category]?.title} · {photo.year}
             </p>
           </div>
@@ -95,7 +95,7 @@ export default function PhotoSeriesAssignModal({
 
         {/* Lista de Colecciones con Checkboxes */}
         <form onSubmit={handleSave} className="flex-1 overflow-y-auto p-4 space-y-2">
-          <p className="font-mono text-xs text-[#A39E93] mb-3">
+          <p className="font-mono text-xs text-[#5E5A51] mb-3">
             Marca las colecciones o series a las que debe pertenecer esta fotografía:
           </p>
 
@@ -108,22 +108,22 @@ export default function PhotoSeriesAssignModal({
                 key={s.slug}
                 className={`flex items-center justify-between rounded-xl border p-3 transition cursor-pointer ${
                   isChecked
-                    ? "border-[#C5A880] bg-[#C5A880]/10 text-[#EBE7DF]"
-                    : "border-[#22242C] bg-[#15161C] text-[#A39E93] hover:border-[#2F323D] hover:bg-[#181920]"
+                    ? "border-[#8C5A3C] bg-[#8C5A3C]/10 text-[#161614]"
+                    : "border-[#DDD6C8] bg-[#FAF7F2] text-[#5E5A51] hover:border-[#D5CDBA] hover:bg-[#FFFFFF]"
                 }`}
               >
                 <div className="min-w-0 pr-3">
                   <div className="flex items-center gap-2">
-                    <span className="font-serif text-sm font-medium text-[#EBE7DF]">
+                    <span className="font-serif text-sm font-medium text-[#161614]">
                       {s.title}
                     </span>
                     {isSameCat && (
-                      <span className="rounded bg-[#C5A880]/15 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[#C5A880]">
+                      <span className="rounded bg-[#8C5A3C]/15 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[#8C5A3C]">
                         Misma categoría
                       </span>
                     )}
                   </div>
-                  <p className="mt-0.5 truncate text-[11px] text-[#716C62]">
+                  <p className="mt-0.5 truncate text-[11px] text-[#6B665D]">
                     {s.photoIds.length} obras · {CATEGORY_METADATA[s.category]?.title}
                   </p>
                 </div>
@@ -132,14 +132,14 @@ export default function PhotoSeriesAssignModal({
                   type="checkbox"
                   checked={isChecked}
                   onChange={() => toggleSlug(s.slug)}
-                  className="h-4 w-4 rounded border-[#383A43] bg-[#1A1C22] text-[#C5A880] focus:ring-0 cursor-pointer"
+                  className="h-4 w-4 rounded border-[#D5CDBA] bg-[#FFFFFF] text-[#8C5A3C] focus:ring-0 cursor-pointer"
                 />
               </label>
             );
           })}
 
-          <div className="pt-3 border-t border-[#202227] flex items-center justify-between gap-2 mt-4">
-            <span className="font-mono text-xs text-[#8E8A81]">
+          <div className="pt-3 border-t border-[#DDD6C8] flex items-center justify-between gap-2 mt-4">
+            <span className="font-mono text-xs text-[#5E5A51]">
               Asignada a {selectedSlugs.length} colección(es)
             </span>
 
@@ -147,14 +147,14 @@ export default function PhotoSeriesAssignModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-lg border border-[#2D3038] bg-[#181920] px-3 py-1.5 font-mono text-xs text-[#A39E93] hover:text-[#EBE7DF] transition cursor-pointer"
+                className="rounded-lg border border-[#D5CDBA] bg-[#FFFFFF] px-3 py-1.5 font-mono text-xs text-[#5E5A51] hover:text-[#161614] transition cursor-pointer"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
                 disabled={isSaving}
-                className="flex items-center gap-1.5 rounded-lg border border-[#C5A880]/60 bg-[#C5A880] px-4 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#0B0C0E] hover:opacity-95 disabled:opacity-50 transition cursor-pointer"
+                className="flex items-center gap-1.5 rounded-lg border border-[#8C5A3C]/60 bg-[#161614] px-4 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#FAF7F2] hover:bg-[#8C5A3C] hover:opacity-95 disabled:opacity-50 transition cursor-pointer"
               >
                 <CheckIcon className="h-3.5 w-3.5" />
                 <span>{isSaving ? "Guardando…" : "Guardar"}</span>

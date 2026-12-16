@@ -204,8 +204,8 @@ export default function AdminPortal({
     return (
       <div className="flex min-h-[70vh] items-center justify-center">
         <div className="flex flex-col items-center gap-3">
-          <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#C5A880] border-t-transparent" />
-          <span className="font-mono text-xs uppercase tracking-widest text-[#A39E93]">
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#8C5A3C] border-t-transparent" />
+          <span className="font-mono text-xs uppercase tracking-widest text-[#5E5A51]">
             Comprobando credenciales...
           </span>
         </div>
@@ -220,7 +220,7 @@ export default function AdminPortal({
   return (
     <div>
       {loadingWorks && (
-        <div className="fixed bottom-20 right-4 md:bottom-4 z-50 rounded-lg border border-[#C5A880]/30 bg-[#16171B] px-3 py-1.5 font-mono text-[11px] text-[#C5A880] shadow-lg">
+        <div className="fixed bottom-20 right-4 md:bottom-4 z-50 rounded-lg border border-[#8C5A3C]/30 bg-[#FFFFFF] px-3 py-1.5 font-mono text-[11px] text-[#8C5A3C] shadow-lg">
           Sincronizando archivo...
         </div>
       )}

@@ -28,8 +28,8 @@ const DISCIPLINE_BY_CATEGORY: Record<PhotoCategory, string> = {
 };
 
 const inputClass =
-  "w-full rounded-lg border border-[#2D3036] bg-[#17181D] px-3.5 py-2.5 text-sm text-[#EBE7DF] placeholder-[#5E5A53] focus:border-[#C5A880] focus:outline-none";
-const labelClass = "block text-xs font-mono uppercase tracking-wider text-[#A39E93] mb-1";
+  "w-full rounded-lg border border-[#D5CDBA] bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#161614] placeholder-[#6B665D] focus:border-[#8C5A3C] focus:outline-none";
+const labelClass = "block text-xs font-mono uppercase tracking-wider text-[#5E5A51] mb-1";
 
 export default function SeriesManagerSection({
   series,
@@ -172,7 +172,7 @@ export default function SeriesManagerSection({
       <button
         type="button"
         onClick={openCreateNewSeries}
-        className="flex w-full items-center justify-center gap-2.5 rounded-2xl border border-[#C5A880]/50 bg-gradient-to-r from-[#C5A880] to-[#A88C64] px-6 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#0B0C0E] shadow-xl shadow-[#C5A880]/10 transition hover:opacity-95 cursor-pointer"
+        className="flex w-full items-center justify-center gap-2.5 rounded-2xl bg-[#161614] hover:bg-[#8C5A3C] px-6 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#FAF7F2] shadow-xl shadow-[#8C5A3C]/10 transition hover:opacity-95 cursor-pointer"
       >
         <PlusIcon className="h-5 w-5" />
         <span>Crear nueva serie monográfica</span>
@@ -191,11 +191,11 @@ export default function SeriesManagerSection({
           return (
             <div
               key={s.slug}
-              className="flex flex-col justify-between rounded-xl border border-[#202228] bg-[#131418] p-4 transition hover:border-[#C5A880]/40"
+              className="flex flex-col justify-between rounded-xl border border-[#DDD6C8] bg-[#FAF7F2] p-4 transition hover:border-[#8C5A3C]/40"
             >
               <div>
                 <div className="flex gap-4">
-                  <div className="relative flex h-24 w-28 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#262830] bg-[#0B0C0E] p-1">
+                  <div className="relative flex h-24 w-28 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#DDD6C8] bg-[#F4F0E8] p-1">
                     {coverSrc && coverSrc.startsWith("data:") ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
@@ -217,33 +217,33 @@ export default function SeriesManagerSection({
 
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="rounded bg-[#C5A880]/15 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#C5A880]">
+                      <span className="rounded bg-[#8C5A3C]/15 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#8C5A3C]">
                         {s.discipline}
                       </span>
-                      <span className="font-mono text-[10px] text-[#8E8A81]">
+                      <span className="font-mono text-[10px] text-[#5E5A51]">
                         {CATEGORY_METADATA[s.category]?.title} · {resolvedPhotos.length} fotos
                       </span>
                     </div>
-                    <h3 className="mt-1 font-serif text-lg font-medium text-[#EBE7DF]">
+                    <h3 className="mt-1 font-serif text-lg font-medium text-[#161614]">
                       {s.title}
                     </h3>
-                    <p className="mt-0.5 text-xs text-[#A39E93] line-clamp-2">
+                    <p className="mt-0.5 text-xs text-[#5E5A51] line-clamp-2">
                       {s.subtitle}
                     </p>
                   </div>
                 </div>
 
-                <p className="mt-3 text-xs text-[#8E8A81] line-clamp-2 leading-relaxed">
+                <p className="mt-3 text-xs text-[#5E5A51] line-clamp-2 leading-relaxed">
                   {s.description}
                 </p>
               </div>
 
-              <div className="mt-4 flex items-center justify-between border-t border-[#1E2026] pt-3 gap-2">
+              <div className="mt-4 flex items-center justify-between border-t border-[#FFFFFF] pt-3 gap-2">
                 <a
                   href={`/projects/${s.slug}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs text-[#A39E93] hover:text-[#EBE7DF] transition"
+                  className="inline-flex items-center gap-1.5 text-xs text-[#5E5A51] hover:text-[#161614] transition"
                 >
                   <span>Ver serie</span>
                   <ExternalLinkIcon className="h-3.5 w-3.5" />
@@ -253,7 +253,7 @@ export default function SeriesManagerSection({
                   <button
                     type="button"
                     onClick={() => openEditor(s)}
-                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#C5A880]/30 bg-[#1A1C22] px-3.5 py-1.5 text-xs font-medium text-[#C5A880] hover:bg-[#C5A880] hover:text-[#0B0C0E] transition cursor-pointer"
+                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#8C5A3C]/30 bg-[#FFFFFF] px-3.5 py-1.5 text-xs font-medium text-[#8C5A3C] hover:bg-[#161614] hover:text-[#FAF7F2] transition cursor-pointer"
                   >
                     <EditIcon className="h-3.5 w-3.5" />
                     <span>Editar serie</span>
@@ -262,7 +262,7 @@ export default function SeriesManagerSection({
                   <button
                     type="button"
                     onClick={() => setDeletingSeries(s)}
-                    className="inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-lg border border-red-500/25 bg-red-950/20 px-2.5 py-1.5 text-red-300 hover:bg-red-600 hover:border-red-500 hover:text-white transition cursor-pointer"
+                    className="inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-lg border border-red-300 bg-red-50 px-2.5 py-1.5 text-red-700 hover:bg-red-600 hover:border-red-500 hover:text-white transition cursor-pointer"
                     title={`Eliminar serie "${s.title}"`}
                   >
                     <TrashIcon className="h-4 w-4" />
@@ -275,13 +275,13 @@ export default function SeriesManagerSection({
       </div>
 
       {/* Resumen en vivo de Sets Curados de Pared (Dípticos y Trípticos −15 %) */}
-      <div className="rounded-2xl border border-[#24262E] bg-[#131418] p-4 sm:p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#202228] pb-3">
+      <div className="rounded-2xl border border-[#DDD6C8] bg-[#FAF7F2] p-4 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DDD6C8] pb-3">
           <div>
-            <span className="font-mono text-[10px] uppercase tracking-wider text-[#C5A880]">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[#8C5A3C]">
               Pack Coleccionista −15 % · Validado por check:sets
             </span>
-            <h3 className="mt-0.5 font-serif text-lg text-[#EBE7DF]">
+            <h3 className="mt-0.5 font-serif text-lg text-[#161614]">
               Sets Curados de Pared Activos ({CURATED_WALL_SETS.length})
             </h3>
           </div>
@@ -289,7 +289,7 @@ export default function SeriesManagerSection({
             href="/prints#sets"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#C5A880]/40 bg-[#181920] px-3 py-1.5 text-xs text-[#C5A880] hover:bg-[#C5A880] hover:text-[#0B0C0E] transition"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#8C5A3C]/40 bg-[#FFFFFF] px-3 py-1.5 text-xs text-[#8C5A3C] hover:bg-[#161614] hover:text-[#FAF7F2] transition"
           >
             <span>Ver en tienda</span>
             <ExternalLinkIcon className="h-3.5 w-3.5" />
@@ -312,14 +312,14 @@ export default function SeriesManagerSection({
             return (
               <div
                 key={set.id}
-                className="flex flex-col justify-between rounded-xl border border-[#202228] bg-[#17181E] p-3.5"
+                className="flex flex-col justify-between rounded-xl border border-[#DDD6C8] bg-[#FFFFFF] p-3.5"
               >
                 <div>
                   <div className="flex items-center gap-1.5 mb-2.5">
                     {setWorks.map((w) => (
                       <div
                         key={w.id}
-                        className="relative h-14 flex-1 overflow-hidden rounded border border-[#262830] bg-[#0B0C0E]"
+                        className="relative h-14 flex-1 overflow-hidden rounded border border-[#DDD6C8] bg-[#F4F0E8]"
                       >
                         <Image
                           src={w.image}
@@ -331,29 +331,29 @@ export default function SeriesManagerSection({
                       </div>
                     ))}
                   </div>
-                  <div className="flex items-center justify-between gap-2 text-[10px] font-mono text-[#8E8A81]">
-                    <span className="uppercase text-[#C5A880]">
+                  <div className="flex items-center justify-between gap-2 text-[10px] font-mono text-[#5E5A51]">
+                    <span className="uppercase text-[#8C5A3C]">
                       {set.kind === "triptych" ? "Tríptico" : "Díptico"} · {setWorks.length} obras
                     </span>
                     <span>{roomSpec?.labelEs ?? set.defaultRoom}</span>
                   </div>
-                  <h4 className="mt-1 font-serif text-sm font-medium text-[#EBE7DF]">
+                  <h4 className="mt-1 font-serif text-sm font-medium text-[#161614]">
                     {set.titleEs}
                   </h4>
-                  <p className="mt-1 text-[11px] text-[#8E8A81]">
+                  <p className="mt-1 text-[11px] text-[#5E5A51]">
                     {setWorks.map((w) => w.title).join(" · ")}
                   </p>
                 </div>
 
-                <div className="mt-3 flex items-center justify-between border-t border-[#22242C] pt-2.5 text-[10px] font-mono">
-                  <span className="text-[#A39E93]">
+                <div className="mt-3 flex items-center justify-between border-t border-[#DDD6C8] pt-2.5 text-[10px] font-mono">
+                  <span className="text-[#5E5A51]">
                     {isMaxGaleria ? "Hasta Galería (50×70)" : "Hasta Gran Colección"}
                   </span>
                   <a
                     href={`/prints#${set.id}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-[#C5A880] hover:underline"
+                    className="inline-flex items-center gap-1 text-[#8C5A3C] hover:underline"
                   >
                     <span>Abrir</span>
                     <ExternalLinkIcon className="h-3 w-3" />
@@ -367,21 +367,21 @@ export default function SeriesManagerSection({
 
       {/* Modal Editor / Creador de Serie */}
       {editing && (
-        <div className="fixed inset-0 z-[90] flex items-center justify-center p-2 sm:p-4 bg-black/80 backdrop-blur-md">
-          <div className="relative flex max-h-[94vh] w-full max-w-4xl flex-col rounded-2xl border border-[#2B2E36] bg-[#121316] text-[#EBE7DF] shadow-2xl overflow-hidden">
-            <div className="flex items-center justify-between border-b border-[#22242B] px-4 py-3.5 sm:px-6 bg-[#16171B]">
+        <div className="fixed inset-0 z-[90] flex items-center justify-center p-2 sm:p-4 bg-[#121210]/70 backdrop-blur-md">
+          <div className="relative flex max-h-[94vh] w-full max-w-4xl flex-col rounded-2xl border border-[#DDD6C8] bg-[#FAF7F2] text-[#161614] shadow-2xl overflow-hidden">
+            <div className="flex items-center justify-between border-b border-[#DDD6C8] px-4 py-3.5 sm:px-6 bg-[#FFFFFF]">
               <div>
-                <span className="font-mono text-[10px] uppercase tracking-wider text-[#C5A880]">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-[#8C5A3C]">
                   {isNewSeries ? "Nueva Serie Monográfica" : `Editar Serie · ${editing.slug}`}
                 </span>
-                <h2 className="font-serif text-lg sm:text-xl font-medium text-[#EBE7DF]">
+                <h2 className="font-serif text-lg sm:text-xl font-medium text-[#161614]">
                   {editing.title || "Crear nueva serie"}
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={() => setEditing(null)}
-                className="flex h-11 w-11 items-center justify-center rounded-lg text-[#A39E93] hover:bg-[#202228] hover:text-[#EBE7DF] transition cursor-pointer"
+                className="flex h-11 w-11 items-center justify-center rounded-lg text-[#5E5A51] hover:bg-[#DDD6C8] hover:text-[#161614] transition cursor-pointer"
               >
                 <CloseIcon className="h-5 w-5" />
               </button>
@@ -483,9 +483,9 @@ export default function SeriesManagerSection({
               </div>
 
               {/* Fotografías de la serie: orden y elección de portada */}
-              <div className="rounded-xl border border-[#24262E] bg-[#15161B] p-4 space-y-3">
+              <div className="rounded-xl border border-[#DDD6C8] bg-[#FAF7F2] p-4 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono text-xs uppercase tracking-wider text-[#C5A880]">
+                  <span className="font-mono text-xs uppercase tracking-wider text-[#8C5A3C]">
                     Fotografías en esta serie ({editing.photoIds.length}) · Orden y Portada
                   </span>
 
@@ -493,7 +493,7 @@ export default function SeriesManagerSection({
                     <button
                       type="button"
                       onClick={() => setIsPickerOpen(true)}
-                      className="flex items-center gap-1.5 rounded-lg border border-[#C5A880]/60 bg-[#C5A880]/15 px-3 py-1.5 font-mono text-xs text-[#C5A880] hover:bg-[#C5A880] hover:text-[#0B0C0E] transition cursor-pointer"
+                      className="flex items-center gap-1.5 rounded-lg border border-[#8C5A3C]/60 bg-[#8C5A3C]/15 px-3 py-1.5 font-mono text-xs text-[#8C5A3C] hover:bg-[#161614] hover:text-[#FAF7F2] transition cursor-pointer"
                     >
                       <span>🖼️ Seleccionar fotos visualmente ({editing.photoIds.length})</span>
                     </button>
@@ -504,7 +504,7 @@ export default function SeriesManagerSection({
                         onChange={(e) => {
                           if (e.target.value) addPhotoToSeries(e.target.value);
                         }}
-                        className="rounded-lg border border-[#2D3036] bg-[#1A1C22] px-3 py-1.5 text-xs text-[#EBE7DF]"
+                        className="rounded-lg border border-[#D5CDBA] bg-[#FFFFFF] px-3 py-1.5 text-xs text-[#161614]"
                       >
                         <option value="">+ Añadir por ID…</option>
                         {candidatePhotosToAdd.map((w) => (
@@ -518,7 +518,7 @@ export default function SeriesManagerSection({
                 </div>
 
                 {editing.photoIds.length === 0 ? (
-                  <p className="py-4 text-center text-xs text-[#8E8A81]">
+                  <p className="py-4 text-center text-xs text-[#5E5A51]">
                     Usa el desplegable de arriba para añadir fotografías a esta serie.
                   </p>
                 ) : (
@@ -532,13 +532,13 @@ export default function SeriesManagerSection({
                       return (
                         <div
                           key={w.id}
-                          className="flex items-center justify-between gap-3 rounded-lg border border-[#25272F] bg-[#191B21] p-2.5"
+                          className="flex items-center justify-between gap-3 rounded-lg border border-[#DDD6C8] bg-[#FFFFFF] p-2.5"
                         >
                           <div className="flex items-center gap-3 min-w-0">
-                            <span className="font-mono text-xs text-[#8E8A81] w-5">
+                            <span className="font-mono text-xs text-[#5E5A51] w-5">
                               {idx + 1}.
                             </span>
-                            <div className="relative flex h-12 w-14 flex-shrink-0 items-center justify-center overflow-hidden rounded border border-[#2D3038] bg-[#0B0C0E] p-0.5">
+                            <div className="relative flex h-12 w-14 flex-shrink-0 items-center justify-center overflow-hidden rounded border border-[#D5CDBA] bg-[#F4F0E8] p-0.5">
                               {thumbSrc.startsWith("data:") ? (
                                 // eslint-disable-next-line @next/next/no-img-element
                                 <img
@@ -558,10 +558,10 @@ export default function SeriesManagerSection({
                               )}
                             </div>
                             <div className="min-w-0">
-                              <span className="font-mono text-[10px] text-[#C5A880]">
+                              <span className="font-mono text-[10px] text-[#8C5A3C]">
                                 {w.id}
                               </span>
-                              <p className="truncate text-xs font-medium text-[#EBE7DF]">
+                              <p className="truncate text-xs font-medium text-[#161614]">
                                 {w.title}
                               </p>
                             </div>
@@ -573,8 +573,8 @@ export default function SeriesManagerSection({
                               onClick={() => setField("coverImage", w.image)}
                               className={`rounded-md px-2.5 py-1 font-mono text-[10px] transition cursor-pointer ${
                                 isCover
-                                  ? "bg-[#C5A880] text-[#0B0C0E] font-semibold"
-                                  : "border border-[#2E313A] bg-[#131419] text-[#A39E93] hover:border-[#C5A880]"
+                                  ? "bg-[#161614] text-[#FAF7F2] font-semibold"
+                                  : "border border-[#D5CDBA] bg-[#FAF7F2] text-[#5E5A51] hover:border-[#8C5A3C]"
                               }`}
                             >
                               {isCover ? "★ Portada" : "Hacer portada"}
@@ -584,7 +584,7 @@ export default function SeriesManagerSection({
                               type="button"
                               disabled={idx === 0}
                               onClick={() => movePhotoInSeries(idx, -1)}
-                              className="h-8 w-8 rounded border border-[#2E313A] bg-[#131419] font-mono text-xs text-[#EBE7DF] disabled:opacity-30 cursor-pointer"
+                              className="h-8 w-8 rounded border border-[#D5CDBA] bg-[#FAF7F2] font-mono text-xs text-[#161614] disabled:opacity-30 cursor-pointer"
                               title="Subir posición"
                             >
                               ↑
@@ -593,7 +593,7 @@ export default function SeriesManagerSection({
                               type="button"
                               disabled={idx === editing.photoIds.length - 1}
                               onClick={() => movePhotoInSeries(idx, 1)}
-                              className="h-8 w-8 rounded border border-[#2E313A] bg-[#131419] font-mono text-xs text-[#EBE7DF] disabled:opacity-30 cursor-pointer"
+                              className="h-8 w-8 rounded border border-[#D5CDBA] bg-[#FAF7F2] font-mono text-xs text-[#161614] disabled:opacity-30 cursor-pointer"
                               title="Bajar posición"
                             >
                               ↓
@@ -601,7 +601,7 @@ export default function SeriesManagerSection({
                             <button
                               type="button"
                               onClick={() => removePhotoFromSeries(w.id)}
-                              className="inline-flex h-8 w-8 items-center justify-center rounded border border-red-500/25 bg-red-950/20 text-red-300 hover:bg-red-600 hover:text-white transition cursor-pointer"
+                              className="inline-flex h-8 w-8 items-center justify-center rounded border border-red-300 bg-red-50 text-red-700 hover:bg-red-600 hover:text-white transition cursor-pointer"
                               title="Quitar de esta serie"
                             >
                               <TrashIcon className="h-3.5 w-3.5" />
@@ -614,12 +614,12 @@ export default function SeriesManagerSection({
                 )}
               </div>
 
-              <div className="sticky bottom-0 -mx-4 -mb-5 sm:-mx-6 flex items-center justify-between gap-2 border-t border-[#25272F] bg-[#16171B]/95 p-4 backdrop-blur-md">
+              <div className="sticky bottom-0 -mx-4 -mb-5 sm:-mx-6 flex items-center justify-between gap-2 border-t border-[#DDD6C8] bg-[#FFFFFF]/95 p-4 backdrop-blur-md">
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => setEditing(null)}
-                    className="min-h-[44px] rounded-lg border border-[#30333C] px-4 text-xs font-medium text-[#A39E93] hover:text-[#EBE7DF] transition cursor-pointer"
+                    className="min-h-[44px] rounded-lg border border-[#D5CDBA] px-4 text-xs font-medium text-[#5E5A51] hover:text-[#161614] transition cursor-pointer"
                   >
                     Cancelar
                   </button>
@@ -627,7 +627,7 @@ export default function SeriesManagerSection({
                     <button
                       type="button"
                       onClick={() => setDeletingSeries(editing)}
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-red-500/30 bg-red-950/20 px-3.5 text-xs font-medium text-red-300 hover:bg-red-950/50 transition cursor-pointer"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-red-300 bg-red-50 px-3.5 text-xs font-medium text-red-700 hover:bg-red-50 transition cursor-pointer"
                     >
                       <TrashIcon className="h-4 w-4" />
                       <span>Eliminar serie</span>
@@ -637,9 +637,9 @@ export default function SeriesManagerSection({
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-gradient-to-r from-[#C5A880] to-[#A88C64] px-5 text-xs font-semibold uppercase tracking-wider text-[#0B0C0E] hover:opacity-90 disabled:opacity-50 transition cursor-pointer"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#161614] hover:bg-[#8C5A3C] px-5 text-xs font-semibold uppercase tracking-wider text-[#FAF7F2] hover:opacity-90 disabled:opacity-50 transition cursor-pointer"
                 >
-                  <CheckIcon className="h-4 w-4 text-[#0B0C0E]" />
+                  <CheckIcon className="h-4 w-4 text-[#161614]" />
                   <span>
                     {isSaving
                       ? "Guardando…"
@@ -682,22 +682,22 @@ export default function SeriesManagerSection({
 
       {/* Confirmación de eliminación de Serie */}
       {deletingSeries && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-          <div className="w-full max-w-md rounded-2xl border border-red-500/30 bg-[#121316] p-6 text-[#EBE7DF] shadow-2xl">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-red-400">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#121210]/70 backdrop-blur-md">
+          <div className="w-full max-w-md rounded-2xl border border-red-300 bg-[#FAF7F2] p-6 text-[#161614] shadow-2xl">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-red-700">
               Eliminar Serie Monográfica
             </span>
-            <h3 className="mt-1 font-serif text-lg font-medium text-[#EBE7DF]">
+            <h3 className="mt-1 font-serif text-lg font-medium text-[#161614]">
               {deletingSeries.title}
             </h3>
-            <p className="mt-3 text-xs leading-relaxed text-[#A39E93]">
+            <p className="mt-3 text-xs leading-relaxed text-[#5E5A51]">
               ¿Seguro que quieres eliminar esta serie? Todas las fotografías que contiene seguirán intactas en el catálogo general, solo se eliminará la agrupación de la serie.
             </p>
             <div className="mt-6 flex items-center justify-end gap-2.5">
               <button
                 type="button"
                 onClick={() => setDeletingSeries(null)}
-                className="min-h-[44px] rounded-lg border border-[#30333C] px-4 text-xs font-medium text-[#A39E93] hover:text-[#EBE7DF] transition cursor-pointer"
+                className="min-h-[44px] rounded-lg border border-[#D5CDBA] px-4 text-xs font-medium text-[#5E5A51] hover:text-[#161614] transition cursor-pointer"
               >
                 Cancelar
               </button>

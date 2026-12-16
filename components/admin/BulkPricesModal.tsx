@@ -23,8 +23,8 @@ interface BulkPricesModalProps {
 }
 
 const inputClass =
-  "w-full rounded-lg border border-[#2D3036] bg-[#17181D] px-3.5 py-2.5 text-sm text-[#EBE7DF] placeholder-[#5E5A53] focus:border-[#C5A880] focus:outline-none";
-const labelClass = "block text-xs font-mono uppercase tracking-wider text-[#A39E93] mb-1";
+  "w-full rounded-lg border border-[#D5CDBA] bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#161614] placeholder-[#6B665D] focus:border-[#8C5A3C] focus:outline-none";
+const labelClass = "block text-xs font-mono uppercase tracking-wider text-[#5E5A51] mb-1";
 
 export default function BulkPricesModal({
   works,
@@ -67,21 +67,21 @@ export default function BulkPricesModal({
   };
 
   return (
-    <div className="fixed inset-0 z-[90] flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md">
-      <div className="relative w-full max-w-lg rounded-2xl border border-[#2B2E36] bg-[#121316] text-[#EBE7DF] shadow-2xl overflow-hidden">
-        <div className="flex items-center justify-between border-b border-[#22242B] px-5 py-4 bg-[#16171B]">
+    <div className="fixed inset-0 z-[90] flex items-center justify-center p-3 sm:p-4 bg-[#121210]/70 backdrop-blur-md">
+      <div className="relative w-full max-w-lg rounded-2xl border border-[#DDD6C8] bg-[#FAF7F2] text-[#161614] shadow-2xl overflow-hidden">
+        <div className="flex items-center justify-between border-b border-[#DDD6C8] px-5 py-4 bg-[#FFFFFF]">
           <div>
-            <span className="font-mono text-[10px] uppercase tracking-wider text-[#C5A880]">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[#8C5A3C]">
               Edición Masiva de Tarifas Fine Art
             </span>
-            <h2 className="font-serif text-lg font-medium text-[#EBE7DF]">
+            <h2 className="font-serif text-lg font-medium text-[#161614]">
               Ajustar precios en bloque
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="flex h-10 w-10 items-center justify-center rounded-lg text-[#A39E93] hover:bg-[#202228] hover:text-[#EBE7DF] transition cursor-pointer"
+            className="flex h-10 w-10 items-center justify-center rounded-lg text-[#5E5A51] hover:bg-[#DDD6C8] hover:text-[#161614] transition cursor-pointer"
           >
             <CloseIcon className="h-5 w-5" />
           </button>
@@ -107,14 +107,14 @@ export default function BulkPricesModal({
             </select>
           </div>
 
-          <div className="grid grid-cols-2 gap-2 rounded-xl border border-[#24262E] bg-[#16171C] p-1.5">
+          <div className="grid grid-cols-2 gap-2 rounded-xl border border-[#DDD6C8] bg-[#FFFFFF] p-1.5">
             <button
               type="button"
               onClick={() => setMode("set")}
               className={`rounded-lg py-2 text-xs font-medium transition cursor-pointer ${
                 mode === "set"
-                  ? "bg-[#C5A880] text-[#0B0C0E] font-semibold"
-                  : "text-[#A39E93] hover:text-[#EBE7DF]"
+                  ? "bg-[#161614] text-[#FAF7F2] font-semibold"
+                  : "text-[#5E5A51] hover:text-[#FAF7F2]"
               }`}
             >
               Fijar precios exactos
@@ -124,8 +124,8 @@ export default function BulkPricesModal({
               onClick={() => setMode("delta")}
               className={`rounded-lg py-2 text-xs font-medium transition cursor-pointer ${
                 mode === "delta"
-                  ? "bg-[#C5A880] text-[#0B0C0E] font-semibold"
-                  : "text-[#A39E93] hover:text-[#EBE7DF]"
+                  ? "bg-[#161614] text-[#FAF7F2] font-semibold"
+                  : "text-[#5E5A51] hover:text-[#FAF7F2]"
               }`}
             >
               Subir / bajar importe (±€)
@@ -133,7 +133,7 @@ export default function BulkPricesModal({
           </div>
 
           {mode === "set" ? (
-            <div className="space-y-3 rounded-xl border border-[#24262E] bg-[#15161B] p-4">
+            <div className="space-y-3 rounded-xl border border-[#DDD6C8] bg-[#FAF7F2] p-4">
               <div className="grid grid-cols-3 gap-3">
                 <div>
                   <label className={labelClass}>Estudio (€)</label>
@@ -182,7 +182,7 @@ export default function BulkPricesModal({
               </div>
             </div>
           ) : (
-            <div className="space-y-3 rounded-xl border border-[#24262E] bg-[#15161B] p-4">
+            <div className="space-y-3 rounded-xl border border-[#DDD6C8] bg-[#FAF7F2] p-4">
               <label className={labelClass}>
                 Importe en euros a sumar o restar a cada formato (ej. 15 o -10)
               </label>
@@ -201,8 +201,8 @@ export default function BulkPricesModal({
                     onClick={() => setDeltaAmount(v)}
                     className={`rounded-lg border px-2.5 py-1 font-mono text-xs transition cursor-pointer ${
                       deltaAmount === v
-                        ? "border-[#C5A880] bg-[#C5A880]/20 text-[#C5A880]"
-                        : "border-[#2D3038] bg-[#191B21] text-[#A39E93] hover:text-[#EBE7DF]"
+                        ? "border-[#8C5A3C] bg-[#8C5A3C]/20 text-[#8C5A3C]"
+                        : "border-[#D5CDBA] bg-[#FFFFFF] text-[#5E5A51] hover:text-[#161614]"
                     }`}
                   >
                     {v > 0 ? `+${v} €` : `${v} €`}
@@ -225,27 +225,27 @@ export default function BulkPricesModal({
             </select>
           </div>
 
-          <div className="flex items-center justify-end gap-2.5 border-t border-[#22242B] pt-4">
+          <div className="flex items-center justify-end gap-2.5 border-t border-[#DDD6C8] pt-4">
             <button
               type="button"
               onClick={onClose}
-              className="min-h-[44px] rounded-lg border border-[#30333C] px-4 text-xs font-medium text-[#A39E93] hover:text-[#EBE7DF] transition cursor-pointer"
+              className="min-h-[44px] rounded-lg border border-[#D5CDBA] px-4 text-xs font-medium text-[#5E5A51] hover:text-[#161614] transition cursor-pointer"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={isSaving || targetCount === 0}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-gradient-to-r from-[#C5A880] to-[#A88C64] px-5 text-xs font-semibold uppercase tracking-wider text-[#0B0C0E] hover:opacity-90 disabled:opacity-50 transition cursor-pointer"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#161614] hover:bg-[#8C5A3C] px-5 text-xs font-semibold uppercase tracking-wider text-[#FAF7F2] hover:opacity-90 disabled:opacity-50 transition cursor-pointer"
             >
               {isSaving ? (
                 <>
-                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#0B0C0E] border-t-transparent" />
+                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#DDD6C8] border-t-transparent" />
                   <span>Aplicando…</span>
                 </>
               ) : (
                 <>
-                  <CheckIcon className="h-4 w-4 text-[#0B0C0E]" />
+                  <CheckIcon className="h-4 w-4 text-[#161614]" />
                   <span>Aplicar a {targetCount} obras</span>
                 </>
               )}

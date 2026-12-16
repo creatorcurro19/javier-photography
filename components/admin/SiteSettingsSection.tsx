@@ -21,9 +21,9 @@ interface SiteSettingsSectionProps {
 }
 
 const inputClass =
-  "w-full rounded-xl border border-[#2D3036] bg-[#17181D] px-3.5 py-2.5 text-sm text-[#EBE7DF] placeholder-[#5E5A53] focus:border-[#C5A880] focus:outline-none";
+  "w-full rounded-xl border border-[#D5CDBA] bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#161614] placeholder-[#6B665D] focus:border-[#8C5A3C] focus:outline-none";
 const labelClass =
-  "block text-[11px] font-mono uppercase tracking-wider text-[#A39E93] mb-1.5";
+  "block text-[11px] font-mono uppercase tracking-wider text-[#5E5A51] mb-1.5";
 
 export default function SiteSettingsSection({
   initialSettings,
@@ -76,62 +76,62 @@ export default function SiteSettingsSection({
         <button
           type="button"
           onClick={() => onOpenSection("cuaderno")}
-          className="flex items-center justify-between gap-3 rounded-2xl border border-[#262832] bg-[#14151A] p-4 text-left hover:border-[#C5A880]/50 transition cursor-pointer"
+          className="flex items-center justify-between gap-3 rounded-2xl border border-[#DDD6C8] bg-[#FAF7F2] p-4 text-left hover:border-[#8C5A3C]/50 transition cursor-pointer"
         >
           <div className="flex items-center gap-3 min-w-0">
-            <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl border border-[#C5A880]/30 bg-[#C5A880]/10 text-[#C5A880]">
+            <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl border border-[#8C5A3C]/30 bg-[#8C5A3C]/10 text-[#8C5A3C]">
               <BookOpenIcon className="h-5 w-5" />
             </div>
             <div className="min-w-0">
-              <p className="text-sm font-medium text-[#EBE7DF]">
+              <p className="text-sm font-medium text-[#161614]">
                 Cuaderno de Campo ({posts.length})
               </p>
-              <p className="truncate text-xs text-[#8E8A81]">
+              <p className="truncate text-xs text-[#5E5A51]">
                 Escribir, traducir y publicar artículos SEO
               </p>
             </div>
           </div>
-          <span className="flex-shrink-0 whitespace-nowrap font-mono text-xs text-[#C5A880]">Abrir →</span>
+          <span className="flex-shrink-0 whitespace-nowrap font-mono text-xs text-[#8C5A3C]">Abrir →</span>
         </button>
 
         <button
           type="button"
           onClick={() => onOpenSection("alerts")}
-          className="flex items-center justify-between gap-3 rounded-2xl border border-[#262832] bg-[#14151A] p-4 text-left hover:border-[#C5A880]/50 transition cursor-pointer"
+          className="flex items-center justify-between gap-3 rounded-2xl border border-[#DDD6C8] bg-[#FAF7F2] p-4 text-left hover:border-[#8C5A3C]/50 transition cursor-pointer"
         >
           <div className="flex items-center gap-3 min-w-0">
-            <div className="relative flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl border border-[#2D303A] bg-[#1A1C23] text-[#C5A880]">
+            <div className="relative flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl border border-[#D5CDBA] bg-[#FFFFFF] text-[#8C5A3C]">
               <BellIcon className="h-5 w-5" />
               {alertsReady === true && (
                 <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-emerald-400" />
               )}
               {alertsReady === false && (
-                <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-amber-400" />
+                <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-amber-600" />
               )}
             </div>
             <div className="min-w-0">
-              <p className="text-sm font-medium text-[#EBE7DF]">
+              <p className="text-sm font-medium text-[#161614]">
                 App y Avisos Móvil
               </p>
-              <p className="truncate text-xs text-[#8E8A81]">
+              <p className="truncate text-xs text-[#5E5A51]">
                 {alertsReady === true
                   ? "Notificaciones push activas"
                   : "Configurar avisos de pedidos en el móvil"}
               </p>
             </div>
           </div>
-          <span className="flex-shrink-0 whitespace-nowrap font-mono text-xs text-[#C5A880]">Abrir →</span>
+          <span className="flex-shrink-0 whitespace-nowrap font-mono text-xs text-[#8C5A3C]">Abrir →</span>
         </button>
       </div>
 
       <form onSubmit={handleSaveAll} className="space-y-5">
         {/* 1. CONTACTO, UBICACIÓN Y TARIFAS BASE */}
-        <section className="rounded-2xl border border-[#22242B] bg-[#131418] p-5 sm:p-6 space-y-4">
-          <div className="border-b border-[#202228] pb-3">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-[#C5A880]">
+        <section className="rounded-2xl border border-[#DDD6C8] bg-[#FAF7F2] p-5 sm:p-6 space-y-4">
+          <div className="border-b border-[#DDD6C8] pb-3">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[#8C5A3C]">
               1 · Contacto, Redes y Tarifas Públicas
             </span>
-            <h3 className="font-serif text-lg font-medium text-[#EBE7DF]">
+            <h3 className="font-serif text-lg font-medium text-[#161614]">
               Datos visibles en tu web
             </h3>
           </div>
@@ -238,26 +238,26 @@ export default function SiteSettingsSection({
         </section>
 
         {/* 2. FOTO DE RETRATO PARA "SOBRE MÍ" */}
-        <section className="rounded-2xl border border-[#22242B] bg-[#131418] p-5 sm:p-6 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#202228] pb-3">
+        <section className="rounded-2xl border border-[#DDD6C8] bg-[#FAF7F2] p-5 sm:p-6 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DDD6C8] pb-3">
             <div>
-              <span className="font-mono text-[10px] uppercase tracking-wider text-[#C5A880]">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-[#8C5A3C]">
                 2 · Retrato del Autor (Página «Sobre mí» e Inicio)
               </span>
-              <h3 className="font-serif text-lg font-medium text-[#EBE7DF]">
+              <h3 className="font-serif text-lg font-medium text-[#161614]">
                 Tu fotografía de retrato
               </h3>
             </div>
-            <label className="flex items-center gap-2.5 rounded-xl border border-[#2A2C34] bg-[#181A20] px-3.5 py-2 cursor-pointer">
+            <label className="flex items-center gap-2.5 rounded-xl border border-[#DDD6C8] bg-[#FFFFFF] px-3.5 py-2 cursor-pointer">
               <input
                 type="checkbox"
                 checked={settings.showAuthorPortrait}
                 onChange={(e) =>
                   setSetting("showAuthorPortrait", e.target.checked)
                 }
-                className="h-4 w-4 accent-[#C5A880]"
+                className="h-4 w-4 accent-[#8C5A3C]"
               />
-              <span className="text-xs font-medium text-[#EBE7DF]">
+              <span className="text-xs font-medium text-[#161614]">
                 {settings.showAuthorPortrait
                   ? "Retrato activado en la web"
                   : "Retrato pospuesto (usando paisaje)"}
@@ -267,7 +267,7 @@ export default function SiteSettingsSection({
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-4">
-              <div className="relative flex h-24 w-24 flex-shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#2D3038] bg-[#0B0C0E] p-1">
+              <div className="relative flex h-24 w-24 flex-shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#D5CDBA] bg-[#F4F0E8] p-1">
                 {previewPortrait && previewPortrait.startsWith("data:") ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -286,8 +286,8 @@ export default function SiteSettingsSection({
                   />
                 )}
               </div>
-              <div className="text-xs text-[#A39E93] space-y-1">
-                <p className="font-medium text-[#EBE7DF]">
+              <div className="text-xs text-[#5E5A51] space-y-1">
+                <p className="font-medium text-[#161614]">
                   {portraitDataUrl
                     ? "Nuevo retrato listo para publicar"
                     : settings.showAuthorPortrait
@@ -312,7 +312,7 @@ export default function SiteSettingsSection({
                 type="button"
                 disabled={processingPortrait}
                 onClick={() => portraitInputRef.current?.click()}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#C5A880]/40 bg-[#1A1C22] px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#C5A880] hover:bg-[#C5A880] hover:text-[#0B0C0E] transition cursor-pointer"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#8C5A3C]/40 bg-[#FFFFFF] px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#8C5A3C] hover:bg-[#161614] hover:text-[#FAF7F2] transition cursor-pointer"
               >
                 <UploadIcon className="h-4 w-4" />
                 <span>
@@ -329,9 +329,9 @@ export default function SiteSettingsSection({
           <button
             type="submit"
             disabled={isSaving || processingPortrait}
-            className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#C5A880] to-[#A88C64] px-6 py-3 text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#0B0C0E] shadow-xl transition hover:opacity-90 disabled:opacity-50 cursor-pointer"
+            className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#161614] hover:bg-[#8C5A3C] px-6 py-3 text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#FAF7F2] shadow-xl transition hover:opacity-90 disabled:opacity-50 cursor-pointer"
           >
-            <CheckIcon className="h-5 w-5 text-[#0B0C0E]" />
+            <CheckIcon className="h-5 w-5 text-[#161614]" />
             <span>
               {isSaving
                 ? "Guardando ajustes…"

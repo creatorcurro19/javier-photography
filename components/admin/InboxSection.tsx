@@ -16,19 +16,19 @@ interface InboxSectionProps {
 const TYPE_LABELS: Record<InboxType, { label: string; color: string }> = {
   pedido: {
     label: "Pedido Fine Art",
-    color: "border-emerald-500/40 bg-emerald-500/15 text-emerald-300",
+    color: "border-emerald-300 bg-emerald-50 text-emerald-800",
   },
   rally: {
     label: "Rally & Prensa",
-    color: "border-sky-500/40 bg-sky-500/15 text-sky-300",
+    color: "border-sky-300 bg-sky-50 text-sky-800",
   },
   licencia: {
     label: "Licencia de Uso",
-    color: "border-purple-500/40 bg-purple-500/15 text-purple-300",
+    color: "border-purple-300 bg-purple-50 text-purple-800",
   },
   consulta: {
     label: "Consulta General",
-    color: "border-[#C5A880]/40 bg-[#C5A880]/15 text-[#C5A880]",
+    color: "border-[#8C5A3C]/40 bg-[#8C5A3C]/15 text-[#8C5A3C]",
   },
 };
 
@@ -38,27 +38,27 @@ const STATUS_CONFIG: Record<
 > = {
   pendiente: {
     label: "Pendiente",
-    badgeClass: "border-amber-500/50 bg-amber-500/20 text-amber-300",
+    badgeClass: "border-amber-300 bg-amber-50 text-amber-900",
     actionLabel: "Marcar Pendiente",
   },
   pagado: {
     label: "Pagado (Stripe)",
-    badgeClass: "border-emerald-500/60 bg-emerald-500/25 text-emerald-200 font-medium",
+    badgeClass: "border-emerald-300 bg-emerald-50 text-emerald-800 font-medium",
     actionLabel: "Marcar Pagado",
   },
   atendido: {
     label: "Atendido / En contacto",
-    badgeClass: "border-sky-500/50 bg-sky-500/20 text-sky-300",
+    badgeClass: "border-sky-300 bg-sky-50 text-sky-800",
     actionLabel: "Marcar Atendido",
   },
   enviado: {
     label: "Enviado / Completado",
-    badgeClass: "border-emerald-500/50 bg-emerald-500/20 text-emerald-300",
+    badgeClass: "border-emerald-300 bg-emerald-50 text-emerald-800",
     actionLabel: "Marcar Enviado",
   },
   archivado: {
     label: "Archivado",
-    badgeClass: "border-white/15 bg-white/10 text-[#A39E93]",
+    badgeClass: "border-[#DDD6C8] bg-[#EAE4D8] text-[#5E5A51]",
     actionLabel: "Archivar",
   },
 };
@@ -183,17 +183,17 @@ export default function InboxSection({
           onClick={() => setActiveStatus("pendiente")}
           className={`flex flex-col items-start rounded-xl border p-4 text-left transition cursor-pointer ${
             activeStatus === "pendiente"
-              ? "border-amber-500/80 bg-amber-500/15 text-amber-200 ring-1 ring-amber-500"
-              : "border-[#25272F] bg-[#15161B] text-[#A39E93] hover:border-amber-500/40"
+              ? "border-amber-300 bg-amber-50 text-amber-900 ring-1 ring-amber-500"
+              : "border-[#DDD6C8] bg-[#FAF7F2] text-[#5E5A51] hover:border-amber-300"
           }`}
         >
-          <span className="font-mono text-[10px] uppercase tracking-wider text-amber-400">
+          <span className="font-mono text-[10px] uppercase tracking-wider text-amber-900">
             Pendientes
           </span>
-          <span className="mt-1 font-serif text-3xl font-light text-[#EBE7DF]">
+          <span className="mt-1 font-serif text-3xl font-light text-[#161614]">
             {pendingCount}
           </span>
-          <span className="mt-1 text-[11px] text-amber-400/90 font-mono">
+          <span className="mt-1 text-[11px] text-amber-900 font-mono">
             {pendingCount > 0 ? "Requieren respuesta rápida" : "Al día"}
           </span>
         </button>
@@ -203,17 +203,17 @@ export default function InboxSection({
           onClick={() => setActiveStatus("pagado")}
           className={`flex flex-col items-start rounded-xl border p-4 text-left transition cursor-pointer ${
             activeStatus === "pagado"
-              ? "border-emerald-500/80 bg-emerald-500/15 text-emerald-200 ring-1 ring-emerald-500"
-              : "border-[#25272F] bg-[#15161B] text-[#A39E93] hover:border-emerald-500/40"
+              ? "border-emerald-300 bg-emerald-50 text-emerald-800 ring-1 ring-emerald-500"
+              : "border-[#DDD6C8] bg-[#FAF7F2] text-[#5E5A51] hover:border-emerald-300"
           }`}
         >
-          <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-400">
+          <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-800">
             Pagados (Stripe)
           </span>
-          <span className="mt-1 font-serif text-3xl font-light text-[#EBE7DF]">
+          <span className="mt-1 font-serif text-3xl font-light text-[#161614]">
             {paidCount}
           </span>
-          <span className="mt-1 text-[11px] text-emerald-400/90 font-mono">
+          <span className="mt-1 text-[11px] text-emerald-800 font-mono">
             {paidCount > 0 ? "Cobro Stripe verificado" : "Al día"}
           </span>
         </button>
@@ -223,17 +223,17 @@ export default function InboxSection({
           onClick={() => setActiveStatus("atendido")}
           className={`flex flex-col items-start rounded-xl border p-4 text-left transition cursor-pointer ${
             activeStatus === "atendido"
-              ? "border-sky-500/80 bg-sky-500/15 text-sky-200 ring-1 ring-sky-500"
-              : "border-[#25272F] bg-[#15161B] text-[#A39E93] hover:border-sky-500/40"
+              ? "border-sky-300 bg-sky-50 text-sky-800 ring-1 ring-sky-500"
+              : "border-[#DDD6C8] bg-[#FAF7F2] text-[#5E5A51] hover:border-sky-300"
           }`}
         >
-          <span className="font-mono text-[10px] uppercase tracking-wider text-sky-400">
+          <span className="font-mono text-[10px] uppercase tracking-wider text-sky-800">
             En conversación
           </span>
-          <span className="mt-1 font-serif text-3xl font-light text-[#EBE7DF]">
+          <span className="mt-1 font-serif text-3xl font-light text-[#161614]">
             {attendedCount}
           </span>
-          <span className="mt-1 text-[11px] text-[#A39E93] font-mono">
+          <span className="mt-1 text-[11px] text-[#5E5A51] font-mono">
             Presupuesto o prueba enviada
           </span>
         </button>
@@ -243,17 +243,17 @@ export default function InboxSection({
           onClick={() => setActiveStatus("enviado")}
           className={`flex flex-col items-start rounded-xl border p-4 text-left transition cursor-pointer ${
             activeStatus === "enviado"
-              ? "border-emerald-500/80 bg-emerald-500/15 text-emerald-200 ring-1 ring-emerald-500"
-              : "border-[#25272F] bg-[#15161B] text-[#A39E93] hover:border-emerald-500/40"
+              ? "border-emerald-300 bg-emerald-50 text-emerald-800 ring-1 ring-emerald-500"
+              : "border-[#DDD6C8] bg-[#FAF7F2] text-[#5E5A51] hover:border-emerald-300"
           }`}
         >
-          <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-400">
+          <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-800">
             Enviados / Listos
           </span>
-          <span className="mt-1 font-serif text-3xl font-light text-[#EBE7DF]">
+          <span className="mt-1 font-serif text-3xl font-light text-[#161614]">
             {completedCount}
           </span>
-          <span className="mt-1 text-[11px] text-[#A39E93] font-mono">
+          <span className="mt-1 text-[11px] text-[#5E5A51] font-mono">
             Tubo rígido o archivo entregado
           </span>
         </button>
@@ -267,24 +267,24 @@ export default function InboxSection({
           }}
           className={`flex flex-col items-start rounded-xl border p-4 text-left transition cursor-pointer ${
             activeStatus === "all" && activeFilter === "all" && !searchQuery
-              ? "border-[#C5A880] bg-[#C5A880]/15 text-[#EBE7DF] ring-1 ring-[#C5A880]"
-              : "border-[#25272F] bg-[#15161B] text-[#A39E93] hover:border-[#C5A880]/40"
+              ? "border-[#8C5A3C] bg-[#8C5A3C]/15 text-[#161614] ring-1 ring-[#8C5A3C]"
+              : "border-[#DDD6C8] bg-[#FAF7F2] text-[#5E5A51] hover:border-[#8C5A3C]/40"
           }`}
         >
-          <span className="font-mono text-[10px] uppercase tracking-wider text-[#C5A880]">
+          <span className="font-mono text-[10px] uppercase tracking-wider text-[#8C5A3C]">
             Total Registro
           </span>
-          <span className="mt-1 font-serif text-3xl font-light text-[#EBE7DF]">
+          <span className="mt-1 font-serif text-3xl font-light text-[#161614]">
             {items.length}
           </span>
-          <span className="mt-1 text-[11px] text-[#A39E93] font-mono">
+          <span className="mt-1 text-[11px] text-[#5E5A51] font-mono">
             Ver todas las entradas
           </span>
         </button>
       </div>
 
       {/* Barra de Filtros y Búsqueda */}
-      <div className="flex flex-col gap-4 rounded-xl border border-[#25272F] bg-[#16171C] p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 rounded-xl border border-[#DDD6C8] bg-[#FFFFFF] p-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-2">
           {(
             [
@@ -301,8 +301,8 @@ export default function InboxSection({
               onClick={() => setActiveFilter(tab.id)}
               className={`rounded-lg px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider transition cursor-pointer ${
                 activeFilter === tab.id
-                  ? "bg-[#C5A880] text-[#0B0C0E] font-semibold"
-                  : "border border-[#2C2F38] bg-[#111215] text-[#A39E93] hover:text-[#EBE7DF]"
+                  ? "bg-[#161614] text-[#FAF7F2] font-semibold"
+                  : "border border-[#DDD6C8] bg-[#F4F0E8] text-[#5E5A51] hover:text-[#FAF7F2]"
               }`}
             >
               {tab.label}
@@ -316,14 +316,14 @@ export default function InboxSection({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Buscar por cliente, obra o email..."
-            className="w-full sm:w-64 rounded-lg border border-[#2C2F38] bg-[#111215] px-3.5 py-2 font-mono text-xs text-[#EBE7DF] placeholder-[#716C62] focus:border-[#C5A880] focus:outline-none"
+            className="w-full sm:w-64 rounded-lg border border-[#DDD6C8] bg-[#F4F0E8] px-3.5 py-2 font-mono text-xs text-[#161614] placeholder-[#6B665D] focus:border-[#8C5A3C] focus:outline-none"
           />
           {onRefresh && (
             <button
               type="button"
               disabled={isRefreshing}
               onClick={onRefresh}
-              className="shrink-0 rounded-lg border border-[#2C2F38] bg-[#111215] px-3 py-2 font-mono text-xs text-[#C5A880] hover:border-[#C5A880] disabled:opacity-50 transition cursor-pointer"
+              className="shrink-0 rounded-lg border border-[#DDD6C8] bg-[#F4F0E8] px-3 py-2 font-mono text-xs text-[#8C5A3C] hover:border-[#8C5A3C] disabled:opacity-50 transition cursor-pointer"
               title="Actualizar bandeja ahora"
             >
               {isRefreshing ? "…" : "↻"}
@@ -334,8 +334,8 @@ export default function InboxSection({
 
       {/* Lista de Registros */}
       {filteredItems.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#2C2F38] bg-[#121316] p-12 text-center">
-          <p className="font-mono text-xs uppercase tracking-wider text-[#A39E93]">
+        <div className="rounded-2xl border border-dashed border-[#DDD6C8] bg-[#FAF7F2] p-12 text-center">
+          <p className="font-mono text-xs uppercase tracking-wider text-[#5E5A51]">
             {items.length === 0
               ? "Aún no hay pedidos ni mensajes reales recibidos"
               : "No hay registros con los filtros seleccionados"}
@@ -348,7 +348,7 @@ export default function InboxSection({
                 setActiveStatus("all");
                 setSearchQuery("");
               }}
-              className="mt-4 inline-flex items-center gap-2 rounded-lg border border-[#C5A880]/50 bg-[#C5A880]/15 px-4 py-2 font-mono text-xs uppercase tracking-wider text-[#C5A880] hover:bg-[#C5A880] hover:text-[#0B0C0E] transition cursor-pointer"
+              className="mt-4 inline-flex items-center gap-2 rounded-lg border border-[#8C5A3C]/50 bg-[#8C5A3C]/15 px-4 py-2 font-mono text-xs uppercase tracking-wider text-[#8C5A3C] hover:bg-[#161614] hover:text-[#FAF7F2] transition cursor-pointer"
             >
               Limpiar filtros
             </button>
@@ -368,14 +368,14 @@ export default function InboxSection({
             return (
               <article
                 key={item.id}
-                className={`rounded-2xl border bg-[#14151A] p-5 sm:p-6 transition ${
+                className={`rounded-2xl border bg-[#FAF7F2] p-5 sm:p-6 transition ${
                   item.status === "pendiente"
-                    ? "border-amber-500/40 shadow-lg shadow-amber-500/5"
-                    : "border-[#22242B] hover:border-[#2F323D]"
+                    ? "border-amber-300 shadow-lg shadow-amber-500/5"
+                    : "border-[#DDD6C8] hover:border-[#D5CDBA]"
                 }`}
               >
                 {/* Cabecera del Registro */}
-                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#202228] pb-4">
+                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#DDD6C8] pb-4">
                   <div className="flex flex-wrap items-center gap-2.5">
                     <span
                       className={`rounded-md border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider font-semibold ${typeInfo.color}`}
@@ -387,12 +387,12 @@ export default function InboxSection({
                     >
                       {statusInfo.label}
                     </span>
-                    <span className="font-mono text-[11px] text-[#716C62]">
+                    <span className="font-mono text-[11px] text-[#6B665D]">
                       Ref: {item.id}
                     </span>
                   </div>
 
-                  <span className="font-mono text-[11px] text-[#8E8A81]">
+                  <span className="font-mono text-[11px] text-[#5E5A51]">
                     {new Date(item.createdAt).toLocaleString("es-ES", {
                       timeZone: "Europe/Madrid",
                       day: "2-digit",
@@ -407,35 +407,35 @@ export default function InboxSection({
                 {/* Cuerpo Principal */}
                 <div className="mt-4 grid grid-cols-1 gap-6 lg:grid-cols-12">
                   {/* Datos del Cliente y Botones Rápidos (4 cols) */}
-                  <div className="space-y-3 lg:col-span-5 border-b border-[#202228] pb-4 lg:border-b-0 lg:border-r lg:pr-6">
+                  <div className="space-y-3 lg:col-span-5 border-b border-[#DDD6C8] pb-4 lg:border-b-0 lg:border-r lg:pr-6">
                     <div>
-                      <h3 className="font-serif text-xl font-light text-[#EBE7DF]">
+                      <h3 className="font-serif text-xl font-light text-[#161614]">
                         {item.customerName}
                       </h3>
                       <div className="mt-1.5 space-y-1 font-mono text-xs">
-                        <div className="flex items-center gap-2 text-[#A39E93]">
-                          <span className="text-[#716C62]">✉</span>
+                        <div className="flex items-center gap-2 text-[#5E5A51]">
+                          <span className="text-[#6B665D]">✉</span>
                           <a
                             href={`mailto:${item.customerEmail}?subject=Re: ${encodeURIComponent(
                               item.subject
                             )}`}
-                            className="hover:text-[#C5A880] transition underline underline-offset-2 truncate"
+                            className="hover:text-[#8C5A3C] transition underline underline-offset-2 truncate"
                           >
                             {item.customerEmail}
                           </a>
                         </div>
                         {item.customerPhone ? (
-                          <div className="flex items-center gap-2 text-[#A39E93]">
-                            <span className="text-[#716C62]">☎</span>
+                          <div className="flex items-center gap-2 text-[#5E5A51]">
+                            <span className="text-[#6B665D]">☎</span>
                             <a
                               href={`tel:${item.customerPhone}`}
-                              className="hover:text-[#C5A880] transition"
+                              className="hover:text-[#8C5A3C] transition"
                             >
                               {item.customerPhone}
                             </a>
                           </div>
                         ) : (
-                          <span className="text-[11px] text-[#615C52]">
+                          <span className="text-[11px] text-[#6B665D]">
                             Sin teléfono facilitado
                           </span>
                         )}
@@ -449,7 +449,7 @@ export default function InboxSection({
                           href={`https://wa.me/${waNumber}?text=${waGreeting}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-emerald-500/50 bg-emerald-500/20 px-3 py-1.5 font-mono text-xs font-semibold text-emerald-300 hover:bg-emerald-500 hover:text-[#0B0C0E] transition"
+                          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-1.5 font-mono text-xs font-semibold text-emerald-800 hover:bg-emerald-600 hover:text-white transition"
                           title="Abrir chat de WhatsApp con saludo automático"
                         >
                           <span>WhatsApp Directo →</span>
@@ -459,7 +459,7 @@ export default function InboxSection({
                         href={`mailto:${item.customerEmail}?subject=Re: ${encodeURIComponent(
                           item.subject
                         )}`}
-                        className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#2A2C34] bg-[#181A20] px-3 py-1.5 font-mono text-xs text-[#EBE7DF] hover:border-[#C5A880] hover:text-[#C5A880] transition"
+                        className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#DDD6C8] bg-[#FFFFFF] px-3 py-1.5 font-mono text-xs text-[#161614] hover:border-[#8C5A3C] hover:text-[#8C5A3C] transition"
                       >
                         <span>Responder Email</span>
                       </a>
@@ -467,11 +467,11 @@ export default function InboxSection({
 
                     {/* Dirección de Envío si es pedido */}
                     {item.shippingAddress && (
-                      <div className="rounded-lg border border-[#22242B] bg-[#111215] p-2.5 font-mono text-[11px] text-[#A39E93]">
-                        <span className="block text-[9px] uppercase tracking-wider text-[#716C62]">
+                      <div className="rounded-lg border border-[#DDD6C8] bg-[#F4F0E8] p-2.5 font-mono text-[11px] text-[#5E5A51]">
+                        <span className="block text-[9px] uppercase tracking-wider text-[#6B665D]">
                           Dirección de Envío:
                         </span>
-                        <span className="text-[#EBE7DF] leading-tight block mt-0.5">
+                        <span className="text-[#161614] leading-tight block mt-0.5">
                           {item.shippingAddress}
                         </span>
                       </div>
@@ -481,37 +481,37 @@ export default function InboxSection({
                   {/* Asunto, Obra y Mensaje del Cliente (7 cols) */}
                   <div className="space-y-3 lg:col-span-7">
                     <div>
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-[#C5A880]">
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-[#8C5A3C]">
                         Asunto / Obra de Referencia:
                       </span>
-                      <h4 className="mt-0.5 font-serif text-base text-[#EBE7DF]">
+                      <h4 className="mt-0.5 font-serif text-base text-[#161614]">
                         {item.subject}
                       </h4>
                     </div>
 
                     {/* Si es pedido, mostrar desglose de copias */}
                     {item.items && item.items.length > 0 && (
-                      <div className="rounded-xl border border-white/[0.08] bg-[#0E0F12] p-3 space-y-1.5 font-mono text-xs">
-                        <span className="block text-[10px] uppercase tracking-wider text-[#8E8A81]">
+                      <div className="rounded-xl border border-white/[0.08] bg-[#F4F0E8] p-3 space-y-1.5 font-mono text-xs">
+                        <span className="block text-[10px] uppercase tracking-wider text-[#5E5A51]">
                           Desglose de Obras Solicitadas:
                         </span>
                         {item.items.map((it, idx) => (
                           <div
                             key={idx}
-                            className="flex items-center justify-between text-[#EBE7DF] border-b border-white/[0.04] pb-1 last:border-b-0"
+                            className="flex items-center justify-between text-[#161614] border-b border-white/[0.04] pb-1 last:border-b-0"
                           >
                             <span>
                               {it.quantity}× {it.title} ({it.format})
                             </span>
-                            <span className="font-semibold text-[#C5A880]">
+                            <span className="font-semibold text-[#8C5A3C]">
                               {it.price}&nbsp;€
                             </span>
                           </div>
                         ))}
                         {typeof item.orderTotal === "number" && (
                           <div className="pt-1.5 flex items-center justify-between text-sm font-semibold border-t border-white/[0.08]">
-                            <span className="text-[#EBE7DF]">Total a Tramitar:</span>
-                            <span className="text-[#C5A880] font-serif text-base">
+                            <span className="text-[#161614]">Total a Tramitar:</span>
+                            <span className="text-[#8C5A3C] font-serif text-base">
                               {item.orderTotal}&nbsp;€
                             </span>
                           </div>
@@ -521,20 +521,20 @@ export default function InboxSection({
 
                     {/* Mensaje */}
                     {item.message && (
-                      <div className="rounded-xl border border-[#22242B] bg-[#111215] p-3.5">
-                        <span className="block font-mono text-[10px] uppercase tracking-wider text-[#716C62]">
+                      <div className="rounded-xl border border-[#DDD6C8] bg-[#F4F0E8] p-3.5">
+                        <span className="block font-mono text-[10px] uppercase tracking-wider text-[#6B665D]">
                           Mensaje del Cliente:
                         </span>
-                        <p className="mt-1 text-xs text-[#EBE7DF]/90 font-light leading-relaxed whitespace-pre-wrap">
+                        <p className="mt-1 text-xs text-[#161614]/90 font-light leading-relaxed whitespace-pre-wrap">
                           {item.message}
                         </p>
                       </div>
                     )}
 
                     {/* Notas Privadas del Autor */}
-                    <div className="rounded-xl border border-[#262832] bg-[#17181F] p-3">
+                    <div className="rounded-xl border border-[#DDD6C8] bg-[#FFFFFF] p-3">
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-[10px] uppercase tracking-wider text-[#C5A880]">
+                        <span className="font-mono text-[10px] uppercase tracking-wider text-[#8C5A3C]">
                           Notas Privadas del Autor (Seguimiento, envío, pago):
                         </span>
                         {!isEditingNotes && (
@@ -544,7 +544,7 @@ export default function InboxSection({
                               setEditingNotesId(item.id);
                               setNotesDraft(item.notes || "");
                             }}
-                            className="font-mono text-[10px] text-[#A39E93] hover:text-[#C5A880] underline cursor-pointer"
+                            className="font-mono text-[10px] text-[#5E5A51] hover:text-[#8C5A3C] underline cursor-pointer"
                           >
                             {item.notes ? "Editar nota" : "+ Añadir nota"}
                           </button>
@@ -558,28 +558,28 @@ export default function InboxSection({
                             value={notesDraft}
                             onChange={(e) => setNotesDraft(e.target.value)}
                             placeholder="Ej. Llamado el martes, tubo enviado con seguimiento Correos, pago confirmado por Bizum..."
-                            className="w-full rounded-lg border border-[#3A3D48] bg-[#111215] p-2 font-mono text-xs text-[#EBE7DF] focus:border-[#C5A880] focus:outline-none"
+                            className="w-full rounded-lg border border-[#D5CDBA] bg-[#F4F0E8] p-2 font-mono text-xs text-[#161614] focus:border-[#8C5A3C] focus:outline-none"
                           />
                           <div className="flex items-center gap-2">
                             <button
                               type="button"
                               disabled={savingId === item.id}
                               onClick={() => handleSaveNotes(item.id)}
-                              className="rounded bg-[#C5A880] px-3 py-1 font-mono text-[10px] uppercase tracking-wider font-semibold text-[#0B0C0E] hover:opacity-90 cursor-pointer"
+                              className="rounded bg-[#8C5A3C] px-3 py-1 font-mono text-[10px] uppercase tracking-wider font-semibold text-[#FAF7F2] hover:opacity-90 cursor-pointer"
                             >
                               Guardar
                             </button>
                             <button
                               type="button"
                               onClick={() => setEditingNotesId(null)}
-                              className="font-mono text-[10px] text-[#8E8A81] hover:text-white cursor-pointer"
+                              className="font-mono text-[10px] text-[#5E5A51] hover:text-[#161614] cursor-pointer"
                             >
                               Cancelar
                             </button>
                           </div>
                         </div>
                       ) : (
-                        <p className="mt-1 font-mono text-xs text-[#A39E93] italic">
+                        <p className="mt-1 font-mono text-xs text-[#5E5A51] italic">
                           {item.notes || "Sin notas adicionales."}
                         </p>
                       )}
@@ -588,9 +588,9 @@ export default function InboxSection({
                 </div>
 
                 {/* Barra de Acciones y Cambio de Estado */}
-                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#202228] pt-4">
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#DDD6C8] pt-4">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#716C62] mr-1">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#6B665D] mr-1">
                       Cambiar estado:
                     </span>
                     {(
@@ -608,8 +608,8 @@ export default function InboxSection({
                         onClick={() => handleUpdateStatus(item.id, st)}
                         className={`rounded-lg px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider transition cursor-pointer ${
                           item.status === st
-                            ? "bg-[#C5A880] text-[#0B0C0E] font-semibold"
-                            : "border border-[#282A33] bg-[#181A20] text-[#A39E93] hover:text-[#EBE7DF] disabled:opacity-30"
+                            ? "bg-[#161614] text-[#FAF7F2] font-semibold"
+                            : "border border-[#DDD6C8] bg-[#FFFFFF] text-[#5E5A51] hover:text-[#FAF7F2] disabled:opacity-30"
                         }`}
                       >
                         {STATUS_CONFIG[st].actionLabel}

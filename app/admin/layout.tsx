@@ -8,12 +8,12 @@ export const metadata: Metadata = {
   alternates: undefined,
   openGraph: undefined,
   twitter: undefined,
-  applicationName: "Estudio Javier Espinosa · Admin",
+  applicationName: "JARAL · Estudio Admin",
   manifest: "/admin/manifest.webmanifest",
   appleWebApp: {
     capable: true,
     title: "J.E. Admin",
-    statusBarStyle: "black-translucent",
+    statusBarStyle: "default",
   },
   robots: { index: false, follow: false },
 };
