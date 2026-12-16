@@ -27,8 +27,8 @@ export function generateWebSiteSchema(lang: SiteLang = "es") {
     url: absoluteUrl(localizeHref("/", lang)),
     inLanguage: isEn ? "en-US" : "es-ES",
     description: isEn
-      ? "JARAL is the independent print shop of Javier Espinosa: numbered limited-edition wildlife, volcanic landscape, classic rally, and natural-light architecture photographs on matte cotton paper."
-      : "JARAL es la tienda de láminas de Javier Espinosa: fotografía de fauna, paisajes, arquitectura y rally clásico con luz natural en tiradas cortas sobre papel algodón mate.",
+      ? "JARAL is the independent print shop of Javier Espinosa: numbered limited-edition Morocco, wildlife, volcanic landscape, and natural-light architecture photographs on matte cotton paper."
+      : "JARAL es la tienda de láminas de Javier Espinosa: fotografía de Marruecos, fauna, paisajes volcánicos y arquitectura con luz natural en tiradas cortas sobre papel algodón mate.",
     publisher: {
       "@id": absoluteUrl("/#organization"),
     },
@@ -143,7 +143,7 @@ export function generatePersonSchema(lang: SiteLang = "es") {
       : "Fotógrafo Independiente & Fine Art Photographer — Naturaleza, Paisajes, Arquitectura y Cultura",
     description: isEn
       ? "Independent natural-light photographer born in Despeñaperros (Sierra Morena, Andalusia) and based in Tenerife. Matte archival cotton prints in numbered editions (12–30) and direct photography commissions."
-      : "Soy Javier Espinosa, nacido en Despeñaperros (Sierra Morena, Jaén) y afincado en Tenerife. Trabajo solo con luz natural entre fauna, paisajes, rally clásico y arquitectura, con láminas en papel algodón mate.",
+      : "Soy Javier Espinosa, nacido en Despeñaperros (Sierra Morena, Jaén) y afincado en Tenerife. Trabajo solo con luz natural entre Marruecos, fauna a 600mm, paisajes y arquitectura, con láminas en papel algodón mate.",
     birthPlace: {
       "@type": "Place",
       name: isEn

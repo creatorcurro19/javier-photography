@@ -395,7 +395,7 @@ export async function GET(
   <channel>
     <title>${escapeXml(feedTitle)}</title>
     <link>${escapeXml(feedLink)}</link>
-    <description>Natural-light wildlife, volcanic landscape, classic rally, and architecture photographs by Javier Espinosa (JARAL). Matte archival cotton prints shipped unframed worldwide.</description>
+    <description>Natural-light Morocco (Sahara &amp; Marrakech), wildlife, volcanic landscape, and architecture photographs by Javier Espinosa (JARAL). Matte archival cotton prints shipped unframed worldwide.</description>
     <language>en-US</language>
     <ttl>60</ttl>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>

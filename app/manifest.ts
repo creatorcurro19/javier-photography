@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "JARAL | Fine Art Editions by Javier Espinosa",
     short_name: "JARAL",
     description:
-      "Fotos de Javier Espinosa: fauna a 600mm, paisajes de Tenerife, rally clásico y arquitectura con luz natural. Láminas en papel algodón mate.",
+      "Fotos de Javier Espinosa: Sáhara y medina de Marrakech, fauna a 600mm, paisajes de Tenerife y arquitectura con luz natural. Láminas en papel algodón mate.",
     start_url: "/",
     display: "standalone",
     background_color: "#F4F0E8",

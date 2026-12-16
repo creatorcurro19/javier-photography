@@ -20,12 +20,12 @@ export function getHomeMetadata(lang: SiteLang): Metadata {
     lang,
     title:
       lang === "en"
-        ? "Wildlife & Landscape Fine Art Photography Prints | JARAL"
+        ? "Fine Art Prints: Morocco, Wildlife & Tenerife | JARAL"
         : "Fotografía de Naturaleza y Láminas Fine Art | JARAL",
     description:
       lang === "en"
-        ? "Wildlife at 600mm, Tenerife landscapes and classic rally by Javier Espinosa. Matte archival cotton prints (12–30 copies), shipped unframed worldwide."
-        : "Fotos de naturaleza de Javier Espinosa: fauna a 600mm, paisajes de Tenerife y rally clásico. Láminas numeradas (12 a 30 copias) en papel algodón mate.",
+        ? "Sahara dunes, Marrakech light, 600mm wildlife and Tenerife landscapes by Javier Espinosa. Matte archival cotton prints (12–30 copies), shipped worldwide."
+        : "Fotos de Marruecos (Sáhara y Marrakech), fauna a 600mm y paisajes de Tenerife por Javier Espinosa. Láminas en papel algodón mate de 12 a 30 copias.",
     path: "/",
     image: "/images/portfolio/paisajes-documental/mar-de-dunas-al-ocaso.jpg",
   });

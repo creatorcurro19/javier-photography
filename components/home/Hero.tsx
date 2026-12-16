@@ -226,8 +226,8 @@ export default function Hero({ slides }: { slides: HeroSlideData[] }) {
 
             <p className="mt-3.5 max-w-md text-xs sm:text-sm font-light leading-relaxed text-[#F4F0E8]/88 [text-shadow:0_1px_12px_rgba(0,0,0,0.75)]">
               {t(
-                "Fauna a 600mm, amaneceres en el Teide y coches clásicos de rally. Sin flash ni añadidos.",
-                "600mm wildlife, Teide sunrises, and classic rally cars. No flash, no AI tricks."
+                "Del Sáhara y la medina de Marrakech a fauna a 600mm y el Teide. Sin flash ni añadidos.",
+                "From Sahara dunes and Marrakech medinas to 600mm wildlife and Teide. No flash, no AI tricks."
               )}
             </p>
 
