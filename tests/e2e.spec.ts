@@ -1325,7 +1325,7 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     const consoleErrors: string[] = [];
     page.on("pageerror", (err) => consoleErrors.push(err.message));
 
-    // 1. Verificar SSR en /prints (3 sets) y /en/prints
+    // 1. Verificar SSR en /prints (6 sets) y /en/prints
     for (const url of ["/prints", "/en/prints"]) {
       const res = await request.get(url);
       expect(res.status()).toBe(200);
@@ -1333,9 +1333,13 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
       expect(html).toContain('data-curated-set="silencio-del-desierto-trio"');
       expect(html).toContain('data-curated-set="canarios-tenerife-diptico"');
       expect(html).toContain('data-curated-set="marrakech-arquitectura-trio"');
+      expect(html).toContain('data-curated-set="entre-la-bruma-y-el-volcan-trio"');
+      expect(html).toContain('data-curated-set="claroscuro-botanico-diptico"');
+      expect(html).toContain('data-curated-set="serenidad-atlantica-diptico"');
+      expect(html).not.toContain("/projects/undefined");
     }
 
-    // 2. Verificar SSR en las 3 series enlazadas desde Pinterest (+ serie sin set)
+    // 2. Verificar SSR en las 4 series con set propio (+ serie sin set)
     const seriesExpectations = [
       {
         url: "/en/projects/silencio-del-desierto",
@@ -1351,6 +1355,11 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
         url: "/en/projects/medina-y-kasbah",
         expectedSet: "marrakech-arquitectura-trio",
         expectedTitle: "Marrakech Geometry &amp; Shadow",
+      },
+      {
+        url: "/en/projects/entre-la-bruma-y-el-volcan",
+        expectedSet: "entre-la-bruma-y-el-volcan-trio",
+        expectedTitle: "Laurel Mist, Volcano &amp; Ocean",
       },
     ];
 
@@ -1382,11 +1391,17 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     // 420 + 420 + 395 = 1235 -> -15% = 1050 €
     await expect(marrakechCard).toContainText(/1\.?050/);
 
-    // Cambiar de salón en el mockup del set (Dormitorio -> Galería oscura)
+    // Cambiar de salón en el mockup del set (Dormitorio -> Galería oscura) y probar Compartir esta pared
     await marrakechCard.getByRole("button", { name: /Dormitorio/i }).click();
     await expect(marrakechCard.locator('img[src*="dormitorio-lino"]')).toBeVisible();
     await marrakechCard.getByRole("button", { name: /Galería oscura/i }).click();
     await expect(marrakechCard.locator('img[src*="galeria-oscura"]')).toBeVisible();
+
+    const [setShareDownload] = await Promise.all([
+      page.waitForEvent("download"),
+      marrakechCard.getByRole("button", { name: /Compartir esta pared/i }).click(),
+    ]);
+    expect(setShareDownload.suggestedFilename()).toContain("jaral-marrakech-arquitectura-trio-oscuro");
 
     const saharaCard = page.locator(
       '[data-curated-set="silencio-del-desierto-trio"]'
@@ -1436,6 +1451,12 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     await expect(page.locator('img[src*="salon-mediterraneo"]')).toBeVisible();
     await page.getByRole("button", { name: /Estudio roble/i }).click();
     await expect(page.locator('img[src*="estudio-roble"]')).toBeVisible();
+
+    const [singleShareDownload] = await Promise.all([
+      page.waitForEvent("download"),
+      page.getByRole("button", { name: /Compartir esta pared/i }).click(),
+    ]);
+    expect(singleShareDownload.suggestedFilename()).toContain("jaral-surcos-del-viento-en-la-arena");
 
     expect(consoleErrors).toEqual([]);
   });

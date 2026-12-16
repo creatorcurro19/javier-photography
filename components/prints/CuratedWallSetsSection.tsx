@@ -24,6 +24,10 @@ import { useCurrency } from "@/lib/currency";
 import { addManyToCart, getFormatsForPhoto } from "@/lib/cart";
 import { getEditionAvailability } from "@/lib/edition";
 import {
+  exportAndShareSetWall,
+  type ShareResultStatus,
+} from "@/lib/share-wall-mockup";
+import {
   BUNDLE_DISCOUNT_RATE,
   FREE_INTL_SHIPPING_THRESHOLD_EUR,
   computeBundleSummary,
@@ -65,6 +69,7 @@ function CuratedWallSetCard({
   const [selectedFormatId, setSelectedFormatId] = useState<PrintFormatId>(set.defaultFormat);
   const [selectedRoomId, setSelectedRoomId] = useState<MockupRoomId>(set.defaultRoom);
   const [addedFeedback, setAddedFeedback] = useState(false);
+  const [shareState, setShareState] = useState<"idle" | "busy" | ShareResultStatus>("idle");
   const activeRoom = MOCKUP_ROOM_MAP[selectedRoomId];
 
   const formatOptions = useMemo<Record<PrintFormatId, ResolvedFormatOption>>(() => {
@@ -163,8 +168,9 @@ function CuratedWallSetCard({
 
   return (
     <article
+      id={set.id}
       data-curated-set={set.id}
-      className={`flex flex-col border border-white/[0.1] bg-[#111215] transition hover:border-[#C5A880]/40 ${
+      className={`scroll-mt-28 flex flex-col border border-white/[0.1] bg-[#111215] transition hover:border-[#C5A880]/40 ${
         isProjectContext ? "lg:grid lg:grid-cols-12 lg:items-stretch" : ""
       }`}
     >
@@ -288,7 +294,48 @@ function CuratedWallSetCard({
               );
             })}
           </div>
-          <p className="text-[11px] text-[#8E8A80] font-light">{roomNote}</p>
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+            <p className="text-[11px] text-[#8E8A80] font-light">{roomNote}</p>
+            <button
+              type="button"
+              disabled={shareState === "busy"}
+              onClick={async () => {
+                setShareState("busy");
+                try {
+                  const res = await exportAndShareSetWall({
+                    title,
+                    roomLabel: isEn ? activeRoom.labelEn : activeRoom.labelEs,
+                    roomImage: activeRoom.image,
+                    artworkBottomPct: activeRoom.artworkBottomPct,
+                    isDarkWall: activeRoom.isDarkWall,
+                    artworks: photos.map((p) => ({
+                      image: p.image,
+                      width: p.width,
+                      height: p.height,
+                    })),
+                    frameStyle: "black",
+                    filename: `jaral-${set.id}-${activeRoom.id}.jpg`,
+                    lang,
+                  });
+                  setShareState(res);
+                  setTimeout(() => setShareState("idle"), 2000);
+                } catch {
+                  setShareState("idle");
+                }
+              }}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded border border-white/15 bg-[#111215] px-2.5 py-1 font-mono text-[10px] text-[#D4CEC3] transition hover:border-[#C5A880]/60 hover:text-white cursor-pointer disabled:opacity-50"
+            >
+              <span>
+                {shareState === "busy"
+                  ? t("Preparando...", "Preparing...")
+                  : shareState === "shared"
+                    ? t("Compartido ✓", "Shared ✓")
+                    : shareState === "downloaded"
+                      ? t("Imagen guardada ✓", "Wall saved ✓")
+                      : t("Compartir esta pared", "Share this wall")}
+              </span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -425,7 +472,7 @@ function CuratedWallSetCard({
                   )}
             </button>
 
-            {!isProjectContext && (
+            {!isProjectContext && set.projectSlug && (
               <Link
                 href={`/projects/${set.projectSlug}`}
                 className="text-center font-mono text-[10px] uppercase tracking-[0.16em] text-[#8E8A80] transition hover:text-[#C5A880]"

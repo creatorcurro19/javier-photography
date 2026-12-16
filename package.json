@@ -5,11 +5,12 @@
   "scripts": {
     "predev": "node scripts/generate-static-images.mjs",
     "dev": "next dev",
-    "build": "node scripts/check-content.mjs && node scripts/check-links.mjs && node scripts/generate-static-images.mjs && rm -rf .next && next build",
+    "build": "node scripts/check-content.mjs && node scripts/check-links.mjs && node scripts/check-sets.mjs && node scripts/generate-static-images.mjs && rm -rf .next && next build",
     "start": "next start",
     "lint": "eslint",
     "check:content": "node scripts/check-content.mjs",
     "check:links": "node scripts/check-links.mjs",
+    "check:sets": "node scripts/check-sets.mjs",
     "check:env": "node scripts/check-env.mjs",
     "photos:import": "node scripts/import-photos.mjs",
     "test:e2e": "playwright test"

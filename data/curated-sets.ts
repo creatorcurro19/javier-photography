@@ -6,7 +6,7 @@ export type CuratedSetKind = "diptych" | "triptych";
 
 export interface CuratedWallSet {
   id: string;
-  projectSlug: string;
+  projectSlug?: string;
   kind: CuratedSetKind;
   titleEs: string;
   titleEn: string;
@@ -24,6 +24,8 @@ export interface CuratedWallSet {
 /**
  * Sets curados de pared (Dípticos y Trípticos) sincronizados con el descuento
  * automático Collector Bundle (-15 %) de /types/cart.ts y Stripe Checkout.
+ * Cada combinación es validada automáticamente en build por scripts/check-sets.mjs
+ * para garantizar variedad visual y evitar pares repetitivos.
  */
 export const CURATED_WALL_SETS: CuratedWallSet[] = [
   {
@@ -79,6 +81,58 @@ export const CURATED_WALL_SETS: CuratedWallSet[] = [
     defaultRoom: "nordico",
     defaultFormat: "galeria",
     photoIds: ["vc-36", "vc-29", "au-08"],
+  },
+  {
+    id: "entre-la-bruma-y-el-volcan-trio",
+    projectSlug: "entre-la-bruma-y-el-volcan",
+    kind: "triptych",
+    titleEs: "Laurisilva, Volcán y Océano · Tríptico",
+    titleEn: "Laurel Mist, Volcano & Ocean · Triptych",
+    subtitleEs: "Tenerife esencial · Bosque de Anaga, Teide y costa atlántica",
+    subtitleEn: "Wild Tenerife · Cloud-forest mist, basalt spires & Atlantic light",
+    descriptionEs:
+      "Recorrido vertical por los tres paisajes icónicos de Tenerife: niebla esmeralda en la laurisilva de Anaga, agujas volcánicas de Las Cañadas y reflejo solar en orilla negra.",
+    descriptionEn:
+      "Three distinct vertical landscapes of Tenerife uniting misty emerald Anaga laurel forest, golden volcanic spires on Mount Teide, and Atlantic sunset sand reflections.",
+    roomNoteEs: "Pared recomendada: 180–260 cm en salón o estudio con luz cálida",
+    roomNoteEn: "Recommended wall: 70–102 in in living room or bright study",
+    defaultRoom: "roble",
+    defaultFormat: "galeria",
+    photoIds: ["au-05", "pd-17", "pd-06"],
+  },
+  {
+    id: "claroscuro-botanico-diptico",
+    kind: "diptych",
+    titleEs: "Verde en Claroscuro · Díptico",
+    titleEn: "Botanical Chiaroscuro & Meadow · Diptych",
+    subtitleEs: "Follaje dorado y pradera · Dos verticales 4:5 en verde profundo",
+    subtitleEn: "Lush foliage & wild stillness · Paired 4:5 emerald wall studies",
+    descriptionEs:
+      "Diálogo en verdes profundos y luz dorada entre las hojas tropicales de poto y una cigüeña en calma sobre pradera densa. Aporta frescura orgánica a salones blancos o de madera clara.",
+    descriptionEn:
+      "Serene vertical pairing combining sunlit tropical pothos leaves and a white stork nestled in deep emerald grass—balanced to bring organic depth to bright Nordic or oak interiors.",
+    roomNoteEs: "Pared recomendada: 120–190 cm sobre aparador, mesa o rincón de lectura",
+    roomNoteEn: "Recommended wall: 47–75 in above sideboard or reading corner",
+    defaultRoom: "nordico",
+    defaultFormat: "galeria",
+    photoIds: ["pd-23", "vc-08"],
+  },
+  {
+    id: "serenidad-atlantica-diptico",
+    kind: "diptych",
+    titleEs: "Aves en Azul y Sol · Díptico",
+    titleEn: "Coastal Serenity in Blue · Diptych",
+    subtitleEs: "Garza blanca y gaviota · Minimalismo en azul cobalto para dormitorio",
+    subtitleEn: "Minimalist coastal birds · Deep blue sky & sunlit white plumage",
+    descriptionEs:
+      "Pareja vertical 4:5 minimalista en tonos azul profundo y plumaje blanco iluminado al sol. Pensada específicamente para aportar calma sobre cabeceros de lino o dormitorios tranquilos.",
+    descriptionEn:
+      "Minimalist 4:5 coastal bird diptych in deep cobalt blue and luminous warm ivory tones, designed specifically for tranquil bedrooms above a linen headboard.",
+    roomNoteEs: "Pared recomendada: 120–180 cm sobre cabecero o cómoda tranquila",
+    roomNoteEn: "Recommended wall: 47–70 in above linen headboard or dresser",
+    defaultRoom: "dormitorio",
+    defaultFormat: "estudio",
+    photoIds: ["fn-03", "fn-20"],
   },
 ];
 

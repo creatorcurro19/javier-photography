@@ -8,6 +8,10 @@ import {
   MOCKUP_ROOM_MAP,
   type MockupRoomId,
 } from "@/data/wall-mockups";
+import {
+  exportAndShareSingleWall,
+  type ShareResultStatus,
+} from "@/lib/share-wall-mockup";
 import type { SiteLang } from "@/lib/i18n-helpers";
 import type { PrintFormat } from "@/types/cart";
 import type { Photo } from "@/types/photo";
@@ -47,6 +51,7 @@ export default function PrintWallPreview({
   const [open, setOpen] = useState(true);
   const [roomId, setRoomId] = useState<MockupRoomId>("nordico");
   const [frameStyle, setFrameStyle] = useState<FramePreviewStyle>("unframed");
+  const [shareState, setShareState] = useState<"idle" | "busy" | ShareResultStatus>("idle");
   const activeRoom = MOCKUP_ROOM_MAP[roomId];
 
   // Modo «Pruébala en TU propia pared» (100 % local en el navegador, sin subir datos al servidor)
@@ -409,17 +414,67 @@ export default function PrintWallPreview({
               })}
             </div>
 
-            <span className="font-mono text-[10px] text-[#8E8A80]">
-              {frameStyle === "unframed"
-                ? t(
-                    `Escala orientativa · ${currentFormat.dimensions} (margen ${spec.marginCm} cm) sin enmarcar`,
-                    `Approximate true scale · ${currentFormat.dimensions} (${spec.marginCm} cm white border) unframed`
-                  )
-                : t(
-                    `Vista orientativa con marco · Se entrega sin marco (${currentFormat.dimensions}, margen ${spec.marginCm} cm)`,
-                    `Framing visualization · Print ships unframed (${currentFormat.dimensions}, ${spec.marginCm} cm border)`
-                  )}
-            </span>
+            <div className="flex flex-wrap items-center gap-2 sm:justify-end">
+              <span className="font-mono text-[10px] text-[#8E8A80]">
+                {frameStyle === "unframed"
+                  ? t(
+                      `Escala orientativa · ${currentFormat.dimensions} (margen ${spec.marginCm} cm) sin enmarcar`,
+                      `Approximate true scale · ${currentFormat.dimensions} (${spec.marginCm} cm white border) unframed`
+                    )
+                  : t(
+                      `Vista orientativa con marco · Se entrega sin marco (${currentFormat.dimensions}, margen ${spec.marginCm} cm)`,
+                      `Framing visualization · Print ships unframed (${currentFormat.dimensions}, ${spec.marginCm} cm border)`
+                    )}
+              </span>
+              <button
+                type="button"
+                disabled={shareState === "busy"}
+                onClick={async () => {
+                  setShareState("busy");
+                  try {
+                    const roomLabel = customWallUrl
+                      ? t("tu salón", "your room")
+                      : lang === "en"
+                      ? activeRoom.labelEn
+                      : activeRoom.labelEs;
+                    const res = await exportAndShareSingleWall({
+                      title: photo.title,
+                      dimensionsLabel: currentFormat.dimensions.split(" (")[0],
+                      roomLabel,
+                      roomImage: customWallUrl ?? activeRoom.image,
+                      artworkBottomPct: activeRoom.artworkBottomPct,
+                      isDarkWall: !customWallUrl && activeRoom.isDarkWall,
+                      artwork: {
+                        image: photo.image,
+                        width: photo.width,
+                        height: photo.height,
+                      },
+                      printWidthPct,
+                      marginCm: spec.marginCm,
+                      frameStyle,
+                      customPlacement: customWallUrl
+                        ? { xPct: customPos.x, yPct: customPos.y, widthPct: customScale }
+                        : undefined,
+                      filename: `jaral-${photo.slug}-${selectedFormatId}.jpg`,
+                      lang,
+                    });
+                    setShareState(res);
+                    setTimeout(() => setShareState("idle"), 2000);
+                  } catch {
+                    setShareState("idle");
+                  }
+                }}
+                className="inline-flex shrink-0 items-center rounded border border-white/15 bg-[#15161B] px-2.5 py-1 font-mono text-[10px] text-[#D4CEC3] transition hover:border-[#C5A880]/60 hover:text-white cursor-pointer disabled:opacity-50"
+              >
+                {shareState === "busy"
+                  ? t("Preparando...", "Preparing...")
+                  : shareState === "shared"
+                  ? t("Compartido ✓", "Shared ✓")
+                  : shareState === "downloaded"
+                  ? t("Imagen guardada ✓", "Wall saved ✓")
+                  : t("Compartir esta pared", "Share this wall")}
+              </button>
+            </div>
           </div>
         </div>
       )}
