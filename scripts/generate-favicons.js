@@ -3,121 +3,37 @@ const fs = require("fs");
 const path = require("path");
 const sharp = require("sharp");
 
-// Luxury Andalusian 512x512 SVG Monogram (JE) for Javier Espinosa Fotografía
-// Combines the classic Al-Andalus 8-pointed star (estrella de ocho puntas / lacería nazarí)
-// with the refined ivory JE monogram on deep obsidian.
-const svgContent = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <defs>
-    <radialGradient id="bgGrad" cx="50%" cy="42%" r="68%">
-      <stop offset="0%" stop-color="#191A1D"/>
-      <stop offset="65%" stop-color="#101114"/>
-      <stop offset="100%" stop-color="#08090B"/>
-    </radialGradient>
-
-    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#E5CCA8"/>
-      <stop offset="48%" stop-color="#C5A880"/>
-      <stop offset="100%" stop-color="#8A6F4E"/>
-    </linearGradient>
-
-    <linearGradient id="ivoryGrad" gradientUnits="userSpaceOnUse" x1="256" y1="176" x2="256" y2="350">
-      <stop offset="0%" stop-color="#F7F4EE"/>
-      <stop offset="100%" stop-color="#D4CEC3"/>
-    </linearGradient>
-
-    <!-- Subtle Andalusian laceria background texture clipped to rounded icon -->
-    <pattern id="bgLaceria" width="64" height="64" patternUnits="userSpaceOnUse">
-      <g stroke="#C5A880" stroke-opacity="0.11" fill="none" stroke-width="1">
-        <rect x="22" y="22" width="20" height="20"/>
-        <rect x="22" y="22" width="20" height="20" transform="rotate(45 32 32)"/>
-        <line x1="0" y1="32" x2="18" y2="32"/>
-        <line x1="46" y1="32" x2="64" y2="32"/>
-        <line x1="32" y1="0" x2="32" y2="18"/>
-        <line x1="32" y1="46" x2="32" y2="64"/>
-      </g>
-    </pattern>
-
-    <clipPath id="iconClip">
-      <rect width="512" height="512" rx="112"/>
-    </clipPath>
-
-    <filter id="monogramShadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.75"/>
-    </filter>
-  </defs>
-
-  <g clip-path="url(#iconClip)">
-    <!-- Deep Obsidian Canvas -->
-    <rect width="512" height="512" fill="url(#bgGrad)"/>
-
-    <!-- Subtle Ambient Arabesque Laceria Watermark -->
-    <rect width="512" height="512" fill="url(#bgLaceria)"/>
-
-    <!-- Outer Framing Rim (Double Gold Hairline) -->
-    <rect x="14" y="14" width="484" height="484" rx="98" fill="none" stroke="url(#goldGrad)" stroke-width="2.5" stroke-opacity="0.45"/>
-    <rect x="24" y="24" width="464" height="464" rx="88" fill="none" stroke="url(#goldGrad)" stroke-width="1" stroke-opacity="0.25" stroke-dasharray="4 6"/>
-
-    <!-- Andalusian 8-Pointed Star (Rub el Hizb / Estrella Nazarí) Framing the Monogram -->
-    <g fill="none" stroke="url(#goldGrad)">
-      <!-- Outer interlocked squares -->
-      <rect x="96" y="96" width="320" height="320" stroke-width="5.5" stroke-opacity="0.88"/>
-      <rect x="96" y="96" width="320" height="320" stroke-width="5.5" stroke-opacity="0.88" transform="rotate(45 256 256)"/>
-
-      <!-- Inner parallel filigree squares -->
-      <rect x="112" y="112" width="288" height="288" stroke-width="2" stroke-opacity="0.5"/>
-      <rect x="112" y="112" width="288" height="288" stroke-width="2" stroke-opacity="0.5" transform="rotate(45 256 256)"/>
-    </g>
-
-    <!-- Inner dark medallion backing so JE reads crisp even at 16px/32px -->
-    <circle cx="256" cy="256" r="154" fill="#0C0D10" fill-opacity="0.92" stroke="url(#goldGrad)" stroke-width="2.2" stroke-opacity="0.65"/>
-    <circle cx="256" cy="256" r="142" fill="none" stroke="url(#goldGrad)" stroke-width="1.2" stroke-opacity="0.35" stroke-dasharray="4 6"/>
-
-    <!-- Eight Golden Cardinal & Diagonal Star Rosette Beads -->
-    <g fill="url(#goldGrad)">
-      <circle cx="256" cy="54" r="6"/>
-      <circle cx="256" cy="458" r="6"/>
-      <circle cx="54" cy="256" r="6"/>
-      <circle cx="458" cy="256" r="6"/>
-      <circle cx="114" cy="114" r="5"/>
-      <circle cx="398" cy="114" r="5"/>
-      <circle cx="114" cy="398" r="5"/>
-      <circle cx="398" cy="398" r="5"/>
-    </g>
-
-    <!-- Center Monogram: JE -->
-    <g filter="url(#monogramShadow)">
-      <!-- Letter J -->
-      <path d="M 228 176 L 228 302 C 228 334 209 350 179 350 C 154 350 139 336 132 322 L 151 307 C 157 318 166 326 179 326 C 195 326 202 315 202 295 L 202 176 Z"
-            fill="url(#ivoryGrad)"/>
-      <!-- J serif top bar -->
-      <path d="M 190 176 L 240 176 L 240 189 L 190 189 Z" fill="url(#ivoryGrad)"/>
-
-      <!-- Letter E -->
-      <path d="M 272 176 L 372 176 L 372 200 L 300 200 L 300 247 L 360 247 L 360 270 L 300 270 L 300 324 L 376 324 L 376 348 L 272 348 Z"
-            fill="url(#ivoryGrad)"/>
-
-      <!-- Miniature 8-Pointed Gold Star Emblem between J and E -->
-      <g transform="translate(251, 258)" fill="url(#goldGrad)">
-        <rect x="-5.5" y="-5.5" width="11" height="11"/>
-        <rect x="-5.5" y="-5.5" width="11" height="11" transform="rotate(45)"/>
-      </g>
-    </g>
+// Icono vectorial orgánico de JARAL (Corola silvestre de Jara de 5 pétalos asimétricos) sobre Basalto #121210
+const svgContent = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" shape-rendering="geometricPrecision">
+  <rect width="512" height="512" rx="96" fill="#121210"/>
+  <g fill="#F4F0E8" transform="translate(56 56) scale(4)">
+    <path d="M49.49 38.38 C39.42 34.53 27.56 24.84 30.6 14.91 Q32.63 9.92 38.77 7.92 Q44.02 6.67 46.53 7.99 Q52.86 5.67 57.94 7.28 Q63.75 9.48 66.61 14.15 C70.18 23.39 58.99 33.68 49.49 38.38 Z"/>
+    <path d="M60.56 46.36 C61.62 36.79 67.27 23.11 76.75 21.73 Q83.29 23.56 84.84 28.37 Q88.61 31.79 88.57 36.2 Q90.61 40 92.2 45.52 Q92.5 52.12 87.81 56.25 C79.8 60.68 67.29 53.26 60.56 46.36 Z"/>
+    <path d="M56.78 59.16 C67.24 56.65 81.63 58.44 84.98 67.9 Q86.19 73.1 82.15 77.83 Q78.67 81.78 75.32 82.02 Q72.04 87.43 66.83 89.05 Q61.26 90.68 56.17 88.23 C48.18 82.69 51.49 68.31 56.78 59.16 Z"/>
+    <path d="M43.31 59.37 C47.79 67.78 51.66 82.94 43.8 89.24 Q37.22 91.88 33.35 88.87 Q28.57 88.31 25.9 84.79 Q21.9 82.81 17.53 79.32 Q13.66 73.95 15.06 67.76 C19.34 59.4 33.91 57.88 43.31 59.37 Z"/>
+    <path d="M38.91 46.5 C31.94 54.37 18.72 62.38 10.47 55.96 Q6.11 52.15 6.54 46.04 Q7.19 40.95 9.69 38.77 Q9.31 32.19 12.45 27.99 Q16.29 23.59 21.94 22.3 C31.8 22.23 37.68 36.16 38.91 46.5 Z"/>
+    <path d="M49.5 46.2 C52.2 46.0 54.0 47.9 53.7 50.3 C53.4 52.8 51.3 54.1 48.9 53.7 C46.6 53.2 45.9 51.0 46.5 48.7 C47.0 47.1 48.1 46.3 49.5 46.2 Z"/>
+    <circle cx="49.7" cy="42.4" r="1.45"/>
+    <circle cx="55.6" cy="44.8" r="1.25"/>
+    <circle cx="57.3" cy="50.7" r="1.4"/>
+    <circle cx="53.8" cy="56.1" r="1.2"/>
+    <circle cx="47.4" cy="56.7" r="1.4"/>
+    <circle cx="42.9" cy="52.3" r="1.2"/>
+    <circle cx="43.9" cy="45.9" r="1.35"/>
   </g>
-</svg>`;
+</svg>
+`;
 
 async function main() {
   const root = path.resolve(__dirname, "..");
   const publicDir = path.join(root, "public");
   const appDir = path.join(root, "app");
 
-  // 1. Write SVG icons
   fs.writeFileSync(path.join(appDir, "icon.svg"), svgContent);
   fs.writeFileSync(path.join(publicDir, "icon.svg"), svgContent);
-  console.log("Wrote icon.svg");
 
   const svgBuffer = Buffer.from(svgContent);
 
-  // 2. Generate PNG 180x180 (Apple touch icon)
   await sharp(svgBuffer)
     .resize(180, 180)
     .png()
@@ -126,9 +42,7 @@ async function main() {
     .resize(180, 180)
     .png()
     .toFile(path.join(publicDir, "apple-touch-icon.png"));
-  console.log("Wrote apple-icon.png");
 
-  // 3. Generate PNG 192x192 & 512x512 for PWA Manifest
   await sharp(svgBuffer)
     .resize(192, 192)
     .png()
@@ -137,13 +51,13 @@ async function main() {
     .resize(512, 512)
     .png()
     .toFile(path.join(publicDir, "icon-512.png"));
-  console.log("Wrote PWA manifest icons (192 & 512)");
 
-  // 4. Generate 32x32 PNG for favicon.ico
   const ico32Buffer = await sharp(svgBuffer).resize(32, 32).png().toBuffer();
-  fs.writeFileSync(path.join(appDir, "favicon.ico"), ico32Buffer);
   fs.writeFileSync(path.join(publicDir, "favicon.ico"), ico32Buffer);
-  console.log("Wrote favicon.ico");
+  console.log("Updated all JARAL organic Jara icons and favicons.");
 }
 
-main().catch(console.error);
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
