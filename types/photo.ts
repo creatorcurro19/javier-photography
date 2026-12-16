@@ -119,9 +119,9 @@ export const CATEGORY_METADATA: Record<
     seoTitle: "Fotografía de Fauna 600mm y Láminas Fine Art | JARAL",
     seoTitleEn: "Wildlife & Bird Fine Art Prints at 600mm | JARAL",
     seoDescription:
-      "Fotografía de fauna y aves a 600mm en Tenerife, España, Alemania y Austria. Lugar y condiciones en cada ficha. Copias Fine Art y licencias.",
+      "Fotografía de fauna y aves a 600mm en Tenerife, España, Alemania y Austria. Lugar y condiciones en cada ficha. Láminas en papel algodón mate.",
     seoDescriptionEn:
-      "Limited-edition 600mm wildlife & birdlife Fine Art prints from Tenerife, Spain, Germany & Austria on archival paper, shipped insured to the US.",
+      "Limited-edition 600mm wildlife & birdlife prints from Tenerife, Spain, Germany & Austria on matte archival cotton paper, shipped unframed.",
     seoKeywords: [
       "fotografía de fauna salvaje",
       "fotógrafo de naturaleza españa",
@@ -150,9 +150,9 @@ export const CATEGORY_METADATA: Record<
     seoTitle: "Láminas de Paisajes Volcánicos, Teide y Sahara | JARAL",
     seoTitleEn: "Volcanic & Desert Landscape Fine Art Prints | JARAL",
     seoDescription:
-      "Fotografía de paisaje en Tenerife (Teide, Anaga), Sahara, Alto Atlas y Península. Copias en papel Fine Art profesional de archivo.",
+      "Fotografía de paisaje en Tenerife (Teide, Anaga), Sahara, Alto Atlas y Península. Láminas numeradas en papel algodón Fine Art mate.",
     seoDescriptionEn:
-      "Fine Art landscape prints from Tenerife volcanic peaks, the Sahara Desert, and the High Atlas. Limited archival editions shipped to the US.",
+      "Tenerife volcanic peaks, Sahara desert, and High Atlas landscape prints on matte archival cotton paper, shipped unframed worldwide.",
     seoKeywords: [
       "fotografía de paisaje",
       "fine art landscape photography",
@@ -207,9 +207,9 @@ export const CATEGORY_METADATA: Record<
     seoTitle: "Fotografía de Arquitectura y Luz Natural | JARAL",
     seoTitleEn: "Architectural & Urban Fine Art Prints | JARAL",
     seoDescription:
-      "Fotografía de arquitectura y espacio urbano en Tenerife, Villanueva de la Vera, Cádiz y Marrakech por Javier Espinosa.",
+      "Fotografía de arquitectura, espacios y patrimonio en Tenerife, Villanueva de la Vera, Cádiz y Marrakech con luz natural por Javier Espinosa.",
     seoDescriptionEn:
-      "Fine Art architectural & twilight street photography from Tenerife, Marrakech, and historic Spanish villages. Archival prints & TIFF licensing.",
+      "Natural-light architectural & twilight street photography from Tenerife, Marrakech, and Spain. Matte cotton prints & TIFF licensing.",
     seoKeywords: [
       "fotografía de arquitectura",
       "fotógrafo de arquitectura y patrimonio",
@@ -262,6 +262,7 @@ export interface Project {
   year: string;
   location?: string;
   description: string;
+  seoDescription?: string;
   statement: string[];
   coverImage: string;
   photoIds: string[];

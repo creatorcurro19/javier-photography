@@ -130,6 +130,8 @@ export async function GET(request: Request) {
       <g:brand>JARAL</g:brand>
       <g:google_product_category>500044</g:google_product_category>
       <g:product_type>${escapeXml(`Fine Art Prints > ${catName}`)}</g:product_type>
+      <g:material>${escapeXml(isEn ? "Matte Archival Cotton Paper (285-310 gsm)" : "Papel Algodón Fine Art Mate de Archivo")}</g:material>
+      <g:shipping_weight>0.6 kg</g:shipping_weight>
       <g:identifier_exists>no</g:identifier_exists>
       <g:custom_label_0>${escapeXml(photo.category)}</g:custom_label_0>
       <g:custom_label_1>${escapeXml(`Edition of ${editionTotal}`)}</g:custom_label_1>

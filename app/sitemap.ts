@@ -16,7 +16,7 @@ import {
 } from "@/lib/photos";
 
 const BASE = SITE_URL;
-const DEFAULT_CATALOG_LAST_MODIFIED = new Date("2026-12-12T21:15:00.000Z");
+const DEFAULT_CATALOG_LAST_MODIFIED = new Date("2026-12-16T17:00:00.000Z");
 const LEGAL_LAST_MODIFIED = new Date("2026-11-17T00:00:00.000Z");
 
 function getPhotoLastModified(createdAt?: string, year?: number, nowMs = Date.now()): Date {
@@ -124,36 +124,43 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: CATALOG_LAST_MODIFIED,
       changeFrequency: "monthly",
       priority: 0.85,
+      images: [`${BASE}/images/portfolio/coches-rally/cruzada-sobre-el-asfalto.jpg`],
     }),
     ...buildBilingualEntry("/licensing", {
       lastModified: CATALOG_LAST_MODIFIED,
       changeFrequency: "monthly",
       priority: 0.85,
+      images: [`${BASE}/images/portfolio/arquitectura-urbana/paseo-nocturno-bajo-las-farolas.jpg`],
     }),
     ...buildBilingualEntry("/cuaderno", {
       lastModified: CATALOG_LAST_MODIFIED,
       changeFrequency: "weekly",
       priority: 0.8,
+      images: [`${BASE}/images/portfolio/fauna-naturaleza/cuervo-canario-ante-las-cumbres.jpg`],
     }),
     ...buildBilingualEntry("/regalar", {
       lastModified: CATALOG_LAST_MODIFIED,
       changeFrequency: "monthly",
       priority: 0.85,
+      images: [`${BASE}/images/portfolio/paisajes-documental/mar-de-dunas-al-ocaso.jpg`],
     }),
     ...buildBilingualEntry("/guias", {
       lastModified: CATALOG_LAST_MODIFIED,
       changeFrequency: "weekly",
       priority: 0.85,
+      images: [`${BASE}/images/portfolio/paisajes-documental/mar-de-dunas-al-ocaso.jpg`],
     }),
     ...buildBilingualEntry("/about", {
       lastModified: CATALOG_LAST_MODIFIED,
       changeFrequency: "monthly",
       priority: 0.8,
+      images: [`${BASE}/images/author/javier-espinosa.jpg`],
     }),
     ...buildBilingualEntry("/dossier", {
       lastModified: CATALOG_LAST_MODIFIED,
       changeFrequency: "monthly",
       priority: 0.75,
+      images: [`${BASE}/images/portfolio/paisajes-documental/cumbre-nevada-al-alba.jpg`],
     }),
     ...buildBilingualEntry("/contact", {
       lastModified: LEGAL_LAST_MODIFIED,

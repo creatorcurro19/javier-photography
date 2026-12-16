@@ -116,7 +116,7 @@ export const CUADERNO_POSTS: CuadernoPost[] = [
       "href": "/portfolio/fauna-naturaleza"
     },
     "en": {
-      "title": "Wildlife photography at 600mm: distance & natural light",
+      "title": "Wildlife photography at 600mm: distance & light",
       "subtitle": "Field notes with the Canon EOS R7 and Sigma 150-600mm on patience, natural light, and authentic animal behavior.",
       "date": "2026-11-28",
       "categoryLabel": "Wildlife & Nature",

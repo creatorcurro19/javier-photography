@@ -15,8 +15,8 @@ export function getCondicionesMetadata(lang: SiteLang): Metadata {
         : "Condiciones de Compra y Licencias | JARAL",
     description:
       lang === "en"
-        ? "Terms for limited edition Fine Art prints: rigid tube shipping to US & worldwide, applicable taxes, 14-day return policy, and Rights-Managed licenses."
-        : "Condiciones generales de venta de copias Fine Art en tubo rígido, impuestos aplicables, envío, derecho de desistimiento, devoluciones y licencias.",
+        ? "Terms for limited edition cotton prints: rigid tube shipping worldwide, applicable taxes, 30-day return policy, and image licensing."
+        : "Condiciones generales de venta de láminas en papel algodón en tubo rígido, envío, devoluciones en 30 días y cesión de licencias.",
     path: "/condiciones",
   });
 }

@@ -13,7 +13,7 @@ import {
   getCollectionsOverviewData,
   getHeroSlidesData,
 } from "@/lib/home-data";
-import { generateHomeShowcaseSchema, generateOnlineStoreSchema, generateWebSiteSchema } from "@/lib/schema";
+import { generateHomeShowcaseSchema } from "@/lib/schema";
 
 export function getHomeMetadata(lang: SiteLang): Metadata {
   return buildPageMetadata({
@@ -39,18 +39,14 @@ export function HomeView({ lang }: { lang: SiteLang }) {
   return (
     <>
       <JsonLd
-        data={[
-          generateWebSiteSchema(lang),
-          generateOnlineStoreSchema(lang),
-          generateHomeShowcaseSchema(
-            lang,
-            favoriteItems.map((item) => ({
-              title: item.title,
-              slug: item.rawPhoto.slug,
-              image: item.rawPhoto.image,
-            }))
-          ),
-        ]}
+        data={generateHomeShowcaseSchema(
+          lang,
+          favoriteItems.map((item) => ({
+            title: item.title,
+            slug: item.rawPhoto.slug,
+            image: item.rawPhoto.image,
+          }))
+        )}
       />
       <Hero slides={heroSlides} />
       <GalleryTrustStrip />

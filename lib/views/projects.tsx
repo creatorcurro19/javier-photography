@@ -87,7 +87,7 @@ export function getProjectDetailMetadata(slug: string, lang: SiteLang): Metadata
   return buildPageMetadata({
     lang,
     title: enrichedTitle,
-    description: project.description,
+    description: project.seoDescription || project.description,
     path: `/projects/${project.slug}`,
     image: project.coverImage,
   });

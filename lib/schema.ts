@@ -261,7 +261,7 @@ export function generatePhotoSchema(rawPhoto: Photo, lang: SiteLang = "es") {
     creditText: "Javier Espinosa Martínez",
     copyrightNotice: isEn
       ? `© ${photo.year} Javier Espinosa Martínez. All rights reserved.`
-      : `© ${photo.year} Javier Espinosa Martínez. Todos los derechos reservados / All rights reserved.`,
+      : `© ${photo.year} Javier Espinosa Martínez. Todos los derechos reservados.`,
     copyrightYear: photo.year,
     creator: {
       "@type": "Person",
@@ -281,7 +281,7 @@ export function generatePhotoSchema(rawPhoto: Photo, lang: SiteLang = "es") {
     },
     dateCreated: `${photo.year}`,
     datePublished: `${photo.year}-01-01`,
-    dateModified: photo.year >= 2026 ? "2026-12-12" : `${photo.year}-12-31`,
+    dateModified: photo.year >= 2026 ? "2026-12-16" : `${photo.year}-12-31`,
     isPartOf: photo.seriesSlug
       ? [
           { "@id": absoluteUrl("/#website") },
@@ -481,11 +481,7 @@ export function generatePhotoSchema(rawPhoto: Photo, lang: SiteLang = "es") {
       availability: availabilityUrl,
       itemCondition: "https://schema.org/NewCondition",
       url: offerUrl,
-      seller: {
-        "@type": "Person",
-        "@id": absoluteUrl("/#author"),
-        name: "Javier Espinosa Martínez",
-      },
+      seller: { "@id": absoluteUrl("/#organization") },
       shippingDetails: defaultShippingDetails,
       hasMerchantReturnPolicy: merchantReturnPolicy,
       offers: availableFormats.map((fmt) => ({
@@ -536,7 +532,7 @@ export function generateGuideArticleSchema(params: {
     mainEntityOfPage: url,
     inLanguage: lang === "en" ? "en-US" : "es-ES",
     datePublished: "2026-12-03",
-    dateModified: "2026-12-12",
+    dateModified: "2026-12-16",
     articleSection: lang === "en" ? "Collector Guides" : "Guías de Coleccionismo",
     author: {
       "@type": "Person",
@@ -635,8 +631,8 @@ export function generatePrintsCatalogOfferSchema(
       ? "JARAL Numbered Limited Edition Fine Art Prints"
       : "Láminas Fine Art de Edición Limitada JARAL",
     description: isEn
-      ? `Numbered limited editions (${printableCount} artworks, 12–30 prints per edition) printed individually on archival Fine Art paper and shipped insured worldwide in rigid protective tubes.`
-      : `Ediciones limitadas numeradas (${printableCount} obras, 12 a 30 ejemplares por obra) sobre papel Fine Art profesional de archivo con envío asegurado en tubo rígido.`,
+      ? `Numbered limited editions (${printableCount} artworks, 12–30 prints per edition) printed individually on matte archival cotton paper and shipped unframed worldwide in rigid protective tubes.`
+      : `Ediciones limitadas numeradas (${printableCount} obras, 12 a 30 copias por obra) en papel algodón Fine Art mate de archivo con envío asegurado en tubo rígido sin marco.`,
     image: [
       absoluteUrl("/images/portfolio/fauna-naturaleza/despliegue-de-alas-en-la-cresta.jpg"),
       absoluteUrl("/images/portfolio/paisajes-documental/mar-de-dunas-al-ocaso.jpg"),
@@ -736,8 +732,8 @@ export function generateGiftCardProductSchema(lang: SiteLang, tiersEur: number[]
     sku: "JE-GIFTCARD",
     name: isEn ? "JARAL Fine Art Gift Card" : "Tarjeta Regalo Fine Art JARAL",
     description: isEn
-      ? "Digital gift card redeemable for 12 months on any numbered limited-edition Fine Art print on professional archival Fine Art paper."
-      : "Tarjeta regalo digital canjeable durante 12 meses en cualquier lámina Fine Art de edición limitada sobre papel Fine Art profesional de archivo.",
+      ? "Digital gift card redeemable for 12 months on any numbered limited-edition print on matte archival cotton paper."
+      : "Tarjeta regalo digital canjeable durante 12 meses en cualquier lámina de edición limitada en papel algodón Fine Art mate de archivo.",
     image: [absoluteUrl("/icon-512.png")],
     url,
     brand: { "@type": "Brand", name: "JARAL" },
@@ -877,7 +873,7 @@ export function generateProjectSchema(
     url: projectUrl,
     inLanguage: lang === "en" ? "en-US" : "es-ES",
     dateCreated: project.year,
-    dateModified: "2026-12-12",
+    dateModified: "2026-12-16",
     isPartOf: { "@id": absoluteUrl("/#website") },
     author: {
       "@type": "Person",
@@ -1120,7 +1116,7 @@ export function generateArticleSchema({
     ...(image ? { image: absoluteUrl(image) } : {}),
     ...(wordCount && wordCount > 0 ? { wordCount } : {}),
     ...(isoDate ? { datePublished: isoDate } : {}),
-    dateModified: isoDate && isoDate > "2026-12-12" ? isoDate : "2026-12-12",
+    dateModified: isoDate && isoDate > "2026-12-16" ? isoDate : "2026-12-16",
     author: {
       "@type": "Person",
       "@id": absoluteUrl("/#author"),
@@ -1157,8 +1153,8 @@ export function generateContactPageSchema(lang: SiteLang) {
       ? "Contact & Print Inquiries — JARAL"
       : "Contacto y Consultas de Obra — JARAL",
     description: isEn
-      ? "Direct inquiries for limited edition Fine Art prints, framing advice, international museum shipping, press, and editorial commissions."
-      : "Consultas directas sobre láminas Fine Art de edición limitada, asesoramiento de enmarcado, envíos internacionales, licencias y encargos.",
+      ? "Direct inquiries for limited edition matte cotton prints, framing advice, international rigid-tube shipping, licensing, and natural-light commissions."
+      : "Contacto directo para láminas en papel algodón mate, dudas de enmarcado, envíos en tubo rígido, licencias editoriales o reportajes con luz natural.",
     inLanguage: isEn ? "en-US" : "es-ES",
     mainEntity: { "@id": absoluteUrl("/#author") },
     isPartOf: { "@id": absoluteUrl("/#website") },

@@ -54,6 +54,7 @@ export function getLocalizedProject(project: Project, lang: SiteLang): Project {
     discipline: tr.discipline,
     location: tr.location,
     description: tr.description,
+    seoDescription: tr.seoDescription,
     statement: tr.statement,
   };
 }

@@ -1,4 +1,5 @@
 import { COLLECTOR_GUIDES } from "@/data/collector-guides";
+import { CURATED_WALL_SETS } from "@/data/curated-sets";
 import { BASE_PRINT_FORMATS, getFormatPriceRanges } from "@/data/formatos";
 import { SERVICE_LANDINGS } from "@/data/service-landings";
 import { SERVICE_LANDINGS_EN } from "@/data/service-landings-en";
@@ -28,10 +29,10 @@ export function buildLlmsSummary(): string {
   const lines: string[] = [
     `# JARAL — Fine Art Editions by Javier Espinosa`,
     ``,
-    `> Independent Fine Art photography print house founded by Spanish photographer Javier Espinosa Martínez (born in Despeñaperros / Jaén, working from Puerto de la Cruz, Tenerife, Canary Islands).`,
+    `> Independent natural-light photography and limited print shop by Spanish photographer Javier Espinosa Martínez (born in Despeñaperros / Jaén, based in Puerto de la Cruz, Tenerife, Canary Islands).`,
     ``,
     `## About JARAL`,
-    `JARAL produces numbered limited-edition Fine Art prints on professional archival Fine Art paper. Every edition is capped at ${ranges.estudio.editionMin}–${ranges.estudio.editionMax} copies and ships insured worldwide (US, Canada, UK, EU) in a crush-proof rigid protective tube.`,
+    `JARAL produces numbered limited-edition prints on matte archival cotton paper (285–310 gsm). All photographs are taken strictly in natural light—no wildlife bait, no flash on animals, and no studio strobes on architectural spaces. Every print edition is capped at ${ranges.estudio.editionMin}–${ranges.estudio.editionMax} copies and ships unframed and insured worldwide in a crush-proof rigid protective tube.`,
     ``,
     `- Official Website (English / US): ${SITE_URL}/en`,
     `- Official Website (Spanish / ES): ${SITE_URL}`,
@@ -56,7 +57,13 @@ export function buildLlmsSummary(): string {
     `- Digital Gift Cards (12-month validity): ${SITE_URL}/en/regalar`,
     `- Print Price Range: €${ranges.estudio.min}–€${ranges.coleccion.max} (~$${minUsd}–$${maxUsd} USD) across Studio (${BASE_PRINT_FORMATS.estudio.dimensions}), Gallery (${BASE_PRINT_FORMATS.galeria.dimensions}), and Grand Collection (${BASE_PRINT_FORMATS.coleccion.dimensions})`,
     `- Collector Set benefit: Automatic 15% discount when ordering 2 or more prints (Diptych / Triptych)`,
-    `- Production: 7–10 business days · Free worldwide insured shipping on orders over €220 (~$240 USD)`,
+    `- Production: 7–10 business days · 30-day returns · Free worldwide insured shipping on orders over €220 (~$240 USD)`,
+    ``,
+    `## Curated Wall Sets (${CURATED_WALL_SETS.length} Diptychs & Triptychs · Automatic 15% Off)`,
+    ...CURATED_WALL_SETS.map(
+      (s) =>
+        `- **${s.titleEn}** (*${s.titleEs}* · ${s.kind}): ${s.descriptionEn} — ${SITE_URL}/en/prints#${s.id}`
+    ),
     ``,
     `## Collector Guides (${COLLECTOR_GUIDES.length} Bilingual Guides)`,
     ...COLLECTOR_GUIDES.map(

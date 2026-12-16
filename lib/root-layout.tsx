@@ -18,7 +18,11 @@ import { LangProvider } from "@/lib/i18n";
 import type { SiteLang } from "@/lib/i18n-helpers";
 import { SITE_URL } from "@/lib/metadata";
 import { getAllPhotos, PHOTO_CATEGORIES } from "@/lib/photos";
-import { generatePersonSchema } from "@/lib/schema";
+import {
+  generateOnlineStoreSchema,
+  generatePersonSchema,
+  generateWebSiteSchema,
+} from "@/lib/schema";
 
 export const sharedViewport: Viewport = {
   themeColor: "#F4F0E8",
@@ -158,7 +162,13 @@ export function SiteRootShell({
                   ? "Skip to main content"
                   : "Saltar al contenido principal"}
               </a>
-              <JsonLd data={generatePersonSchema(lang)} />
+              <JsonLd
+                data={[
+                  generateWebSiteSchema(lang),
+                  generateOnlineStoreSchema(lang),
+                  generatePersonSchema(lang),
+                ]}
+              />
               <Navbar totalWorks={totalWorks} totalCategories={totalCategories} />
               <main id="main-content">{children}</main>
               <SavedCollectionDrawer />

@@ -4,6 +4,7 @@ export interface SeriesTranslationEn {
   discipline: string;
   location: string;
   description: string;
+  seoDescription?: string;
   statement: string[];
 }
 
@@ -35,6 +36,8 @@ export const SERIES_EN: Record<string, SeriesTranslationEn> = {
     location: "Tenerife & Canary Islands",
     description:
       "A journey across the contrasts of Tenerife and the Canary Islands: from the snow-dusted peak of Mount Teide and the wet mist of Anaga to black basalt cliffs meeting the Atlantic.",
+    seoDescription:
+      "Tenerife & Canary Islands landscape photography: Mount Teide at dawn, Anaga cloud forests, and basalt Atlantic cliffs shot in natural light.",
     statement: [
       "On an island, the landscape transforms completely within a few kilometers. High on Mount Teide, volcanic rock and crisp dawn cold dominate; mid-mountain, trade winds push mist through ancient twisted laurel trees.",
       "The series descends from those ridges to the shoreline, where late afternoon light settles over black cliffs and wet volcanic sand.",
@@ -72,6 +75,8 @@ export const SERIES_EN: Record<string, SeriesTranslationEn> = {
     location: "Iberian Peninsula & European Reserves",
     description:
       "600mm portraits and field moments of mammals and birdlife across open habitats, wildlife parks, and conservation centers—documenting real locations and conditions on every sheet.",
+    seoDescription:
+      "600mm wildlife and bird portraits in open country, parks, and sanctuaries—documenting real locations and conditions on every print.",
     statement: [
       "Working at distance with a 600mm telephoto lens is about waiting quietly for a natural gesture without disturbing the scene. This series brings together encounters in open mountain terrain, meadows, and wildlife sanctuaries, stating exact capture conditions on each work.",
     ],
@@ -83,6 +88,8 @@ export const SERIES_EN: Record<string, SeriesTranslationEn> = {
     location: "Villanueva de la Vera, Cáceres",
     description:
       "A slow walk through the historic quarter of Villanueva de la Vera: granite arcades, timber-framed adobe houses, sun-cured peppers, and quiet shadowed alleys.",
+    seoDescription:
+      "Vernacular architecture of Villanueva de la Vera: granite arcades, timber-and-adobe houses, and sun-dried red peppers beneath Sierra de Gredos.",
     statement: [
       "Along the southern foothills of Sierra de Gredos, Villanueva de la Vera preserves distinctive vernacular architecture: ground floors built in heavy granite blocks topped by cantilevered timber and adobe upper stories.",
       "This series traces those textures—a weathered lintel, a wrought-iron lamp casting shadows on whitewash, clay pots by a threshold, strings of red peppers—as afternoon fades across the village.",
@@ -107,6 +114,8 @@ export const SERIES_EN: Record<string, SeriesTranslationEn> = {
     location: "Tenerife & Canary Islands",
     description:
       "Island wildlife from mountain peaks to volcanic shore: Canary ravens gliding over Anaga ridges, bright red Sally Lightfoot crabs, turnstones, and Portuguese man-of-war on black basalt.",
+    seoDescription:
+      "Canary Islands wildlife from Anaga peaks to black basalt pools: wild ravens, crabs, shorebirds, and Atlantic marine life in natural light.",
     statement: [
       "Canarian nature is shaped by volcanic relief and the Atlantic. High in Anaga, ravens ride updrafts between misty rock pinnacles.",
       "Below at low tide on black lava pools, vivid colors cut against dark stone: crimson crabs, translucent blue Portuguese man-of-war, and shorebirds working the foam.",

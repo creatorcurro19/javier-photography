@@ -45,6 +45,7 @@ export const SERIES: Project[] = [
     "location": "Tenerife e Islas Canarias",
     "coverImage": "/images/portfolio/paisajes-documental/cumbre-nevada-al-alba.jpg",
     "description": "Un recorrido por los contrastes de Tenerife y el archipiélago canario: de la cumbre nevada del Teide y la niebla húmeda de Anaga a los acantilados de basalto frente al Atlántico.",
+    "seoDescription": "Paisajes de Tenerife y Canarias: el Teide al alba, niebla en la laurisilva de Anaga y acantilados atlánticos fotografiados con luz natural.",
     "statement": [
       "En las islas el paisaje cambia por completo en pocos kilómetros. Arriba, en las faldas del Teide, domina la roca volcánica y el frío limpio de primera hora; a media altura, el viento alisio mete la niebla entre los troncos retorcidos de la laurisilva.",
       "La serie baja desde esas cumbres hasta la orilla, donde la tarde cae sobre los acantilados negros y la arena húmeda del Atlántico.",
@@ -126,6 +127,7 @@ export const SERIES: Project[] = [
     "location": "Península Ibérica y Reservas Europeas",
     "coverImage": "/images/portfolio/fauna-naturaleza/mirada-del-lince-boreal.jpg",
     "description": "Retratos y escenas a 600mm de mamíferos y aves —en entorno natural abierto, parques de fauna y centros de conservación—, documentando con transparencia el lugar y las condiciones de cada toma.",
+    "seoDescription": "Retratos de fauna y aves a 600mm sin flash en campo abierto, reservas y santuarios, indicando en cada foto el lugar y condiciones reales.",
     "statement": [
       "Al fotografiar animales a larga distancia con el teleobjetivo de 600mm lo esencial es esperar el gesto sin forzar la escena. Esta serie reúne capturas realizadas tanto en espacios abiertos de montaña y dehesa como en parques de naturaleza y recintos de conservación, especificando en la ficha técnica de cada obra las condiciones reales de observación."
     ],
@@ -161,6 +163,7 @@ export const SERIES: Project[] = [
     "location": "Villanueva de la Vera, Cáceres",
     "coverImage": "/images/portfolio/viajes-cultura/plaza-de-villanueva-de-la-vera.jpg",
     "description": "Un paseo detenido por el casco histórico de Villanueva de la Vera: soportales de granito, casas con entramado de madera y adobe, pimientos secándose al sol y callejas en penumbra.",
+    "seoDescription": "Arquitectura tradicional de Villanueva de la Vera: soportales de granito, entramado de madera y adobe y pimientos al sol bajo Sierra de Gredos.",
     "statement": [
       "Al sur de la Sierra de Gredos, Villanueva de la Vera conserva una arquitectura popular muy particular: plantas bajas levantadas con grandes bloques de granito y pisos superiores de madera y adobe que vuelan sobre la calle para dar sombra.",
       "Esta serie se fija en esas texturas —un dintel gastado, la sombra de una farola sobre la cal, unos cántaros de barro en la puerta o las ristras de pimientos en los balcones— y en cómo cambia el pueblo a medida que avanza la tarde."
@@ -224,6 +227,7 @@ export const SERIES: Project[] = [
     "location": "Tenerife y Archipiélago Canario",
     "coverImage": "/images/portfolio/fauna-naturaleza/cuervo-canario-ante-las-cumbres.jpg",
     "description": "Fauna de las islas entre la cumbre y la costa: desde el cuervo canario en los riscos de Anaga hasta el cangrejo moro, las aves limícolas y la carabela portuguesa sobre el basalto.",
+    "seoDescription": "Fauna de Tenerife de la cumbre al mar: cuervos en Anaga, cangrejo moro, vuelvepiedras y carabela portuguesa sobre roca volcánica.",
     "statement": [
       "La naturaleza en Canarias está marcada por el relieve volcánico y el océano. En lo alto de Anaga, los cuervos aprovechan las corrientes de viento entre los roques y la niebla.",
       "Abajo, cuando baja la marea sobre la lava negra, aparecen colores muy vivos que contrastan con la piedra oscura: el rojo del cangrejo moro, el azul translúcido de una carabela portuguesa o el paso rápido de un vuelvepiedras junto a la espuma."

@@ -13,7 +13,7 @@ export const metadata: Metadata = buildPageMetadata({
   lang: "es",
   title: "Tarjeta Regalo de Fotografía Fine Art | JARAL",
   description:
-    "Regala una lámina Fine Art de edición limitada en papel profesional de archivo. Código digital inmediato y vale imprimible válido 12 meses.",
+    "Regala una lámina en papel algodón mate de edición limitada. Código digital inmediato y vale imprimible válido 12 meses.",
   path: "/regalar",
   image: "/images/portfolio/paisajes-documental/mar-de-dunas-al-ocaso.jpg",
 });

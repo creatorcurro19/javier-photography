@@ -77,7 +77,7 @@ export const SERVICE_LANDINGS: ServiceLanding[] = [
       "Reportaje documental en parque de asistencia, verificaciones técnicas y briefing",
       PLAZOS.rallyPrensa,
       "Entrega en Sala Privada (/cliente) con archivos máster calibrados de 32,5 MP (TIFF/JPEG 300 DPI)",
-      "Opción de ampliación en papel Fine Art profesional de archivo",
+      "Opción de ampliación en papel algodón Fine Art mate de archivo",
     ],
     idealFor:
       "Escuderías de rally histórico y velocidad, pilotos privados, organizadores de pruebas automovilísticas, patrocinadores técnicos y propietarios de clásicos de competición.",
@@ -139,10 +139,10 @@ export const SERVICE_LANDINGS: ServiceLanding[] = [
     slug: "fotografo-arquitectura-espacio-urbano",
     serviceId: "arquitectura-territorio",
     kicker: "Espacios y Arquitectura · Luz Natural",
-    title: "Fotografía de Espacios, Casas y Arquitectura con Luz Natural",
-    seoTitle: "Fotógrafo de Arquitectura, Hoteles y Espacios | JARAL",
+    title: "Fotografía de Arquitectura, Interiorismo y Espacios con Luz Natural",
+    seoTitle: "Fotógrafo de Arquitectura e Interiorismo · Tenerife | JARAL",
     seoDescription:
-      "Fotografía de espacios, viviendas rurales, tiendas y patrimonio con luz natural real, sin focos ni montajes, por Javier Espinosa.",
+      "Fotógrafo de arquitectura e interiorismo en Tenerife y España: viviendas rurales, hoteles y estudios con luz natural real, sin focos.",
     subtitle:
       "Fotos de arquitectura, talleres y espacios pequeños hechas solo con la luz natural que entra por las ventanas, cuidando las líneas sin artificios.",
     category: "arquitectura-urbana",
@@ -274,7 +274,7 @@ export const SERVICE_LANDINGS: ServiceLanding[] = [
       },
       {
         q: "¿El reportaje puede adaptarse después a una exposición o catálogo impreso?",
-        a: "Sí. Todos los archivos se trabajan en RAW de 32,5 MP y pueden entregarse tanto para maquetación editorial como en copias sobre papel Fine Art profesional de archivo.",
+        a: "Sí. Todos los archivos se trabajan en RAW de 32,5 MP y pueden entregarse tanto para maquetación editorial como en copias sobre papel algodón Fine Art mate de archivo.",
       },
     ],
     primaryCta: {

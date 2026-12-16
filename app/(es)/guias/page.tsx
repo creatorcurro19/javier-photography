@@ -10,9 +10,9 @@ import {
 
 export const metadata: Metadata = buildPageMetadata({
   lang: "es",
-  title: "Guías de Coleccionismo, Tamaños y Enmarcado Fine Art | JARAL",
+  title: "Guías de Tamaños, Enmarcado y Coleccionismo | JARAL",
   description:
-    "Guías prácticas de tamaños sobre sofá, cómo enmarcar láminas Fine Art sin marco y selecciones curadas de fauna salvaje 600mm y paisajes volcánicos.",
+    "Guías prácticas de tamaños sobre sofá, cómo enmarcar láminas sin marco y selecciones de fauna salvaje 600mm y paisajes volcánicos.",
   path: "/guias",
   image: "/images/portfolio/paisajes-documental/mar-de-dunas-al-ocaso.jpg",
 });
@@ -29,7 +29,7 @@ export default function GuiasPage() {
   const collection = generateCollectionListSchema({
     name: "Guías de Coleccionismo Fine Art — JARAL",
     description:
-      "Guías prácticas sobre proporciones de láminas sobre sofá, enmarcado de museo sin reflejos, fotografía de fauna 600mm y paisajes volcánicos.",
+      "Guías prácticas sobre proporciones de láminas sobre sofá, enmarcado sin reflejos, fotografía de fauna 600mm y paisajes volcánicos.",
     path: "/guias",
     lang: "es",
     items: COLLECTOR_GUIDES.map((g) => ({

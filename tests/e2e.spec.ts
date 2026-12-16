@@ -696,6 +696,20 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     expect(firstProduct.price).toContain("USD");
     expect(firstProduct.return_window).toBe(30);
 
+    // Integridad global de entidad JSON-LD (#website y #organization presentes en fichas, tienda y guías)
+    expect(printsEsHtml).toContain('"@type":["OnlineStore","ArtGallery"]');
+    expect(printsEsHtml).toContain('"@type":["WebSite","ArtGallery"]');
+    expect(workEnHtml).toContain('"@type":["OnlineStore","ArtGallery"]');
+    expect(guiaHtml).toContain('"@type":["OnlineStore","ArtGallery"]');
+    expect(condEnHtml).toContain("30-day return policy");
+    expect(condEnHtml).not.toContain("14-day");
+
+    // Títulos de guías/cuaderno conservan | JARAL y descripciones de serie no se truncan en preposición
+    expect(await (await request.get("/guias")).text()).toContain(" | JARAL</title>");
+    expect(await (await request.get("/cuaderno/observacion-fauna-600mm")).text()).toContain(" | JARAL</title>");
+    const volProjectHtml = await (await request.get("/projects/entre-la-bruma-y-el-volcan")).text();
+    expect(volProjectHtml).not.toContain("acantilados de.");
+
     // /opengraph-image y /sitemap.xml sin fechas futuras
     const ogStaticRes = await request.get("/opengraph-image");
     expect(ogStaticRes.status()).toBe(200);

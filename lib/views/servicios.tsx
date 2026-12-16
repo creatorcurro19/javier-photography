@@ -122,12 +122,15 @@ export function ServiceLandingView({
     "@context": "https://schema.org",
     "@type": "Service",
     name: landing.title,
+    serviceType: landing.kicker,
     description: landing.seoDescription,
     url: absoluteUrl(
       isEn ? `/en/servicios/${landing.slug}` : `/servicios/${landing.slug}`
     ),
     image: absoluteUrl(landing.heroImage),
-    provider: {
+    brand: { "@id": absoluteUrl("/#organization") },
+    provider: { "@id": absoluteUrl("/#organization") },
+    creator: {
       "@type": "Person",
       "@id": absoluteUrl("/#author"),
       name: "Javier Espinosa Martínez",

@@ -112,9 +112,9 @@ export const SERVICE_LANDINGS_EN: Record<string, ServiceLandingTranslation> = {
   "fotografo-arquitectura-espacio-urbano": {
     kicker: "Architecture · Spaces & Urban Geometry",
     title: "Architecture & Space Photography",
-    seoTitle: "Architectural & Space Photographer | JARAL",
+    seoTitle: "Architectural & Interior Photographer · Tenerife | JARAL",
     seoDescription:
-      "Natural-light architectural and interior photography for studios, small hotels, and editorial teams across Spain.",
+      "Natural-light architectural and interior photography in Tenerife and Spain for studios, rural homes, and boutique hotels—zero artificial strobes.",
     subtitle:
       "Architecture, restored spaces, and urban geometry shot strictly in natural light—no artificial strobes or staged setups.",
     intro: [

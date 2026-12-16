@@ -29,7 +29,7 @@ export default function GuidesEnPage() {
   const collection = generateCollectionListSchema({
     name: "Fine Art Collector Guides — JARAL",
     description:
-      "Practical collector guides on wall art proportions above a sofa, glare-free museum framing, 600mm wildlife photography, and volcanic minimalism.",
+      "Practical collector guides on wall art proportions above a sofa, glare-free framing, 600mm wildlife photography, and volcanic minimalism.",
     path: "/guias",
     lang: "en",
     items: COLLECTOR_GUIDES.map((g) => ({

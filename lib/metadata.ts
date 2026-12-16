@@ -31,8 +31,10 @@ export function buildLanguageAlternates(path: string, lang: SiteLang = "es") {
 }
 
 const BRAND_SUFFIX = " | JARAL";
-const MAX_TITLE_LEN = 60;
+const MAX_TITLE_LEN = 62;
 const MAX_DESC_LEN = 155;
+const DANGLING_LAST_WORD_RE =
+  /^(de|del|al|y|e|o|u|en|con|sin|por|para|sobre|entre|el|la|los|las|un|una|unos|unas|su|sus|a|and|or|in|on|of|to|for|with|from|by|at|as|the|an)$/i;
 
 /**
  * Formatea cualquier título garantizando longitud < 60 caracteres sin cortes con "…".
@@ -90,7 +92,14 @@ export function formatSeoDescription(rawDesc: string): string {
     if (next.length >= MAX_DESC_LEN) break;
     acc = next;
   }
-  const trimmed = (acc || clean.slice(0, MAX_DESC_LEN - 1)).replace(/[,;:\s—-]+$/, "");
+  const trimmedWords = (acc || clean.slice(0, MAX_DESC_LEN - 1)).split(" ");
+  while (
+    trimmedWords.length > 5 &&
+    DANGLING_LAST_WORD_RE.test(trimmedWords[trimmedWords.length - 1].replace(/[,;:\s.—-]+$/g, ""))
+  ) {
+    trimmedWords.pop();
+  }
+  const trimmed = trimmedWords.join(" ").replace(/[,;:\s—-]+$/, "");
   return trimmed.endsWith(".") ? trimmed : `${trimmed}.`;
 }
 
@@ -210,13 +219,22 @@ export function buildPhotoMetadata(
       : photo.prints
         ? "Lámina Fine Art"
         : "Fotografía Autor";
+  const compactDescriptor =
+    lang === "en"
+      ? photo.prints
+        ? "Art Print"
+        : "Photo"
+      : photo.prints
+        ? "Lámina"
+        : "Foto";
   const htmlLen = (s: string) => s.replace(/&/g, "&amp;").length;
   const candidates = [
     `${photo.title} — ${fullDescriptor}${BRAND_SUFFIX}`,
-    `${photo.title} — ${fullDescriptor}`,
     `${photo.title} — ${shortDescriptor}${BRAND_SUFFIX}`,
-    `${photo.title} — ${shortDescriptor}`,
+    `${photo.title} — ${compactDescriptor}${BRAND_SUFFIX}`,
     `${photo.title}${BRAND_SUFFIX}`,
+    `${photo.title} — ${fullDescriptor}`,
+    `${photo.title} — ${shortDescriptor}`,
   ];
   const seoTitle =
     candidates.find((c) => htmlLen(c) < MAX_TITLE_LEN) ??
@@ -234,7 +252,7 @@ export function buildPhotoMetadata(
   let rawDescription: string;
   if (lang === "en") {
     const printNote = photo.prints
-      ? ` Limited archival Fine Art print${locText ? ` (${locText})` : ""}.`
+      ? ` Matte cotton print${locText ? ` (${locText})` : ""}.`
       : locText && !baseDesc.toLowerCase().includes(locText.toLowerCase())
       ? ` ${locText}.`
       : "";
@@ -248,7 +266,7 @@ export function buildPhotoMetadata(
             catMeta?.titleEn ?? "Fine Art Photography"
           } · ${photo.focalLength}.`;
   } else {
-    const printCta = photo.prints ? " Edición limitada en papel Fine Art." : "";
+    const printCta = photo.prints ? " Edición limitada en papel algodón mate." : "";
     const locAddition =
       locText && !baseDesc.toLowerCase().includes(locText.toLowerCase())
         ? ` ${locText}.`

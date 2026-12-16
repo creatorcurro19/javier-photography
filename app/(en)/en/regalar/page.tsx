@@ -13,7 +13,7 @@ export const metadata: Metadata = buildPageMetadata({
   lang: "en",
   title: "Fine Art Photography Print Gift Card | JARAL",
   description:
-    "Gift a limited-edition Fine Art photography print on archival Fine Art paper. Instant Stripe redemption code + printable voucher valid 12 months.",
+    "Gift a limited-edition print on matte archival cotton paper. Instant Stripe digital voucher + printable card valid for 12 months.",
   path: "/regalar",
   image: "/images/portfolio/paisajes-documental/mar-de-dunas-al-ocaso.jpg",
 });

@@ -44,7 +44,7 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
     seoTitleEs: "Guía de Tamaños de Láminas sobre Sofá y Pared | JARAL",
     seoTitleEn: "Wall Art Sizing Guide Above a Sofa or Bed | JARAL",
     seoDescriptionEs:
-      "Regla de los dos tercios, comparativa 30×40, 50×70 y 70×100 cm, y selección de fotografías horizontales en papel Fine Art profesional de archivo.",
+      "Regla de los dos tercios, comparativa 30×40, 50×70 y 70×100 cm, y selección de fotos horizontales en papel algodón Fine Art mate.",
     seoDescriptionEn:
       "The 2/3 wall-art rule explained for 12×16, 20×28, and 28×40 in limited-edition Fine Art prints on archival paper, plus curated horizontal statement pieces.",
     introEs:
@@ -110,12 +110,12 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
     badgeEn: "Curated Collection · 600mm Natural Light",
     titleEs: "Láminas Fine Art de Fauna Salvaje para Salón y Despacho",
     titleEn: "Large Wildlife Fine Art Prints for Modern Interiors",
-    seoTitleEs: "Láminas Fine Art de Fauna Salvaje en 600mm | JARAL",
-    seoTitleEn: "Large Wildlife Fine Art Photography Prints (600mm) | JARAL",
+    seoTitleEs: "Láminas de Fauna Salvaje en 600mm para Salón | JARAL",
+    seoTitleEn: "Large Wildlife Fine Art Prints (600mm) | JARAL",
     seoDescriptionEs:
-      "Fotografía de fauna salvaje y aves en luz natural a 600mm: lince boreal, lobo, gato montés, canario silvestre y rapaces en papel Fine Art de archivo.",
+      "Fotografía de fauna salvaje y aves a 600mm con luz natural: lince, lobo, gato montés, canario silvestre y rapaces en papel algodón mate.",
     seoDescriptionEn:
-      "Limited-edition wildlife Fine Art prints shot in natural light at 600mm: lynx, wolf, wildcat, Atlantic canary, and birds of prey on archival paper.",
+      "Limited wildlife prints shot in natural light at 600mm: lynx, wolf, wildcat, Atlantic canary, and birds of prey on matte cotton paper.",
     introEs:
       "Un teleobjetivo largo borra todo lo que distrae detrás del animal. Cuando cuelgas una foto así en un salón o un estudio, la pared respira mucho más que con una escena llena de ruido. Todas van sin flash ni cebos y en la ficha digo siempre si es campo abierto, reserva o santuario.",
     introEn:
@@ -137,12 +137,12 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
     },
     tips: [
       {
-        titleEs: "Papel Fine Art de archivo para texturas de pelaje y plumaje",
-        titleEn: "Archival Fine Art Paper Enhances Fur & Feather Detail",
+        titleEs: "Papel algodón mate para texturas de pelaje y plumaje",
+        titleEn: "Matte Archival Cotton Paper for Fur & Feather Detail",
         bodyEs:
-          "El papel Fine Art profesional de archivo absorbe reflejos de ventanas y realza la tridimensionalidad de cada pluma o mirada sin brillos molestos.",
+          "El papel algodón mate de archivo evita los reflejos de las ventanas y deja ver el detalle fino de cada pluma o mirada sin brillos.",
         bodyEn:
-          "Professional archival Fine Art paper eliminates window glare while rendering micro-contrast in eyes, fur, and feathers with subtle tonal depth.",
+          "Matte archival cotton paper cuts window glare while keeping crisp detail in eyes, fur, and feathers under natural room light.",
       },
       {
         titleEs: "Usa la Lupa 1:1 en cada ficha para comprobar el enfoque en el ojo",
@@ -157,8 +157,8 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
       {
         qEs: "¿Cuántas copias existen de cada obra de fauna?",
         qEn: "How limited are JARAL wildlife editions?",
-        aEs: "Cada obra está estrictamente limitada entre 12 y 25 ejemplares numerados en papel Fine Art profesional de archivo. Una vez cerrada la edición, no se vuelve a imprimir.",
-        aEn: "Every wildlife piece is strictly capped between 12 and 25 numbered prints on professional archival Fine Art paper. Once sold out, the edition is permanently closed.",
+        aEs: "Cada obra está estrictamente limitada entre 12 y 25 ejemplares numerados en papel algodón Fine Art mate de archivo. Una vez cerrada la edición, no se vuelve a imprimir.",
+        aEn: "Every wildlife piece is strictly capped between 12 and 25 numbered prints on matte archival cotton paper. Once sold out, the edition is permanently closed.",
       },
     ],
   },
@@ -168,8 +168,8 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
     badgeEn: "Territory · Canary Islands & Sahara",
     titleEs: "Fotografía Volcánica y Paisajes Minimalistas",
     titleEn: "Minimalist Volcanic & Desert Landscape Fine Art Prints",
-    seoTitleEs: "Láminas de Paisajes Volcánicos y Desierto Minimalista | JARAL",
-    seoTitleEn: "Minimalist Volcanic & Desert Landscape Fine Art Prints | JARAL",
+    seoTitleEs: "Láminas de Paisaje Volcánico y Sahara Minimal | JARAL",
+    seoTitleEn: "Volcanic & Desert Landscape Art Prints | JARAL",
     seoDescriptionEs:
       "Láminas de paisajes volcánicos de Tenerife (Teide y Anaga) y dunas doradas del Sahara en tonos tierra y azul atlántico. Ediciones limitadas numeradas.",
     seoDescriptionEn:
@@ -219,20 +219,20 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
   },
   {
     slug: "como-enmarcar-lamina-fine-art",
-    badgeEs: "Conservación de Museo · Guía Práctica",
+    badgeEs: "Enmarcado y Cuidado · Guía Práctica",
     badgeEn: "Archival Framing · Practical Guide",
-    titleEs: "Cómo enmarcar una lámina Fine Art sin perder calidad de museo",
+    titleEs: "Cómo enmarcar una lámina sin cristal roto en casa",
     titleEn: "How to Frame an Unframed Fine Art Print (IKEA, Framebridge & Custom)",
-    seoTitleEs: "Cómo Enmarcar Láminas Fine Art Sin Marco (Guía 2026) | JARAL",
-    seoTitleEn: "How to Frame an Unframed Fine Art Print (Museum Guide) | JARAL",
+    seoTitleEs: "Cómo Enmarcar Láminas Sin Marco (IKEA y Medida) | JARAL",
+    seoTitleEn: "How to Frame an Unframed Fine Art Print | JARAL",
     seoDescriptionEs:
-      "Por qué enviamos sin marco en tubo rígido, cómo desenrollar papel Fine Art de archivo, marcos compatibles (IKEA 50×70 / 70×100, Framebridge) y conservación UV.",
+      "Por qué llegan sin marco en tubo rígido, cómo desenrollar papel algodón mate y marcos compatibles (IKEA 50×70, 70×100 cm o taller local).",
     seoDescriptionEn:
-      "Why archival prints ship unframed in rigid tubes, how to unroll Fine Art paper safely, compatible IKEA / Framebridge frame sizes, and UV glazing tips.",
+      "Why prints ship unframed in rigid tubes, how to flatten matte cotton paper safely, IKEA / Framebridge frame sizes, and UV glazing tips.",
     introEs:
-      "Enviar sin marco en tubo rígido evita roturas de cristal, reduce la huella de transporte y te permite elegir la moldura exacta de tu decoración (roble, nogal, negro mate o aluminio). Todas las láminas JARAL llegan con un margen blanco de conservación de 3 a 5 cm listo para enmarcar sin recortar ni un milímetro de la fotografía.",
+      "Enviar sin marco en tubo rígido evita roturas de cristal, reduce el coste de transporte y te deja elegir la moldura que mejor va con tu pared (roble, nogal, negro mate o aluminio). Todas las láminas llegan con margen blanco de 3 a 5 cm listo para enmarcar.",
     introEn:
-      "Shipping unframed in a crush-proof tube eliminates broken glass, lowers shipping fees, and lets you match your exact interior wood or matte-black finish. Every JARAL sheet arrives with a crisp 3–5 cm archival white border ready for off-the-shelf or custom museum framing.",
+      "Shipping unframed in a crush-proof tube avoids broken glass, lowers shipping cost, and lets you match your own interior wood or matte-black finish. Every sheet arrives with a 3–5 cm archival white border ready for standard or custom frames.",
     coverImage: "/images/portfolio/arquitectura-urbana/columnata-de-la-madrasa.jpg",
     filter: {
       preferredSlugs: [
@@ -249,7 +249,7 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
         titleEs: "1. Desenrollado suave sobre mesa limpia",
         titleEn: "1. Safe Unrolling on a Clean Flat Surface",
         bodyEs:
-          "Al sacar la copia del tubo, manéjala solo por los márgenes blancos con manos limpias (o guantes limpios sin pelusa). Déjala reposar 24 h en plano bajo el propio papel tisú libre de ácido con unos libros sobre las esquinas.",
+          "Al sacar la copia del tubo, manéjala solo por los márgenes blancos con manos limpias. Déjala reposar 24 h en plano bajo el propio papel tisú libre de ácido con unos libros sobre las esquinas.",
         bodyEn:
           "Handle the print only by its white archival borders with clean hands. Let it relax flat under the included acid-free tissue for 24 hours with soft weights on the corners before framing.",
       },
@@ -257,44 +257,44 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
         titleEs: "2. Compatibilidad directa con marcos estándar y servicios online",
         titleEn: "2. Direct Compatibility with Standard & Online Frames",
         bodyEs:
-          "Nuestros tamaños Galería (50 × 70 cm) y Gran Colección (70 × 100 cm) coinciden con marcos estándar de IKEA (RÖDALM, LOMVIKEN, HOVSTA), Leroy Merlin o enmarcadores online como Framebridge en EE. UU.",
+          "Nuestros tamaños Galería (50 × 70 cm) y Gran Colección (70 × 100 cm) encajan en marcos estándar de IKEA (RÖDALM, LOMVIKEN, HOVSTA), Leroy Merlin o tu taller habitual.",
         bodyEn:
           "Our Gallery (50 × 70 cm / 19.7 × 27.6 in) and Collector (70 × 100 cm / 27.6 × 39.4 in) sheets fit standard IKEA US frames (RÖDALM, LOMVIKEN, RIBBA) as well as mail-in framers like Framebridge or Simply Framed.",
       },
       {
-        titleEs: "3. Conservación 100+ años: cristal antirreflejo UV y luz indirecta",
-        titleEn: "3. 100+ Year Longevity: UV Glazing & Indirect Sunlight",
+        titleEs: "3. Conservación a largo plazo: cristal con filtro UV y luz indirecta",
+        titleEn: "3. Long-Term Care: UV Glazing & Indirect Sunlight",
         bodyEs:
-          "Si encargas enmarcado a medida en tienda local, pide trasera libre de ácido y cristal museo con filtro UV; evita la exposición directa al sol de mediodía para preservar los negros profundos décadas enteras.",
+          "Si encargas enmarcado a medida en tienda local, pide trasera libre de ácido y cristal con filtro UV; evita la exposición directa al sol de mediodía para mantener los negros intactos.",
         bodyEn:
-          "For custom framing at a local shop, ask for acid-free backing board and UV-filtering museum glass, and avoid harsh direct midday sun for lifetime archival permanence.",
+          "For custom framing at a local shop, ask for acid-free backing board and UV-filtering glass, and avoid harsh direct midday sun so deep blacks hold cleanly for decades.",
       },
     ],
     faqs: [
       {
         qEs: "¿Por qué no incluir el marco directamente desde el estudio?",
         qEn: "Why don't prints ship pre-framed from Tenerife?",
-        aEs: "Un marco grande con cristal enviado por correo aéreo internacional triplica el coste de transporte y tiene alto riesgo de rotura. Con nuestro tubo rígido de 3–4 mm el 99,8 % llega impecable y enmarcas en tu ciudad por una fracción del precio.",
+        aEs: "Un marco grande con cristal enviado por correo aéreo internacional triplica el coste de transporte y corre riesgo de rotura. En tubo rígido llega intacto y enmarcas en tu ciudad por mucho menos.",
         aEn: "Shipping large glazed frames internationally triples freight cost and risks shattered glass. Our 3–4 mm rigid tube arrives intact worldwide and lets you frame locally or via IKEA/Framebridge at far better value.",
       },
     ],
   },
   {
     slug: "papel-fine-art-edicion-limitada",
-    badgeEs: "Museo y Archivo · Qué Estás Comprando",
-    badgeEn: "Archival Quality · Edition Transparency",
-    titleEs: "Qué es una copia Fine Art Giclée de edición limitada numerada",
-    titleEn: "What Is an Archival Fine Art Giclée Print? Limited Editions Explained",
-    seoTitleEs: "Papel Fine Art y Edición Limitada | JARAL",
-    seoTitleEn: "Archival Fine Art Giclée Prints Explained | JARAL",
+    badgeEs: "Papel y Tiradas · Qué Estás Comprando",
+    badgeEn: "Cotton Paper & Editions · What You Buy",
+    titleEs: "Qué es una lámina en papel algodón de edición limitada",
+    titleEn: "Archival Matte Cotton Prints & Limited Editions Explained",
+    seoTitleEs: "Papel Algodón Fine Art y Edición Limitada | JARAL",
+    seoTitleEn: "Matte Cotton Fine Art Prints Explained | JARAL",
     seoDescriptionEs:
-      "Qué significa una copia Giclée sobre papel Fine Art profesional de archivo, tintas pigmentadas y edición limitada numerada de 12 a 30 ejemplares.",
+      "Qué significa una copia en papel algodón mate de archivo, tintas pigmentadas y edición limitada numerada de 12 a 30 ejemplares.",
     seoDescriptionEn:
-      "What archival pigment Giclée printing means, why JARAL caps editions at 12–30 numbered prints, and how museum-grade paper preserves deep contrast.",
+      "What pigment printing on acid-free matte cotton paper means, why JARAL caps runs at 12–30 prints, and how tonal depth lasts decades.",
     introEs:
-      "No todas las impresiones fotográficas envejecen igual. Una copia Fine Art no es un póster comercial en papel estucado brillante: combina papel libre de ácido de archivo con tintas pigmentadas estables bajo perfil ICC calibrado para conservar negros profundos, transiciones tonales suaves y fidelidad cromática durante décadas dentro de una tirada cerrada.",
+      "No todas las copias envejecen igual. Estas láminas no son pósters en papel estucado brillante: van impresas bajo pedido con tintas pigmentadas sobre papel algodón mate libre de ácido para conservar negros limpios y cero reflejos frente a una ventana.",
     introEn:
-      "Not all photographic prints age the same way. A true Fine Art edition is not a commercial poster on thin glossy stock: it pairs acid-free archival Fine Art paper with pigment inks printed under calibrated ICC profiles—preserving shadow depth, subtle tonal gradations, and color stability for decades within a strictly numbered edition.",
+      "Not all prints age the same way. These are not glossy commercial posters: each copy is printed to order with archival pigment inks on acid-free matte cotton paper so shadows stay rich without window glare.",
     coverImage: "/images/portfolio/paisajes-documental/mar-de-dunas-al-ocaso.jpg",
     filter: {
       preferredSlugs: [
@@ -308,12 +308,12 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
     },
     tips: [
       {
-        titleEs: "Papel Fine Art de archivo + tintas pigmentadas",
-        titleEn: "Archival Fine Art Paper + Pigment Inks",
+        titleEs: "Papel algodón mate libre de ácido + tintas pigmentadas",
+        titleEn: "Acid-Free Matte Cotton Paper + Pigment Inks",
         bodyEs:
-          "Cada lámina se imprime una a una bajo pedido sobre papel Fine Art profesional libre de ácidos con tintas pigmentadas de alta permanencia, eliminando reflejos artificiales frente a ventanas.",
+          "Cada lámina se imprime una a una bajo pedido en papel algodón mate con tintas pigmentadas de archivo y cero brillos molestos.",
         bodyEn:
-          "Every piece is produced individually to order on acid-free professional archival Fine Art paper with museum-grade pigment inks that minimize glare under room light.",
+          "Every piece is printed individually to order on acid-free matte archival cotton paper with pigment inks that eliminate harsh reflections under room light.",
       },
       {
         titleEs: "Tiradas estrictas de 12 a 30 copias numeradas",
