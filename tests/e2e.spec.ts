@@ -498,7 +498,7 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     const homeEsRes = await request.get("/");
     expect(homeEsRes.status()).toBe(200);
     const homeEsHtml = await homeEsRes.text();
-    expect(homeEsHtml).toContain("Luz real y naturaleza");
+    expect(homeEsHtml).toContain("Fotos de luz natural");
     expect(homeEsHtml).toContain('href="/prints"');
 
     const workEs = await request.get("/portfolio/mirada-del-lince-boreal");
