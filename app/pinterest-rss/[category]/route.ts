@@ -130,13 +130,17 @@ function buildRssItemXml(entry: ScheduledEntry, useRawImages: boolean): string {
     : undefined;
 
   if (snapshot) {
+    const isLegacySnapshot =
+      Date.parse(snapshot.pubDateIso) <= Date.parse("2026-12-17T23:59:59.999Z");
     return buildItemEnvelope({
       url: `${SITE_URL}/en/portfolio/${snapshot.slug}`,
-      imgUrl: `${SITE_URL}/api/pin-image/${snapshot.slug}?lang=en`,
+      imgUrl: isLegacySnapshot
+        ? `${SITE_URL}/api/pin-image/${snapshot.slug}?legacy=1`
+        : `${SITE_URL}/api/pin-image/${snapshot.slug}?lang=en`,
       imgType: "image/jpeg",
       imgWidth: snapshot.imgWidth,
       imgHeight: snapshot.imgHeight,
-      estLength: "380000",
+      estLength: isLegacySnapshot ? "380000" : "420000",
       pinTitle: snapshot.title,
       pinDesc: snapshot.description,
       pubTs,
@@ -144,17 +148,8 @@ function buildRssItemXml(entry: ScheduledEntry, useRawImages: boolean): string {
   }
 
   const photo = getLocalizedPhoto(raw, "en");
-  const isLandscape = photo.width > photo.height;
-  const imgWidth = useRawImages
-    ? photo.width
-    : isLandscape
-      ? 1000
-      : Math.min(1200, photo.width || 1200);
-  const imgHeight = useRawImages
-    ? photo.height
-    : isLandscape
-      ? 1250
-      : Math.round((imgWidth * (photo.height || 1800)) / (photo.width || 1200));
+  const imgWidth = useRawImages ? photo.width : 1000;
+  const imgHeight = useRawImages ? photo.height : 1500;
   const loc = photo.location
     ? `${photo.location}${photo.country && !photo.location.includes(photo.country) ? `, ${photo.country}` : ""}`
     : "Tenerife, Canary Islands";
@@ -175,7 +170,7 @@ function buildRssItemXml(entry: ScheduledEntry, useRawImages: boolean): string {
     imgType: "image/jpeg",
     imgWidth,
     imgHeight,
-    estLength: useRawImages ? "1500000" : "380000",
+    estLength: useRawImages ? "1500000" : "420000",
     pinTitle,
     pinDesc,
     pubTs,

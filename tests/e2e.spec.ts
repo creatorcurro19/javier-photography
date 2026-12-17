@@ -378,6 +378,46 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     }
     expect(new Set(allBoardGuids).size).toBe(allBoardGuids.length);
 
+    // Verificar mockups 1000x1500 por defecto, modo legacy=1 para históricos y dimensiones RSS
+    const readJpegDims = (buf: Buffer) => {
+      let i = 2;
+      while (i + 9 < buf.length) {
+        if (buf[i] === 0xff) {
+          const m = buf[i + 1];
+          if (m === 0xc0 || m === 0xc1 || m === 0xc2) {
+            return { height: buf.readUInt16BE(i + 5), width: buf.readUInt16BE(i + 7) };
+          }
+          const segLen = buf.readUInt16BE(i + 2);
+          i += 2 + Math.max(2, segLen);
+        } else {
+          i++;
+        }
+      }
+      return null;
+    };
+
+    for (const mockupSlug of [
+      "canario-silvestre-entre-canas",
+      "cotorra-sobre-fondo-profundo",
+      "pareja-de-grajillas-en-pradera",
+    ]) {
+      const mRes = await request.get(`/api/pin-image/${mockupSlug}?lang=en`);
+      expect(mRes.status()).toBe(200);
+      expect(mRes.headers()["content-type"]).toContain("image/jpeg");
+      const mBuf = await mRes.body();
+      expect(mBuf.byteLength).toBeGreaterThan(40_000);
+      expect(readJpegDims(mBuf)).toEqual({ width: 1000, height: 1500 });
+    }
+
+    const legRes = await request.get("/api/pin-image/canario-silvestre-entre-canas?lang=en&legacy=1");
+    expect(legRes.status()).toBe(200);
+    expect(readJpegDims(await legRes.body())).toEqual({ width: 1000, height: 1250 });
+
+    const fnAllXml = await (await request.get("/pinterest-rss/fauna-naturaleza.xml?all=1")).text();
+    expect(fnAllXml).toContain("/api/pin-image/canario-silvestre-entre-canas?lang=en");
+    expect(fnAllXml).toContain('width="1000" height="1500"');
+    expect(fnAllXml).not.toContain("Signed ");
+
     const forceAllA = await (await request.get("/pinterest-rss/viajes-cultura.xml?all=1")).text();
     expect(forceAllA).not.toContain("/portfolio/escalinata-de-la-kasbah<");
     expect(forceAllA).not.toContain("/portfolio/tarde-dorada-entre-palmeras-tenerife<");
