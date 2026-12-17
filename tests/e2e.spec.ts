@@ -399,6 +399,9 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     for (const mockupSlug of [
       "canario-silvestre-entre-canas",
       "cotorra-sobre-fondo-profundo",
+      "vuelvepiedras-ante-la-espuma",
+      "garza-real-luz-rasante",
+      "zorzal-comun-sobre-musgo",
       "pareja-de-grajillas-en-pradera",
     ]) {
       const mRes = await request.get(`/api/pin-image/${mockupSlug}?lang=en`);

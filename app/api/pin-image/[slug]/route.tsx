@@ -21,7 +21,17 @@ type RoomKey =
   | "terracota"
   | "travertino"
   | "roble"
-  | "dormitorio";
+  | "dormitorio"
+  | "oliva"
+  | "pizarra"
+  | "caliza"
+  | "madera"
+  | "azul"
+  | "chimenea"
+  | "burdeos"
+  | "lino"
+  | "estudio"
+  | "salvia";
 
 type FrameVariant = "oak" | "dark";
 
@@ -38,6 +48,12 @@ interface RoomPreset {
   pillBorder: string;
   pillText: string;
 }
+
+const LIGHT_WALL_PILL = {
+  pillBg: "rgba(246, 242, 234, 0.90)",
+  pillBorder: "rgba(30, 28, 24, 0.16)",
+  pillText: "#1E1C18",
+};
 
 const ROOM_PRESETS: Record<RoomKey, RoomPreset> = {
   oscuro: {
@@ -62,9 +78,7 @@ const ROOM_PRESETS: Record<RoomKey, RoomPreset> = {
     overlineColor: "#7F643E",
     titleColor: "#1D1B18",
     metaColor: "#534D45",
-    pillBg: "rgba(246, 242, 234, 0.90)",
-    pillBorder: "rgba(29, 27, 24, 0.16)",
-    pillText: "#1D1B18",
+    ...LIGHT_WALL_PILL,
   },
   terracota: {
     key: "terracota",
@@ -101,9 +115,7 @@ const ROOM_PRESETS: Record<RoomKey, RoomPreset> = {
     overlineColor: "#6E522E",
     titleColor: "#1E1C18",
     metaColor: "#4B453C",
-    pillBg: "rgba(246, 242, 234, 0.90)",
-    pillBorder: "rgba(30, 28, 24, 0.16)",
-    pillText: "#1E1C18",
+    ...LIGHT_WALL_PILL,
   },
   dormitorio: {
     key: "dormitorio",
@@ -118,30 +130,173 @@ const ROOM_PRESETS: Record<RoomKey, RoomPreset> = {
     pillBorder: "rgba(33, 30, 26, 0.16)",
     pillText: "#211E1A",
   },
+  oliva: {
+    key: "oliva",
+    file: "oliva.jpg",
+    frameVariant: "oak",
+    frameBottomMax: 985,
+    maxFrameW: 840,
+    overlineColor: "#D2B892",
+    titleColor: "#F4F0E8",
+    metaColor: "rgba(235, 229, 218, 0.80)",
+    pillBg: "rgba(26, 31, 27, 0.84)",
+    pillBorder: "rgba(244, 240, 232, 0.20)",
+    pillText: "#F4F0E8",
+  },
+  pizarra: {
+    key: "pizarra",
+    file: "pizarra.jpg",
+    frameVariant: "oak",
+    frameBottomMax: 1030,
+    maxFrameW: 840,
+    overlineColor: "#D6BC96",
+    titleColor: "#F4F0E8",
+    metaColor: "rgba(235, 229, 218, 0.80)",
+    pillBg: "rgba(28, 30, 32, 0.84)",
+    pillBorder: "rgba(244, 240, 232, 0.20)",
+    pillText: "#F4F0E8",
+  },
+  caliza: {
+    key: "caliza",
+    file: "caliza.jpg",
+    frameVariant: "dark",
+    frameBottomMax: 900,
+    maxFrameW: 820,
+    overlineColor: "#755C3B",
+    titleColor: "#1E1C19",
+    metaColor: "#504A42",
+    ...LIGHT_WALL_PILL,
+  },
+  madera: {
+    key: "madera",
+    file: "madera.jpg",
+    frameVariant: "dark",
+    frameBottomMax: 1040,
+    maxFrameW: 840,
+    overlineColor: "#765936",
+    titleColor: "#1E1B17",
+    metaColor: "#4F483E",
+    ...LIGHT_WALL_PILL,
+  },
+  azul: {
+    key: "azul",
+    file: "azul.jpg",
+    frameVariant: "oak",
+    frameBottomMax: 940,
+    maxFrameW: 840,
+    overlineColor: "#D6BC96",
+    titleColor: "#F4F0E8",
+    metaColor: "rgba(235, 229, 218, 0.82)",
+    pillBg: "rgba(24, 31, 36, 0.84)",
+    pillBorder: "rgba(244, 240, 232, 0.22)",
+    pillText: "#F4F0E8",
+  },
+  chimenea: {
+    key: "chimenea",
+    file: "chimenea.jpg",
+    frameVariant: "dark",
+    frameBottomMax: 935,
+    maxFrameW: 790,
+    overlineColor: "#755C3B",
+    titleColor: "#1F1C19",
+    metaColor: "#504A42",
+    ...LIGHT_WALL_PILL,
+  },
+  burdeos: {
+    key: "burdeos",
+    file: "burdeos.jpg",
+    frameVariant: "oak",
+    frameBottomMax: 945,
+    maxFrameW: 840,
+    overlineColor: "#DEC39E",
+    titleColor: "#F5F0E8",
+    metaColor: "rgba(240, 232, 222, 0.82)",
+    pillBg: "rgba(38, 22, 19, 0.84)",
+    pillBorder: "rgba(245, 240, 232, 0.22)",
+    pillText: "#F5F0E8",
+  },
+  lino: {
+    key: "lino",
+    file: "lino.jpg",
+    frameVariant: "oak",
+    frameBottomMax: 1020,
+    maxFrameW: 840,
+    overlineColor: "#775B3A",
+    titleColor: "#1E1B18",
+    metaColor: "#514B43",
+    ...LIGHT_WALL_PILL,
+  },
+  estudio: {
+    key: "estudio",
+    file: "estudio.jpg",
+    frameVariant: "dark",
+    frameBottomMax: 1010,
+    maxFrameW: 840,
+    overlineColor: "#735838",
+    titleColor: "#1D1B18",
+    metaColor: "#4E4840",
+    ...LIGHT_WALL_PILL,
+  },
+  salvia: {
+    key: "salvia",
+    file: "salvia.jpg",
+    frameVariant: "dark",
+    frameBottomMax: 945,
+    maxFrameW: 820,
+    overlineColor: "#4F4636",
+    titleColor: "#191C18",
+    metaColor: "#434740",
+    ...LIGHT_WALL_PILL,
+  },
 };
 
 const LANDSCAPE_ROTATION: RoomKey[] = [
   "oscuro",
-  "nordico",
-  "terracota",
+  "caliza",
+  "oliva",
   "travertino",
+  "azul",
+  "nordico",
+  "burdeos",
+  "lino",
+  "pizarra",
   "roble",
+  "chimenea",
+  "terracota",
+  "salvia",
+  "madera",
   "dormitorio",
+  "estudio",
 ];
 
 const PORTRAIT_ROTATION: RoomKey[] = [
+  "pizarra",
+  "madera",
+  "lino",
   "travertino",
+  "estudio",
   "oscuro",
-  "nordico",
   "terracota",
 ];
 
 const RALLY_ROTATION: RoomKey[] = [
+  "pizarra",
   "oscuro",
+  "estudio",
+  "azul",
   "roble",
   "travertino",
-  "nordico",
+  "madera",
+  "caliza",
 ];
+
+const CATEGORY_OFFSET: Record<Photo["category"], number> = {
+  "fauna-naturaleza": 0,
+  "paisajes-documental": 3,
+  "viajes-cultura": 7,
+  "arquitectura-urbana": 11,
+  "coches-rally": 0,
+};
 
 let cachedFonts: { cormorant: Buffer; dmSans: Buffer } | null = null;
 const cachedRooms = new Map<RoomKey, Buffer>();
@@ -188,7 +343,8 @@ function chooseRoomForWork(raw: Photo, overrideKey: string | null): RoomPreset {
 
   const isPortrait = raw.height > raw.width;
   const idNumMatch = raw.id.match(/-(\d+)$/);
-  const seqNum = idNumMatch ? Number.parseInt(idNumMatch[1], 10) : hashString(raw.slug);
+  const baseSeq = idNumMatch ? Number.parseInt(idNumMatch[1], 10) : hashString(raw.slug);
+  const seqNum = baseSeq + (CATEGORY_OFFSET[raw.category] ?? 0);
 
   if (isPortrait) {
     const idx = seqNum % PORTRAIT_ROTATION.length;
@@ -200,13 +356,13 @@ function chooseRoomForWork(raw: Photo, overrideKey: string | null): RoomPreset {
     return ROOM_PRESETS[RALLY_ROTATION[idx]];
   }
 
+  const selectedKey = LANDSCAPE_ROTATION[seqNum % LANDSCAPE_ROTATION.length];
   // fn-43 already has a manual dark-room pin published separately; keep its scheduled slot bright
-  if (raw.id === "fn-43") {
-    return ROOM_PRESETS.nordico;
+  if (raw.id === "fn-43" && selectedKey === "oscuro") {
+    return ROOM_PRESETS.terracota;
   }
 
-  const idx = seqNum % LANDSCAPE_ROTATION.length;
-  return ROOM_PRESETS[LANDSCAPE_ROTATION[idx]];
+  return ROOM_PRESETS[selectedKey];
 }
 
 async function readSourcePhotoBuffer(
