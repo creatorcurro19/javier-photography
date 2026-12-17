@@ -973,6 +973,7 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     const robotsTxt = await robotsRes.text();
     expect(robotsTxt).toContain("Allow: /api/og");
     expect(robotsTxt).toContain("Allow: /api/pin-image/");
+    expect(robotsTxt).toContain("Disallow: /_next/image");
     expect(robotsTxt).not.toContain("Disallow: /cliente");
     expect(robotsTxt).not.toContain("Disallow: /en/cliente");
 
