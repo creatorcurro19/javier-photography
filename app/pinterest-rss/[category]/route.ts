@@ -1,5 +1,9 @@
 import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
+import {
+  getEditorialPinsForBoard,
+  type EditorialPinSpec,
+} from "@/data/pinterest-editorial";
 import legacySlotsData from "@/data/pinterest-legacy-slots.json";
 import publishedLedgerData from "@/data/pinterest-published.json";
 import { getLocalizedPhoto } from "@/lib/i18n-works";
@@ -28,13 +32,52 @@ function escapeCdataHtmlAttr(value: string): string {
   return escapeCdataHtmlText(value).replace(/"/g, "&quot;");
 }
 
-const PIN_KEYWORDS_BY_CAT: Record<PhotoCategory, string> = {
-  "fauna-naturaleza": "Wildlife Photography Print · 600mm Natural Light",
-  "paisajes-documental": "Volcanic & Desert Landscape Print · Cotton Paper",
-  "coches-rally": "Classic Rally & Vintage Motorsport Print",
-  "arquitectura-urbana": "Architecture & Stonework Natural-Light Print",
-  "viajes-cultura": "Documentary & Craft Photography Print",
+const TITLE_VARIANTS_BY_CAT: Record<PhotoCategory, string[]> = {
+  "fauna-naturaleza": [
+    "Wildlife Fine Art Print",
+    "Natural-Light Bird & Nature Wall Art",
+    "Framed Wildlife Photography Print",
+    "Quiet Nature Wall Print",
+    "Archival Wildlife Observation Print",
+  ],
+  "paisajes-documental": [
+    "Volcanic & Desert Wall Art Print",
+    "Minimalist Landscape Photography Print",
+    "Atmospheric Fine Art Wall Print",
+    "Natural-Light Territory Photograph",
+    "Archival Landscape Cotton Print",
+  ],
+  "coches-rally": [
+    "Classic Rally & Motorsport Print",
+    "Historic Racing Wall Art Photograph",
+    "Vintage Rally Collector Print",
+    "Natural-Light Motorsport Photography",
+    "Documentary Paddock & Stage Print",
+  ],
+  "arquitectura-urbana": [
+    "Architectural Geometry Wall Print",
+    "Minimalist Interior & Stonework Print",
+    "Natural-Light Heritage Architecture",
+    "Quiet Shadow & Form Fine Art Print",
+    "Archival Architectural Photograph",
+  ],
+  "viajes-cultura": [
+    "Documentary Travel Photography Print",
+    "Natural-Light Craft & Street Art Print",
+    "Editorial Culture & Memory Print",
+    "Warm Interior Wall Art Photograph",
+    "Archival Documentary Cotton Print",
+  ],
 };
+
+function stableIdHash(input: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < input.length; i++) {
+    h ^= input.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
 
 export const dynamic = "force-dynamic";
 
@@ -45,7 +88,9 @@ const NEXT_DAY_BASE_UTC = Date.UTC(2026, 11, 3, 21, 0, 0);
 const ONE_DAY_MS = 86_400_000;
 const RETENTION_WINDOW_MS = 7 * ONE_DAY_MS;
 
-type ScheduledEntry = { raw: Photo; pubTs: number };
+type ScheduledEntry =
+  | { kind: "photo"; id: string; raw: Photo; pubTs: number }
+  | { kind: "editorial"; id: string; spec: EditorialPinSpec; pubTs: number };
 
 type LockedPinSnapshot = {
   slug: string;
@@ -103,7 +148,7 @@ function selectFeedEntries(params: {
   }
 
   const retiredIds = new Set(PUBLISHED_LEDGER.retiredByCategory?.[normalized] ?? []);
-  const unretired = released.filter((entry) => !retiredIds.has(entry.raw.id));
+  const unretired = released.filter((entry) => !retiredIds.has(entry.id));
   const minWindowTs = nowMs - RETENTION_WINDOW_MS;
   const activeWindow = unretired.filter((entry) => entry.pubTs >= minWindowTs);
   if (activeWindow.length > 0) {
@@ -118,12 +163,27 @@ function selectFeedEntries(params: {
   if (!fallbackId) {
     return [];
   }
-  const fallbackEntry = released.find((entry) => entry.raw.id === fallbackId);
+  const fallbackEntry = released.find((entry) => entry.id === fallbackId);
   return fallbackEntry ? [fallbackEntry] : [];
 }
 
 /** Construye un `<item>` RSS 2.0 + Media RSS congelando texto e imagen si existe snapshot verificado. */
 function buildRssItemXml(entry: ScheduledEntry, useRawImages: boolean): string {
+  if (entry.kind === "editorial") {
+    const { spec, pubTs } = entry;
+    return buildItemEnvelope({
+      url: `${SITE_URL}${spec.targetPath}`,
+      imgUrl: `${SITE_URL}/api/pin-image/${spec.imageSlug}?lang=en`,
+      imgType: "image/jpeg",
+      imgWidth: 1000,
+      imgHeight: 1500,
+      estLength: "420000",
+      pinTitle: spec.pinTitle,
+      pinDesc: spec.pinDescription,
+      pubTs,
+    });
+  }
+
   const { raw, pubTs } = entry;
   const snapshot = !useRawImages
     ? PUBLISHED_LEDGER.lockedPinSnapshots?.[raw.id]
@@ -153,14 +213,32 @@ function buildRssItemXml(entry: ScheduledEntry, useRawImages: boolean): string {
   const loc = photo.location
     ? `${photo.location}${photo.country && !photo.location.includes(photo.country) ? `, ${photo.country}` : ""}`
     : "Tenerife, Canary Islands";
-  const suffix = PIN_KEYWORDS_BY_CAT[photo.category];
+  const locShort = photo.country || photo.location || "Spain";
+  const h = stableIdHash(raw.id);
+  const titlePool = TITLE_VARIANTS_BY_CAT[photo.category];
+  const titleSuffix = titlePool[h % titlePool.length];
   const editionTotal = photo.pricing?.editionTotal ?? 25;
+
   const pinTitle = photo.prints
-    ? `${photo.title} — ${suffix}`
-    : `${photo.title} — ${CATEGORY_METADATA[photo.category].titleEn} Photography | JARAL`;
-  const pinDesc = photo.prints
-    ? `${photo.description} Photographed in ${loc} (${photo.camera} · ${photo.focalLength}). Capped at ${editionTotal} numbered copies on matte archival cotton paper. Ships unframed in a tough protective tube worldwide. Code COLLECTOR10 gives 10% off your first print at JARAL.`
-    : `${photo.description} Photographed in ${loc} (${photo.camera} · ${photo.focalLength}). Natural-light motorsport and documentary archive by Javier Espinosa (JARAL) — prints or licensing inquiries at jaraleditions.com.`;
+    ? h % 2 === 0
+      ? `${photo.title} — ${titleSuffix}`
+      : `${photo.title} · ${titleSuffix} (${locShort})`
+    : `${photo.title} — ${CATEGORY_METADATA[photo.category].titleEn} Photography`;
+
+  const storyLead = photo.story?.trim() ? `${photo.story.trim()} ` : "";
+  const descVariants = photo.prints
+    ? [
+        `${photo.description} ${storyLead}Natural-light photograph from ${loc} (${photo.focalLength}), printed to order in an edition of ${editionTotal} on matte cotton rag paper.`,
+        `Wall art idea for calm modern interiors: ${photo.description} Shot on location in ${loc} (${photo.camera}) without staging. Numbered archival edition of ${editionTotal} by Javier Espinosa.`,
+        `${photo.description} Captured in ${loc} (${photo.year}). Available as an unframed museum-grade cotton print capped at ${editionTotal} copies, rolled safely for worldwide delivery.`,
+        `Minimalist interior styling with ${photo.title}: ${photo.description} ${storyLead}Matte archival pigment print from a numbered run of ${editionTotal}.`,
+        `Field observation in ${loc} (${photo.camera} · ${photo.focalLength}): ${photo.description} Printed on acid-free cotton paper in a numbered edition of ${editionTotal}.`,
+      ]
+    : [
+        `${photo.description} ${storyLead}Natural-light archive photograph captured in ${loc} (${photo.camera} · ${photo.focalLength}).`,
+        `${photo.description} Field frame from ${loc} (${photo.year}), available for editorial print or licensing inquiries through JARAL.`,
+      ];
+  const pinDesc = descVariants[h % descVariants.length];
 
   return buildItemEnvelope({
     url: `${SITE_URL}/en/portfolio/${photo.slug}`,
@@ -328,16 +406,18 @@ export async function GET(
   const slotValues = Object.values(feedSlots);
   let nextMissingSlot = slotValues.length > 0 ? Math.max(...slotValues) + 1 : 0;
 
-  const createdEntries = rawPhotos
+  const createdEntries: ScheduledEntry[] = rawPhotos
     .filter((raw) => Boolean(raw.createdAt && Number.isFinite(Date.parse(raw.createdAt))))
     .map((raw, idx) => ({
+      kind: "photo" as const,
+      id: raw.id,
       raw,
       pubTs: forceAll
         ? day0Start + (legacyPhotos.length + idx) * 60_000
         : Date.parse(raw.createdAt as string),
     }));
 
-  const legacyEntries = legacyPhotos.map((raw) => {
+  const legacyEntries: ScheduledEntry[] = legacyPhotos.map((raw) => {
     const pinnedSlot = feedSlots[raw.id];
     const fromEnd = typeof pinnedSlot === "number" ? pinnedSlot : nextMissingSlot++;
     const overrideTs =
@@ -353,13 +433,25 @@ export async function GET(
             day0Start,
             nextDayBase,
           });
-    return { raw, pubTs };
+    return { kind: "photo" as const, id: raw.id, raw, pubTs };
   });
 
+  const isBoardFeed = !isAll && !isPrints;
+  const editorialEntries: ScheduledEntry[] = isBoardFeed && !useRawImages
+    ? getEditorialPinsForBoard(normalized).map((spec, idx) => ({
+        kind: "editorial" as const,
+        id: spec.id,
+        spec,
+        pubTs: forceAll
+          ? day0Start + (legacyPhotos.length + createdEntries.length + idx) * 60_000
+          : Date.parse(spec.pubDateIso),
+      }))
+    : [];
+
   const releasedEntries = selectFeedEntries({
-    entries: [...createdEntries, ...legacyEntries],
+    entries: [...createdEntries, ...legacyEntries, ...editorialEntries],
     normalized,
-    isBoardFeed: !isAll && !isPrints,
+    isBoardFeed,
     forceAll,
     nowMs,
   });

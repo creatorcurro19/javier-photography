@@ -403,6 +403,9 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
       "garza-real-luz-rasante",
       "zorzal-comun-sobre-musgo",
       "pareja-de-grajillas-en-pradera",
+      "editorial-guia-tamanos-sobre-sofa",
+      "editorial-como-enmarcar-lamina-fine-art",
+      "editorial-custodios",
     ]) {
       const mRes = await request.get(`/api/pin-image/${mockupSlug}?lang=en`);
       expect(mRes.status()).toBe(200);
@@ -420,6 +423,15 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     expect(fnAllXml).toContain("/api/pin-image/canario-silvestre-entre-canas?lang=en");
     expect(fnAllXml).toContain('width="1000" height="1500"');
     expect(fnAllXml).not.toContain("Signed ");
+    // El único item con COLLECTOR10 es el snapshot histórico pre-17-dic; futuros y nuevos van limpios
+    const withoutHistoric = fnAllXml.replace(/<item>[\s\S]*?cisne-en-el-estanque[\s\S]*?<\/item>/g, "");
+    expect(withoutHistoric).not.toContain("COLLECTOR10");
+
+    const pdAllXml = await (await request.get("/pinterest-rss/paisajes-documental.xml?all=1")).text();
+    expect(pdAllXml).toContain("/en/guias/guia-tamanos-sobre-sofa");
+    expect(pdAllXml).toContain("/api/pin-image/editorial-guia-tamanos-sobre-sofa?lang=en");
+    const auAllXml = await (await request.get("/pinterest-rss/arquitectura-urbana.xml?all=1")).text();
+    expect(auAllXml).toContain("/en/guias/como-enmarcar-lamina-fine-art");
 
     const forceAllA = await (await request.get("/pinterest-rss/viajes-cultura.xml?all=1")).text();
     expect(forceAllA).not.toContain("/portfolio/escalinata-de-la-kasbah<");

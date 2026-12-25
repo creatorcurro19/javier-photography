@@ -3,6 +3,10 @@ import path from "node:path";
 import { ImageResponse } from "next/og";
 import { NextRequest, NextResponse } from "next/server";
 import sharp from "sharp";
+import {
+  getEditorialPinByImageSlug,
+  type EditorialPinSpec,
+} from "@/data/pinterest-editorial";
 import type { SiteLang } from "@/lib/i18n-helpers";
 import { getLocalizedPhoto } from "@/lib/i18n-works";
 import { getPhotoBySlug } from "@/lib/photos";
@@ -384,13 +388,18 @@ async function readSourcePhotoBuffer(
   return Buffer.from(await imgRes.arrayBuffer());
 }
 
-function computeFrameGeometry(photoW: number, photoH: number, room: RoomPreset) {
+function computeFrameGeometry(
+  photoW: number,
+  photoH: number,
+  room: RoomPreset,
+  slugHash: number
+) {
   const isPortrait = photoH > photoW;
   const framePx = isPortrait ? 13 : 15;
-  const matPx = isPortrait ? 38 : 44;
+  const matPx = isPortrait ? 34 + (slugHash % 6) : 38 + (slugHash % 8);
   const chrome = framePx + matPx;
 
-  const zoneTop = 258;
+  const zoneTop = 172;
   const zoneBottom = room.frameBottomMax;
   const availW = room.maxFrameW;
   const availH = zoneBottom - zoneTop;
@@ -408,7 +417,7 @@ function computeFrameGeometry(photoW: number, photoH: number, room: RoomPreset) 
 
   const outerX = Math.round((CANVAS_W - outerW) / 2);
   const freeH = Math.max(0, availH - outerH);
-  const outerY = zoneTop + Math.round(freeH * 0.54);
+  const outerY = zoneTop + Math.round(freeH * 0.48);
 
   const matX = outerX + framePx;
   const matY = outerY + framePx;
@@ -490,26 +499,28 @@ function buildFrameAndShadowSvg(
 async function renderMockupTypographyOverlay(
   photo: Photo,
   room: RoomPreset,
-  lang: SiteLang
+  lang: SiteLang,
+  editorial?: EditorialPinSpec
 ): Promise<Buffer> {
   const fonts = loadFonts();
   const isEn = lang === "en";
   const editionTotal = photo.pricing?.editionTotal ?? 20;
 
-  const overlineText = photo.prints
-    ? isEn
-      ? `FINE ART PRINT  ·  EDITION OF ${editionTotal}`
-      : `LÁMINA FINE ART  ·  EDICIÓN DE ${editionTotal}`
-    : isEn
-      ? `PHOTOGRAPHIC ARCHIVE  ·  ${photo.year}`
-      : `ARCHIVO FOTOGRÁFICO  ·  ${photo.year}`;
-
+  const displayTitle = editorial
+    ? editorial.titleOverrideEn
+    : photo.title;
   const locationStr = photo.location || photo.country || "";
-  const paperLabel = isEn ? "Archival Cotton Paper" : "Papel Algodón de Museo";
-  const metaText = locationStr ? `${locationStr}  ·  ${paperLabel}` : paperLabel;
+  const editionNote = photo.prints
+    ? isEn
+      ? `Edition of ${editionTotal}`
+      : `Edición de ${editionTotal}`
+    : `${photo.year}`;
+  const metaText = editorial
+    ? editorial.subtitleOverrideEn
+    : [locationStr, editionNote].filter(Boolean).join("  ·  ");
 
   const titleSize =
-    photo.title.length > 30 ? 44 : photo.title.length > 23 ? 50 : 56;
+    displayTitle.length > 32 ? 32 : displayTitle.length > 24 ? 36 : 40;
 
   const overlayResponse = new ImageResponse(
     (
@@ -523,13 +534,13 @@ async function renderMockupTypographyOverlay(
           alignItems: "center",
           position: "relative",
           backgroundColor: "transparent",
-          paddingTop: 52,
-          paddingBottom: 38,
+          paddingTop: 42,
+          paddingBottom: 32,
           paddingLeft: 56,
           paddingRight: 56,
         }}
       >
-        {/* Top architectural gallery header */}
+        {/* Minimalist curatorial gallery caption */}
         <div
           style={{
             display: "flex",
@@ -541,41 +552,28 @@ async function renderMockupTypographyOverlay(
         >
           <div
             style={{
-              fontFamily: "DMSans",
-              fontSize: 13,
-              fontWeight: 500,
-              letterSpacing: "0.24em",
-              color: room.overlineColor,
-              textTransform: "uppercase",
-              marginBottom: 12,
-            }}
-          >
-            {overlineText}
-          </div>
-
-          <div
-            style={{
               fontFamily: "Cormorant",
               fontSize: titleSize,
               fontWeight: 400,
-              lineHeight: 1.08,
+              lineHeight: 1.12,
               color: room.titleColor,
-              letterSpacing: "-0.015em",
+              letterSpacing: "-0.012em",
               textAlign: "center",
               maxWidth: 880,
             }}
           >
-            {photo.title}
+            {displayTitle}
           </div>
 
           <div
             style={{
               fontFamily: "DMSans",
-              fontSize: 14.5,
+              fontSize: editorial ? 12 : 12.5,
               fontWeight: 500,
-              color: room.metaColor,
-              letterSpacing: "0.04em",
-              marginTop: 12,
+              color: editorial ? room.overlineColor : room.metaColor,
+              letterSpacing: editorial ? "0.14em" : "0.06em",
+              textTransform: editorial ? "uppercase" : "none",
+              marginTop: 8,
               textAlign: "center",
             }}
           >
@@ -594,18 +592,18 @@ async function renderMockupTypographyOverlay(
             borderStyle: "solid",
             borderColor: room.pillBorder,
             borderRadius: 999,
-            paddingTop: 10,
-            paddingBottom: 10,
-            paddingLeft: 26,
-            paddingRight: 26,
+            paddingTop: 8,
+            paddingBottom: 8,
+            paddingLeft: 20,
+            paddingRight: 20,
           }}
         >
           <div
             style={{
               fontFamily: "DMSans",
-              fontSize: 12,
+              fontSize: 11,
               fontWeight: 500,
-              letterSpacing: "0.20em",
+              letterSpacing: "0.18em",
               color: room.pillText,
               textTransform: "uppercase",
             }}
@@ -775,7 +773,8 @@ export async function GET(
     const legacyMode = searchParams.get("legacy") === "1";
     const roomOverride = searchParams.get("room");
 
-    const raw = getPhotoBySlug(slug);
+    const editorial = getEditorialPinByImageSlug(slug);
+    const raw = getPhotoBySlug(editorial ? editorial.photoSlug : slug);
     if (!raw) {
       return new NextResponse("Not Found", { status: 404 });
     }
@@ -796,19 +795,19 @@ export async function GET(
         .resize(targetW, undefined, { withoutEnlargement: true, kernel: "lanczos3" })
         .jpeg({ quality: 92, chromaSubsampling: "4:4:4", mozjpeg: true, progressive: true })
         .toBuffer();
-      return buildImageResponse(cleanBuf, photo.slug);
+      return buildImageResponse(cleanBuf, slug);
     }
 
     // 2. Legacy 1000x1250 dark archival card (for pre-Dec-17 frozen RSS snapshots)
     if (legacyMode && isLandscape) {
       const legacyBuf = await renderLegacyLandscapeCard(photo, rawBuffer, lang);
-      return buildImageResponse(legacyBuf, photo.slug);
+      return buildImageResponse(legacyBuf, slug);
     }
 
     // 3. Default: 1000x1500 framed interior room mockup for Pinterest
-    const room = chooseRoomForWork(raw, roomOverride);
+    const room = chooseRoomForWork(raw, roomOverride ?? editorial?.room ?? null);
     const roomBuf = loadRoomBuffer(room);
-    const geom = computeFrameGeometry(srcW, srcH, room);
+    const geom = computeFrameGeometry(srcW, srcH, room, hashString(slug));
 
     const [frameSvgBuf, artBuf, overlayBuf] = await Promise.all([
       Promise.resolve(buildFrameAndShadowSvg(geom, room.frameVariant)),
@@ -817,7 +816,7 @@ export async function GET(
         .resize(geom.artW, geom.artH, { fit: "cover", kernel: "lanczos3" })
         .sharpen({ sigma: 0.55 })
         .toBuffer(),
-      renderMockupTypographyOverlay(photo, room, lang),
+      renderMockupTypographyOverlay(photo, room, lang, editorial),
     ]);
 
     const finalBuf = await sharp(roomBuf)
@@ -834,7 +833,7 @@ export async function GET(
       })
       .toBuffer();
 
-    return buildImageResponse(finalBuf, photo.slug);
+    return buildImageResponse(finalBuf, slug);
   } catch (error) {
     console.error("[pin-image] render failed:", error);
     return new NextResponse("Image render error", { status: 500 });
