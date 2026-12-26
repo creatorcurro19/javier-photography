@@ -204,7 +204,7 @@ export default function PrintWallPreview({
                 className={`px-2.5 py-1 text-[11px] font-medium transition cursor-pointer ${
                   customWallUrl
                     ? "border border-[#161614] bg-[#161614] text-[#FAF7F2]"
-                    : "border border-[#8C5A3C]/45 bg-[#8C5A3C]/10 text-[#8C5A3C] hover:bg-[#8C5A3C] hover:text-[#FAF7F2]"
+                    : "border border-[#8C5A3C]/50 bg-[#8C5A3C]/10 text-[#6F4329] hover:bg-[#8C5A3C] hover:text-[#FAF7F2]"
                 }`}
               >
                 {customWallUrl

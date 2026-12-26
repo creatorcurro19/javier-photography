@@ -45,6 +45,7 @@ export const jetbrainsMono = localFont({
     },
   ],
   display: "swap",
+  preload: false,
   variable: "--font-jetbrains-mono",
   fallback: ["monospace"],
 });

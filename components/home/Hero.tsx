@@ -212,7 +212,7 @@ export default function Hero({ slides }: { slides: HeroSlideData[] }) {
                           `Ver lámina 0${idx + 1}: ${slide.title}`,
                           `View print 0${idx + 1}: ${slide.title}`
                         )}
-                        className="flex min-h-[28px] items-center justify-center px-[3px] cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8C5A3C]"
+                        className="flex min-h-[32px] min-w-[24px] items-center justify-center px-2 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8C5A3C]"
                       >
                         <span
                           className={`block h-[2px] transition-all duration-300 ${

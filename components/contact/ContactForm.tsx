@@ -440,7 +440,7 @@ export default function ContactForm() {
               value={formData.nombre}
               onChange={(e) => setFormData({ ...formData, nombre: e.target.value })}
               placeholder={t("Ej. Ana Morales / Escudería Norte", "e.g. Sarah Miller")}
-              className="mt-2 w-full border border-[#D5CDBA] bg-white px-4 py-3 text-sm text-[#161614] placeholder-[#8A8378] transition focus:border-[#8C5A3C] focus:outline-none"
+              className="mt-2 w-full border border-[#D5CDBA] bg-white px-4 py-3 text-sm text-[#161614] placeholder-[#6B665D] transition focus:border-[#8C5A3C] focus:outline-none"
             />
           </div>
 
@@ -458,7 +458,7 @@ export default function ContactForm() {
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
               placeholder={t("contacto@ejemplo.com", "you@example.com")}
-              className="mt-2 w-full border border-[#D5CDBA] bg-white px-4 py-3 text-sm text-[#161614] placeholder-[#8A8378] transition focus:border-[#8C5A3C] focus:outline-none"
+              className="mt-2 w-full border border-[#D5CDBA] bg-white px-4 py-3 text-sm text-[#161614] placeholder-[#6B665D] transition focus:border-[#8C5A3C] focus:outline-none"
             />
           </div>
         </div>
@@ -470,7 +470,7 @@ export default function ContactForm() {
               className="block text-xs font-medium uppercase tracking-[0.12em] text-[#5E5A51]"
             >
               {t("Teléfono", "Phone")}{" "}
-              <span className="text-[#8A8378] font-normal lowercase">{t("(opcional)", "(optional)")}</span>
+              <span className="text-[#6B665D] font-normal lowercase">{t("(opcional)", "(optional)")}</span>
             </label>
             <input
               id="telefono"
@@ -478,7 +478,7 @@ export default function ContactForm() {
               value={formData.telefono}
               onChange={(e) => setFormData({ ...formData, telefono: e.target.value })}
               placeholder={t("+34 600 000 000", "+1 (555) 234-5678")}
-              className="mt-2 w-full border border-[#D5CDBA] bg-white px-4 py-3 text-sm text-[#161614] placeholder-[#8A8378] transition focus:border-[#8C5A3C] focus:outline-none"
+              className="mt-2 w-full border border-[#D5CDBA] bg-white px-4 py-3 text-sm text-[#161614] placeholder-[#6B665D] transition focus:border-[#8C5A3C] focus:outline-none"
             />
           </div>
 
@@ -532,7 +532,7 @@ export default function ContactForm() {
             className="block text-xs font-medium uppercase tracking-[0.12em] text-[#5E5A51]"
           >
             {t("Foto o tema", "Photo or topic")}{" "}
-            <span className="text-[#8A8378] font-normal lowercase">{t("(si ya sabes cuál)", "(if you have one in mind)")}</span>
+            <span className="text-[#6B665D] font-normal lowercase">{t("(si ya sabes cuál)", "(if you have one in mind)")}</span>
           </label>
           <input
             id="referencia"
@@ -546,7 +546,7 @@ export default function ContactForm() {
               "Ej. Mar de Silencio y Arena en 50×70 cm",
               "e.g. Sea of Silence & Sand, 20×28 in"
             )}
-            className="mt-2 w-full border border-[#D5CDBA] bg-white px-4 py-3 text-sm text-[#161614] placeholder-[#8A8378] transition focus:border-[#8C5A3C] focus:outline-none"
+            className="mt-2 w-full border border-[#D5CDBA] bg-white px-4 py-3 text-sm text-[#161614] placeholder-[#6B665D] transition focus:border-[#8C5A3C] focus:outline-none"
           />
         </div>
 
@@ -568,7 +568,7 @@ export default function ContactForm() {
               "Dime qué necesitas, en qué fechas o dónde sería. Con dos líneas me vale para empezar.",
               "Let me know what you're looking for, rough dates, or location. Two lines is plenty."
             )}
-            className="mt-2 w-full border border-[#D5CDBA] bg-white px-4 py-3 text-sm text-[#161614] placeholder-[#8A8378] transition focus:border-[#8C5A3C] focus:outline-none"
+            className="mt-2 w-full border border-[#D5CDBA] bg-white px-4 py-3 text-sm text-[#161614] placeholder-[#6B665D] transition focus:border-[#8C5A3C] focus:outline-none"
           />
         </div>
 

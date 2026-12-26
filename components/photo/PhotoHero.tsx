@@ -125,7 +125,13 @@ export default function PhotoHero({ photo: rawPhoto, categoryPhotos }: PhotoHero
               onPointerLeave={() => {
                 if (loupeEnabled) setLoupePos(null);
               }}
-              className="relative inline-flex max-h-[70vh] items-center justify-center touch-none"
+              className="relative mx-auto max-w-full shrink-0 touch-none"
+              style={{
+                // Caja con tamaño determinista por CSS (sin depender de la carga de la imagen)
+                // para evitar saltos de maquetación (CLS) y mantener alineada la lupa 1:1.
+                aspectRatio: `${photo.width} / ${photo.height}`,
+                width: `min(100%, calc(70vh * ${photo.width / photo.height}))`,
+              }}
             >
               <Image
                 src={photo.image}
@@ -139,7 +145,7 @@ export default function PhotoHero({ photo: rawPhoto, categoryPhotos }: PhotoHero
                 blurDataURL={DARK_BLUR_DATA_URL}
                 sizes="(max-width: 640px) 96vw, (max-width: 1200px) 60vw, 900px"
                 quality={90}
-                className="max-h-[70vh] w-auto max-w-full object-contain shadow-sm transition duration-500 group-hover:brightness-[1.02] pointer-events-none select-none"
+                className="block h-full w-full object-contain drop-shadow-sm transition duration-500 group-hover:brightness-[1.02] pointer-events-none select-none"
               />
 
               {/* Lupa óptica de detalle 1:1 */}
@@ -191,7 +197,11 @@ export default function PhotoHero({ photo: rawPhoto, categoryPhotos }: PhotoHero
                 setLoupePos(null);
               }}
               aria-pressed={loupeEnabled}
-              aria-label={t("Activar lupa de detalle de impresión", "Toggle 1:1 print detail loupe")}
+              aria-label={
+                loupeEnabled
+                  ? t("Cerrar lupa 1:1", "Close loupe 1:1")
+                  : t("Lupa 1:1 — inspeccionar detalle de impresión", "1:1 Loupe — inspect print detail")
+              }
               className={`inline-flex min-h-[38px] items-center gap-1.5 border px-3 py-1 text-xs font-medium transition cursor-pointer ${
                 loupeEnabled
                   ? "border-[#161614] bg-[#161614] text-[#FAF7F2]"

@@ -208,7 +208,7 @@ export default function CollectorSignup({ compact = false }: CollectorSignupProp
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder={t("tu@correo.com", "Enter your email address")}
-                      className="min-h-[46px] flex-1 border-b border-[#BFB7A9] bg-transparent px-1 py-2.5 text-sm text-[#161614] placeholder-[#8A8378] focus:border-[#8C5A3C] focus:outline-none"
+                      className="min-h-[46px] flex-1 border-b border-[#BFB7A9] bg-transparent px-1 py-2.5 text-sm text-[#161614] placeholder-[#6B665D] focus:border-[#8C5A3C] focus:outline-none"
                     />
                     <button
                       type="submit"

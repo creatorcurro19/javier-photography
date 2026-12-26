@@ -114,7 +114,7 @@ export default function DirectPrintsCatalog({
               setActiveCategory("all");
               setVisibleCount(INITIAL_BATCH);
             }}
-            className={`border-b-2 pb-1 text-xs font-medium transition cursor-pointer ${
+            className={`inline-flex min-h-[28px] items-center border-b-2 pb-1 text-xs font-medium transition cursor-pointer ${
               activeCategory === "all"
                 ? "border-[#8C5A3C] text-[#161614]"
                 : "border-transparent text-[#6B665D] hover:text-[#161614]"
@@ -130,7 +130,7 @@ export default function DirectPrintsCatalog({
                 setActiveCategory(cat);
                 setVisibleCount(INITIAL_BATCH);
               }}
-              className={`border-b-2 pb-1 text-xs font-medium transition cursor-pointer ${
+              className={`inline-flex min-h-[28px] items-center border-b-2 pb-1 text-xs font-medium transition cursor-pointer ${
                 activeCategory === cat
                   ? "border-[#8C5A3C] text-[#161614]"
                   : "border-transparent text-[#6B665D] hover:text-[#161614]"
@@ -170,7 +170,7 @@ export default function DirectPrintsCatalog({
                     setOrientationFilter(opt.id);
                     setVisibleCount(INITIAL_BATCH);
                   }}
-                  className={`border-b pb-0.5 transition cursor-pointer ${
+                  className={`inline-flex min-h-[28px] items-center border-b pb-0.5 transition cursor-pointer ${
                     orientationFilter === opt.id
                       ? "border-[#8C5A3C] font-medium text-[#161614]"
                       : "border-transparent text-[#6B665D] hover:text-[#161614]"
@@ -197,7 +197,7 @@ export default function DirectPrintsCatalog({
                   setColorFilter("all");
                   setVisibleCount(INITIAL_BATCH);
                 }}
-                className={`border-b pb-0.5 text-xs transition cursor-pointer ${
+                className={`inline-flex min-h-[28px] items-center border-b pb-0.5 text-xs transition cursor-pointer ${
                   colorFilter === "all"
                     ? "border-[#8C5A3C] font-medium text-[#161614]"
                     : "border-transparent text-[#6B665D] hover:text-[#161614]"
@@ -219,7 +219,7 @@ export default function DirectPrintsCatalog({
                       setColorFilter(isSelected ? "all" : tone.id);
                       setVisibleCount(INITIAL_BATCH);
                     }}
-                    className={`inline-flex items-center gap-1.5 border-b pb-0.5 text-xs transition cursor-pointer ${
+                    className={`inline-flex min-h-[28px] min-w-[28px] items-center justify-center gap-1.5 border-b pb-0.5 px-1 text-xs transition cursor-pointer ${
                       isSelected
                         ? "border-[#8C5A3C] font-medium text-[#161614]"
                         : "border-transparent text-[#6B665D] hover:text-[#161614]"
@@ -269,7 +269,7 @@ export default function DirectPrintsCatalog({
               }}
               placeholder={t("Buscar obra o lugar...", "Search prints or places...")}
               aria-label={t("Buscar obra para comprar copia Fine Art", "Search artwork to order Fine Art print")}
-              className="w-full border-b border-[#BFB7A9] bg-transparent px-1 py-1.5 text-xs text-[#161614] placeholder-[#8A8378] focus:border-[#8C5A3C] focus:outline-none"
+              className="w-full border-b border-[#BFB7A9] bg-transparent px-1 py-1.5 text-xs text-[#161614] placeholder-[#6B665D] focus:border-[#8C5A3C] focus:outline-none"
             />
             {searchQuery && (
               <button
@@ -313,7 +313,7 @@ export default function DirectPrintsCatalog({
         </div>
       ) : (
         <div className="mt-10 columns-1 gap-8 sm:columns-2 lg:columns-3">
-          {visiblePhotos.map((rawPhoto) => {
+          {visiblePhotos.map((rawPhoto, photoIdx) => {
             const photo = getLocalizedPhoto(rawPhoto, lang);
             const catMeta = CATEGORY_METADATA[photo.category];
             const baseEur = photo.pricing?.estudio ?? BASE_PRINT_FORMATS.estudio.defaultPrice;
@@ -335,7 +335,8 @@ export default function DirectPrintsCatalog({
                       alt={photo.alt}
                       width={photo.width}
                       height={photo.height}
-                      loading="lazy"
+                      loading={photoIdx < 3 ? "eager" : "lazy"}
+                      fetchPriority={photoIdx === 0 ? "high" : undefined}
                       placeholder="blur"
                       blurDataURL="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxNicgaGVpZ2h0PScxMCc+PHJlY3Qgd2lkdGg9JzE2JyBoZWlnaHQ9JzEwJyBmaWxsPSclMjNFQUU0RDgnLz48L3N2Zz4="
                       sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 420px"

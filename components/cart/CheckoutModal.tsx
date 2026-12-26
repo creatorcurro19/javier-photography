@@ -466,7 +466,7 @@ export default function CheckoutModal({
                 value={customer.nombre}
                 onChange={(e) => setCustomer({ ...customer, nombre: e.target.value })}
                 placeholder={t("Ej. Carmen Rodríguez", "e.g. Alex Morgan")}
-                className="mt-1.5 w-full border border-[#D5CDBA] bg-white px-3.5 py-2.5 text-xs text-[#161614] placeholder-[#8A8378] focus:border-[#8C5A3C] focus:outline-none"
+                className="mt-1.5 w-full border border-[#D5CDBA] bg-white px-3.5 py-2.5 text-xs text-[#161614] placeholder-[#6B665D] focus:border-[#8C5A3C] focus:outline-none"
               />
             </div>
 
@@ -482,7 +482,7 @@ export default function CheckoutModal({
                 value={customer.email}
                 onChange={(e) => setCustomer({ ...customer, email: e.target.value })}
                 placeholder={t("tu@correo.com", "you@example.com")}
-                className="mt-1.5 w-full border border-[#D5CDBA] bg-white px-3.5 py-2.5 text-xs text-[#161614] placeholder-[#8A8378] focus:border-[#8C5A3C] focus:outline-none"
+                className="mt-1.5 w-full border border-[#D5CDBA] bg-white px-3.5 py-2.5 text-xs text-[#161614] placeholder-[#6B665D] focus:border-[#8C5A3C] focus:outline-none"
               />
             </div>
           </div>
@@ -491,7 +491,7 @@ export default function CheckoutModal({
             <div>
               <label htmlFor="checkout-tel" className="block text-xs font-medium text-[#5E5A51]">
                 {t("Teléfono (para courier)", "Phone (for courier tracking)")}{" "}
-                <span className="text-[#8A8378] font-normal">{t("(Opcional)", "(Optional)")}</span>
+                <span className="text-[#6B665D] font-normal">{t("(Opcional)", "(Optional)")}</span>
               </label>
               <input
                 id="checkout-tel"
@@ -500,7 +500,7 @@ export default function CheckoutModal({
                 value={customer.telefono}
                 onChange={(e) => setCustomer({ ...customer, telefono: e.target.value })}
                 placeholder={t("+34 600 000 000", "+1 (555) 234-5678")}
-                className="mt-1.5 w-full border border-[#D5CDBA] bg-white px-3.5 py-2.5 text-xs text-[#161614] placeholder-[#8A8378] focus:border-[#8C5A3C] focus:outline-none"
+                className="mt-1.5 w-full border border-[#D5CDBA] bg-white px-3.5 py-2.5 text-xs text-[#161614] placeholder-[#6B665D] focus:border-[#8C5A3C] focus:outline-none"
               />
             </div>
 
@@ -516,7 +516,7 @@ export default function CheckoutModal({
                 value={customer.pais}
                 onChange={(e) => setCustomer({ ...customer, pais: e.target.value })}
                 placeholder={t("España", "United States")}
-                className="mt-1.5 w-full border border-[#D5CDBA] bg-white px-3.5 py-2.5 text-xs text-[#161614] placeholder-[#8A8378] focus:border-[#8C5A3C] focus:outline-none"
+                className="mt-1.5 w-full border border-[#D5CDBA] bg-white px-3.5 py-2.5 text-xs text-[#161614] placeholder-[#6B665D] focus:border-[#8C5A3C] focus:outline-none"
               />
             </div>
           </div>
@@ -533,7 +533,7 @@ export default function CheckoutModal({
               value={customer.direccion}
               onChange={(e) => setCustomer({ ...customer, direccion: e.target.value })}
               placeholder={t("Calle, número, piso, puerta", "Street address, Apt / Suite")}
-              className="mt-1.5 w-full border border-[#D5CDBA] bg-white px-3.5 py-2.5 text-xs text-[#161614] placeholder-[#8A8378] focus:border-[#8C5A3C] focus:outline-none"
+              className="mt-1.5 w-full border border-[#D5CDBA] bg-white px-3.5 py-2.5 text-xs text-[#161614] placeholder-[#6B665D] focus:border-[#8C5A3C] focus:outline-none"
             />
           </div>
 
@@ -550,7 +550,7 @@ export default function CheckoutModal({
                 value={customer.ciudad}
                 onChange={(e) => setCustomer({ ...customer, ciudad: e.target.value })}
                 placeholder={t("Ej. Madrid / Tenerife", "e.g. New York / Austin")}
-                className="mt-1.5 w-full border border-[#D5CDBA] bg-white px-3.5 py-2.5 text-xs text-[#161614] placeholder-[#8A8378] focus:border-[#8C5A3C] focus:outline-none"
+                className="mt-1.5 w-full border border-[#D5CDBA] bg-white px-3.5 py-2.5 text-xs text-[#161614] placeholder-[#6B665D] focus:border-[#8C5A3C] focus:outline-none"
               />
             </div>
 
@@ -567,7 +567,7 @@ export default function CheckoutModal({
                 value={customer.estado ?? ""}
                 onChange={(e) => setCustomer({ ...customer, estado: e.target.value })}
                 placeholder={t("Ej. S/C de Tenerife", "e.g. NY / CA / TX")}
-                className="mt-1.5 w-full border border-[#D5CDBA] bg-white px-3.5 py-2.5 text-xs text-[#161614] placeholder-[#8A8378] focus:border-[#8C5A3C] focus:outline-none"
+                className="mt-1.5 w-full border border-[#D5CDBA] bg-white px-3.5 py-2.5 text-xs text-[#161614] placeholder-[#6B665D] focus:border-[#8C5A3C] focus:outline-none"
               />
             </div>
 
@@ -583,7 +583,7 @@ export default function CheckoutModal({
                 value={customer.codigoPostal}
                 onChange={(e) => setCustomer({ ...customer, codigoPostal: e.target.value })}
                 placeholder={t("38400", "10001")}
-                className="mt-1.5 w-full border border-[#D5CDBA] bg-white px-3.5 py-2.5 text-xs text-[#161614] placeholder-[#8A8378] focus:border-[#8C5A3C] focus:outline-none"
+                className="mt-1.5 w-full border border-[#D5CDBA] bg-white px-3.5 py-2.5 text-xs text-[#161614] placeholder-[#6B665D] focus:border-[#8C5A3C] focus:outline-none"
               />
             </div>
           </div>
@@ -601,7 +601,7 @@ export default function CheckoutModal({
               value={customer.notas}
               onChange={(e) => setCustomer({ ...customer, notas: e.target.value })}
               placeholder={t("Instrucciones para la entrega o dedicatoria...", "Optional note for Javier or courier instructions...")}
-              className="mt-1.5 w-full border border-[#D5CDBA] bg-white px-3.5 py-2 text-xs text-[#161614] placeholder-[#8A8378] focus:border-[#8C5A3C] focus:outline-none"
+              className="mt-1.5 w-full border border-[#D5CDBA] bg-white px-3.5 py-2 text-xs text-[#161614] placeholder-[#6B665D] focus:border-[#8C5A3C] focus:outline-none"
             />
           </div>
 
@@ -705,7 +705,7 @@ export default function CheckoutModal({
                   ? t("Pasarela cifrada SSL 256 bits", "256-bit SSL encrypted · Insured rigid-tube delivery")
                   : t("Pago seguro tras confirmación", "Secure payment after studio confirmation")}
               </span>
-              <span className="block text-[11px] text-[#8A8378]">
+              <span className="block text-[11px] text-[#6B665D]">
                 {PAGOS_ACTIVOS && paymentMethod === "stripe"
                   ? "Apple Pay · Google Pay · Visa · Mastercard · Amex"
                   : t("Transferencia bancaria / Enlace verificado", "Secure payment link / Studio invoice")}

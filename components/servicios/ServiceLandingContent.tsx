@@ -138,7 +138,7 @@ export default function ServiceLandingContent({
             <div className="mt-7 border-t border-[#DDD6C8] pt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {landing.technicalSpecs.map((spec) => (
                 <div key={spec.label}>
-                  <p className="text-xs font-medium uppercase tracking-[0.1em] text-[#8A8378]">
+                  <p className="text-xs font-medium uppercase tracking-[0.1em] text-[#6B665D]">
                     {spec.label}
                   </p>
                   <p className="mt-0.5 text-xs text-[#161614]">

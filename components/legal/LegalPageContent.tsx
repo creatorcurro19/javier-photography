@@ -62,19 +62,19 @@ export default function LegalPageContent() {
               </p>
               <div className="grid grid-cols-1 gap-4 border border-[#DDD6C8] bg-[#FAF7F2] p-6 sm:grid-cols-2 text-xs">
                 <div>
-                  <span className="block text-[10px] font-medium uppercase tracking-[0.1em] text-[#8A8378]">
+                  <span className="block text-[10px] font-medium uppercase tracking-[0.1em] text-[#6B665D]">
                     {t("Titular / Autor", "Owner / Author")}
                   </span>
                   <span className="mt-1 block font-medium text-[#161614]">Javier Espinosa Martínez</span>
                 </div>
                 <div>
-                  <span className="block text-[10px] font-medium uppercase tracking-[0.1em] text-[#8A8378]">
+                  <span className="block text-[10px] font-medium uppercase tracking-[0.1em] text-[#6B665D]">
                     {t("NIF / Documento Fiscal", "Tax ID / NIF")}
                   </span>
                   <span className="mt-1 block font-semibold text-[#8C5A3C]">26505129K</span>
                 </div>
                 <div>
-                  <span className="block text-[10px] font-medium uppercase tracking-[0.1em] text-[#8A8378]">
+                  <span className="block text-[10px] font-medium uppercase tracking-[0.1em] text-[#6B665D]">
                     {t("Domicilio Fiscal / Estudio", "Registered Address / Studio")}
                   </span>
                   <span className="mt-1 block font-medium text-[#161614]">
@@ -85,7 +85,7 @@ export default function LegalPageContent() {
                   </span>
                 </div>
                 <div>
-                  <span className="block text-[10px] font-medium uppercase tracking-[0.1em] text-[#8A8378]">
+                  <span className="block text-[10px] font-medium uppercase tracking-[0.1em] text-[#6B665D]">
                     {t("Correo Electrónico de Contacto", "Contact Email")}
                   </span>
                   <span className="mt-1 block font-medium text-[#161614]">
@@ -186,7 +186,7 @@ export default function LegalPageContent() {
               </p>
               <div className="grid grid-cols-1 gap-4 border border-[#DDD6C8] bg-[#FAF7F2] p-6 sm:grid-cols-2">
                 <div>
-                  <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-[#8A8378]">
+                  <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-[#6B665D]">
                     {t("Responsable del Tratamiento", "Data Controller")}
                   </p>
                   <p className="mt-1 text-xs font-medium text-[#161614]">
@@ -194,7 +194,7 @@ export default function LegalPageContent() {
                   </p>
                 </div>
                 <div>
-                  <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-[#8A8378]">
+                  <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-[#6B665D]">
                     {t("Finalidad Exclusiva", "Sole Purpose")}
                   </p>
                   <p className="mt-1 text-xs text-[#4E4A42]">
@@ -205,7 +205,7 @@ export default function LegalPageContent() {
                   </p>
                 </div>
                 <div>
-                  <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-[#8A8378]">
+                  <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-[#6B665D]">
                     {t("Legitimación y Conservación", "Legal Basis & Retention")}
                   </p>
                   <p className="mt-1 text-xs text-[#4E4A42]">
@@ -216,7 +216,7 @@ export default function LegalPageContent() {
                   </p>
                 </div>
                 <div>
-                  <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-[#8A8378]">
+                  <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-[#6B665D]">
                     {t(
                       "Derechos del Usuario y Reclamación ante la AEPD",
                       "Data Subject Rights & Supervisory Authority (AEPD)"
@@ -242,7 +242,7 @@ export default function LegalPageContent() {
                   </p>
                 </div>
                 <div className="sm:col-span-2 border-t border-[#DDD6C8] pt-4">
-                  <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-[#8A8378]">
+                  <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-[#6B665D]">
                     {t(
                       "Encargados del Tratamiento y Destinatarios Técnicos",
                       "Data Processors & Technical Infrastructure"

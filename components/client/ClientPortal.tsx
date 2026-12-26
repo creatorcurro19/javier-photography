@@ -192,7 +192,7 @@ export default function ClientPortal({ initialCode = "" }: ClientPortalProps) {
                 value={codeInput}
                 onChange={(e) => setCodeInput(e.target.value)}
                 placeholder={t("Ej. RALLY2026 o DEMO", "e.g. RALLY2026 or DEMO")}
-                className="w-full border border-[#D5CDBA] bg-white px-4 py-3 font-mono text-sm uppercase tracking-[0.18em] text-[#161614] placeholder-[#8A8378] focus:border-[#8C5A3C] focus:outline-none"
+                className="w-full border border-[#D5CDBA] bg-white px-4 py-3 font-mono text-sm uppercase tracking-[0.18em] text-[#161614] placeholder-[#6B665D] focus:border-[#8C5A3C] focus:outline-none"
                 required
               />
             </div>
@@ -403,7 +403,7 @@ export default function ClientPortal({ initialCode = "" }: ClientPortalProps) {
                   value={clientEmail}
                   onChange={(e) => setClientEmail(e.target.value)}
                   placeholder={t("Tu correo electrónico...", "Your email address...")}
-                  className="border border-[#D5CDBA] bg-white px-4 py-3 text-sm text-[#161614] placeholder-[#8A8378] focus:border-[#8C5A3C] focus:outline-none sm:w-64"
+                  className="border border-[#D5CDBA] bg-white px-4 py-3 text-sm text-[#161614] placeholder-[#6B665D] focus:border-[#8C5A3C] focus:outline-none sm:w-64"
                 />
                 <button
                   type="submit"

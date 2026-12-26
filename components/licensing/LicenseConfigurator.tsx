@@ -244,13 +244,13 @@ export default function LicenseConfigurator() {
 
             <div className="mt-5 space-y-2.5 border-t border-[#DDD6C8] pt-4 text-xs">
               <div>
-                <span className="block text-xs font-medium uppercase tracking-[0.1em] text-[#8A8378]">
+                <span className="block text-xs font-medium uppercase tracking-[0.1em] text-[#6B665D]">
                   {t("Foto elegida", "Selected work")}
                 </span>
                 <span className="mt-0.5 block font-medium text-[#161614]">{selectedWorkDisplay}</span>
               </div>
               <div>
-                <span className="block text-xs font-medium uppercase tracking-[0.1em] text-[#8A8378]">
+                <span className="block text-xs font-medium uppercase tracking-[0.1em] text-[#6B665D]">
                   {t("Precio orientativo", "Starting fee")}
                 </span>
                 <span className="mt-0.5 block font-semibold text-[#8C5A3C]">
@@ -258,7 +258,7 @@ export default function LicenseConfigurator() {
                 </span>
               </div>
               <div>
-                <span className="block text-xs font-medium uppercase tracking-[0.1em] text-[#8A8378]">
+                <span className="block text-xs font-medium uppercase tracking-[0.1em] text-[#6B665D]">
                   {t("Qué te mando", "File delivered")}
                 </span>
                 <span className="mt-0.5 block font-medium text-[#161614]">
@@ -267,7 +267,7 @@ export default function LicenseConfigurator() {
               </div>
               <div className="flex justify-between pt-1">
                 <div>
-                  <span className="block text-xs font-medium uppercase tracking-[0.1em] text-[#8A8378]">
+                  <span className="block text-xs font-medium uppercase tracking-[0.1em] text-[#6B665D]">
                     {t("Dónde", "Where")}
                   </span>
                   <span className="mt-0.5 block font-medium text-[#161614]">
@@ -275,7 +275,7 @@ export default function LicenseConfigurator() {
                   </span>
                 </div>
                 <div>
-                  <span className="block text-xs font-medium uppercase tracking-[0.1em] text-[#8A8378]">
+                  <span className="block text-xs font-medium uppercase tracking-[0.1em] text-[#6B665D]">
                     {t("Tiempo", "Term")}
                   </span>
                   <span className="mt-0.5 block font-medium text-[#161614]">

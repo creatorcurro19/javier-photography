@@ -47,7 +47,7 @@ export default function LanguageToggle({
               : "text-[#161614] font-semibold"
             : isDark
             ? "text-[#A69F93]"
-            : "text-[#8A8378]"
+            : "text-[#6B665D]"
         }
       >
         ES
@@ -61,7 +61,7 @@ export default function LanguageToggle({
               : "text-[#161614] font-semibold"
             : isDark
             ? "text-[#A69F93]"
-            : "text-[#8A8378]"
+            : "text-[#6B665D]"
         }
       >
         EN

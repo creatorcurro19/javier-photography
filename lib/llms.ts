@@ -34,63 +34,62 @@ export function buildLlmsSummary(): string {
     `## About JARAL`,
     `JARAL produces numbered limited-edition prints on matte archival cotton paper (285–310 gsm). All photographs are taken strictly in natural light—no wildlife bait, no flash on animals, and no studio strobes on architectural spaces. Every print edition is capped at ${ranges.estudio.editionMin}–${ranges.estudio.editionMax} copies and ships unframed and insured worldwide in a crush-proof rigid protective tube.`,
     ``,
-    `- Official Website (English / US): ${SITE_URL}/en`,
-    `- Official Website (Spanish / ES): ${SITE_URL}`,
-    `- Author Bio: ${SITE_URL}/en/about`,
-    `- Contact & Studio Inquiries: ${SITE_CONFIG.contactEmail}`,
-    `- Instagram: ${SITE_CONFIG.social.instagram}`,
-    `- Pinterest: ${SITE_CONFIG.social.pinterest}`,
-    `- Saatchi Art: ${SITE_CONFIG.social.saatchi}`,
-    `- Getty Images / iStock: ${SITE_CONFIG.social.getty}`,
+    `- [Official Website (English / US)](${SITE_URL}/en): Main gallery and limited-edition print shop`,
+    `- [Official Website (Spanish / ES)](${SITE_URL}): Galería principal y tienda en español`,
+    `- [Author Bio & Artistic Statement](${SITE_URL}/en/about): Natural-light practice between Jaén, Tenerife, and Morocco`,
+    `- [Contact & Studio Inquiries](${SITE_URL}/en/contact): Direct studio inquiries (${SITE_CONFIG.contactEmail})`,
+    `- [Instagram](${SITE_CONFIG.social.instagram})`,
+    `- [Pinterest](${SITE_CONFIG.social.pinterest})`,
+    `- [Saatchi Art](${SITE_CONFIG.social.saatchi})`,
+    `- [Getty Images / iStock](${SITE_CONFIG.social.getty})`,
     ``,
     `## Collections & Live Catalog (${allPhotos.length} Works · ${printable.length} Print Editions · ${series.length} Monograph Series)`,
     ...PHOTO_CATEGORIES.map((cat) => {
       const meta = CATEGORY_METADATA[cat];
       const count = getPhotosByCategory(cat).length;
-      return `- ${meta.titleEn} / ${meta.title} (${count} works): ${SITE_URL}/en/portfolio/${cat}`;
+      return `- [${meta.titleEn} / ${meta.title} (${count} works)](${SITE_URL}/en/portfolio/${cat})`;
     }),
-    `- Selected Works Showcase: ${SITE_URL}/en/selected-work`,
+    `- [Selected Works Showcase](${SITE_URL}/en/selected-work): Curated overview of flagship works`,
     ``,
     `## Print Editions, Pricing & Collector Policies`,
-    `- Buy Fine Art Prints (EN): ${SITE_URL}/en/prints`,
-    `- Comprar Láminas Fine Art (ES): ${SITE_URL}/prints`,
-    `- Digital Gift Cards (12-month validity): ${SITE_URL}/en/regalar`,
-    `- Print Price Range: €${ranges.estudio.min}–€${ranges.coleccion.max} (~$${minUsd}–$${maxUsd} USD) across Studio (${BASE_PRINT_FORMATS.estudio.dimensions}), Gallery (${BASE_PRINT_FORMATS.galeria.dimensions}), and Grand Collection (${BASE_PRINT_FORMATS.coleccion.dimensions})`,
-    `- Collector Set benefit: Automatic 15% discount when ordering 2 or more prints (Diptych / Triptych)`,
-    `- Production: 7–10 business days · Printed to order (final sale; replaced only for verified transit damage within 48h) · Free worldwide insured shipping on orders over €220 (~$240 USD)`,
+    `- [Buy Fine Art Prints (EN)](${SITE_URL}/en/prints): Direct online catalog (€${ranges.estudio.min}–€${ranges.coleccion.max} / ~$${minUsd}–$${maxUsd} USD)`,
+    `- [Comprar Láminas Fine Art (ES)](${SITE_URL}/prints): Catálogo directo de ediciones limitadas`,
+    `- [Digital Gift Cards (12-month validity)](${SITE_URL}/en/regalar): Gift certificates redeemable on any fine art print`,
+    `- [Shipping, Framing & Final Sale Terms](${SITE_URL}/en/condiciones): 7–10 business days production · Printed to order (final sale; replaced only for verified transit damage within 48h) · Free worldwide insured shipping over €220 (~$240 USD)`,
+    `- Print formats: Studio (${BASE_PRINT_FORMATS.estudio.dimensions}), Gallery (${BASE_PRINT_FORMATS.galeria.dimensions}), and Grand Collection (${BASE_PRINT_FORMATS.coleccion.dimensions}) · Automatic 15% discount on 2+ prints`,
     ``,
     `## Curated Wall Sets (${CURATED_WALL_SETS.length} Diptychs & Triptychs · Automatic 15% Off)`,
     ...CURATED_WALL_SETS.map(
       (s) =>
-        `- **${s.titleEn}** (*${s.titleEs}* · ${s.kind}): ${s.descriptionEn} — ${SITE_URL}/en/prints#${s.id}`
+        `- [${s.titleEn} (${s.titleEs} · ${s.kind})](${SITE_URL}/en/prints#${s.id}): ${s.descriptionEn}`
     ),
     ``,
     `## Collector Guides (${COLLECTOR_GUIDES.length} Bilingual Guides)`,
     ...COLLECTOR_GUIDES.map(
-      (g) => `- ${g.titleEn}: ${SITE_URL}/en/guias/${g.slug} (ES: ${SITE_URL}/guias/${g.slug})`
+      (g) => `- [${g.titleEn}](${SITE_URL}/en/guias/${g.slug}) ([ES](${SITE_URL}/guias/${g.slug}))`
     ),
     ``,
     `## Field Journal (${publishedPosts.length} Published Articles)`,
     ...publishedPosts.map(
       (p) =>
-        `- ${p.en?.title || p.title}: ${SITE_URL}/en/cuaderno/${p.slug} (ES: ${SITE_URL}/cuaderno/${p.slug})`
+        `- [${p.en?.title || p.title}](${SITE_URL}/en/cuaderno/${p.slug}) ([ES](${SITE_URL}/cuaderno/${p.slug}))`
     ),
     ``,
     `## Commissions & Rights-Managed Licensing`,
-    `- Rights-Managed Image Licensing (32.5 MP 16-bit TIFF): ${SITE_URL}/en/licensing`,
+    `- [Rights-Managed Image Licensing (32.5 MP 16-bit TIFF)](${SITE_URL}/en/licensing): Editorial, architectural, and commercial licensing`,
     ...SERVICE_LANDINGS.map((s) => {
       const enTitle = SERVICE_LANDINGS_EN[s.slug]?.title || s.title;
-      return `- ${enTitle}: ${SITE_URL}/en/servicios/${s.slug}`;
+      return `- [${enTitle}](${SITE_URL}/en/servicios/${s.slug})`;
     }),
-    `- Author & Press Dossier: ${SITE_URL}/en/dossier`,
+    `- [Author & Press Dossier](${SITE_URL}/en/dossier): Bio, awards, and publication archive`,
     ``,
     `## Full Machine-Readable Indexes`,
-    `- Complete Work Catalog Index (Markdown): ${SITE_URL}/llms-full.txt`,
-    `- XML Sitemap (ES + EN hreflang): ${SITE_URL}/sitemap.xml`,
-    `- Google Image Sitemap: ${SITE_URL}/image-sitemap.xml`,
-    `- Google Shopping / Merchant Feed (USD): ${SITE_URL}/catalog-feed.xml`,
-    `- OpenAI Product Discovery Feed (JSONL): ${SITE_URL}/openai-feed.jsonl`,
-    `- Media RSS Feed: ${SITE_URL}/feed.xml`,
+    `- [Complete Work Catalog Index (Markdown)](${SITE_URL}/llms-full.txt)`,
+    `- [XML Sitemap (ES + EN hreflang)](${SITE_URL}/sitemap.xml)`,
+    `- [Google Image Sitemap](${SITE_URL}/image-sitemap.xml)`,
+    `- [Google Shopping / Merchant Feed (USD)](${SITE_URL}/catalog-feed.xml)`,
+    `- [OpenAI Product Discovery Feed (JSONL)](${SITE_URL}/openai-feed.jsonl)`,
+    `- [Media RSS Feed](${SITE_URL}/feed.xml)`,
   ];
 
   return `${lines.join("\n")}\n`;
@@ -108,7 +107,7 @@ export function buildLlmsFull(): string {
     `## Monograph Series (${series.length})`,
     ...series.map((s) => {
       const enSeries = getLocalizedProject(s, "en");
-      return `- **${enSeries.title}** (*${s.title}* · ${enSeries.location}, ${s.year}): ${enSeries.description} — ${SITE_URL}/en/projects/${s.slug} | ${SITE_URL}/projects/${s.slug}`;
+      return `- [${enSeries.title} (${s.title})](${SITE_URL}/en/projects/${s.slug}) ([ES](${SITE_URL}/projects/${s.slug})): ${enSeries.location}, ${s.year} · ${enSeries.description}`;
     }),
     ``,
     `## Complete Limited-Edition Print Catalog (${printable.length} Editions)`,
@@ -125,7 +124,7 @@ export function buildLlmsFull(): string {
         ? ` · ${raw.condiciones === "santuario" ? "Sanctuary" : "Wild"}`
         : "";
     lines.push(
-      `- **${en.title}** / *${raw.title}*${loc}${cond} · Ed. ${ed.remaining}/${ed.total} left · From €${minEur} (~$${minUsd} USD, max format: ${raw.maxRecommendedFormat}) · ${raw.camera} (${raw.focalLength}) — ${SITE_URL}/en/portfolio/${raw.slug} | ${SITE_URL}/portfolio/${raw.slug}`
+      `- [${en.title} / ${raw.title}](${SITE_URL}/en/portfolio/${raw.slug}) ([ES](${SITE_URL}/portfolio/${raw.slug})): ${loc.replace(/^ · /, "")}${loc ? " · " : ""}${cond.replace(/^ · /, "")}${cond ? " · " : ""}Ed. ${ed.remaining}/${ed.total} left · From €${minEur} (~$${minUsd} USD, max format: ${raw.maxRecommendedFormat}) · ${raw.camera} (${raw.focalLength})`
     );
   }
 
@@ -136,7 +135,7 @@ export function buildLlmsFull(): string {
       const en = getLocalizedPhoto(raw, "en");
       const loc = en.location ? ` · ${en.location}` : "";
       lines.push(
-        `- **${en.title}** / *${raw.title}*${loc} · ${raw.camera} (${raw.focalLength}) · ${raw.licensing ? "Editorial/Crew Licensing" : "Exhibition Archive Only"} — ${SITE_URL}/en/portfolio/${raw.slug} | ${SITE_URL}/portfolio/${raw.slug}`
+        `- [${en.title} / ${raw.title}](${SITE_URL}/en/portfolio/${raw.slug}) ([ES](${SITE_URL}/portfolio/${raw.slug})): ${loc.replace(/^ · /, "")}${loc ? " · " : ""}${raw.camera} (${raw.focalLength}) · ${raw.licensing ? "Editorial/Crew Licensing" : "Exhibition Archive Only"}`
       );
     }
   }

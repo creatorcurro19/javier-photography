@@ -14,7 +14,8 @@ const SOURCE_DIR = path.join(ROOT, "public", "images");
 const OUT_ROOT = path.join(ROOT, "public", "_opt");
 
 const VARIANTS = [
-  { bucket: "800", width: 800, quality: 78 },
+  { bucket: "480", width: 480, quality: 68 },
+  { bucket: "800", width: 800, quality: 70 },
   { bucket: "1920", width: 1920, quality: 82 },
 ];
 
@@ -100,7 +101,7 @@ async function main() {
     const info = await sharp(srcPath)
       .rotate()
       .resize({ width: variant.width, withoutEnlargement: true })
-      .webp({ quality: variant.quality, effort: 4 })
+      .webp({ quality: variant.quality, effort: 6, smartSubsample: true })
       .toFile(destPath);
     built += 1;
     totalBytes += info.size;

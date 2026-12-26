@@ -199,7 +199,7 @@ export default function LicensingPageContent({
           <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {technicalSpecs.map((spec) => (
               <div key={spec.label} className="border-t border-[#DDD6C8] pt-3">
-                <p className="text-xs font-medium uppercase tracking-[0.1em] text-[#8A8378]">
+                <p className="text-xs font-medium uppercase tracking-[0.1em] text-[#6B665D]">
                   {spec.label}
                 </p>
                 <p className="mt-1 text-sm font-medium text-[#161614]">
@@ -325,7 +325,7 @@ export default function LicensingPageContent({
                     </div>
 
                     <div className="p-4 sm:p-5">
-                      <p className="text-xs text-[#8A8378]">
+                      <p className="text-xs text-[#6B665D]">
                         {photo.location ? `${photo.location} · ` : ""}
                         {photo.year} · {t("Archivo Master 32,5 MP", "32.5 MP Master File")}
                       </p>

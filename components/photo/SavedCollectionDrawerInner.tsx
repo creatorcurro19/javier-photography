@@ -237,7 +237,7 @@ export default function SavedCollectionDrawerInner() {
                           {photo.shutter}
                         </p>
                       </div>
-                      <span className="text-xs text-[#8A8378]">
+                      <span className="text-xs text-[#6B665D]">
                         {photo.width}×{photo.height}
                       </span>
                     </div>

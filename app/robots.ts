@@ -68,6 +68,7 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: ["GPTBot", "CCBot", "Google-Extended"],
         disallow: [
           "/images/portfolio/",
+          "/_opt/480/images/portfolio/",
           "/_opt/800/images/portfolio/",
           "/_opt/1920/images/portfolio/",
         ],

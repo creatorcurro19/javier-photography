@@ -263,7 +263,7 @@ export default function CommissionConfigurator() {
 
             <div className="mt-6 space-y-3 border-t border-[#DDD6C8] pt-5 text-xs">
               <div>
-                <span className="block text-xs font-medium uppercase tracking-[0.1em] text-[#8A8378]">
+                <span className="block text-xs font-medium uppercase tracking-[0.1em] text-[#6B665D]">
                   {t("Objetivo que llevaría", "Lenses I carry")}
                 </span>
                 <span className="mt-0.5 block font-medium text-[#161614]">
@@ -271,7 +271,7 @@ export default function CommissionConfigurator() {
                 </span>
               </div>
               <div>
-                <span className="block text-xs font-medium uppercase tracking-[0.1em] text-[#8A8378]">
+                <span className="block text-xs font-medium uppercase tracking-[0.1em] text-[#6B665D]">
                   {t("Tiempo de sesión", "Shoot length")}
                 </span>
                 <span className="mt-0.5 block font-medium text-[#161614]">
@@ -279,13 +279,13 @@ export default function CommissionConfigurator() {
                 </span>
               </div>
               <div>
-                <span className="block text-xs font-medium uppercase tracking-[0.1em] text-[#8A8378]">
+                <span className="block text-xs font-medium uppercase tracking-[0.1em] text-[#6B665D]">
                   {t("Cuándo las tendrías", "Delivery timing")}
                 </span>
                 <span className="mt-0.5 block font-medium text-[#161614]">{currentScope.getTurnaround(lang)}</span>
               </div>
               <div>
-                <span className="block text-xs font-medium uppercase tracking-[0.1em] text-[#8A8378]">
+                <span className="block text-xs font-medium uppercase tracking-[0.1em] text-[#6B665D]">
                   {t(
                     `Qué incluye (${selectedDeliverables.length})`,
                     `Included (${selectedDeliverables.length})`

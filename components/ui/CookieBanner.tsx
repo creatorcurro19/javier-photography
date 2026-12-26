@@ -20,7 +20,7 @@ export default function CookieBanner() {
     getCookieConsentServerSnapshot
   );
   const [manuallyOpened, setManuallyOpened] = useState(false);
-  const bannerRef = useRef<HTMLElement | null>(null);
+  const bannerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const onOpen = () => setManuallyOpened(true);
@@ -73,7 +73,7 @@ export default function CookieBanner() {
   };
 
   return (
-    <aside
+    <div
       ref={bannerRef}
       role="dialog"
       aria-label={t("Preferencias de cookies", "Cookie preferences")}
@@ -122,6 +122,6 @@ export default function CookieBanner() {
           )}
         </div>
       </div>
-    </aside>
+    </div>
   );
 }

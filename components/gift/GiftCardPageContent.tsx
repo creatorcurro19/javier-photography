@@ -148,7 +148,7 @@ export default function GiftCardPageContent() {
 
               <div className="mt-6 space-y-1 text-sm text-[#4E4A42] print:text-neutral-800">
                 <p>
-                  <span className="text-xs uppercase tracking-[0.1em] text-[#8A8378] print:text-neutral-500">
+                  <span className="text-xs uppercase tracking-[0.1em] text-[#6B665D] print:text-neutral-500">
                     {t("Para:", "For:")}{" "}
                   </span>
                   <strong className="font-serif text-lg font-normal text-[#161614] print:text-neutral-900">
@@ -156,7 +156,7 @@ export default function GiftCardPageContent() {
                   </strong>
                 </p>
                 <p>
-                  <span className="text-xs uppercase tracking-[0.1em] text-[#8A8378] print:text-neutral-500">
+                  <span className="text-xs uppercase tracking-[0.1em] text-[#6B665D] print:text-neutral-500">
                     {t("De parte de:", "From:")}{" "}
                   </span>
                   <span>{confirmedFrom}</span>
@@ -259,13 +259,13 @@ export default function GiftCardPageContent() {
                 </div>
 
                 <div className="border-y border-[#EEEAE0] py-4 space-y-1.5">
-                  <p className="text-xs text-[#8A8378]">
+                  <p className="text-xs text-[#6B665D]">
                     {t("Para:", "For:")}{" "}
                     <span className="font-serif text-base text-[#161614]">
                       {recipientName.trim() || t("Nombre del destinatario", "Recipient name")}
                     </span>
                   </p>
-                  <p className="text-xs text-[#8A8378]">
+                  <p className="text-xs text-[#6B665D]">
                     {t("De:", "From:")}{" "}
                     <span className="font-medium text-[#4E4A42]">
                       {senderName.trim() || t("Tu nombre", "Your name")}
@@ -358,7 +358,7 @@ export default function GiftCardPageContent() {
                   value={recipientName}
                   onChange={(e) => setRecipientName(e.target.value)}
                   placeholder={t("Ej. Laura Martínez", "e.g. Sarah Collins")}
-                  className="mt-1.5 w-full border border-[#D5CDBA] bg-white px-3.5 py-2.5 text-sm text-[#161614] placeholder-[#8A8378] focus:border-[#8C5A3C] focus:outline-none"
+                  className="mt-1.5 w-full border border-[#D5CDBA] bg-white px-3.5 py-2.5 text-sm text-[#161614] placeholder-[#6B665D] focus:border-[#8C5A3C] focus:outline-none"
                 />
               </div>
 
@@ -377,7 +377,7 @@ export default function GiftCardPageContent() {
                   value={senderName}
                   onChange={(e) => setSenderName(e.target.value)}
                   placeholder={t("Ej. Carlos", "e.g. Alex")}
-                  className="mt-1.5 w-full border border-[#D5CDBA] bg-white px-3.5 py-2.5 text-sm text-[#161614] placeholder-[#8A8378] focus:border-[#8C5A3C] focus:outline-none"
+                  className="mt-1.5 w-full border border-[#D5CDBA] bg-white px-3.5 py-2.5 text-sm text-[#161614] placeholder-[#6B665D] focus:border-[#8C5A3C] focus:outline-none"
                 />
               </div>
             </div>
@@ -399,7 +399,7 @@ export default function GiftCardPageContent() {
                 value={recipientEmail}
                 onChange={(e) => setRecipientEmail(e.target.value)}
                 placeholder="destinatario@correo.com"
-                className="mt-1.5 w-full border border-[#D5CDBA] bg-white px-3.5 py-2.5 text-sm text-[#161614] placeholder-[#8A8378] focus:border-[#8C5A3C] focus:outline-none"
+                className="mt-1.5 w-full border border-[#D5CDBA] bg-white px-3.5 py-2.5 text-sm text-[#161614] placeholder-[#6B665D] focus:border-[#8C5A3C] focus:outline-none"
               />
             </div>
 
@@ -420,7 +420,7 @@ export default function GiftCardPageContent() {
                   "Ej. Para que elijas la fotografía que quieras colgar en tu nueva casa.",
                   "e.g. Pick your favorite piece for your new home!"
                 )}
-                className="mt-1.5 w-full border border-[#D5CDBA] bg-white px-3.5 py-2.5 text-sm text-[#161614] placeholder-[#8A8378] focus:border-[#8C5A3C] focus:outline-none"
+                className="mt-1.5 w-full border border-[#D5CDBA] bg-white px-3.5 py-2.5 text-sm text-[#161614] placeholder-[#6B665D] focus:border-[#8C5A3C] focus:outline-none"
               />
             </div>
 

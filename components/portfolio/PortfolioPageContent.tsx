@@ -116,7 +116,7 @@ export default function PortfolioPageContent({
                   "Buscar por lugar, especie o equipo (ej. Tenerife, Teide, 600mm, Rally…)",
                   "Search by location, subject, or lens (e.g. Tenerife, Wildlife, 600mm, Rally…)"
                 )}
-                className="w-full border-b border-[#BFB7A9] bg-transparent py-2.5 pl-9 pr-20 font-sans text-sm text-[#161614] placeholder-[#8A8378] transition focus:border-[#8C5A3C] focus:outline-none"
+                className="w-full border-b border-[#BFB7A9] bg-transparent py-2.5 pl-9 pr-20 font-sans text-sm text-[#161614] placeholder-[#6B665D] transition focus:border-[#8C5A3C] focus:outline-none"
               />
               {searchQuery && (
                 <button
@@ -221,7 +221,7 @@ export default function PortfolioPageContent({
                             >
                               {p.title}
                             </Link>
-                            <span className="shrink-0 text-[11px] text-[#8A8378]">
+                            <span className="shrink-0 text-[11px] text-[#6B665D]">
                               {p.location?.split(",")[0]} · {p.focalLength}
                             </span>
                           </li>

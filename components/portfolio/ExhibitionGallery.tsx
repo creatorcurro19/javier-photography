@@ -74,7 +74,7 @@ export default function ExhibitionGallery({
       </div>
 
       <div className="columns-1 gap-8 sm:columns-2 lg:columns-3">
-        {visiblePhotos.map((rawPhoto) => {
+        {visiblePhotos.map((rawPhoto, photoIdx) => {
           const photo = getLocalizedPhoto(rawPhoto, lang);
           const condLabel = translateCondiciones(photo.condiciones, lang);
           return (
@@ -98,7 +98,8 @@ export default function ExhibitionGallery({
                     blurDataURL={PAPER_BLUR_DATA_URL}
                     sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 420px"
                     quality={85}
-                    loading="lazy"
+                    loading={photoIdx < 3 ? "eager" : "lazy"}
+                    fetchPriority={photoIdx === 0 ? "high" : undefined}
                     draggable={false}
                     className="h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.02] pointer-events-none select-none"
                   />
@@ -210,7 +211,7 @@ export default function ExhibitionGallery({
                   >
                     {p.title}
                   </Link>
-                  <span className="shrink-0 text-[11px] text-[#8A8378]">
+                  <span className="shrink-0 text-[11px] text-[#6B665D]">
                     {p.location?.split(",")[0] ?? ""} · {p.focalLength}
                   </span>
                 </li>

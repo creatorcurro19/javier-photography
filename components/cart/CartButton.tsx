@@ -28,8 +28,8 @@ export default function CartButton({
       type="button"
       onClick={openDrawer}
       aria-label={t(
-        `Ver cesta de la compra (${totalItems} ${totalItems === 1 ? "obra" : "obras"})`,
-        `View shopping bag (${totalItems} ${totalItems === 1 ? "print" : "prints"})`
+        `Bolsa de compra (${totalItems} ${totalItems === 1 ? "obra" : "obras"})`,
+        `Bag (${totalItems} ${totalItems === 1 ? "print" : "prints"})`
       )}
       className={`group relative flex min-h-[42px] min-w-[42px] items-center justify-center gap-2 border px-2.5 sm:px-3.5 py-1.5 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8C5A3C] cursor-pointer ${
         isDark

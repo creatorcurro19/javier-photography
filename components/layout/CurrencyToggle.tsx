@@ -66,8 +66,8 @@ export default function CurrencyToggle({
       onClick={() => setCurrency(nextCurrency)}
       title={t("Cambiar divisa (€ / $ / £)", "Switch currency (€ / $ / £)")}
       aria-label={t(
-        `Cambiar divisa (actual ${CURRENCY_LABELS[currency].label})`,
-        `Switch currency (current ${CURRENCY_LABELS[currency].label})`
+        `${CURRENCY_LABELS[currency].short} — cambiar divisa`,
+        `${CURRENCY_LABELS[currency].short} — switch currency`
       )}
       className={`hidden sm:inline-flex min-h-[42px] items-center justify-center border px-2.5 py-1.5 text-xs font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8C5A3C] cursor-pointer ${
         isDark

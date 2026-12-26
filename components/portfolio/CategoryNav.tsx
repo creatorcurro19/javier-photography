@@ -45,7 +45,7 @@ export default function CategoryNav({ activeCategory, categories }: CategoryNavP
             }`}
           >
             <span>{label ?? category}</span>
-            <span className="text-[11px] font-normal text-[#8A8378]">
+            <span className="text-[11px] font-normal text-[#6B665D]">
               {count}
             </span>
           </Link>

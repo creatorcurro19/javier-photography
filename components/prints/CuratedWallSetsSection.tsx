@@ -378,7 +378,7 @@ function CuratedWallSetCard({
           </p>
 
           {/* Works included links */}
-          <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs text-[#6B665D]">
+          <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-2 text-xs text-[#6B665D]">
             {photos.map((rawPhoto, idx) => {
               const loc = getLocalizedPhoto(rawPhoto, lang);
               return (
@@ -388,7 +388,7 @@ function CuratedWallSetCard({
                   </span>
                   <Link
                     href={`/portfolio/${rawPhoto.slug}`}
-                    className="underline decoration-[#D5CDBA] underline-offset-4 transition hover:text-[#161614] hover:decoration-[#8C5A3C]"
+                    className="inline-flex min-h-[26px] items-center underline decoration-[#D5CDBA] underline-offset-4 transition hover:text-[#161614] hover:decoration-[#8C5A3C]"
                   >
                     {loc.title}
                   </Link>
@@ -462,7 +462,7 @@ function CuratedWallSetCard({
                 <span className="font-serif text-3xl font-normal text-[#161614]">
                   {formatFull(activeFormat.netEur)}
                 </span>
-                <span className="text-xs text-[#8A8378] line-through">
+                <span className="text-xs text-[#6B665D] line-through">
                   {formatFull(activeFormat.subtotalEur)}
                 </span>
               </div>

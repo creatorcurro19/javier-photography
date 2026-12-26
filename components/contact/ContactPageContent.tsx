@@ -92,7 +92,7 @@ export default function ContactPageContent() {
                   key={item.label}
                   className="border-b border-[#DDD6C8] pb-4 last:border-b-0 last:pb-0"
                 >
-                  <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#8A8378]">
+                  <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#6B665D]">
                     {item.label}
                   </p>
                   {item.internalHref ? (

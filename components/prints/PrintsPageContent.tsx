@@ -109,28 +109,28 @@ export default function PrintsPageContent({
           </span>
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-[#6B665D]">
+        <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#6B665D]">
           <a
             href="#sets"
-            className="font-medium text-[#8C5A3C] underline decoration-[#8C5A3C]/40 underline-offset-4 hover:text-[#161614] hover:decoration-[#161614]"
+            className="inline-flex min-h-[28px] items-center font-medium text-[#8C5A3C] underline decoration-[#8C5A3C]/40 underline-offset-4 hover:text-[#161614] hover:decoration-[#161614]"
           >
             {t("Dípticos y Trípticos (−15 %) ↓", "Gallery Wall Sets (15% Off) ↓")}
           </a>
           <Link
             href="/guias/guia-tamanos-sobre-sofa"
-            className="underline decoration-[#D5CDBA] underline-offset-4 hover:text-[#161614] hover:decoration-[#8C5A3C]"
+            className="inline-flex min-h-[28px] items-center underline decoration-[#D5CDBA] underline-offset-4 hover:text-[#161614] hover:decoration-[#8C5A3C]"
           >
             {t("Cómo elegir tamaño sobre sofá", "Sofa & wall sizing guide")}
           </Link>
           <Link
             href="/guias/como-enmarcar-lamina-fine-art"
-            className="underline decoration-[#D5CDBA] underline-offset-4 hover:text-[#161614] hover:decoration-[#8C5A3C]"
+            className="inline-flex min-h-[28px] items-center underline decoration-[#D5CDBA] underline-offset-4 hover:text-[#161614] hover:decoration-[#8C5A3C]"
           >
             {t("Cómo enmarcar sin cristal roto", "Framing an unframed print")}
           </Link>
           <Link
             href="/guias"
-            className="font-medium text-[#161614] hover:text-[#8C5A3C]"
+            className="inline-flex min-h-[28px] items-center font-medium text-[#161614] hover:text-[#8C5A3C]"
           >
             {t("Guías →", "Guides →")}
           </Link>
