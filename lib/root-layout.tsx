@@ -1,7 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import "@/app/globals.css";
 import { cormorantGaramond, dmSans, jetbrainsMono } from "@/app/fonts";
 import Navbar from "@/components/layout/Navbar";
@@ -13,6 +11,7 @@ import PhotoProtection from "@/components/ui/PhotoProtection";
 import CookieBanner from "@/components/ui/CookieBanner";
 import MarketingPixels from "@/components/analytics/MarketingPixels";
 import ImpressionTracker from "@/components/analytics/ImpressionTracker";
+import VercelTelemetry from "@/components/analytics/VercelTelemetry";
 import JsonLd from "@/components/seo/JsonLd";
 import { LangProvider } from "@/lib/i18n";
 import type { SiteLang } from "@/lib/i18n-helpers";
@@ -174,14 +173,9 @@ export function SiteRootShell({
             </>
           )}
         </LangProvider>
-        <MarketingPixels />
+        {!hideChrome && <MarketingPixels />}
         {!hideChrome && <ImpressionTracker />}
-        {process.env.VERCEL === "1" && (
-          <>
-            <Analytics />
-            <SpeedInsights />
-          </>
-        )}
+        {!hideChrome && process.env.VERCEL === "1" && <VercelTelemetry />}
       </body>
     </html>
   );

@@ -5,6 +5,7 @@ import {
   getAdminUser,
   isSameOriginRequest,
 } from "@/lib/server/admin-auth";
+import { AUTHOR_IGNORE_COOKIE_NAME } from "@/lib/server/impressions-store";
 import { getClientIp, rateLimitAsync } from "@/lib/server/rate-limit";
 
 const NO_STORE_HEADERS = { "Cache-Control": "no-store" } as const;
@@ -83,6 +84,22 @@ export async function POST(request: Request) {
       maxAge: 60 * 60 * 24 * 30, // 30 días
       path: "/",
     });
+
+    // Al autenticarse como autor en Mac o móvil, excluye automáticamente el dispositivo
+    // durante 1 año de analíticas propias, Vercel Analytics y píxeles externos.
+    const cookieHeader = request.headers.get("cookie") || "";
+    const explicitlyEnabledCount = /(?:^|;\s*)jaral_author_ignore=0(?:;|$)/.test(cookieHeader);
+    if (!explicitlyEnabledCount) {
+      response.cookies.set({
+        name: AUTHOR_IGNORE_COOKIE_NAME,
+        value: "1",
+        httpOnly: false,
+        secure: isProduction,
+        sameSite: "lax",
+        maxAge: 60 * 60 * 24 * 365,
+        path: "/",
+      });
+    }
 
     return response;
   } catch (error) {

@@ -1,7 +1,13 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import Script from "next/script";
+import {
+  getAuthorIgnoreServerSnapshot,
+  isAuthorDeviceIgnored,
+  subscribeAuthorIgnore,
+  syncAuthorIgnoreFromUrl,
+} from "@/lib/author-ignore";
 import {
   getCookieConsent,
   getCookieConsentServerSnapshot,
@@ -10,8 +16,9 @@ import {
 
 /**
  * Carga píxeles de medición y atribución únicamente cuando:
- * 1) La variable pública correspondiente está configurada en Vercel, Y
- * 2) El visitante ha aceptado expresamente las cookies de analítica (RGPD / LSSI-CE).
+ * 1) La variable pública correspondiente está configurada en Vercel,
+ * 2) El visitante ha aceptado expresamente las cookies de analítica (RGPD / LSSI-CE), Y
+ * 3) El dispositivo no está marcado como dispositivo del autor (`jaral_author_ignore`).
  * - NEXT_PUBLIC_GTM_ID (Google Tag Manager, ej. GTM-XXXXXXXX)
  * - NEXT_PUBLIC_GA_MEASUREMENT_ID (Google Analytics 4, ej. G-XXXXXXXXXX)
  * - NEXT_PUBLIC_META_PIXEL_ID (Meta Pixel)
@@ -19,13 +26,22 @@ import {
  * - NEXT_PUBLIC_CLARITY_ID (Microsoft Clarity — mapas de calor y grabaciones de sesión)
  */
 export default function MarketingPixels() {
+  useEffect(() => {
+    syncAuthorIgnoreFromUrl();
+  }, []);
+
   const consent = useSyncExternalStore(
     subscribeCookieConsent,
     getCookieConsent,
     getCookieConsentServerSnapshot
   );
+  const authorIgnored = useSyncExternalStore(
+    subscribeAuthorIgnore,
+    isAuthorDeviceIgnored,
+    getAuthorIgnoreServerSnapshot
+  );
 
-  if (consent !== "accepted") {
+  if (consent !== "accepted" || authorIgnored) {
     return null;
   }
 

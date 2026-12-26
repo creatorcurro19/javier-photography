@@ -2,11 +2,14 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
+import {
+  isAuthorDeviceIgnored,
+  isPrivateTelemetryPath,
+  syncAuthorIgnoreFromUrl,
+} from "@/lib/author-ignore";
 
 const ENDPOINT = "/api/metrics/impression";
 const SESSION_KEY = "jaral_sid";
-const LOCAL_IGNORE_KEY = "jaral_analytics_ignore";
-const AUTHOR_COOKIE_PREFIX = "jaral_author_ignore=1";
 
 const PAGEVIEW_DWELL_MS = 700;
 const CARD_VISIBLE_THRESHOLD = 0.55;
@@ -41,26 +44,12 @@ function getOrCreateSessionId(): string {
   }
 }
 
-function shouldSkipPath(pathname: string): boolean {
-  const clean = pathname.toLowerCase();
-  return (
-    clean === "/admin" ||
-    clean.startsWith("/admin/") ||
-    clean === "/en/admin" ||
-    clean.startsWith("/en/admin/") ||
-    clean === "/cliente" ||
-    clean.startsWith("/cliente/") ||
-    clean === "/en/cliente" ||
-    clean.startsWith("/en/cliente/") ||
-    clean.startsWith("/api/")
-  );
-}
-
 function shouldSkipEnvironment(pathname: string): boolean {
   if (typeof window === "undefined" || typeof document === "undefined") {
     return true;
   }
-  if (shouldSkipPath(pathname)) {
+  syncAuthorIgnoreFromUrl();
+  if (isPrivateTelemetryPath(pathname)) {
     return true;
   }
   if (typeof navigator !== "undefined" && navigator.webdriver === true) {
@@ -70,17 +59,7 @@ function shouldSkipEnvironment(pathname: string): boolean {
   if (hostname.endsWith(".vercel.app")) {
     return true;
   }
-  if (document.cookie.includes(AUTHOR_COOKIE_PREFIX)) {
-    return true;
-  }
-  try {
-    if (window.localStorage.getItem(LOCAL_IGNORE_KEY) === "1") {
-      return true;
-    }
-  } catch {
-    // Almacenamiento bloqueado en navegación privada; continuar sin fallar
-  }
-  return false;
+  return isAuthorDeviceIgnored();
 }
 
 function sendImpressionPayload(

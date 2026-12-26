@@ -1190,6 +1190,7 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
   test("Contador de impresiones reales, filtros anti-bot/autor, deduplicación y pestaña /admin?tab=analytics", async ({
     request,
     playwright,
+    browser,
   }) => {
     const anonCtx = await playwright.request.newContext();
     const realUa =
@@ -1443,6 +1444,30 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
       skippedReason: "author-session",
     });
 
+    // 5. Enlace 1-clic ?jaral_ignore=1 persiste exclusión en cookie + localStorage y limpia la URL
+    const optOutCtx = await browser.newContext();
+    try {
+      const optPage = await optOutCtx.newPage();
+      let metricPosted = false;
+      optPage.on("request", (req) => {
+        if (req.url().includes("/api/metrics/impression") && req.method() === "POST") {
+          metricPosted = true;
+        }
+      });
+      await optPage.goto("/prints?jaral_ignore=1", { waitUntil: "networkidle" });
+      await optPage.waitForTimeout(900);
+      expect(optPage.url()).not.toContain("jaral_ignore");
+      expect(metricPosted).toBe(false);
+      const storedFlag = await optPage.evaluate(() => ({
+        cookie: document.cookie,
+        ls: window.localStorage.getItem("jaral_analytics_ignore"),
+      }));
+      expect(storedFlag.cookie).toContain("jaral_author_ignore=1");
+      expect(storedFlag.ls).toBe("1");
+    } finally {
+      await optOutCtx.close();
+    }
+
     const cleanReportRes = await request.get(
       "/api/admin/analytics?range=all&baseline=1&clean=1"
     );
@@ -1450,6 +1475,7 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     const cleanBody = await cleanReportRes.json();
     expect(cleanBody.ok).toBe(true);
     expect(cleanBody.report.kvConfigured).toBe(false);
+    expect(cleanBody.report.authorIgnoredCookie).toBe(true);
     expect(cleanBody.report.summary.legacyVisitors).toBe(78);
     expect(cleanBody.report.summary.legacyPageviews).toBe(190);
     expect(cleanBody.report.summary.livePageviews).toBeGreaterThanOrEqual(1);

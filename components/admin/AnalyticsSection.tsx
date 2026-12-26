@@ -8,6 +8,7 @@ import {
   type PhotoCategory,
 } from "@/types/photo";
 import { getAdminAuthHeaders } from "@/lib/admin-client";
+import { setAuthorDeviceIgnored } from "@/lib/author-ignore";
 import {
   BarChartIcon,
   ExternalLinkIcon,
@@ -311,22 +312,14 @@ export default function AnalyticsSection({ onToast }: AnalyticsSectionProps) {
         throw new Error(data?.error || "No se pudo guardar la preferencia.");
       }
 
-      try {
-        if (nextEnabled) {
-          window.localStorage.setItem("jaral_analytics_ignore", "1");
-        } else {
-          window.localStorage.removeItem("jaral_analytics_ignore");
-        }
-      } catch {
-        // Almacenamiento local opcional
-      }
+      setAuthorDeviceIgnored(nextEnabled);
 
       setReport((prev) =>
         prev ? { ...prev, authorIgnoredCookie: Boolean(data.authorIgnoredCookie) } : prev
       );
       onToast?.(
         nextEnabled
-          ? "Este navegador ya no sumará visitas aunque salgas del Admin."
+          ? "Este navegador ya no sumará visitas (Admin, Vercel ni GA4/Clarity) aunque cierres sesión."
           : "Este navegador volverá a contar si cierras sesión del Admin."
       );
     } catch (err) {
@@ -500,6 +493,22 @@ export default function AnalyticsSection({ onToast }: AnalyticsSectionProps) {
                 {report.authorIgnoredCookie
                   ? "Este navegador excluido (autor)"
                   : "No contar este dispositivo"}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  const link = `${window.location.origin}/?jaral_ignore=1`;
+                  void navigator.clipboard
+                    ?.writeText(link)
+                    .then(() =>
+                      onToast?.("Enlace 1-clic copiado: ábrelo una vez en tu móvil u otro navegador.")
+                    )
+                    .catch(() => onToast?.(`Abre en tu móvil: ${link}`));
+                }}
+                className="min-h-[38px] rounded-xl border border-[#D5CDBA] bg-[#FFFFFF] px-3 py-1.5 text-xs font-medium text-[#161614] transition hover:border-[#8C5A3C]/50 cursor-pointer"
+              >
+                Copiar enlace exclusión móvil
               </button>
 
               <button
