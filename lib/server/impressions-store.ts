@@ -33,7 +33,16 @@ const DEDUP_TTL_SECONDS = 1800; // 30 minutos por sesión/obra
 const MAX_BATCH_SLUGS = 32;
 
 const CRAWLER_UA_RE =
-  /bot|crawl|spider|slurp|googlebot|google-inspectiontool|googleother|google-read-aloud|feedfetcher-google|apis-google|mediapartners-google|adsbot|storebot|bingbot|yandex|duckduckbot|baiduspider|facebookexternalhit|pinterest|twitterbot|linkedinbot|whatsapp|applebot|lighthouse|pagespeed|oai-searchbot|chatgpt-user|claudebot|perplexity|semrush|ahrefs|petalbot|bytespider|headlesschrome|playwright|puppeteer|phantomjs|selenium|webdriver|curl\/|python-requests|python-urllib|wget\/|go-http-client|axios\/|node-fetch|postmanruntime|insomnia|uptimerobot|vercel-screenshot|vercel-health/i;
+  /bot|crawl|spider|slurp|googlebot|google-inspectiontool|googleother|google-read-aloud|feedfetcher-google|apis-google|mediapartners-google|adsbot|storebot|bingbot|yandex|duckduckbot|baiduspider|facebookexternalhit|pinterest|twitterbot|linkedinbot|whatsapp|applebot|lighthouse|pagespeed|oai-searchbot|chatgpt-user|claudebot|perplexity|semrush|ahrefs|petalbot|bytespider|sogou|yisouspider|360spider|headlesschrome|playwright|puppeteer|phantomjs|selenium|webdriver|curl\/|python-requests|python-urllib|wget\/|go-http-client|axios\/|node-fetch|postmanruntime|insomnia|uptimerobot|vercel-screenshot|vercel-health/i;
+
+/** Firmas de scrapers y clientes HTTP automatizados sin identificador de crawler estándar. */
+const SCRAPER_UA_RE =
+  /^(?:android|okhttp(?:\/.*)?|java\/.*|mozilla\/[45]\.0)$|dalvik\/|\bmsie [1-9]\./i;
+
+function isAutomatedUserAgent(ua: string): boolean {
+  const trimmed = ua.trim();
+  return !trimmed || CRAWLER_UA_RE.test(trimmed) || SCRAPER_UA_RE.test(trimmed);
+}
 
 const MOBILE_UA_RE = /mobile|iphone|ipad|ipod|android|blackberry|iemobile|opera mini/i;
 
@@ -393,7 +402,7 @@ export async function recordImpressions(
   };
 
   const ua = request.headers.get("user-agent") || "";
-  if (!ua || CRAWLER_UA_RE.test(ua)) {
+  if (isAutomatedUserAgent(ua)) {
     return { recorded: false, skippedReason: "bot", storageMode, applied: emptyApplied };
   }
   if (isPrefetchRequest(request)) {

@@ -612,16 +612,39 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     expect(usRootRes.status()).toBe(307);
     expect(usRootRes.headers()["location"]).toMatch(/\/en$/);
 
-    // Google-InspectionTool / GoogleOther desde EE.UU. NO debe ser redirigido en "/"
-    for (const botUa of [
-      "Mozilla/5.0 (compatible; Google-InspectionTool/1.0;)",
-      "Mozilla/5.0 AppleWebKit/537.36 (compatible; GoogleOther)",
+    // Visitante humano de Asia (ej. CN / SG en chino) entrando a "/" recibe "/en" en vez de español
+    const cnRootRes = await request.get("/", {
+      maxRedirects: 0,
+      headers: {
+        "x-vercel-ip-country": "CN",
+        "accept-language": "zh-CN,zh;q=0.9",
+      },
+    });
+    expect(cnRootRes.status()).toBe(307);
+    expect(cnRootRes.headers()["location"]).toMatch(/\/en$/);
+
+    // Si el visitante asiático elige español manualmente (cookie) o tiene navegador en español, conserva "/"
+    const cnManualEsRes = await request.get("/", {
+      maxRedirects: 0,
+      headers: {
+        "x-vercel-ip-country": "CN",
+        "accept-language": "zh-CN,zh;q=0.9",
+        cookie: "javier_lang_pref=es",
+      },
+    });
+    expect(cnManualEsRes.status()).toBe(200);
+
+    // Google-InspectionTool / GoogleOther / Baiduspider desde US/CN NO deben ser redirigidos en "/"
+    for (const { botUa, country } of [
+      { botUa: "Mozilla/5.0 (compatible; Google-InspectionTool/1.0;)", country: "US" },
+      { botUa: "Mozilla/5.0 AppleWebKit/537.36 (compatible; GoogleOther)", country: "US" },
+      { botUa: "Mozilla/5.0 (compatible; Baiduspider/2.0; +http://www.baidu.com/search/spider.html)", country: "CN" },
     ]) {
       const botRes = await request.get("/", {
         maxRedirects: 0,
         headers: {
           "user-agent": botUa,
-          "x-vercel-ip-country": "US",
+          "x-vercel-ip-country": country,
           "accept-language": "en-US,en;q=0.9",
           "sec-fetch-mode": "navigate",
         },
@@ -1208,6 +1231,29 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
         recorded: false,
         skippedReason: "bot",
       });
+
+      for (const scraperUa of [
+        "android",
+        "Dalvik/2.1.0 (Linux; U; Android 9.0; ZTE BA520 Build/MRA58K)",
+      ]) {
+        const scraperRes = await anonCtx.post("/api/metrics/impression", {
+          headers: {
+            "User-Agent": scraperUa,
+            "Content-Type": "application/json",
+          },
+          data: {
+            sessionId: "e2e-scraper-session-01",
+            pathname: "/portfolio/mirada-del-lince-boreal",
+            pageView: true,
+          },
+        });
+        expect(scraperRes.status()).toBe(200);
+        expect(await scraperRes.json()).toMatchObject({
+          ok: true,
+          recorded: false,
+          skippedReason: "bot",
+        });
+      }
 
       const prefetchRes = await anonCtx.post("/api/metrics/impression", {
         headers: {
