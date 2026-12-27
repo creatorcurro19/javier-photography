@@ -21,6 +21,72 @@ interface ServiceLandingContentProps {
   samplePhotos: Photo[];
 }
 
+const SERVICE_RELATED_READING: Record<
+  string,
+  { href: string; labelEs: string; labelEn: string }[]
+> = {
+  "fotografo-rally-motorsport": [
+    {
+      href: "/cuaderno/tramo-y-asistencia-rally-historico",
+      labelEs: "Crónica de campo: tramo y asistencia en rally histórico",
+      labelEn: "Field Journal: Classic Rally Stage & Paddock",
+    },
+    {
+      href: "/projects/trazadas-rally",
+      labelEs: "Serie monográfica: Trazadas y Paddock",
+      labelEn: "Monograph Series: Racing Lines & Paddock",
+    },
+  ],
+  "fotografo-arquitectura-espacio-urbano": [
+    {
+      href: "/cuaderno/geometria-silencio-arquitectura",
+      labelEs: "Cuaderno: Geometría y silencio en arquitectura",
+      labelEn: "Field Journal: Geometry & Silence in Architecture",
+    },
+    {
+      href: "/guias/fotografia-arquitectura-luz-natural-interiores",
+      labelEs: "Guía de láminas de arquitectura para interiores",
+      labelEn: "Architectural Prints Styling Guide",
+    },
+  ],
+  "proyectos-documentales-fotografia-editorial": [
+    {
+      href: "/cuaderno/oficios-y-calle-luz-natural",
+      labelEs: "Cuaderno: Oficios y mercados en luz natural",
+      labelEn: "Field Journal: Traditional Crafts in Natural Light",
+    },
+    {
+      href: "/projects/custodios",
+      labelEs: "Serie Custodios: Oficios y Costumbres",
+      labelEn: "Series: Custodians of Craft",
+    },
+  ],
+  "licencias-fotografia-fauna-naturaleza": [
+    {
+      href: "/cuaderno/observacion-fauna-600mm",
+      labelEs: "Cuaderno: Observación de fauna a 600mm",
+      labelEn: "Field Journal: 600mm Wildlife Observation",
+    },
+    {
+      href: "/projects/miradas-en-libertad",
+      labelEs: "Serie: Miradas en Libertad",
+      labelEn: "Series: Gazes in the Wild",
+    },
+  ],
+  "copias-fine-art-coleccionismo": [
+    {
+      href: "/guias/papel-fine-art-edicion-limitada",
+      labelEs: "Guía: Papel Fine Art y ediciones limitadas",
+      labelEn: "Guide: Archival Paper & Limited Editions",
+    },
+    {
+      href: "/cuaderno/luz-y-bruma-en-tenerife",
+      labelEs: "Cuaderno: Luz y bruma entre el Teide y Anaga",
+      labelEn: "Field Journal: Dawn Light from Teide to Anaga",
+    },
+  ],
+};
+
 export default function ServiceLandingContent({
   rawLanding,
   samplePhotos,
@@ -265,6 +331,29 @@ export default function ServiceLandingContent({
             ))}
           </div>
         </section>
+
+        {/* Related Field Journal & Series */}
+        {(SERVICE_RELATED_READING[rawLanding.slug] ?? []).length > 0 && (
+          <aside
+            aria-label={t("Cuaderno de campo y series relacionadas", "Related Field Journal & Series")}
+            className="mt-16 border-t border-[#DDD6C8] pt-8"
+          >
+            <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#8C5A3C]">
+              {t("Cuaderno de Campo y Series Relacionadas", "Related Field Journal & Series")}
+            </p>
+            <div className="mt-4 flex flex-wrap gap-3">
+              {(SERVICE_RELATED_READING[rawLanding.slug] ?? []).map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="inline-flex items-center border border-[#DDD6C8] bg-[#FAF7F2] px-4 py-2.5 text-xs font-medium text-[#161614] transition hover:border-[#161614] hover:text-[#8C5A3C]"
+                >
+                  {t(item.labelEs, item.labelEn)} →
+                </Link>
+              ))}
+            </div>
+          </aside>
+        )}
 
         {/* Final CTA */}
         <section className="mt-20 border border-[#DDD6C8] bg-[#FAF7F2] p-10 text-center">

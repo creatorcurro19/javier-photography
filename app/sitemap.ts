@@ -16,14 +16,14 @@ import {
 } from "@/lib/photos";
 
 const BASE = SITE_URL;
-const DEFAULT_CATALOG_LAST_MODIFIED = new Date("2026-12-16T20:50:00.000Z");
+const DEFAULT_CATALOG_LAST_MODIFIED = new Date("2026-12-27T15:35:00.000Z");
 const LEGAL_LAST_MODIFIED = new Date("2026-12-16T20:50:00.000Z");
 
 function getPhotoLastModified(createdAt?: string, year?: number, nowMs = Date.now()): Date {
   if (createdAt) {
     const parsed = Date.parse(createdAt);
     if (Number.isFinite(parsed)) {
-      return new Date(Math.min(parsed, nowMs));
+      return parsed <= nowMs ? new Date(parsed) : DEFAULT_CATALOG_LAST_MODIFIED;
     }
   }
   if (!year || !Number.isFinite(year)) return DEFAULT_CATALOG_LAST_MODIFIED;
@@ -79,9 +79,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const allPhotos = getAllPhotos();
   const latestWorkTs = allPhotos.reduce((maxTs, photo) => {
     const parsed = photo.createdAt ? Date.parse(photo.createdAt) : NaN;
-    if (!Number.isFinite(parsed)) return maxTs;
-    const effectiveTs = Math.min(parsed, nowMs);
-    return effectiveTs > maxTs ? effectiveTs : maxTs;
+    if (!Number.isFinite(parsed) || parsed > nowMs) return maxTs;
+    return parsed > maxTs ? parsed : maxTs;
   }, DEFAULT_CATALOG_LAST_MODIFIED.getTime());
   const CATALOG_LAST_MODIFIED = new Date(latestWorkTs);
 

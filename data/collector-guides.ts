@@ -436,6 +436,7 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
       category: "arquitectura-urbana",
       preferredSlugs: [
         "columnata-de-la-madrasa",
+        "dintel-de-granito-y-madera",
         "fachada-rosa-al-crepusculo-tenerife",
         "farola-y-sombra-en-la-cal",
         "calleja-entre-muros-de-piedra",
@@ -449,9 +450,9 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
         titleEs: "Simetría e interiorismo: arcos, celosías y piedra",
         titleEn: "Symmetry & Rhythm: Arches, Latticework & Aged Stone",
         bodyEs:
-          "Piezas como «Silencio Tallado» (Madrasa de Marrakech) o «La Sombra y la Cal» ordenan visualmente paredes amplias con una paleta cálida de arena, piedra y sombra profunda.",
+          "Piezas como «Silencio Tallado» (Madrasa de Marrakech), «Umbral de Granito» o «La Sombra y la Cal» ordenan visualmente paredes amplias con una paleta cálida de arena, granito tallado, madera y sombra profunda.",
         bodyEn:
-          "Pieces like 'Carved Stillness' and 'Shadow & Whitewash' anchor calm minimalist walls through balanced geometry and warm limestone and ochre tones.",
+          "Pieces like 'Carved Stillness', 'Granite Threshold', and 'Shadow & Whitewash' anchor calm minimalist walls through balanced geometry and warm limestone, dressed granite, and shadow tones.",
       },
       {
         titleEs: "Dípticos arquitectónicos con −15 % automático",

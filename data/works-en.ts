@@ -586,7 +586,7 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     description:
       "Raking light grazes hand-cut stone and timber grain on a door crossed by generations.",
     story:
-      "At 18mm and f/8.0 (1/1250s · ISO 2000), angled daylight traces carved granite lintels and weathered wood grain on a traditional doorway in La Vera.",
+      "At 18mm and f/8.0 (1/1250s · ISO 2000), low grazing sunlight picks out hand-dressed granite masonry and decades of weathered timber grain on an old portal in Villanueva de la Vera. Working purely with directional natural daylight—without fill lighting or artificial sharpening—preserves true stone relief and recessed shadow detail all the way to the corners for archival cotton prints.",
   },
   "vc-22": {
     title: "Clay & Granite",

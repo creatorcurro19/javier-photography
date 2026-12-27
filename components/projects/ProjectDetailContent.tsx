@@ -18,6 +18,113 @@ interface ProjectDetailContentProps {
   totalProjects: number;
 }
 
+const PROJECT_EDITORIAL_LINKS: Record<
+  string,
+  { href: string; labelEs: string; labelEn: string }[]
+> = {
+  "trazadas-rally": [
+    {
+      href: "/cuaderno/tramo-y-asistencia-rally-historico",
+      labelEs: "Cuaderno #03: Tramo y asistencia en rally histórico",
+      labelEn: "Journal #03: Classic Rally Stage & Paddock",
+    },
+    {
+      href: "/servicios/fotografo-rally-motorsport",
+      labelEs: "Cobertura de rally y motorsport",
+      labelEn: "Rally & Motorsport Commissions",
+    },
+  ],
+  "villanueva-de-la-vera": [
+    {
+      href: "/cuaderno/geometria-silencio-arquitectura",
+      labelEs: "Cuaderno #04: Geometría y silencio en arquitectura",
+      labelEn: "Journal #04: Geometry & Silence in Architecture",
+    },
+    {
+      href: "/guias/fotografia-arquitectura-luz-natural-interiores",
+      labelEs: "Guía de láminas de arquitectura y piedra",
+      labelEn: "Architectural & Stone Prints Guide",
+    },
+    {
+      href: "/portfolio/dintel-de-granito-y-madera",
+      labelEs: "Obra destacada: Umbral de Granito",
+      labelEn: "Featured Plate: Granite Threshold",
+    },
+  ],
+  "entre-la-bruma-y-el-volcan": [
+    {
+      href: "/cuaderno/luz-y-bruma-en-tenerife",
+      labelEs: "Cuaderno #02: Luz de alba en Teide y Anaga",
+      labelEn: "Journal #02: Dawn Light from Teide to Anaga",
+    },
+    {
+      href: "/guias/fotografia-volcanica-minimalista",
+      labelEs: "Guía de fotografía volcánica minimalista",
+      labelEn: "Volcanic Minimalism in Interiors",
+    },
+  ],
+  "miradas-en-libertad": [
+    {
+      href: "/cuaderno/observacion-fauna-600mm",
+      labelEs: "Cuaderno #01: Fauna salvaje a 600mm",
+      labelEn: "Journal #01: 600mm Wildlife Observation",
+    },
+    {
+      href: "/guias/laminas-fauna-salvaje-salon",
+      labelEs: "Guía de láminas de fauna para el salón",
+      labelEn: "Wildlife Print Styling Guide",
+    },
+  ],
+  "biodiversidad-canaria": [
+    {
+      href: "/cuaderno/observacion-fauna-600mm",
+      labelEs: "Cuaderno #01: Fauna salvaje con teleobjetivo",
+      labelEn: "Journal #01: Wildlife Field Notes at 600mm",
+    },
+    {
+      href: "/servicios/licencias-fotografia-fauna-naturaleza",
+      labelEs: "Licencias editoriales de naturaleza",
+      labelEn: "Nature Editorial Licensing",
+    },
+  ],
+  custodios: [
+    {
+      href: "/cuaderno/oficios-y-calle-luz-natural",
+      labelEs: "Cuaderno #05: Oficios y mercados en luz natural",
+      labelEn: "Journal #05: Traditional Crafts in Natural Light",
+    },
+    {
+      href: "/servicios/proyectos-documentales-fotografia-editorial",
+      labelEs: "Encargos documentales y editorial",
+      labelEn: "Documentary & Editorial Commissions",
+    },
+  ],
+  "medina-y-kasbah": [
+    {
+      href: "/cuaderno/oficios-y-calle-luz-natural",
+      labelEs: "Cuaderno #05: Crónicas de Marrakech y zoco",
+      labelEn: "Journal #05: Marrakech Crafts in Natural Light",
+    },
+    {
+      href: "/cuaderno/geometria-silencio-arquitectura",
+      labelEs: "Cuaderno #04: Arquitectura de Marrakech",
+      labelEn: "Journal #04: Architectural Geometry & Shadow",
+    },
+  ],
+  "silencio-del-desierto": [
+    {
+      href: "/guias/fotografia-volcanica-minimalista",
+      labelEs: "Guía de desierto y paisajes minimalistas",
+      labelEn: "Minimalist Landscape Prints Guide",
+    },
+    {
+      href: "/guias/papel-fine-art-edicion-limitada",
+      labelEs: "Papel algodón Fine Art y tiradas",
+      labelEn: "Archival Cotton Paper & Editions",
+    },
+  ],
+};
+
 export default function ProjectDetailContent({
   rawProject,
   projectPhotos,
@@ -136,6 +243,28 @@ export default function ProjectDetailContent({
 
             <ExhibitionGallery photos={projectPhotos} showMeta />
           </section>
+
+          {(PROJECT_EDITORIAL_LINKS[rawProject.slug] ?? []).length > 0 && (
+            <aside
+              aria-label={t("Notas de campo y guías de la serie", "Series field notes & guides")}
+              className="mt-14 border-t border-[#DDD6C8] pt-8"
+            >
+              <p className="text-xs font-medium text-[#6B665D]">
+                {t("Cuaderno de campo y lecturas relacionadas", "Related Field Journal & Collector Notes")}
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2.5">
+                {(PROJECT_EDITORIAL_LINKS[rawProject.slug] ?? []).map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="inline-flex items-center border border-[#DDD6C8] bg-[#FAF7F2] px-4 py-2 text-xs font-medium text-[#161614] transition hover:border-[#161614] hover:text-[#8C5A3C]"
+                  >
+                    {t(item.labelEs, item.labelEn)} →
+                  </Link>
+                ))}
+              </div>
+            </aside>
+          )}
 
           <nav
             aria-label={t("Navegación entre proyectos", "Navigation between series")}

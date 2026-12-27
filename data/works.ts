@@ -3206,7 +3206,7 @@ export const WORKS: Photo[] = [
     "seriesSlug": "villanueva-de-la-vera",
     "maxRecommendedFormat": "coleccion",
     "maxFormatReason": "Archivo máster de 32,5 MP (ISO 2000) apto para ampliación hasta Gran Colección (60 × 90 cm).",
-    "story": "A 18mm y f/8.0 (1/1250s · ISO 2000), la luz rasante dibuja la talla del granito y las vetas antiguas de la madera en uno de los portales tradicionales de La Vera."
+    "story": "A 18mm y f/8.0 (1/1250s · ISO 2000), la luz rasante dibuja la talla del granito y las vetas antiguas de la madera en uno de los portales tradicionales de Villanueva de la Vera. Esperar el ángulo lateral exacto con sol natural permite leer el grano de la sillería y la pátina de la hoja sin flash ni suavizados artificiales, cerrando el diafragma a f/8.0 para mantener detalle nítido de esquina a esquina pensando en papel algodón."
   },
   {
     "id": "vc-22",

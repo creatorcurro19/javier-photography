@@ -58,6 +58,16 @@ const RELATED_BY_POST_SLUG: Record<
   ],
   "geometria-silencio-arquitectura": [
     {
+      href: "/portfolio/dintel-de-granito-y-madera",
+      labelEs: "Lámina: Umbral de Granito (La Vera)",
+      labelEn: "Print: Granite Threshold (La Vera)",
+    },
+    {
+      href: "/projects/villanueva-de-la-vera",
+      labelEs: "Serie completa: Villanueva de la Vera",
+      labelEn: "Full Series: Villanueva de la Vera",
+    },
+    {
       href: "/guias/fotografia-arquitectura-luz-natural-interiores",
       labelEs: "Guía de láminas de arquitectura",
       labelEn: "Architectural Prints Guide",
