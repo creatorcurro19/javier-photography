@@ -1244,4 +1244,28 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     story:
       "Captured without flash in a Tenerife butterfly house at 118mm (f/8.0 · 1/100s · ISO 1600), resolving individual iridescent wing scales and delicate coiled proboscis.",
   },
+  "fn-48": {
+    title: "Feathered Antenna on Bark",
+    alt: "Vertical macro study of a giant silk moth clinging to rough tree bark, revealing its dark compound eye, woolly thorax, and golden feathered antenna",
+    description:
+      "Anchored vertically to textured tree bark, a giant silk moth reveals its glossy eye, woolly thorax, and a comb-like golden antenna.",
+    story:
+      "Captured without flash inside a Tenerife butterfly conservatory at 100mm (f/6.3 · 1/800s · ISO 6400), locking focus on the head and feathered antenna as the sweeping forewing softens into shade.",
+  },
+  "fn-49": {
+    title: "Crimson on the Proboscis",
+    alt: "Vertical side profile of a black birdwing butterfly with cream forewing markings and scarlet thorax perched on a green leaf against warm amber bokeh",
+    description:
+      "Wings folded neatly along a tropical leaf, vivid crimson along the thorax and a tight spiral proboscis stand clear against warm amber foliage.",
+    story:
+      "Photographed at 150mm without flash in Tenerife (f/6.3 · 1/800s · ISO 6400), using gentle backlight to separate every leg, antenna, and crimson scale from the warm amber backdrop.",
+  },
+  "fn-50": {
+    title: "Velvet Swallowtail on Leaf",
+    alt: "Vertical portrait of a velvety black swallowtail butterfly with pale blue-white hindwing striations perched along a leaf edge against chartreuse foliage",
+    description:
+      "Balanced on a sunlit leaf rib, velvety black wings open into pale striated tails against soft chartreuse foliage.",
+    story:
+      "Handheld without flash in a Tenerife butterfly house at 95mm (f/8.0 · 1/100s · ISO 6400), stopping down to f/8 to hold crisp wing-scale dusting alongside the coiled proboscis.",
+  },
 };

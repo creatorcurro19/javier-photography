@@ -483,5 +483,15 @@ export const PHOTO_COLOR_PALETTES: Record<string, PhotoColorTone[]> = {
   "alas-verdes-entre-hojas-de-palma": [
     "warm",
     "green"
+  ],
+  "polilla-de-seda-en-corteza": [
+    "warm"
+  ],
+  "mariposa-ala-de-pajaro-perfil": [
+    "warm",
+    "green"
+  ],
+  "mariposa-negra-cola-golondrina": [
+    "warm"
   ]
 };
