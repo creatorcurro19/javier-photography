@@ -159,7 +159,11 @@ export default function Hero({ slides }: { slides: HeroSlideData[] }) {
                 >
                   <div
                     className={`relative h-full w-full transition-transform duration-[7000ms] ease-out motion-reduce:transform-none ${
-                      isCurrent ? "scale-[1.025]" : "scale-100"
+                      isCurrent && !slide.isPortrait
+                        ? "scale-[1.025]"
+                        : isCurrent
+                          ? "scale-[1.02] lg:scale-100"
+                          : "scale-100"
                     }`}
                   >
                     <Image
@@ -174,7 +178,11 @@ export default function Hero({ slides }: { slides: HeroSlideData[] }) {
                       blurDataURL={idx === 0 ? undefined : PAPER_BLUR_DATA_URL}
                       sizes="(max-width: 1023px) 100vw, 66vw"
                       quality={90}
-                      className={`object-cover ${slide.position} select-none pointer-events-none`}
+                      className={`select-none pointer-events-none ${
+                        slide.isPortrait
+                          ? `object-cover ${slide.position} lg:object-contain lg:object-center lg:p-8 xl:p-10`
+                          : `object-cover ${slide.position}`
+                      }`}
                     />
                   </div>
                 </div>

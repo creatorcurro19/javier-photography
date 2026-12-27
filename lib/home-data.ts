@@ -1,3 +1,4 @@
+import { randomInt } from "node:crypto";
 import {
   CATEGORY_METADATA,
   PHOTO_CATEGORIES,
@@ -8,8 +9,6 @@ import type { SiteLang } from "@/lib/i18n-helpers";
 import { getLocalizedPhoto } from "@/lib/i18n-works";
 import {
   getAllPhotos,
-  getCollectorFavoritePrints,
-  getPhotoBySlug,
   getPhotosByCategory,
   getPrintablePhotos,
 } from "@/lib/photos";
@@ -18,6 +17,8 @@ export interface HeroSlideData {
   id: string;
   slug: string;
   image: string;
+  width: number;
+  height: number;
   position: string;
   discipline: string;
   title: string;
@@ -26,79 +27,66 @@ export interface HeroSlideData {
   isPortrait: boolean;
 }
 
-const HERO_SLIDE_CONFIG: {
-  id: string;
-  slug: string;
-  category: PhotoCategory;
-  disciplineEs: string;
-  disciplineEn: string;
-  position: string;
-}[] = [
-  {
-    id: "landscapes",
-    slug: "mar-de-dunas-al-ocaso",
-    category: "paisajes-documental",
-    disciplineEs: "TERRITORIO",
-    disciplineEn: "LANDSCAPE",
-    position: "object-[center_48%]",
-  },
-  {
-    id: "peaks",
-    slug: "cumbre-nevada-al-alba",
-    category: "paisajes-documental",
-    disciplineEs: "PAISAJE MINERAL",
-    disciplineEn: "VOLCANIC PEAKS",
-    position: "object-[center_36%]",
-  },
-  {
-    id: "wildlife",
-    slug: "mirada-del-lince-boreal",
-    category: "fauna-naturaleza",
-    disciplineEs: "FAUNA Y NATURALEZA",
-    disciplineEn: "WILDLIFE & NATURE",
-    position: "object-[center_30%]",
-  },
-  {
-    id: "anaga-wildlife",
-    slug: "cuervo-canario-ante-las-cumbres",
-    category: "fauna-naturaleza",
-    disciplineEs: "FAUNA Y TERRITORIO",
-    disciplineEn: "WILDLIFE & TERRITORY",
-    position: "object-[center_45%]",
-  },
-  {
-    id: "documentary",
-    slug: "el-oficio-y-la-chispa",
-    category: "viajes-cultura",
-    disciplineEs: "DOCUMENTAL",
-    disciplineEn: "DOCUMENTARY",
-    position: "object-[center_38%]",
-  },
-];
+const HERO_FOCAL_POSITIONS: Record<string, string> = {
+  "mar-de-dunas-al-ocaso": "object-[center_48%]",
+  "cumbre-nevada-al-alba": "object-[center_36%]",
+  "siesta-en-la-medina": "object-[center_45%]",
+  "ciguena-bajo-la-lluvia": "object-[center_38%]",
+  "mirada-del-lince-boreal": "object-[center_30%]",
+  "cuervo-canario-ante-las-cumbres": "object-[center_45%]",
+  "el-oficio-y-la-chispa": "object-[center_38%]",
+};
+
+function shuffleWithCrypto<T>(items: readonly T[]): T[] {
+  const arr = [...items];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = randomInt(i + 1);
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function pickCategoryBalancedWorks(pool: readonly Photo[], count: number): Photo[] {
+  if (pool.length <= count) return shuffleWithCrypto(pool);
+
+  const shuffled = shuffleWithCrypto(pool);
+  const picked: Photo[] = [shuffled[0]];
+  const usedIds = new Set<string>([shuffled[0].id]);
+
+  // Después del primer protagonista aleatorio sobre todo el archivo, prioriza el resto de disciplinas
+  for (const cat of shuffleWithCrypto(PHOTO_CATEGORIES)) {
+    if (picked.length >= count) break;
+    if (cat === picked[0].category) continue;
+    const candidate = shuffled.find((p) => p.category === cat && !usedIds.has(p.id));
+    if (candidate) {
+      picked.push(candidate);
+      usedIds.add(candidate.id);
+    }
+  }
+
+  for (const candidate of shuffled) {
+    if (picked.length >= count) break;
+    if (!usedIds.has(candidate.id)) {
+      picked.push(candidate);
+      usedIds.add(candidate.id);
+    }
+  }
+
+  return picked;
+}
 
 export function getHeroSlidesData(lang: SiteLang): HeroSlideData[] {
   const allPhotos = getAllPhotos();
   const byLabel = lang === "en" ? "by" : "por";
   const archiveFallback = lang === "en" ? "Photographic Archive" : "Archivo Fotográfico";
+  const selectedWorks = pickCategoryBalancedWorks(allPhotos, 5);
 
-  return HERO_SLIDE_CONFIG.map((cfg, idx) => {
-    const slot = idx + 1;
-    const customHeroWork = allPhotos.find((p) => p.heroOrder === slot);
-    const catPhotos = getPhotosByCategory(cfg.category);
-    const work =
-      customHeroWork ??
-      getPhotoBySlug(cfg.slug) ??
-      catPhotos.find((p) => p.featured) ??
-      catPhotos[0];
-    const catMeta = customHeroWork ? CATEGORY_METADATA[customHeroWork.category] : undefined;
-    const localized = work ? getLocalizedPhoto(work, lang) : undefined;
-    const discipline =
-      lang === "en"
-        ? (catMeta?.codeEn ?? cfg.disciplineEn)
-        : (catMeta?.code ?? cfg.disciplineEs);
-    const title =
-      localized?.title ?? (lang === "en" ? cfg.disciplineEn : cfg.disciplineEs);
-    const location = localized?.location
+  return selectedWorks.map((work) => {
+    const catMeta = CATEGORY_METADATA[work.category];
+    const localized = getLocalizedPhoto(work, lang);
+    const discipline = lang === "en" ? catMeta.codeEn : catMeta.code;
+    const title = localized.title;
+    const location = localized.location
       ? `${localized.location}${
           localized.country && !localized.location.includes(localized.country)
             ? ` · ${localized.country}`
@@ -107,15 +95,17 @@ export function getHeroSlidesData(lang: SiteLang): HeroSlideData[] {
       : archiveFallback;
 
     return {
-      id: cfg.id,
-      slug: work?.slug ?? cfg.slug,
-      image: work?.image ?? "/images/portfolio/hero/hero.jpg",
-      position: cfg.position,
+      id: work.id,
+      slug: work.slug,
+      image: work.image,
+      width: work.width,
+      height: work.height,
+      position: HERO_FOCAL_POSITIONS[work.slug] ?? "object-center",
       discipline,
       title,
       altTitle: `${title} — ${discipline} ${byLabel} Javier Espinosa Martínez`,
       location,
-      isPortrait: work ? work.height > work.width : false,
+      isPortrait: work.height > work.width,
     };
   });
 }
@@ -127,14 +117,20 @@ export interface CollectorFavoriteItem {
   location?: string;
 }
 
-export function getCollectorFavoritesData(lang: SiteLang): {
+export function getCollectorFavoritesData(
+  lang: SiteLang,
+  excludedHeroSlugs?: ReadonlySet<string>
+): {
   items: CollectorFavoriteItem[];
   totalPrintableCount: number;
 } {
-  const heroSlugs = new Set(getHeroSlidesData(lang).map((slide) => slide.slug));
   const printablePhotos = getPrintablePhotos();
-  const distinctPrintable = printablePhotos.filter((photo) => !heroSlugs.has(photo.slug));
-  const favorites = (distinctPrintable.length >= 6 ? distinctPrintable : getCollectorFavoritePrints(6)).slice(0, 6);
+  const landscapePool = printablePhotos.filter(
+    (photo) => photo.width >= photo.height && !excludedHeroSlugs?.has(photo.slug)
+  );
+  const fallbackPool = printablePhotos.filter((photo) => !excludedHeroSlugs?.has(photo.slug));
+  const pool = landscapePool.length >= 6 ? landscapePool : fallbackPool;
+  const favorites = shuffleWithCrypto(pool).slice(0, 6);
   const totalPrintableCount = printablePhotos.length;
   return {
     items: favorites.map((rawPhoto) => {

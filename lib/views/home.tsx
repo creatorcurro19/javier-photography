@@ -33,7 +33,8 @@ export function getHomeMetadata(lang: SiteLang): Metadata {
 
 export function HomeView({ lang }: { lang: SiteLang }) {
   const heroSlides = getHeroSlidesData(lang);
-  const { items: favoriteItems, totalPrintableCount } = getCollectorFavoritesData(lang);
+  const heroSlugSet = new Set(heroSlides.map((slide) => slide.slug));
+  const { items: favoriteItems, totalPrintableCount } = getCollectorFavoritesData(lang, heroSlugSet);
   const { collections, totalPhotos } = getCollectionsOverviewData();
 
   return (
