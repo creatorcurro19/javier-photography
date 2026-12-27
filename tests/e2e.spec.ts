@@ -601,30 +601,52 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     const faunaHtml = await faunaUnclassified.text();
     expect(faunaHtml).not.toContain("Unspecified");
 
-    // Visitante de EE.UU. (x-vercel-ip-country: US) entrando a "/" redirige 307 a "/en"
-    const usRootRes = await request.get("/", {
-      maxRedirects: 0,
-      headers: {
-        "x-vercel-ip-country": "US",
-        "accept-language": "en-US,en;q=0.9",
+    // Visitante fuera de España y Latinoamérica entrando a "/" o rutas internas en español redirige 307 a "/en..."
+    for (const check of [
+      { path: "/", country: "US", lang: "en-US,en;q=0.9", expected: /\/en$/ },
+      { path: "/", country: "CN", lang: "zh-CN,zh;q=0.9", expected: /\/en$/ },
+      {
+        path: "/portfolio/mirada-del-lince-boreal",
+        country: "FR",
+        lang: "fr-FR,fr;q=0.9",
+        expected: /\/en\/portfolio\/mirada-del-lince-boreal$/,
       },
-    });
-    expect(usRootRes.status()).toBe(307);
-    expect(usRootRes.headers()["location"]).toMatch(/\/en$/);
-
-    // Visitante humano de Asia (ej. CN / SG en chino) entrando a "/" recibe "/en" en vez de español
-    const cnRootRes = await request.get("/", {
-      maxRedirects: 0,
-      headers: {
-        "x-vercel-ip-country": "CN",
-        "accept-language": "zh-CN,zh;q=0.9",
+      {
+        path: "/prints?tema=sahara",
+        country: "DE",
+        lang: "de-DE,de;q=0.9",
+        expected: /\/en\/prints\?tema=sahara$/,
       },
-    });
-    expect(cnRootRes.status()).toBe(307);
-    expect(cnRootRes.headers()["location"]).toMatch(/\/en$/);
+    ]) {
+      const intlRes = await request.get(check.path, {
+        maxRedirects: 0,
+        headers: {
+          "x-vercel-ip-country": check.country,
+          "accept-language": check.lang,
+        },
+      });
+      expect(intlRes.status(), `${check.country} ${check.path}`).toBe(307);
+      expect(intlRes.headers()["location"]).toMatch(check.expected);
+    }
 
-    // Si el visitante asiático elige español manualmente (cookie) o tiene navegador en español, conserva "/"
-    const cnManualEsRes = await request.get("/", {
+    // España y Latinoamérica permanecen en la versión en español incluso con navegador en inglés
+    for (const esCheck of [
+      { path: "/", country: "ES", lang: "en-US,en;q=0.9" },
+      { path: "/prints", country: "MX", lang: "en-US,en;q=0.9" },
+      { path: "/portfolio/mirada-del-lince-boreal", country: "AR", lang: "es-AR,es;q=0.9" },
+    ]) {
+      const esRes = await request.get(esCheck.path, {
+        maxRedirects: 0,
+        headers: {
+          "x-vercel-ip-country": esCheck.country,
+          "accept-language": esCheck.lang,
+        },
+      });
+      expect(esRes.status(), `${esCheck.country} ${esCheck.path}`).toBe(200);
+    }
+
+    // Si un visitante internacional elige español manualmente (cookie), conserva la ruta española
+    const cnManualEsRes = await request.get("/prints", {
       maxRedirects: 0,
       headers: {
         "x-vercel-ip-country": "CN",
@@ -634,13 +656,13 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     });
     expect(cnManualEsRes.status()).toBe(200);
 
-    // Google-InspectionTool / GoogleOther / Baiduspider desde US/CN NO deben ser redirigidos en "/"
-    for (const { botUa, country } of [
-      { botUa: "Mozilla/5.0 (compatible; Google-InspectionTool/1.0;)", country: "US" },
-      { botUa: "Mozilla/5.0 AppleWebKit/537.36 (compatible; GoogleOther)", country: "US" },
-      { botUa: "Mozilla/5.0 (compatible; Baiduspider/2.0; +http://www.baidu.com/search/spider.html)", country: "CN" },
+    // Google-InspectionTool / GoogleOther / Baiduspider desde US/CN NO deben ser redirigidos en "/" ni en rutas internas
+    for (const { path, botUa, country } of [
+      { path: "/", botUa: "Mozilla/5.0 (compatible; Google-InspectionTool/1.0;)", country: "US" },
+      { path: "/portfolio/mirada-del-lince-boreal", botUa: "Mozilla/5.0 AppleWebKit/537.36 (compatible; GoogleOther)", country: "US" },
+      { path: "/portfolio/coches-rally", botUa: "Mozilla/5.0 (compatible; Baiduspider/2.0; +http://www.baidu.com/search/spider.html)", country: "CN" },
     ]) {
-      const botRes = await request.get("/", {
+      const botRes = await request.get(path, {
         maxRedirects: 0,
         headers: {
           "user-agent": botUa,
