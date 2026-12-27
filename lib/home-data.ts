@@ -131,8 +131,11 @@ export function getCollectorFavoritesData(lang: SiteLang): {
   items: CollectorFavoriteItem[];
   totalPrintableCount: number;
 } {
-  const favorites = getCollectorFavoritePrints(6);
-  const totalPrintableCount = getPrintablePhotos().length;
+  const heroSlugs = new Set(getHeroSlidesData(lang).map((slide) => slide.slug));
+  const printablePhotos = getPrintablePhotos();
+  const distinctPrintable = printablePhotos.filter((photo) => !heroSlugs.has(photo.slug));
+  const favorites = (distinctPrintable.length >= 6 ? distinctPrintable : getCollectorFavoritePrints(6)).slice(0, 6);
+  const totalPrintableCount = printablePhotos.length;
   return {
     items: favorites.map((rawPhoto) => {
       const loc = getLocalizedPhoto(rawPhoto, lang);
