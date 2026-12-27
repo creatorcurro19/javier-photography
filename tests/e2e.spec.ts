@@ -5,6 +5,7 @@ import {
   decodeSoldItemsMetadata,
   encodeSoldItemsMetadata,
 } from "../lib/sold-items-metadata";
+import { WORKS } from "../data/works";
 
 test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
   test("GET /api/health oculta integraciones al público y las muestra solo autenticado", async ({
@@ -780,7 +781,7 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     const llmsRes = await request.get("/llms.txt");
     expect(llmsRes.status()).toBe(200);
     const llmsTxt = await llmsRes.text();
-    expect(llmsTxt).toContain("132 Works");
+    expect(llmsTxt).toContain(`${WORKS.length} Works`);
     expect(llmsTxt).toContain("/en/guias/papel-fine-art-edicion-limitada");
     expect(llmsTxt).toContain("/en/cuaderno/geometria-silencio-arquitectura");
 

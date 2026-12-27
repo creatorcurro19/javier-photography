@@ -1220,4 +1220,28 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     story:
       "Exposed in vertical 4:5 at 18mm (f/8.0 · 1/500s · ISO 1600) in Tenerife, metering for the bright variegated leaf so the surrounding shade falls to clean black.",
   },
+  "fn-45": {
+    title: "Eye of the Canopy",
+    alt: "Macro side profile of an owl butterfly showing its compound eye, coiled proboscis, and wing eyespots against a warm golden backdrop in Tenerife",
+    description:
+      "A tight 150mm side profile reveals the matte texture of the compound eye, the coiled proboscis, and crimson leg accents set against a clean golden wash.",
+    story:
+      "Photographed without flash inside a botanical butterfly house in Tenerife at 150mm, stopped down to f/10.0 (1/125s · ISO 6400) to hold tack-sharp head detail against distant foliage.",
+  },
+  "fn-46": {
+    title: "Gold and Ink Symmetry",
+    alt: "Overhead symmetrical vertical photograph of a black-and-yellow swallowtail butterfly resting flat on a deep green tropical leaf in Tenerife",
+    description:
+      "Resting open in crisp natural symmetry over dark tropical foliage, golden-yellow bands trace an architectural arc across black velvet wings.",
+    story:
+      "Composed as a vertical 4:5 overhead study in a Tenerife butterfly conservatory at 44mm (f/6.3 · 1/800s · ISO 6400), aligned parallel to the wings from antennae to swallowtails.",
+  },
+  "fn-47": {
+    title: "Emerald & Proboscis",
+    alt: "Close-up of an emerald-green, yellow, and black birdwing butterfly with crimson thorax spots clinging to sunlit palm stems in Tenerife",
+    description:
+      "Clinging lightly to slender palm fronds, iridescent green scales, sunlit yellow markings, and a bright crimson thorax catch soft diffused daylight.",
+    story:
+      "Captured without flash in a Tenerife butterfly house at 118mm (f/8.0 · 1/100s · ISO 1600), resolving individual iridescent wing scales and delicate coiled proboscis.",
+  },
 };
