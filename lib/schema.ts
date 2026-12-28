@@ -13,6 +13,16 @@ import {
   type Project,
 } from "@/types/photo";
 
+function getOfficialSameAsUrls(): string[] {
+  return [
+    SITE_CONFIG.social.instagram,
+    SITE_CONFIG.social.instagramFauna,
+    SITE_CONFIG.social.pinterest,
+    SITE_CONFIG.social.saatchi,
+    SITE_CONFIG.social.getty,
+  ].filter((url) => Boolean(url && url.trim().length > 0));
+}
+
 export function generateWebSiteSchema(lang: SiteLang = "es") {
   const isEn = lang === "en";
   const searchTarget = `${absoluteUrl(localizeHref("/portfolio", lang))}?q={search_term_string}`;
@@ -98,12 +108,7 @@ export function generateOnlineStoreSchema(lang: SiteLang = "es") {
       ? ["US", "CA", "GB", "ES", "DE", "FR", "IT", "NL", "AU", "JP"]
       : ["ES", "DE", "FR", "GB", "IT", "PT", "US"],
     hasMerchantReturnPolicy: buildMerchantReturnPolicy(lang),
-    sameAs: [
-      SITE_CONFIG.social.instagram,
-      SITE_CONFIG.social.pinterest,
-      SITE_CONFIG.social.saatchi,
-      SITE_CONFIG.social.getty,
-    ],
+    sameAs: getOfficialSameAsUrls(),
   };
 }
 
@@ -200,12 +205,7 @@ export function generatePersonSchema(lang: SiteLang = "es") {
       url: absoluteUrl("/"),
       logo: absoluteUrl("/icon-512.png"),
     },
-    sameAs: [
-      SITE_CONFIG.social.instagram,
-      SITE_CONFIG.social.pinterest,
-      SITE_CONFIG.social.saatchi,
-      SITE_CONFIG.social.getty,
-    ],
+    sameAs: getOfficialSameAsUrls(),
   };
 }
 
@@ -948,12 +948,7 @@ export function generateServiceSchema(lang: SiteLang = "es") {
       url: absoluteUrl("/"),
       logo: absoluteUrl("/icon-512.png"),
     },
-    sameAs: [
-      SITE_CONFIG.social.instagram,
-      SITE_CONFIG.social.pinterest,
-      SITE_CONFIG.social.saatchi,
-      SITE_CONFIG.social.getty,
-    ],
+    sameAs: getOfficialSameAsUrls(),
     areaServed: isEn
       ? [
           { "@type": "Place", name: "Tenerife & Canary Islands" },

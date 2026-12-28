@@ -164,28 +164,39 @@ export default function SiteSettingsSection({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className={labelClass}>Instagram URL</label>
+              <label className={labelClass}>Instagram Estudio URL</label>
               <input
                 type="url"
                 value={settings.instagramUrl}
                 onChange={(e) => setSetting("instagramUrl", e.target.value)}
-                placeholder="https://www.instagram.com/..."
+                placeholder="https://www.instagram.com/Javier.espinosa19/"
                 className={inputClass}
               />
             </div>
 
             <div>
-              <label className={labelClass}>
-                Ubicación pública (pie y contacto)
-              </label>
+              <label className={labelClass}>Instagram Fauna URL (@Javier.roots)</label>
               <input
-                type="text"
-                value={settings.locationLabel}
-                onChange={(e) => setSetting("locationLabel", e.target.value)}
-                placeholder="Puerto de la Cruz · Tenerife (Islas Canarias)"
+                type="url"
+                value={settings.instagramFaunaUrl}
+                onChange={(e) => setSetting("instagramFaunaUrl", e.target.value)}
+                placeholder="https://www.instagram.com/Javier.roots/"
                 className={inputClass}
               />
             </div>
+          </div>
+
+          <div>
+            <label className={labelClass}>
+              Ubicación pública (pie y contacto)
+            </label>
+            <input
+              type="text"
+              value={settings.locationLabel}
+              onChange={(e) => setSetting("locationLabel", e.target.value)}
+              placeholder="Puerto de la Cruz · Tenerife (Islas Canarias)"
+              className={inputClass}
+            />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">

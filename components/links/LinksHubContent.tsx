@@ -189,8 +189,18 @@ export default function LinksHubContent() {
             rel="noopener noreferrer"
             className="font-medium text-[#8C5A3C] hover:text-[#161614] transition"
           >
-            Instagram ↗
+            {t("IG Estudio ↗", "IG Studio ↗")}
           </a>
+          {SITE_CONFIG.social.instagramFauna && (
+            <a
+              href={SITE_CONFIG.social.instagramFauna}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-[#8C5A3C] hover:text-[#161614] transition"
+            >
+              {t("IG Fauna (@Javier.roots) ↗", "IG Wildlife (@Javier.roots) ↗")}
+            </a>
+          )}
           <a
             href={SITE_CONFIG.social.pinterest}
             target="_blank"

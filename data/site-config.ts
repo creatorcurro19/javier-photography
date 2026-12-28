@@ -35,6 +35,7 @@ export interface SiteSettings {
   contactEmail: string;
   whatsappNumber: string;
   instagramUrl: string;
+  instagramFaunaUrl: string;
   locationLabel: string;
   basePrintPrice: number;
   baseCommissionPrice: number;
@@ -48,6 +49,7 @@ export const SITE_SETTINGS: SiteSettings = {
   "contactEmail": "studio@jaraleditions.com",
   "whatsappNumber": "",
   "instagramUrl": "https://www.instagram.com/Javier.espinosa19/",
+  "instagramFaunaUrl": "https://www.instagram.com/Javier.roots/",
   "locationLabel": "Puerto de la Cruz · Tenerife (Islas Canarias)",
   "basePrintPrice": 95,
   "baseCommissionPrice": 150,
@@ -79,6 +81,7 @@ export const SITE_CONFIG = {
   pagosActivos: PAGOS_ACTIVOS,
   social: {
     instagram: SITE_SETTINGS.instagramUrl,
+    instagramFauna: SITE_SETTINGS.instagramFaunaUrl,
     pinterest: "https://www.pinterest.com/JaralEditions/",
     saatchi: "https://www.saatchiart.com/javier-espinosa-photography",
     getty:

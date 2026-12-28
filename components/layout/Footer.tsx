@@ -143,8 +143,18 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="text-[#E2B99C] hover:text-white transition"
                 >
-                  Instagram ↗
+                  {t("Instagram · Estudio ↗", "Instagram · Studio ↗")}
                 </a>
+                {SITE_CONFIG.social.instagramFauna && (
+                  <a
+                    href={SITE_CONFIG.social.instagramFauna}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#E2B99C] hover:text-white transition"
+                  >
+                    {t("Instagram · Fauna (@Javier.roots) ↗", "Instagram · Wildlife (@Javier.roots) ↗")}
+                  </a>
+                )}
                 <a
                   href={SITE_CONFIG.social.pinterest}
                   target="_blank"

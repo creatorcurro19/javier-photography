@@ -231,8 +231,21 @@ export default function MobileNav({
                 rel="noopener noreferrer"
                 className="font-medium text-[#8C5A3C] hover:text-[#161614]"
               >
-                Instagram ↗
+                {t("IG Estudio ↗", "IG Studio ↗")}
               </a>
+              {SITE_CONFIG.social.instagramFauna && (
+                <>
+                  <span className="text-[#CBC3B5]">·</span>
+                  <a
+                    href={SITE_CONFIG.social.instagramFauna}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-[#8C5A3C] hover:text-[#161614]"
+                  >
+                    {t("IG Fauna (@Javier.roots) ↗", "IG Wildlife (@Javier.roots) ↗")}
+                  </a>
+                </>
+              )}
               <span className="text-[#CBC3B5]">·</span>
               <Link href="/legal" onClick={() => setOpen(false)} className="hover:text-[#161614]">
                 {t("Legal y Privacidad", "Privacy & Legal")}

@@ -241,7 +241,9 @@ export default function DossierPageContent({
                   {t("Email", "Email")}: {SITE_CONFIG.contactEmail}
                 </li>
                 <li>Web: {SITE_CONFIG.siteHost}</li>
-                <li>Instagram: @Javier.espinosa19 · Getty Images / iStock</li>
+                <li>
+                  Instagram: @Javier.espinosa19 ({t("estudio", "studio")}) · @Javier.roots ({t("fauna", "wildlife")}) · Getty Images / iStock
+                </li>
               </ul>
             </div>
           </section>

@@ -115,6 +115,32 @@ export default function ContactPageContent() {
                   <p className="mt-1 text-xs text-[#6B665D]">{item.note}</p>
                 </div>
               ))}
+
+              <div className="pt-1">
+                <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#6B665D]">
+                  Instagram
+                </p>
+                <div className="mt-1.5 flex flex-col gap-1 text-sm font-medium text-[#161614]">
+                  <a
+                    href={SITE_CONFIG.social.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition hover:text-[#8C5A3C] hover:underline underline-offset-4"
+                  >
+                    @Javier.espinosa19 · {t("Estudio y obra", "Studio & general work")} ↗
+                  </a>
+                  {SITE_CONFIG.social.instagramFauna && (
+                    <a
+                      href={SITE_CONFIG.social.instagramFauna}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="transition hover:text-[#8C5A3C] hover:underline underline-offset-4"
+                    >
+                      @Javier.roots · {t("Cuenta personal de fauna", "Wildlife & nature account")} ↗
+                    </a>
+                  )}
+                </div>
+              </div>
             </div>
           </div>
         </div>

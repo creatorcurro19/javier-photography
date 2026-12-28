@@ -931,6 +931,7 @@ export interface SiteSettings {
   contactEmail: string;
   whatsappNumber: string;
   instagramUrl: string;
+  instagramFaunaUrl: string;
   locationLabel: string;
   basePrintPrice: number;
   baseCommissionPrice: number;
@@ -964,6 +965,7 @@ export const SITE_CONFIG = {
   pagosActivos: PAGOS_ACTIVOS,
   social: {
     instagram: SITE_SETTINGS.instagramUrl,
+    instagramFauna: SITE_SETTINGS.instagramFaunaUrl,
     pinterest: "https://www.pinterest.com/JaralEditions/",
     saatchi: "https://www.saatchiart.com/javier-espinosa-photography",
     getty:

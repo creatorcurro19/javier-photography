@@ -63,6 +63,7 @@ export default async function AdminPage({
                   contactEmail: "",
                   whatsappNumber: "",
                   instagramUrl: "",
+                  instagramFaunaUrl: "",
                   locationLabel: "",
                   basePrintPrice: 0,
                   baseCommissionPrice: 0,
