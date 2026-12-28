@@ -80,6 +80,7 @@ const LOCATION_EN: Record<string, string> = {
   "Humedal Ibérico": "Iberian Wetland",
   "Santuario de Fauna Salvaje, Austria": "Wildlife Sanctuary, Austria",
   "Parque Nacional de Monfragüe, Cáceres": "Monfragüe National Park, Cáceres",
+  "Parque Natural de Despeñaperros, Jaén": "Despeñaperros Natural Park, Jaén",
   "Sierra de Gredos": "Sierra de Gredos",
   "Costa de Tenerife, Islas Canarias": "Coast of Tenerife, Canary Islands",
   "Parque Nacional del Teide, Tenerife": "Teide National Park, Tenerife",

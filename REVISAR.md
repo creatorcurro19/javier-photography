@@ -50,8 +50,8 @@ Solo `fn-04` (Lince) y `fn-08` (Lobo) constan como **`"santuario"`** (Santuario 
 - `fn-02` · `plumaje-esmeralda` (*Latido Verde*) — Tenerife, Islas Canarias
 - `fn-03` · `garza-blanca-al-sol` (*Seda al Amanecer*) — Humedal Ibérico
 - `fn-05` · `vigias-del-risco` (*Señores del Abismo*) — Parque Nacional de Monfragüe, Cáceres
-- `fn-06` · `descenso-en-la-roca` (*El Equilibrio de la Piedra*) — Sierra de Gredos
-- `fn-07` · `cabras-monteses-en-la-pena` (*Guardianas de la Cumbre*) — Sierra de Gredos
+- `fn-06` · `descenso-en-la-roca` (*El Equilibrio de la Piedra*) — Parque Natural de Despeñaperros, Jaén
+- `fn-07` · `cabras-monteses-en-la-pena` (*Guardianas de la Cumbre*) — Parque Natural de Despeñaperros, Jaén
 - `pd-05` · `ave-del-paraiso-al-sol` (*Fuego en la Sombra*) — Tenerife, Islas Canarias
 - `vc-06` · `cisne-en-el-estanque` (*Perla de Agua*) — Humedal Ibérico
 - `vc-07` · `carbonero-en-la-niebla` (*Susurro en la Bruma*) — Bosque Caducifolio Ibérico

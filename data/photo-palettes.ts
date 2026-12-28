@@ -372,7 +372,7 @@ export const PHOTO_COLOR_PALETTES: Record<string, PhotoColorTone[]> = {
     "blue",
     "light"
   ],
-  "rey-de-la-cresta-gredos": [
+  "rey-de-la-cresta": [
     "light"
   ],
   "mirada-de-esmeralda": [

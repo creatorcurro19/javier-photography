@@ -166,19 +166,19 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
   },
   "fn-06": {
     title: "Poise on Stone",
-    alt: "Spanish ibex descending a sheer granite cliff face with agility in Sierra de Gredos",
+    alt: "Spanish ibex descending a sheer rock cliff face with agility in Despeñaperros Natural Park",
     description:
-      "High above the granite drop, a light step meets the vertical face with effortless mountain grace.",
+      "High above the rock drop, a light step meets the vertical face with effortless mountain grace.",
     story:
       "Along a sheer wall offering barely a foothold, it paused for an instant on the rock edge before leaping across.",
   },
   "fn-07": {
     title: "Sentinels of the Crag",
-    alt: "Two Spanish ibex standing alert atop granite boulders in the Sierra de Gredos mountains",
+    alt: "Two Spanish ibex standing alert atop rocky crags in Despeñaperros Natural Park",
     description:
-      "Two motionless silhouettes perched on rough granite, merged with the silence of the high peaks.",
+      "Two motionless silhouettes perched on rough stone, merged with the silence of the mountain.",
     story:
-      "At 92mm (f/8.0 · 1/1000s), balanced depth of field held both alert Spanish ibex and the rough granite ridge of Sierra de Gredos in crisp focus.",
+      "At 92mm (f/8.0 · 1/1000s), balanced depth of field held both alert Spanish ibex and the rough rocky ridge of Despeñaperros in crisp focus.",
   },
   "fn-08": {
     title: "Shadow Through the Leaves",
@@ -982,11 +982,11 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
   },
   "fn-26": {
     title: "King of the Ridge",
-    alt: "Male Iberian ibex standing proud atop a lichen-covered granite crest looking straight toward the lens under cloudy skies in Sierra de Gredos",
+    alt: "Male Iberian ibex standing proud atop a lichen-covered rock crest looking straight toward the lens under cloudy skies in Despeñaperros Natural Park",
     description:
-      "Standing alone atop weathered granite and moss, the wild Iberian ibex holds an unwavering gaze against the open mountain sky.",
+      "Standing alone atop weathered rock and moss, the wild Iberian ibex holds an unwavering gaze against the open sky of Despeñaperros.",
     story:
-      "Encountered in full freedom along a high ridge in Sierra de Gredos; stopping down to f/8.0 at 100mm and 1/1000s (ISO 500) rendered every contour of horn and stone against overcast skies.",
+      "Encountered in full freedom along a high ridge in Despeñaperros; stopping down to f/8.0 at 100mm and 1/1000s (ISO 500) rendered every contour of horn and stone against overcast skies.",
   },
   "fn-27": {
     title: "Emerald Glance",

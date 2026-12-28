@@ -293,7 +293,7 @@ export const SERVICE_LANDINGS: ServiceLanding[] = [
     title: "Fotografía de Fauna y Licencias Editoriales de Naturaleza",
     seoTitle: "Licencias Editoriales de Fauna 600mm y Naturaleza | JARAL",
     seoDescription:
-      "Archivo fotográfico y licencias editoriales de fauna a 600mm (Tenerife, Monfragüe, Gredos, Alemania y Austria) en luz natural.",
+      "Archivo fotográfico y licencias editoriales de fauna a 600mm (Tenerife, Monfragüe, Despeñaperros, Gredos, Alemania y Austria) en luz natural.",
     subtitle:
       "Licencias de reproducción editorial y encargos de documentación ambiental a 600mm, indicando en cada obra el lugar real y las condiciones de la toma.",
     category: "fauna-naturaleza",
@@ -313,7 +313,7 @@ export const SERVICE_LANDINGS: ServiceLanding[] = [
     technicalSpecs: [
       { label: "Alcance óptico", value: "Sigma 150-600mm f/5-6.3 Contemporary (960mm equiv. APS-C)" },
       { label: "Resolución de archivo", value: "32,5 Megapíxeles · RAW sin alteración generativa" },
-      { label: "Enclaves documentados", value: "Canarias, Monfragüe, Sierra de Gredos, Alemania, Austria" },
+      { label: "Enclaves documentados", value: "Canarias, Monfragüe, Despeñaperros, Sierra de Gredos, Alemania, Austria" },
       { label: "Modalidad de cesión", value: "Licencia Editorial y Comercial Rights-Managed" },
     ],
     process: [

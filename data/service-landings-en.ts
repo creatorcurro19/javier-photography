@@ -275,7 +275,7 @@ export const SERVICE_LANDINGS_EN: Record<string, ServiceLandingTranslation> = {
     technicalSpecs: [
       { label: "Optical reach", value: "Sigma 150-600mm f/5-6.3 Contemporary (960mm eq. APS-C)" },
       { label: "Archive resolution", value: "32.5 Megapixels · Genuine RAW capture" },
-      { label: "Documented areas", value: "Canary Islands, Monfragüe, Gredos, Germany, Austria" },
+      { label: "Documented areas", value: "Canary Islands, Monfragüe, Despeñaperros, Gredos, Germany, Austria" },
       { label: "License model", value: "Editorial & Commercial Rights-Managed (RM)" },
     ],
     process: [
