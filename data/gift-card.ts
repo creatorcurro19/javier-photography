@@ -17,7 +17,7 @@ export function getGiftCardFaqs(lang: SiteLang): { q: string; a: string }[] {
       },
       {
         q: "How long is the gift code valid, and what about US or EU shipping?",
-        a: "Every gift code remains valid for 12 months from purchase and supports EUR (€), USD ($), and GBP (£). Orders over €220 (~$240 USD) unlock free insured rigid-tube shipping worldwide (prints are final sale and replaced only for verified transit damage reported within 48 hours).",
+        a: "Every gift code remains valid for 12 months from purchase and supports EUR (€), USD ($), and GBP (£). Orders over €210 ($229 USD) unlock free insured rigid-tube shipping worldwide, with a 14-day withdrawal right (buyer pays return shipping) and a 3-year legal warranty.",
       },
     ];
   }
@@ -33,7 +33,7 @@ export function getGiftCardFaqs(lang: SiteLang): { q: string; a: string }[] {
     },
     {
       q: "¿Qué caducidad tiene y cómo funciona el envío de la lámina elegida?",
-      a: "Tiene una validez de 12 meses desde la fecha de compra. Cuando la persona canjee su código al finalizar la compra en Stripe, producimos su lámina en 7–10 días laborables y la enviamos en tubo rígido asegurado (gratis en Canarias y en pedidos desde 220 €).",
+      a: "Tiene una validez de 12 meses desde la fecha de compra. Cuando la persona canjee su código al finalizar la compra en Stripe, producimos su lámina en 7–10 días laborables y la enviamos en tubo rígido asegurado (gratis en Canarias y en pedidos desde 210 €).",
     },
   ];
 }

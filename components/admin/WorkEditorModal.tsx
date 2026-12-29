@@ -586,6 +586,18 @@ export default function WorkEditorModal({
                       Disponible para licencias
                     </span>
                   </label>
+
+                  <label className="flex min-h-[42px] items-center gap-3 rounded-lg border border-[#DDD6C8] bg-[#FFFFFF] px-3 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={Boolean(formData.enIStock)}
+                      onChange={(e) => setField("enIStock", e.target.checked)}
+                      className="h-4 w-4 accent-[#8C5A3C]"
+                    />
+                    <span className="text-xs text-[#161614]">
+                      En iStock (solo licencia no exclusiva)
+                    </span>
+                  </label>
                 </div>
               </div>
 
@@ -759,7 +771,7 @@ export default function WorkEditorModal({
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className={labelClass}>Tamaño máximo recomendado</label>
+                  <label className={labelClass}>Formato máximo (tienda, sets y servidor)</label>
                   <select
                     value={formData.maxRecommendedFormat || "coleccion"}
                     onChange={(e) => setField("maxRecommendedFormat", e.target.value as MaxPrintFormatId)}

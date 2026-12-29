@@ -76,8 +76,8 @@ export async function GET(request: Request) {
 
       const description = truncateText(
         isEn
-          ? `${photo.description} ${captureMeta} Made to order in a limited edition of ${editionTotal} on matte archival cotton paper (final sale; covered for verified transit damage within 48h). Shipped unframed in a rigid tube (free shipping over $${freeThresholdUsd}).`
-          : `${photo.description} ${captureMeta} Impresa bajo pedido en edición limitada de ${editionTotal} copias en papel algodón mate (venta final sin devoluciones salvo daño acreditado en 48 h). Envío asegurado en tubo rígido.`,
+          ? `${photo.description} ${captureMeta} Made to order in a limited edition of ${editionTotal} on matte archival cotton paper. 14-day withdrawal right (buyer pays return shipping) and 3-year legal warranty. Shipped unframed in a rigid tube (free shipping over $${freeThresholdUsd}).`
+          : `${photo.description} ${captureMeta} Impresa bajo pedido en edición limitada de ${editionTotal} copias en papel algodón mate. 14 días naturales de desistimiento (devolución a cargo del comprador) y garantía legal de 3 años. Envío asegurado en tubo rígido.`,
         1000
       );
 
@@ -94,7 +94,7 @@ export async function GET(request: Request) {
         <g:service>Insured Rigid Tube Delivery</g:service>
         <g:price>${intlShipMajor}.00 USD</g:price>
         <g:min_transit_time>12</g:min_transit_time>
-        <g:max_transit_time>20</g:max_transit_time>
+        <g:max_transit_time>25</g:max_transit_time>
       </g:shipping>`
             ),
             ...["GB", "DE", "FR", "IT", "NL"].map(
@@ -103,15 +103,15 @@ export async function GET(request: Request) {
         <g:service>Insured Rigid Tube Delivery</g:service>
         <g:price>${intlShipMajor}.00 USD</g:price>
         <g:min_transit_time>10</g:min_transit_time>
-        <g:max_transit_time>14</g:max_transit_time>
+        <g:max_transit_time>20</g:max_transit_time>
       </g:shipping>`
             ),
             `      <g:shipping>
         <g:country>ES</g:country>
         <g:service>Insured Rigid Tube Delivery</g:service>
         <g:price>${esInUsd}.00 USD</g:price>
-        <g:min_transit_time>6</g:min_transit_time>
-        <g:max_transit_time>10</g:max_transit_time>
+        <g:min_transit_time>7</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
       </g:shipping>`,
           ].join("\n")
         : [
@@ -119,8 +119,8 @@ export async function GET(request: Request) {
         <g:country>ES</g:country>
         <g:service>Envío asegurado en tubo rígido</g:service>
         <g:price>${esShipMajor}.00 EUR</g:price>
-        <g:min_transit_time>6</g:min_transit_time>
-        <g:max_transit_time>10</g:max_transit_time>
+        <g:min_transit_time>7</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
       </g:shipping>`,
             ...["PT", "FR", "DE", "IT", "GB"].map(
               (c) => `      <g:shipping>
@@ -128,7 +128,7 @@ export async function GET(request: Request) {
         <g:service>Envío asegurado en tubo rígido</g:service>
         <g:price>${euShipMajor}.00 EUR</g:price>
         <g:min_transit_time>10</g:min_transit_time>
-        <g:max_transit_time>14</g:max_transit_time>
+        <g:max_transit_time>20</g:max_transit_time>
       </g:shipping>`
             ),
           ].join("\n");
@@ -147,7 +147,7 @@ export async function GET(request: Request) {
       <g:product_type>${escapeXml(`Fine Art Prints > ${catName}`)}</g:product_type>
       <g:material>${escapeXml(isEn ? "Matte Archival Cotton Paper (285-310 gsm)" : "Papel Algodón Fine Art Mate de Archivo")}</g:material>
       <g:shipping_weight>0.6 kg</g:shipping_weight>
-      <g:return_policy_label>no-returns-final-sale</g:return_policy_label>
+      <g:return_policy_label>14-day-withdrawal</g:return_policy_label>
       <g:identifier_exists>no</g:identifier_exists>
       <g:custom_label_0>${escapeXml(photo.category)}</g:custom_label_0>
       <g:custom_label_1>${escapeXml(`Edition of ${editionTotal}`)}</g:custom_label_1>

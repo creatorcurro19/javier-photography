@@ -18,6 +18,7 @@ const STATIC_ROUTE_LABELS: Record<string, string> = {
   "/regalar": "Tarjeta Regalo",
   "/links": "Enlaces (Bio)",
   "/condiciones": "Condiciones de Venta",
+  "/desistimiento": "Desistimiento (14 días)",
   "/legal": "Aviso Legal y Privacidad",
 };
 

@@ -90,7 +90,9 @@ function buildItemsTableHtml(order: CartOrder, lang: SiteLang = "es"): string {
 
   const rows = order.items
     .map((item) => {
-      const displayTitle = isEn ? WORKS_EN[item.slug]?.title || item.title : item.title;
+      const displayTitle = isEn
+        ? WORKS_EN[item.photoId]?.title || WORKS_EN[item.slug]?.title || item.title
+        : item.title;
       const spec = BASE_PRINT_FORMATS[item.format.id];
       const displayFormat = isEn && spec ? spec.nameEn : item.format.name;
       const displayDims = formatPaperDimensions(item.format.dimensions, lang);
@@ -359,7 +361,7 @@ export function buildWelcomeSubscriberEmailHtml(params: {
     ${promoBlock}
     ${wallpaperBlock}
     <p style="margin:16px 0 0 0;font-size:13px;color:#8E8A80;">
-      Orders over €220 (~$240 USD) include Free Insured Tracked Air Shipping worldwide (printed to order, final sale; replaced only for verified transit damage reported within 48 hours). Ordering 2+ prints unlocks an automatic 15% Collector Set discount.
+      Orders over €210 ($229 USD) include Free Insured Tracked Air Shipping worldwide. You have 14 calendar days from delivery to withdraw (buyer pays return shipping; refund including standard outbound shipping within 14 days max after receiving the print or proof of return shipment) plus a 3-year legal warranty. Ordering 2+ prints unlocks an automatic 15% Collector Set discount.
     </p>
   `
     : `
@@ -372,7 +374,7 @@ export function buildWelcomeSubscriberEmailHtml(params: {
     ${promoBlock}
     ${wallpaperBlock}
     <p style="margin:16px 0 0 0;font-size:13px;color:#8E8A80;">
-      Envío gratuito en Canarias y envío asegurado gratis desde 220 €. Además, al llevar 2 o más láminas disfrutas de un 15 % automático de Pack Coleccionista.
+      Envío gratuito en Canarias y envío asegurado gratis desde 210 €. Dispones de 14 días naturales de desistimiento (la devolución corre a cargo del comprador) y garantía legal de 3 años. Además, al llevar 2 o más láminas disfrutas de un 15 % automático de Pack Coleccionista.
     </p>
   `;
 
@@ -381,6 +383,116 @@ export function buildWelcomeSubscriberEmailHtml(params: {
     isEn ? "JARAL · Fine Art Editions" : "JARAL · Ediciones Fine Art",
     body,
     params.lang
+  );
+}
+
+export function buildWithdrawalCustomerEmailHtml(params: {
+  lang: SiteLang;
+  withdrawalId: string;
+  recordedAtLabel: string;
+  nombre: string;
+  email: string;
+  orderRef: string;
+  obra: string;
+  deliveryDate?: string;
+  address?: string;
+  reason?: string;
+}): string {
+  const isEn = params.lang === "en";
+  const body = isEn
+    ? `
+    <p style="margin:0 0 14px 0;">
+      Dear <strong style="color:#F7F4EE;">${escapeHtml(params.nombre)}</strong>,
+    </p>
+    <p style="margin:0 0 16px 0;">
+      This email is your formal <strong style="color:#C5A880;">acknowledgment of receipt</strong> of your withdrawal request submitted through jaraleditions.com.
+    </p>
+    <div style="margin:18px 0;padding:18px;border:1px solid rgba(197,168,128,0.45);background-color:#0E0F11;font-size:13px;line-height:1.7;">
+      <div><span style="color:#8E8A80;">Withdrawal reference:</span> <strong style="color:#F7F4EE;">${escapeHtml(params.withdrawalId)}</strong></div>
+      <div><span style="color:#8E8A80;">Date &amp; time received:</span> <strong style="color:#F7F4EE;">${escapeHtml(params.recordedAtLabel)}</strong></div>
+      <div><span style="color:#8E8A80;">Order reference:</span> <strong style="color:#F7F4EE;">${escapeHtml(params.orderRef)}</strong></div>
+      <div><span style="color:#8E8A80;">Work / item:</span> ${escapeHtml(params.obra)}</div>
+      ${params.deliveryDate ? `<div><span style="color:#8E8A80;">Delivery date:</span> ${escapeHtml(params.deliveryDate)}</div>` : ""}
+      ${params.address ? `<div><span style="color:#8E8A80;">Customer address:</span> ${escapeHtml(params.address)}</div>` : ""}
+      ${params.reason ? `<div><span style="color:#8E8A80;">Notes:</span> ${escapeHtml(params.reason)}</div>` : ""}
+    </div>
+    <p style="margin:0 0 12px 0;font-size:13px;color:#C8C2B7;">
+      <strong>Next steps:</strong> Reply to this email (or write to ${escapeHtml(SITE_CONFIG.contactEmail)}) to receive the return shipping details. Return shipping costs are borne by the buyer. We will refund your payment—including standard outbound shipping—within 14 calendar days maximum from receiving the returned print or proof of return shipment, whichever occurs first.
+    </p>
+    <p style="margin:0;font-size:12px;color:#8E8A80;">
+      Please keep this acknowledgment for your records.
+    </p>
+  `
+    : `
+    <p style="margin:0 0 14px 0;">
+      Hola <strong style="color:#F7F4EE;">${escapeHtml(params.nombre)}</strong>,
+    </p>
+    <p style="margin:0 0 16px 0;">
+      Este correo constituye el <strong style="color:#C5A880;">acuse de recibo</strong> oficial de tu solicitud de desistimiento registrada en jaraleditions.com.
+    </p>
+    <div style="margin:18px 0;padding:18px;border:1px solid rgba(197,168,128,0.45);background-color:#0E0F11;font-size:13px;line-height:1.7;">
+      <div><span style="color:#8E8A80;">Referencia de desistimiento:</span> <strong style="color:#F7F4EE;">${escapeHtml(params.withdrawalId)}</strong></div>
+      <div><span style="color:#8E8A80;">Fecha y hora de recepción:</span> <strong style="color:#F7F4EE;">${escapeHtml(params.recordedAtLabel)}</strong></div>
+      <div><span style="color:#8E8A80;">Referencia del pedido:</span> <strong style="color:#F7F4EE;">${escapeHtml(params.orderRef)}</strong></div>
+      <div><span style="color:#8E8A80;">Obra / producto:</span> ${escapeHtml(params.obra)}</div>
+      ${params.deliveryDate ? `<div><span style="color:#8E8A80;">Fecha de entrega:</span> ${escapeHtml(params.deliveryDate)}</div>` : ""}
+      ${params.address ? `<div><span style="color:#8E8A80;">Domicilio indicado:</span> ${escapeHtml(params.address)}</div>` : ""}
+      ${params.reason ? `<div><span style="color:#8E8A80;">Observaciones:</span> ${escapeHtml(params.reason)}</div>` : ""}
+    </div>
+    <p style="margin:0 0 12px 0;font-size:13px;color:#C8C2B7;">
+      <strong>Siguientes pasos:</strong> Responde a este correo (o escribe a ${escapeHtml(SITE_CONFIG.contactEmail)}) para coordinar la dirección de devolución del tubo rígido. El coste del envío de devolución corre a cargo del comprador. El reembolso —incluido el envío estándar de ida— se efectuará en un plazo máximo de 14 días naturales desde la recepción de la lámina o de la prueba de envío de la devolución, lo que ocurra primero.
+    </p>
+    <p style="margin:0;font-size:12px;color:#8E8A80;">
+      Conserva este acuse de recibo como justificante.
+    </p>
+  `;
+
+  return wrapEmailShell(
+    isEn
+      ? `Withdrawal Acknowledgment (${params.withdrawalId})`
+      : `Acuse de recibo de desistimiento (${params.withdrawalId})`,
+    isEn ? "Right of Withdrawal · 14 Days" : "Derecho de Desistimiento · 14 días",
+    body,
+    params.lang
+  );
+}
+
+export function buildWithdrawalOwnerEmailHtml(params: {
+  withdrawalId: string;
+  recordedAtLabel: string;
+  lang: SiteLang;
+  nombre: string;
+  email: string;
+  orderRef: string;
+  obra: string;
+  deliveryDate?: string;
+  address?: string;
+  reason?: string;
+}): string {
+  const body = `
+    <p style="margin:0 0 14px 0;color:#C5A880;font-weight:bold;">
+      Nuevo desistimiento confirmado desde la web (${params.lang.toUpperCase()})
+    </p>
+    <div style="margin:14px 0;padding:18px;border:1px solid rgba(197,168,128,0.45);background-color:#0E0F11;font-size:13px;line-height:1.7;">
+      <div><span style="color:#8E8A80;">ID Desistimiento:</span> <strong style="color:#F7F4EE;">${escapeHtml(params.withdrawalId)}</strong></div>
+      <div><span style="color:#8E8A80;">Fecha y hora:</span> <strong style="color:#F7F4EE;">${escapeHtml(params.recordedAtLabel)}</strong></div>
+      <div><span style="color:#8E8A80;">Pedido:</span> <strong style="color:#F7F4EE;">${escapeHtml(params.orderRef)}</strong></div>
+      <div><span style="color:#8E8A80;">Cliente:</span> ${escapeHtml(params.nombre)} (${escapeHtml(params.email)})</div>
+      <div><span style="color:#8E8A80;">Obra / artículo:</span> ${escapeHtml(params.obra)}</div>
+      ${params.deliveryDate ? `<div><span style="color:#8E8A80;">Fecha de entrega:</span> ${escapeHtml(params.deliveryDate)}</div>` : ""}
+      ${params.address ? `<div><span style="color:#8E8A80;">Domicilio:</span> ${escapeHtml(params.address)}</div>` : ""}
+      ${params.reason ? `<div><span style="color:#8E8A80;">Motivo / notas:</span> ${escapeHtml(params.reason)}</div>` : ""}
+    </div>
+    <p style="margin:0;font-size:12px;color:#C8C2B7;">
+      Acción requerida: responder con las instrucciones de devolución y reembolsar (incluido el envío estándar de ida) en un máximo de 14 días tras recibir la lámina o la prueba de envío.
+    </p>
+  `;
+
+  return wrapEmailShell(
+    `Desistimiento ${params.withdrawalId} · ${params.orderRef}`,
+    "Aviso interno · JARAL",
+    body,
+    "es"
   );
 }
 

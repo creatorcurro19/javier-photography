@@ -170,7 +170,7 @@ function dimsWithInches(dims: string): string {
   if (!nums || nums.length < 2) return dims;
   const wIn = Math.round((parseFloat(nums[0].replace(",", ".")) / 2.54) * 10) / 10;
   const hIn = Math.round((parseFloat(nums[1].replace(",", ".")) / 2.54) * 10) / 10;
-  return `${dims} (${wIn} × ${hIn} in)`;
+  return `${dims} / ${wIn} × ${hIn} in`;
 }
 
 export function translateMaxFormatReason(
@@ -196,10 +196,31 @@ export function translateMaxFormatReason(
   }
 
   m = reason.match(
-    /^Archivo máster de ([\d,]+ MP) \((?:[^,]+,\s*)?ISO (\d+)\):\s*formato máximo recomendado Galería \(([^)]+)\).*$/
+    /^Archivo máster (?:vertical |horizontal )?de ([\d,]+ MP) \((?:([^,)]+),\s*)?ISO (\d+)\):\s*apto para ampliación(?: limpia)? hasta Gran Colección \(([^)]+)\).*$/i
   );
   if (m) {
-    return `${m[1].replace(",", ".")} master file (ISO ${m[2]}): maximum recommended format is Gallery (${dimsWithInches(m[3])}) for crisp optical print density.`;
+    const pxPart = m[2] ? `${m[2]}, ` : "";
+    return `${m[1].replace(",", ".")} master file (${pxPart}ISO ${m[3]}): suitable for enlargement up to Grand Collection (${dimsWithInches(m[4])}) with clean optical sharpness.`;
+  }
+
+  m = reason.match(
+    /^Archivo máster (?:vertical |horizontal )?de ([\d,]+ MP) \((?:([^,)]+),\s*)?ISO (\d+)\):\s*formato máximo recomendado Galería \(([^)]+)\).*$/i
+  );
+  if (m) {
+    const orientation = /vertical/i.test(reason)
+      ? "vertical "
+      : /horizontal/i.test(reason)
+      ? "horizontal "
+      : "";
+    const pxPart = m[2] ? `${m[2]}, ` : "";
+    return `${m[1].replace(",", ".")} ${orientation}master file (${pxPart}ISO ${m[3]}): maximum recommended format is Gallery (${dimsWithInches(m[4])}) to preserve crisp detail and clean texture.`;
+  }
+
+  m = reason.match(
+    /^Formato panorámico ([^ ]+) capturado a ISO (\d+):\s*recomendado hasta Galería \(([^)]+)\).*$/i
+  );
+  if (m) {
+    return `${m[1]} panoramic capture at ISO ${m[2]}: recommended up to Gallery (${dimsWithInches(m[3])}) to preserve clean mineral texture.`;
   }
 
   m = reason.match(

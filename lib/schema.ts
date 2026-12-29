@@ -62,8 +62,12 @@ export function buildMerchantReturnPolicy(lang: SiteLang) {
     "@type": "MerchantReturnPolicy",
     applicableCountry: isEn ? ["US", "CA", "GB", "ES"] : ["ES", "US", "GB", "CA"],
     returnPolicyCountry: "ES",
-    returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
-    merchantReturnLink: absoluteUrl(localizeHref("/condiciones", lang)),
+    returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+    merchantReturnDays: 14,
+    returnMethod: "https://schema.org/ReturnByMail",
+    returnFees: "https://schema.org/ReturnFeesCustomerResponsibility",
+    refundType: "https://schema.org/FullRefund",
+    merchantReturnLink: absoluteUrl(localizeHref("/desistimiento", lang)),
   };
 }
 
@@ -401,7 +405,7 @@ export function generatePhotoSchema(rawPhoto: Photo, lang: SiteLang = "es") {
             "@type": "DefinedRegion",
             addressCountry: ["US", "CA", "AU", "JP", "MX"],
           },
-          deliveryTime: makeDeliveryTime(12, 20),
+          deliveryTime: makeDeliveryTime(12, 25),
         },
         {
           "@type": "OfferShippingDetails",
@@ -414,7 +418,7 @@ export function generatePhotoSchema(rawPhoto: Photo, lang: SiteLang = "es") {
             "@type": "DefinedRegion",
             addressCountry: ["GB", "DE", "FR", "IT", "NL", "PT", "BE", "AT", "SE", "IE"],
           },
-          deliveryTime: makeDeliveryTime(10, 14),
+          deliveryTime: makeDeliveryTime(10, 20),
         },
         {
           "@type": "OfferShippingDetails",
@@ -428,7 +432,7 @@ export function generatePhotoSchema(rawPhoto: Photo, lang: SiteLang = "es") {
             addressRegion: "Canarias",
             addressCountry: "ES",
           },
-          deliveryTime: makeDeliveryTime(3, 6),
+          deliveryTime: makeDeliveryTime(3, 7),
         },
         {
           "@type": "OfferShippingDetails",
@@ -441,7 +445,7 @@ export function generatePhotoSchema(rawPhoto: Photo, lang: SiteLang = "es") {
             "@type": "DefinedRegion",
             addressCountry: "ES",
           },
-          deliveryTime: makeDeliveryTime(6, 10),
+          deliveryTime: makeDeliveryTime(7, 15),
         },
       ];
     };
@@ -498,6 +502,17 @@ export function generatePhotoSchema(rawPhoto: Photo, lang: SiteLang = "es") {
         url: offerUrl,
         shippingDetails: buildShippingForPrice(fmt.price),
         hasMerchantReturnPolicy: merchantReturnPolicy,
+        warranty: {
+          "@type": "WarrantyPromise",
+          durationOfWarranty: {
+            "@type": "QuantitativeValue",
+            value: 3,
+            unitCode: "ANN",
+          },
+          warrantyScope: isEn
+            ? "3-year statutory legal conformity warranty"
+            : "Garantía legal de conformidad de 3 años",
+        },
       })),
     };
   }
@@ -612,7 +627,7 @@ export function generatePrintsCatalogOfferSchema(
           "@type": "DefinedRegion",
           addressCountry: isEn ? ["US", "CA", "GB", "ES"] : ["ES", "DE", "FR", "GB"],
         },
-        deliveryTime: isEn ? makeDeliveryTime(12, 20) : makeDeliveryTime(6, 10),
+        deliveryTime: isEn ? makeDeliveryTime(12, 25) : makeDeliveryTime(7, 15),
       },
     };
   });

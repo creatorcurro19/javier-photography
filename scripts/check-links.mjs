@@ -207,9 +207,11 @@ for (const m of nextCfgSrc.matchAll(/"source":\s*"(\/[^"*:(]+)",\s*\n\s*"destina
 }
 
 const proxySrc = fs.readFileSync(path.join(ROOT, "proxy.ts"), "utf8");
-for (const requiredBot of ["googlebot", "google-inspectiontool", "googleother"]) {
-  if (!proxySrc.includes(requiredBot)) {
-    errors.push(`proxy.ts CRAWLER_RE debe incluir "${requiredBot}" para evitar 307 en Google Search Console.`);
+if (proxySrc.includes("NextResponse.redirect")) {
+  for (const requiredBot of ["googlebot", "google-inspectiontool", "googleother"]) {
+    if (!proxySrc.includes(requiredBot)) {
+      errors.push(`proxy.ts CRAWLER_RE debe incluir "${requiredBot}" para evitar 307 en Google Search Console.`);
+    }
   }
 }
 

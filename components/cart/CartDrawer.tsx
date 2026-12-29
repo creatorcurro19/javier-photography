@@ -35,7 +35,7 @@ import {
 export default function CartDrawer() {
   const { lang, t } = useLanguage();
   const isEn = lang === "en";
-  const { currency, formatFull, formatShort, convert } = useCurrency(lang);
+  const { currency, formatShort, formatValue, convert } = useCurrency(lang);
   const items = useSyncExternalStore(subscribeCart, getCartSnapshot, getCartServerSnapshot);
   const [isOpen, setIsOpen] = useState(false);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
@@ -84,6 +84,11 @@ export default function CartDrawer() {
   const bundle = useMemo(() => computeBundleSummary(items), [items]);
   const qualifiesFreeUs = subtotal >= FREE_INTL_SHIPPING_THRESHOLD_EUR;
   const remainingForFreeEur = Math.max(0, FREE_INTL_SHIPPING_THRESHOLD_EUR - subtotal);
+  const displaySubtotal = convert(subtotal);
+  const displayNet = convert(bundle.netSubtotal);
+  const displayDiscount = bundle.hasBundleDiscount ? Math.max(0, displaySubtotal - displayNet) : 0;
+  const displayShipping = isEn && !qualifiesFreeUs ? convert(29) : 0;
+  const displayTotal = displayNet + displayShipping;
 
   const handleCheckoutSuccess = (orderId: string) => {
     setCheckoutOpen(false);
@@ -209,8 +214,8 @@ export default function CartDrawer() {
             </h3>
             <p className="mt-2 text-xs leading-relaxed text-[#5E5A51] font-light max-w-xs">
               {t(
-                "Elige la foto que más te guste y el tamaño. Si pasas de 220 € no pagas envío a Península, Europa ni EE. UU.",
-                "Pick any print and size you like. Orders over $240 USD ship free in a tough protective tube."
+                "Elige la foto que más te guste y el tamaño. Si pasas de 210 € no pagas envío a Península, Europa ni EE. UU.",
+                "Pick any print and size you like. Orders over $229 USD (€210) ship free in a tough protective tube."
               )}
             </p>
             <Link
@@ -228,8 +233,8 @@ export default function CartDrawer() {
               {bundle.hasBundleDiscount ? (
                 <p className="font-medium text-emerald-700">
                   {t(
-                    `Pack Coleccionista activo: ahorras ${formatShort(bundle.discountEur)} (−15 % automático en 2+ obras)`,
-                    `Collector Set unlocked: saving ${formatShort(bundle.discountEur)} (15% off 2+ prints)`
+                    `Pack Coleccionista activo: ahorras ${formatValue(displayDiscount)} (−15 % automático en 2+ obras)`,
+                    `Collector Set unlocked: saving ${formatValue(displayDiscount)} (15% off 2+ prints)`
                   )}
                 </p>
               ) : (
@@ -369,15 +374,22 @@ export default function CartDrawer() {
                 </p>
                 <p>
                   {t(
-                    "Impresión en 7–10 días laborables · Envío asegurado con tracking.",
-                    "Printed in 7–10 business days · Tracked US air delivery (12–20 days)."
+                    "Impresión en 7–10 días laborables · Plazos orientativos con margen de aduanas (DUA). El IGIC aplicable en Canarias e impuestos/aranceles de importación en destino corren a cargo del cliente.",
+                    "Printed in 7–10 business days · Indicative transit with customs buffer (10–20d Europe, 12–25d US). Applicable IGIC and destination taxes/duties are paid by the buyer."
                   )}
                 </p>
                 <p>
                   {t(
-                    "Producción bajo pedido sin devoluciones (reemplazo solo por daño grave en transporte acreditado en 48 h).",
-                    "Printed to order · Final sale (replaced only for verified transit damage reported within 48 hours)."
+                    "14 días naturales de desistimiento desde la entrega (envío de devolución a cargo del comprador; reembolso con envío estándar de ida en 14 días máx.) y garantía legal de 3 años. ",
+                    "14-calendar-day withdrawal right from delivery (buyer pays return shipping; refund including standard outbound shipping within 14 days max) and 3-year legal warranty. "
                   )}
+                  <Link
+                    href="/desistimiento"
+                    onClick={() => setIsOpen(false)}
+                    className="font-medium text-[#161614] underline decoration-[#D5CDBA] underline-offset-4 hover:text-[#8C5A3C]"
+                  >
+                    {t("Desistir del contrato aquí", "Withdraw here")}
+                  </Link>
                 </p>
               </div>
             </div>
@@ -387,12 +399,12 @@ export default function CartDrawer() {
               <div className="space-y-1.5 text-xs">
                 <div className="flex items-center justify-between text-[#5E5A51]">
                   <span>{t("Subtotal de obra:", "Prints subtotal:")}</span>
-                  <span>{formatFull(subtotal)}</span>
+                  <span>{formatValue(displaySubtotal, true)}</span>
                 </div>
                 {bundle.hasBundleDiscount && (
                   <div className="flex items-center justify-between font-medium text-emerald-700">
                     <span>{t("Pack Coleccionista (-15 %):", "Collector Set (-15%):")}</span>
-                    <span>−{formatShort(bundle.discountEur)}</span>
+                    <span>−{formatValue(displayDiscount)}</span>
                   </div>
                 )}
                 <div className="flex items-center justify-between text-[#5E5A51]">
@@ -405,7 +417,7 @@ export default function CartDrawer() {
                     {qualifiesFreeUs
                       ? t("GRATIS", "FREE")
                       : isEn
-                      ? formatShort(29)
+                      ? formatValue(displayShipping)
                       : t("Según destino", "Calculated at checkout")}
                   </span>
                 </div>
@@ -413,9 +425,7 @@ export default function CartDrawer() {
                   <span className="text-[#161614] font-serif text-lg">{t("Total estimado:", "Estimated total:")}</span>
                   <div className="text-right">
                     <span className="text-base font-semibold text-[#161614]">
-                      {formatFull(
-                        bundle.netSubtotal + (isEn && !qualifiesFreeUs ? 29 : 0)
-                      )}
+                      {formatValue(displayTotal, true)}
                     </span>
                     <span className="block text-[11px] text-[#8C5A3C]">
                       {bundle.hasBundleDiscount

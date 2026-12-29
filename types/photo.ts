@@ -73,6 +73,7 @@ export interface Photo {
   pricing?: PhotoPricing;
   licensing?: boolean;
   getty?: boolean;
+  enIStock?: boolean;
   shutterstock?: boolean;
   awards?: string[];
   keywords: string[];

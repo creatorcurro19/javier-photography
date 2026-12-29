@@ -56,8 +56,8 @@ export async function GET(request: Request) {
       seller_url: isEn ? `${SITE_URL}/en` : SITE_URL,
       seller_privacy_policy: `${SITE_URL}${localizeHref("/legal", lang)}`,
       seller_tos: `${SITE_URL}${localizeHref("/condiciones", lang)}`,
-      return_policy: `${SITE_URL}${localizeHref("/condiciones", lang)}`,
-      return_window: 0,
+      return_policy: `${SITE_URL}${localizeHref("/desistimiento", lang)}`,
+      return_window: 14,
       image_url: `${SITE_URL}${photo.image}`,
       condition: "new",
       material: isEn

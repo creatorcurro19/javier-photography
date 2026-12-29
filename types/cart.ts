@@ -13,7 +13,7 @@ export type ShippingZoneId = "canarias" | "peninsula" | "europa" | "internaciona
  * Umbral en EUR a partir del cual el envío asegurado a EE. UU. / Internacional es gratuito
  * (cubre prácticamente todos los formatos Galería y Gran Colección, o 2+ láminas Estudio).
  */
-export const FREE_INTL_SHIPPING_THRESHOLD_EUR = 220;
+export const FREE_INTL_SHIPPING_THRESHOLD_EUR = 210;
 
 /**
  * Descuento automático de Pack Coleccionista (Díptico / Tríptico):
@@ -65,38 +65,39 @@ export function computeShippingCost(zone: ShippingZoneId, subtotalEur: number): 
   return spec.cost;
 }
 
-// PENDIENTE: confirmar con gestor el encuadre fiscal (IGIC / IVA / REPEP)
+// El IGIC aplicable en entregas en Canarias corre a cargo del cliente (ver /condiciones#pago-impuestos).
+// PENDIENTE: confirmar con gestor epígrafe / tipo aplicable y desglose exacto en factura (régimen general vs minorista).
 export const SHIPPING_ZONES: Record<ShippingZoneId, ShippingZone> = {
   canarias: {
     id: "canarias",
     label: "Tenerife e Islas Canarias",
     cost: 0,
-    taxNote: "Envío en tubo rígido incluido · Impresión bajo pedido (reposición solo por daño acreditado en transporte en 48 h)",
-    deliveryDays: "7–10 días producción · 3–6 días entrega en tubo rígido",
+    taxNote: "Envío en tubo rígido incluido · IGIC aplicable a cargo del cliente · 14 días naturales para desistir (devolución a cargo del comprador) · Garantía legal de 3 años",
+    deliveryDays: "7–10 días producción · 3–7 días laborables orientativos en tubo rígido",
   },
   peninsula: {
     id: "peninsula",
     label: "España Peninsular y Baleares",
     cost: 18,
     freeOverEur: FREE_INTL_SHIPPING_THRESHOLD_EUR,
-    taxNote: "+ 18 € envío certificado (Gratis desde 220 €) · Venta final bajo pedido (reposición solo por daño acreditado en 48 h)",
-    deliveryDays: "7–10 días producción · 6–10 días entrega certificada",
+    taxNote: "+ 18 € envío certificado (Gratis desde 210 €) · Posibles trámites DUA / impuestos de importación a cargo del destinatario · 14 días para desistir (devolución a cargo del comprador)",
+    deliveryDays: "7–10 días producción · 7–15 días laborables orientativos (margen aduana/DUA)",
   },
   europa: {
     id: "europa",
     label: "Unión Europea y Europa",
     cost: 29,
     freeOverEur: FREE_INTL_SHIPPING_THRESHOLD_EUR,
-    taxNote: "+ 29 € envío europeo asegurado (Gratis desde 220 €) · Seguimiento y seguro total",
-    deliveryDays: "7–10 días producción · 10–14 días laborables",
+    taxNote: "+ 29 € envío europeo asegurado (Gratis desde 210 €) · Impuestos/aduanas en destino a cargo del destinatario · 14 días para desistir (devolución a cargo del comprador)",
+    deliveryDays: "7–10 días producción · 10–20 días laborables orientativos (margen aduanas)",
   },
   internacional: {
     id: "internacional",
     label: "Estados Unidos y Resto del Mundo",
     cost: 29,
     freeOverEur: FREE_INTL_SHIPPING_THRESHOLD_EUR,
-    taxNote: "+ 29 € envío aéreo asegurado desde Tenerife (Gratis desde 220 €) · Declarado como obra Fine Art (HS 4911.91)",
-    deliveryDays: "7–10 días producción · 12–20 días laborables EE. UU.",
+    taxNote: "+ 29 € envío aéreo asegurado desde Tenerife (Gratis desde 210 €) · Obra Fine Art (HS 4911.91) · Impuestos/aranceles en destino a cargo del destinatario · 14 días para desistir (devolución a cargo del comprador)",
+    deliveryDays: "7–10 días producción · 12–25 días laborables orientativos EE. UU. / Internacional",
   },
 };
 
@@ -107,32 +108,32 @@ export function getShippingZones(lang: SiteLang): Record<ShippingZoneId, Shippin
       id: "canarias",
       label: "Tenerife & Canary Islands",
       cost: 0,
-      taxNote: "Insured rigid tube included · 100% free replacement if damaged in transit",
-      deliveryDays: "7–10 business days print · 3–6 business days delivery",
+      taxNote: "Insured rigid tube included · Applicable Canary Islands IGIC paid by buyer · 14-day withdrawal right (buyer pays return shipping) · 3-year legal warranty",
+      deliveryDays: "7–10 business days print · 3–7 business days indicative delivery",
     },
     peninsula: {
       id: "peninsula",
       label: "Mainland Spain & Balearic Islands",
       cost: 18,
       freeOverEur: FREE_INTL_SHIPPING_THRESHOLD_EUR,
-      taxNote: "€18 registered tube (FREE over €220) · Tracked & fully insured",
-      deliveryDays: "7–10 business days print · 6–10 business days delivery",
+      taxNote: "€18 registered tube (FREE over €210) · Any DUA/import taxes paid by recipient · 14-day withdrawal right (buyer pays return shipping)",
+      deliveryDays: "7–10 business days print · 7–15 business days indicative (incl. DUA/customs buffer)",
     },
     europa: {
       id: "europa",
       label: "European Union & UK",
       cost: 29,
       freeOverEur: FREE_INTL_SHIPPING_THRESHOLD_EUR,
-      taxNote: "Insured tracked air tube (FREE over $240 USD / €220) · 100% damage guarantee",
-      deliveryDays: "7–10 business days print · 10–14 business days delivery",
+      taxNote: "Insured tracked air tube (FREE over $229 USD / €210) · Any destination VAT/duties paid by buyer · 14-day withdrawal right (buyer pays return shipping)",
+      deliveryDays: "7–10 business days print · 10–20 business days indicative (incl. customs buffer)",
     },
     internacional: {
       id: "internacional",
       label: "United States & Worldwide",
       cost: 29,
       freeOverEur: FREE_INTL_SHIPPING_THRESHOLD_EUR,
-      taxNote: "Tracked insured air tube from the Canary Islands (FREE on orders $240+ USD) · Declared as original fine art print (HS 4911.91) · 100% free damage replacement",
-      deliveryDays: "7–10 business days production · 12–20 business days to US",
+      taxNote: "Tracked insured air tube from the Canary Islands (FREE on orders $229+ USD / €210) · Declared as original fine art print (HS 4911.91) · Destination duties/taxes paid by buyer · 14-day withdrawal right (buyer pays return shipping)",
+      deliveryDays: "7–10 business days production · 12–25 business days indicative to US / Worldwide",
     },
   };
 }
@@ -210,16 +211,24 @@ export function getFormatsForPhoto(
   const galeriaDims = p?.dimensions.galeria ?? PRINT_FORMATS.galeria.dimensions;
   const coleccionDims = p?.dimensions.coleccion ?? PRINT_FORMATS.coleccion.dimensions;
 
+  const isGaleriaDisabled = photo.maxRecommendedFormat === "estudio";
   const isColeccionDisabled =
     photo.maxRecommendedFormat === "galeria" ||
     photo.maxRecommendedFormat === "estudio" ||
     (photo.iso !== undefined && photo.iso >= 3200) ||
     Boolean(photo.camera && photo.camera.includes("750D"));
 
-  const fallbackDisabledReason =
+  const fallbackGaleriaDisabledReason =
+    lang === "en"
+      ? "Due to native sensor resolution or elevated ISO sensitivity, this work is limited to Studio Format to ensure maximum print sharpness."
+      : "Por resolución nativa o sensibilidad ISO elevada, esta obra se limita a Formato Estudio para garantizar máxima nitidez.";
+
+  const fallbackColeccionDisabledReason =
     lang === "en"
       ? "Due to native sensor resolution or elevated ISO sensitivity, this work is limited to Gallery Format (50 × 70 cm / 19.7 × 27.6 in) to ensure maximum print sharpness."
       : "Por resolución nativa o sensibilidad ISO elevada, esta obra se limita a Formato Galería (50 × 70 cm) para garantizar máxima nitidez.";
+
+  const translatedReason = translateMaxFormatReason(photo.maxFormatReason, lang);
 
   return {
     estudio: {
@@ -239,6 +248,10 @@ export function getFormatsForPhoto(
       price: p?.galeria ?? PRINT_FORMATS.galeria.price,
       framePrice: 0,
       editionLimit,
+      disabled: isGaleriaDisabled,
+      disabledReason: isGaleriaDisabled
+        ? translatedReason ?? fallbackGaleriaDisabledReason
+        : undefined,
     },
     coleccion: {
       id: "coleccion",
@@ -250,10 +263,30 @@ export function getFormatsForPhoto(
       editionLimit,
       disabled: isColeccionDisabled,
       disabledReason: isColeccionDisabled
-        ? translateMaxFormatReason(photo.maxFormatReason, lang) ?? fallbackDisabledReason
+        ? translatedReason ?? (isGaleriaDisabled ? fallbackGaleriaDisabledReason : fallbackColeccionDisabledReason)
         : undefined,
     },
   };
+}
+
+export function getHighestEnabledFormatId(
+  formats: Record<PrintFormatId, PrintFormat>
+): PrintFormatId {
+  if (!formats.coleccion.disabled) return "coleccion";
+  if (!formats.galeria.disabled) return "galeria";
+  return "estudio";
+}
+
+export function getFirstDisabledFormatReason(
+  formats: Record<PrintFormatId, PrintFormat>
+): string | undefined {
+  if (formats.galeria.disabled && formats.galeria.disabledReason) {
+    return formats.galeria.disabledReason;
+  }
+  if (formats.coleccion.disabled && formats.coleccion.disabledReason) {
+    return formats.coleccion.disabledReason;
+  }
+  return undefined;
 }
 
 export interface CartItem {

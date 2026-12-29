@@ -7,7 +7,7 @@ import { commitFilesToGithub } from "@/lib/server/works-updater";
 let inMemoryInbox: InboxItem[] = INITIAL_INBOX_ITEMS.map((item) => ({ ...item }));
 
 export function serializeInboxFile(items: InboxItem[]): string {
-  return `export type InboxType = "pedido" | "consulta" | "rally" | "licencia";
+  return `export type InboxType = "pedido" | "consulta" | "rally" | "licencia" | "desistimiento";
 export type InboxStatus = "pendiente" | "pagado" | "atendido" | "enviado" | "archivado";
 
 export interface InboxItem {
@@ -75,7 +75,14 @@ export async function addInboxItem(
     createdAt?: string;
   }
 ): Promise<InboxItem> {
-  const prefix = data.type === "pedido" ? "PED" : data.type === "rally" ? "RAL" : "CON";
+  const prefix =
+    data.type === "pedido"
+      ? "PED"
+      : data.type === "rally"
+      ? "RAL"
+      : data.type === "desistimiento"
+      ? "DES"
+      : "CON";
   const randomSuffix = Math.floor(1000 + Math.random() * 9000);
   const id = data.id || `${prefix}-${new Date().getFullYear()}-${randomSuffix}`;
   const createdAt = data.createdAt || new Date().toISOString();

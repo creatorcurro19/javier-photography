@@ -30,6 +30,10 @@ const TYPE_LABELS: Record<InboxType, { label: string; color: string }> = {
     label: "Consulta General",
     color: "border-[#8C5A3C]/40 bg-[#8C5A3C]/15 text-[#8C5A3C]",
   },
+  desistimiento: {
+    label: "Desistimiento (14d)",
+    color: "border-rose-300 bg-rose-50 text-rose-800",
+  },
 };
 
 const STATUS_CONFIG: Record<

@@ -23,8 +23,8 @@ export function getPrintsMetadata(lang: SiteLang): Metadata {
         : "Comprar Láminas Fine Art de Edición Limitada | JARAL",
     description:
       lang === "en"
-        ? "Numbered limited prints (12–30 copies) on matte archival cotton paper, shipped unframed in a rigid tube. Free delivery over $240 + 10% welcome code."
-        : "Láminas numeradas (12 a 30 copias) en papel algodón Fine Art mate, enviadas en tubo rígido sin marco. Envío gratis desde 220 € y 10% de bienvenida.",
+        ? "Numbered limited prints (12–30 copies) on matte archival cotton paper, shipped unframed in a rigid tube. Free delivery over $229 + 14-day withdrawal."
+        : "Láminas numeradas (12 a 30 copias) en papel algodón Fine Art mate, enviadas en tubo rígido sin marco. Envío gratis desde 210 € y 14 días de desistimiento.",
     path: "/prints",
     image: "/images/portfolio/fauna-naturaleza/despliegue-de-alas-en-la-cresta.jpg",
   });
@@ -57,11 +57,11 @@ export function PrintsView({ lang }: { lang: SiteLang }) {
       ? [
           {
             q: "How long does shipping to the United States take, and how much is it?",
-            a: `${plazos.copias} Orders over $240 USD (most Gallery & Grand Collection sizes, or any 2+ prints) include FREE insured rigid tube air shipping to the US; orders under $240 ship for a flat ~$32 USD.`,
+            a: `${plazos.copias} Orders over $229 USD (€210) include FREE insured rigid tube air shipping worldwide; orders under $229 ship for a flat ~$32 USD.`,
           },
           {
-            q: "How are prints packaged, and what if mine arrives damaged?",
-            a: "Every print is made to order and final sale (no returns or size exchanges once printed). Each sheet ships rolled in acid-free archival tissue inside a crush-proof 3–4 mm protective rigid tube. All shipments are insured—if both the tube and print suffer verified transit damage, email clear photos within 48 hours of delivery for a replacement print.",
+            q: "How are prints packaged, and what is your return and warranty policy?",
+            a: "Each sheet ships rolled in acid-free archival tissue inside a crush-proof 3–4 mm protective rigid tube. You have 14 calendar days from delivery to exercise your right of withdrawal (buyer pays return shipping; refund including standard outbound shipping within 14 days max after receiving the print or proof of return shipment). Every print includes a 3-year legal warranty. If a tube arrives damaged, we recommend sharing photos within 48 hours to speed up resolution—never as a hard deadline.",
           },
           {
             q: "How do I frame an unframed print in the US?",
@@ -75,11 +75,11 @@ export function PrintsView({ lang }: { lang: SiteLang }) {
       : [
           {
             q: "¿Cuál es el plazo de producción y coste de envío?",
-            a: `${plazos.copias} Envío en tubo rígido: Gratis en Canarias, 18 € Península, 29 € Europa y EE. UU. — y GRATIS en cualquier pedido a partir de 220 €.`,
+            a: `${plazos.copias} Envío en tubo rígido: Gratis en Canarias, 18 € Península, 29 € Europa y EE. UU. — y GRATIS en cualquier pedido a partir de 210 €.`,
           },
           {
-            q: "¿Cómo se protege la lámina y qué ocurre si sufre daños en tránsito?",
-            a: "Cada copia se imprime bajo pedido y es venta final (sin devoluciones ni cambios de tamaño). Viaja sin marco, en papel seda libre de ácido dentro de un tubo rígido (3–4 mm). Si el tubo y la lámina sufrieran daños físicos en el transporte, envíanos fotos claras en 48 horas para emitir una reposición.",
+            q: "¿Cómo se protege la lámina y cuál es la política de devoluciones y garantía?",
+            a: "Viaja sin marco, en papel seda libre de ácido dentro de un tubo rígido (3–4 mm). Dispones de 14 días naturales desde la entrega para desistir del contrato (la devolución corre a cargo del comprador; reembolsamos incluyendo el envío estándar de ida en 14 días como máximo tras recibir la lámina o la prueba de envío) y garantía legal de 3 años. Ante daños en el transporte, recomendamos avisar en 48 h con fotos para agilizar la gestión (nunca como límite legal).",
           },
           {
             q: "¿Por qué cada fotografía tiene un precio y soporte específico?",

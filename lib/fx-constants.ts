@@ -47,16 +47,28 @@ export function convertEurAmount(
   return Math.round(eurAmount * rates.usd);
 }
 
+export function formatConvertedAmount(
+  convertedAmount: number,
+  currency: SiteCurrency,
+  withCode = false
+): string {
+  const rounded = Math.round(convertedAmount);
+  if (currency === "eur") return `${rounded}\u00A0€`;
+  if (currency === "gbp") return withCode ? `£${rounded} GBP` : `£${rounded}`;
+  return withCode ? `$${rounded} USD` : `$${rounded}`;
+}
+
 export function formatCurrencyAmount(
   eurAmount: number,
   currency: SiteCurrency,
   rates: FxRates = DEFAULT_FX_RATES,
   withCode = false
 ): string {
-  const converted = convertEurAmount(eurAmount, currency, rates);
-  if (currency === "eur") return `${converted}\u00A0€`;
-  if (currency === "gbp") return withCode ? `£${converted} GBP` : `£${converted}`;
-  return withCode ? `$${converted} USD` : `$${converted}`;
+  return formatConvertedAmount(
+    convertEurAmount(eurAmount, currency, rates),
+    currency,
+    withCode
+  );
 }
 
 export function formatCurrencyRange(

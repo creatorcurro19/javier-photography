@@ -46,7 +46,7 @@ export default function CheckoutModal({
 }: CheckoutModalProps) {
   const { lang, t } = useLanguage();
   const isEn = lang === "en";
-  const { currency, format, convert } = useCurrency(lang);
+  const { currency, format, formatValue, convert } = useCurrency(lang);
   const [customer, setCustomer] = useState<OrderCustomer>({
     nombre: "",
     email: "",
@@ -76,6 +76,11 @@ export default function CheckoutModal({
   const shippingCost = computeShippingCost(shippingZone, subtotal);
   const totalAmount = bundle.netSubtotal + shippingCost;
   const remainingForFreeEur = Math.max(0, FREE_INTL_SHIPPING_THRESHOLD_EUR - subtotal);
+  const displaySubtotal = convert(subtotal);
+  const displayNet = convert(bundle.netSubtotal);
+  const displayDiscount = bundle.hasBundleDiscount ? Math.max(0, displaySubtotal - displayNet) : 0;
+  const displayShipping = convert(shippingCost);
+  const displayTotal = displayNet + displayShipping;
   const isUsOrCa = /united states|usa|\bus\b|canada/i.test(customer.pais);
 
   const fmtMoney = (eur: number, withCode = false) => format(eur, withCode);
@@ -417,24 +422,24 @@ export default function CheckoutModal({
           <div className="mt-4 pt-3 border-t border-[#DDD6C8] space-y-1 text-xs">
             <div className="flex items-center justify-between text-[#5E5A51]">
               <span>{t("Subtotal copias Fine Art:", "Fine Art prints subtotal:")}</span>
-              <span>{fmtMoney(subtotal)}</span>
+              <span>{formatValue(displaySubtotal)}</span>
             </div>
             {bundle.hasBundleDiscount && (
               <div className="flex items-center justify-between font-medium text-emerald-700">
                 <span>{t("Pack Coleccionista (-15 %):", "Collector Set (-15%):")}</span>
-                <span>−{fmtMoney(bundle.discountEur)}</span>
+                <span>−{formatValue(displayDiscount)}</span>
               </div>
             )}
             <div className="flex items-center justify-between text-[#5E5A51]">
               <span>{t(`Envío asegurado (${currentZone.label}):`, `Insured shipping (${currentZone.label}):`)}</span>
               <span className={shippingCost === 0 ? "text-[#8C5A3C] font-medium" : ""}>
-                {shippingCost === 0 ? t("GRATIS", "FREE") : fmtMoney(shippingCost)}
+                {shippingCost === 0 ? t("GRATIS", "FREE") : formatValue(displayShipping)}
               </span>
             </div>
             <div className="flex items-center justify-between pt-1.5 text-sm">
               <span className="font-serif text-base text-[#161614]">{t("Total:", "Order total:")}</span>
               <span className="text-[#161614] font-semibold">
-                {fmtMoney(totalAmount, true)}
+                {formatValue(displayTotal, true)}
               </span>
             </div>
             {isEn && (
@@ -692,9 +697,12 @@ export default function CheckoutModal({
                 {t("Política de Privacidad", "Privacy Policy")}
               </Link>
               {t(
-                " y que las obras impresas bajo pedido no admiten devolución salvo daño acreditado en envío.",
-                " and that made-to-order prints are final sale (covered only for verified transit damage)."
+                " y he sido informado/a del derecho de desistimiento de 14 días naturales (el envío de devolución corre a cargo del comprador; reembolso con envío estándar de ida en 14 días máx.) y de la garantía legal de 3 años. ",
+                " and acknowledge the 14-calendar-day right of withdrawal (buyer pays return shipping; refund including standard outbound shipping within 14 days max) and 3-year legal warranty. "
               )}
+              <Link href="/desistimiento" target="_blank" className="font-medium text-[#161614] underline decoration-[#D5CDBA] hover:text-[#8C5A3C]">
+                {t("Desistir del contrato aquí", "Withdrawal form")}
+              </Link>
             </label>
           </div>
 

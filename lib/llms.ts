@@ -56,7 +56,8 @@ export function buildLlmsSummary(): string {
     `- [Buy Fine Art Prints (EN)](${SITE_URL}/en/prints): Direct online catalog (€${ranges.estudio.min}–€${ranges.coleccion.max} / ~$${minUsd}–$${maxUsd} USD)`,
     `- [Comprar Láminas Fine Art (ES)](${SITE_URL}/prints): Catálogo directo de ediciones limitadas`,
     `- [Digital Gift Cards (12-month validity)](${SITE_URL}/en/regalar): Gift certificates redeemable on any fine art print`,
-    `- [Shipping, Framing & Final Sale Terms](${SITE_URL}/en/condiciones): 7–10 business days production · Printed to order (final sale; replaced only for verified transit damage within 48h) · Free worldwide insured shipping over €220 (~$240 USD)`,
+    `- [Shipping, Returns & 3-Year Warranty Terms](${SITE_URL}/en/condiciones): 7–10 business days production · 14-day right of withdrawal (buyer pays return shipping; refund incl. standard outbound shipping within 14 days max) · 3-year legal warranty · Free worldwide insured shipping over €210 ($229 USD)`,
+    `- [Right of Withdrawal Form](${SITE_URL}/en/desistimiento): Online two-step withdrawal request with timestamped acknowledgment & EU model withdrawal form`,
     `- Print formats: Studio (${BASE_PRINT_FORMATS.estudio.dimensions}), Gallery (${BASE_PRINT_FORMATS.galeria.dimensions}), and Grand Collection (${BASE_PRINT_FORMATS.coleccion.dimensions}) · Automatic 15% discount on 2+ prints`,
     ``,
     `## Curated Wall Sets (${CURATED_WALL_SETS.length} Diptychs & Triptychs · Automatic 15% Off)`,
@@ -124,8 +125,13 @@ export function buildLlmsFull(): string {
       raw.category === "fauna-naturaleza" && raw.condiciones && raw.condiciones !== "sin indicar"
         ? ` · ${raw.condiciones === "santuario" ? "Sanctuary" : "Wild"}`
         : "";
+    const editionText = ed.isSoldOut
+      ? `Sold out (${ed.total}/${ed.total})`
+      : ed.sold === 0
+      ? `Limited edition of ${ed.total}`
+      : `Ed. ${ed.remaining}/${ed.total} left`;
     lines.push(
-      `- [${en.title} / ${raw.title}](${SITE_URL}/en/portfolio/${raw.slug}) ([ES](${SITE_URL}/portfolio/${raw.slug})): ${loc.replace(/^ · /, "")}${loc ? " · " : ""}${cond.replace(/^ · /, "")}${cond ? " · " : ""}Ed. ${ed.remaining}/${ed.total} left · From €${minEur} (~$${minUsd} USD, max format: ${raw.maxRecommendedFormat}) · ${raw.camera} (${raw.focalLength})`
+      `- [${en.title} / ${raw.title}](${SITE_URL}/en/portfolio/${raw.slug}) ([ES](${SITE_URL}/portfolio/${raw.slug})): ${loc.replace(/^ · /, "")}${loc ? " · " : ""}${cond.replace(/^ · /, "")}${cond ? " · " : ""}${editionText} · From €${minEur} (~$${minUsd} USD, max format: ${raw.maxRecommendedFormat}) · ${raw.camera} (${raw.focalLength})`
     );
   }
 

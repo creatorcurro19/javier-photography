@@ -75,14 +75,19 @@ export default function LicenseConfigurator() {
   const [territoryId, setTerritoryId] = useState(TERRITORIES[1].id);
   const [durationId, setDurationId] = useState(DURATIONS[0].id);
 
+  const selectedWorkObj = WORKS.find((w) => w.id === selectedWork);
+  const isWorkOnIStock = Boolean(selectedWorkObj?.enIStock || selectedWorkObj?.getty);
+  const availableUsages = isWorkOnIStock
+    ? USAGE_TYPES.filter((u) => u.id !== "Exclusividad Sectorial")
+    : USAGE_TYPES;
+  const effectiveUsageId =
+    isWorkOnIStock && usage === "Exclusividad Sectorial" ? USAGE_TYPES[0].id : usage;
   const currentUsage =
-    USAGE_TYPES.find((u) => u.id === usage) ?? USAGE_TYPES[0];
+    availableUsages.find((u) => u.id === effectiveUsageId) ?? availableUsages[0];
   const currentTerritory =
     TERRITORIES.find((item) => item.id === territoryId) ?? TERRITORIES[1];
   const currentDuration =
     DURATIONS.find((item) => item.id === durationId) ?? DURATIONS[0];
-
-  const selectedWorkObj = WORKS.find((w) => w.id === selectedWork);
   const selectedWorkDisplay = selectedWorkObj
     ? `${getLocalizedPhoto(selectedWorkObj, lang).title} (${selectedWorkObj.id})`
     : t("Por definir (Consulta general de archivo)", "To be defined (General archive inquiry)");
@@ -155,8 +160,8 @@ export default function LicenseConfigurator() {
               {t("01 · Modalidad de Uso", "01 · Usage Scope")}
             </p>
             <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
-              {USAGE_TYPES.map((u) => {
-                const active = u.id === usage;
+              {availableUsages.map((u) => {
+                const active = u.id === effectiveUsageId;
                 return (
                   <button
                     key={u.id}
@@ -178,6 +183,14 @@ export default function LicenseConfigurator() {
                 );
               })}
             </div>
+            {isWorkOnIStock && (
+              <p className="mt-2.5 border-l-2 border-[#8C5A3C]/60 bg-white px-3 py-2 text-xs leading-relaxed text-[#5E5A51]">
+                {t(
+                  "Esta obra también se distribuye en iStock: solo se ofrece bajo licencia no exclusiva (exclusividad sectorial no disponible).",
+                  "This photograph is also distributed on iStock: only non-exclusive licensing is available (sector exclusivity is not offered)."
+                )}
+              </p>
+            )}
           </div>
 
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">

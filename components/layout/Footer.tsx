@@ -43,8 +43,8 @@ export default function Footer() {
 
             <p className="max-w-sm text-xs font-light leading-relaxed text-[#A9A296]">
               {t(
-                "Javier Espinosa. De Despeñaperros (Jaén), viviendo en Tenerife. Hago fotos de campo sin artificios e imprimo cada copia bajo pedido en tubo rígido (sin devoluciones, salvo rotura o daño acreditado en transporte).",
-                "Javier Espinosa. Born in Andalusia, based in Tenerife. Natural-light field photography, printed individually to order and shipped unframed worldwide (final sale; covered only for verified transit damage)."
+                "Javier Espinosa. De Despeñaperros (Jaén), viviendo en Tenerife. Hago fotos de campo sin artificios e imprimo cada copia bajo pedido en tubo rígido, con 14 días para desistir y garantía legal de 3 años.",
+                "Javier Espinosa. Born in Andalusia, based in Tenerife. Natural-light field photography, printed individually to order and shipped unframed worldwide, with 14-day withdrawal rights and a 3-year legal warranty."
               )}
             </p>
             <div className="space-y-1 text-xs text-[#F4F0E8]/85">
@@ -125,7 +125,10 @@ export default function Footer() {
                   {t("Contacto directo", "Contact & support")}
                 </Link>
                 <Link href="/condiciones" className="hover:text-[#FAF7F2] transition">
-                  {t("Envíos y garantía de daños", "Shipping & damage policy")}
+                  {t("Envíos, devoluciones y garantía", "Shipping, returns & warranty")}
+                </Link>
+                <Link href="/desistimiento" className="hover:text-[#FAF7F2] transition">
+                  {t("Desistir del contrato aquí", "Withdraw from contract here")}
                 </Link>
                 <Link href="/legal" className="hover:text-[#FAF7F2] transition">
                   {t("Privacidad y aviso legal", "Privacy & legal notice")}

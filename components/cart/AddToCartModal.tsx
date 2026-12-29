@@ -7,12 +7,17 @@ import Link from "@/components/ui/LocalizedLink";
 import type { Photo } from "@/types/photo";
 import { getFormatsForPhoto, addToCart } from "@/lib/cart";
 import { PAGOS_ACTIVOS } from "@/data/site-config";
-import { FREE_INTL_SHIPPING_THRESHOLD_EUR, type PrintFormat } from "@/types/cart";
+import {
+  FREE_INTL_SHIPPING_THRESHOLD_EUR,
+  getFirstDisabledFormatReason,
+  getHighestEnabledFormatId,
+  type PrintFormat,
+} from "@/types/cart";
 import { useLanguage } from "@/lib/i18n";
 import { getLocalizedPhoto } from "@/lib/i18n-works";
 import { AndalusianStarMark } from "@/components/ui/AndalusianMotif";
 import { useCurrency } from "@/lib/currency";
-import { getEditionAvailability } from "@/lib/edition";
+import { formatEditionLabel, getEditionAvailability } from "@/lib/edition";
 import { startExpressStripeCheckout } from "@/lib/express-checkout";
 
 interface AddToCartModalProps {
@@ -30,7 +35,11 @@ export default function AddToCartModal({
   const { currency, formatFull, formatShort, convert } = useCurrency(lang);
   const photo = getLocalizedPhoto(rawPhoto, lang);
   const formats = getFormatsForPhoto(rawPhoto, lang);
-  const [selectedFormatId, setSelectedFormatId] = useState<PrintFormat["id"]>("estudio");
+  const [rawSelectedFormatId, setSelectedFormatId] = useState<PrintFormat["id"]>("estudio");
+  const selectedFormatId = formats[rawSelectedFormatId].disabled
+    ? getHighestEnabledFormatId(formats)
+    : rawSelectedFormatId;
+  const disabledFormatReason = getFirstDisabledFormatReason(formats);
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
   const [checkingOut, setCheckingOut] = useState(false);
@@ -148,10 +157,7 @@ export default function AddToCartModal({
               <div className="flex items-center gap-1.5 text-xs font-medium text-[#8C5A3C]">
                 <AndalusianStarMark className="h-3 w-3 shrink-0 text-[#8C5A3C]" />
                 <span className="truncate">
-                  {t(
-                    `Ed. limitada (${edition.remaining}/${edition.total} disp.)`,
-                    `Limited ed. (${edition.remaining}/${edition.total} left)`
-                  )}
+                  {formatEditionLabel(edition, lang, "compact")}
                 </span>
               </div>
               <h3 id="modal-title" className="mt-1 font-serif text-xl sm:text-2xl font-normal text-[#161614] truncate">
@@ -212,29 +218,31 @@ export default function AddToCartModal({
                       )}
                     </div>
                     <span className="mt-1 whitespace-nowrap font-serif text-xl font-normal">
-                      {formatShort(fmt.price)}
+                      {isDisabled ? t("No disp.", "N/A") : formatShort(fmt.price)}
                     </span>
                     <span
                       className={`mt-0.5 text-[11px] ${
                         isSelected ? "text-[#DDD6C8]" : "text-[#5E5A51]"
                       }`}
                     >
-                      {fmt.dimensions}
+                      {isDisabled ? t("Supera el máx.", "Exceeds max") : fmt.dimensions}
                     </span>
-                    <span
-                      className={`mt-0.5 text-[10px] ${
-                        isSelected ? "text-[#B5AEA1]" : "text-[#6B665D]"
-                      }`}
-                    >
-                      {fmt.imageDimensions}
-                    </span>
+                    {!isDisabled && (
+                      <span
+                        className={`mt-0.5 text-[10px] ${
+                          isSelected ? "text-[#B5AEA1]" : "text-[#6B665D]"
+                        }`}
+                      >
+                        {fmt.imageDimensions}
+                      </span>
+                    )}
                   </button>
                 );
               })}
             </div>
-            {formats.coleccion.disabled && (
+            {disabledFormatReason && (
               <p className="mt-2 border border-[#DDD6C8] bg-[#FAF7F2] p-2.5 text-xs leading-relaxed text-[#5E5A51]">
-                {formats.coleccion.disabledReason}
+                {disabledFormatReason}
               </p>
             )}
           </div>
@@ -244,14 +252,14 @@ export default function AddToCartModal({
             <p className="font-medium text-[#161614]">
               {isEn
                 ? qualifiesFreeUsShipping
-                  ? "✓ Includes FREE Insured Air Shipping (12–20 business days)"
+                  ? "✓ Includes FREE Insured Air Shipping (12–25 business days indicative)"
                   : `Insured Air Shipping (${formatShort(29)}) · Free over ${formatShort(FREE_INTL_SHIPPING_THRESHOLD_EUR)}`
                 : `Impresión Fine Art sin enmarcar · Envío gratis Canarias y +${formatShort(FREE_INTL_SHIPPING_THRESHOLD_EUR)}`}
             </p>
             <p className="text-[11px] text-[#5E5A51] font-light leading-relaxed">
               {t(
-                "Impresa bajo pedido en 7–10 días laborables sobre papel algodón mate. Sin devoluciones ni cambios por opinión; reposición únicamente por daño acreditado en envío.",
-                "Printed to order in 7–10 business days on matte cotton paper. All orders are final sale; replacement applies strictly to verified transit damage reported within 48 hours."
+                "Impresa bajo pedido en 7–10 días laborables sobre papel algodón mate. Tienes 14 días naturales de desistimiento desde la entrega (envío de devolución a cargo del comprador; reembolso con envío estándar de ida en 14 días máx.) y garantía legal de 3 años.",
+                "Printed to order in 7–10 business days on matte cotton paper. 14-calendar-day withdrawal right from delivery (buyer pays return shipping; refund including standard outbound shipping within 14 days max) and 3-year legal warranty."
               )}
             </p>
           </div>

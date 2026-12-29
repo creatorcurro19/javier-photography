@@ -30,12 +30,12 @@ export default function ContactPageContent() {
       ),
     },
     {
-      label: t("Envíos y Política de Venta", "Shipping & Final-Sale Policy"),
-      value: t("Bajo pedido · Ver condiciones", "Made to order · View terms"),
+      label: t("Envíos, Devoluciones y Garantía", "Shipping, Returns & Warranty"),
+      value: t("14 días desistimiento · Ver condiciones", "14-day withdrawal · View terms"),
       internalHref: "/condiciones",
       note: t(
-        "Producción 7–10 días hábiles · Sin devoluciones salvo daño en tránsito acreditado en 48 h",
-        "7–10 business days lead time · No returns unless damaged in transit (photo proof within 48h)"
+        "Producción 7–10 días hábiles · Devolución a cargo del comprador · Garantía legal de 3 años",
+        "7–10 business days lead time · Buyer pays return shipping · 3-year legal warranty"
       ),
     },
     {

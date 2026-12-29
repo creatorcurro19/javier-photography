@@ -66,7 +66,7 @@ function CuratedWallSetCard({
 }) {
   const { lang, t } = useLanguage();
   const isEn = lang === "en";
-  const { currency, formatFull } = useCurrency(lang);
+  const { currency, convert, formatValue } = useCurrency(lang);
   const [selectedFormatId, setSelectedFormatId] = useState<PrintFormatId>(set.defaultFormat);
   const [selectedRoomId, setSelectedRoomId] = useState<MockupRoomId>(set.defaultRoom);
   const [addedFeedback, setAddedFeedback] = useState(false);
@@ -83,15 +83,28 @@ function CuratedWallSetCard({
       let disabled = false;
       let disabledReason: string | undefined;
 
+      const limitingWorks: string[] = [];
+
       for (const rawPhoto of photos) {
         const esFmt = getFormatsForPhoto(rawPhoto, "es")[fmtId];
         const uiFmt = getFormatsForPhoto(rawPhoto, lang)[fmtId];
         canonicalFormats[rawPhoto.id] = esFmt;
         localizedFormats.push(uiFmt);
-        if (uiFmt.disabled && !disabled) {
+        if (uiFmt.disabled) {
           disabled = true;
-          disabledReason = uiFmt.disabledReason;
+          const locTitle = getLocalizedPhoto(rawPhoto, lang).title;
+          limitingWorks.push(locTitle);
+          if (!disabledReason && uiFmt.disabledReason) {
+            disabledReason = uiFmt.disabledReason;
+          }
         }
+      }
+      if (disabled && limitingWorks.length > 0 && disabledReason) {
+        const prefix =
+          lang === "en"
+            ? `Limited by ${limitingWorks.join(", ")}: `
+            : `Limitado por ${limitingWorks.join(", ")}: `;
+        disabledReason = `${prefix}${disabledReason}`;
       }
 
       const bundle = computeBundleSummary(
@@ -128,8 +141,16 @@ function CuratedWallSetCard({
   }, [photos, lang, isEn]);
 
   const activeFormat = formatOptions[selectedFormatId].disabled
-    ? formatOptions.galeria
+    ? !formatOptions.coleccion.disabled
+      ? formatOptions.coleccion
+      : !formatOptions.galeria.disabled
+      ? formatOptions.galeria
+      : formatOptions.estudio
     : formatOptions[selectedFormatId];
+
+  const displaySubtotal = convert(activeFormat.subtotalEur);
+  const displayNet = convert(activeFormat.netEur);
+  const displaySavings = Math.max(0, displaySubtotal - displayNet);
 
   const isAnySoldOut = photos.some((p) => getEditionAvailability(p).isSoldOut);
   const qualifiesFreeShipping =
@@ -434,7 +455,7 @@ function CuratedWallSetCard({
                         isSelected ? "text-[#DDD6C8]" : "text-[#6B665D]"
                       }`}
                     >
-                      {opt.compactDimensionsLabel}
+                      {opt.disabled ? t("No disp.", "N/A") : opt.compactDimensionsLabel}
                     </span>
                   </button>
                 );
@@ -460,16 +481,16 @@ function CuratedWallSetCard({
             <div>
               <div className="flex items-baseline gap-2">
                 <span className="font-serif text-3xl font-normal text-[#161614]">
-                  {formatFull(activeFormat.netEur)}
+                  {formatValue(displayNet, true)}
                 </span>
                 <span className="text-xs text-[#6B665D] line-through">
-                  {formatFull(activeFormat.subtotalEur)}
+                  {formatValue(displaySubtotal, true)}
                 </span>
               </div>
               <p className="mt-0.5 text-xs font-medium text-[#8C5A3C]">
                 {t(
-                  `Ahorras ${formatFull(activeFormat.discountEur)} (−${discountPct} % pack)`,
-                  `Save ${formatFull(activeFormat.discountEur)} (${discountPct}% bundle off)`
+                  `Ahorras ${formatValue(displaySavings, true)} (−${discountPct} % pack)`,
+                  `Save ${formatValue(displaySavings, true)} (${discountPct}% bundle off)`
                 )}
                 {currency !== "eur" ? ` · (€${activeFormat.netEur})` : ""}
               </p>

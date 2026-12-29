@@ -96,15 +96,15 @@ export default function LegalPageContent() {
               <p className="text-xs text-[#6B665D]">
                 {t(
                   "Consulta también nuestras ",
-                  "See full details on pricing, insured shipping, final-sale terms, and damage coverage in our "
+                  "See full details on pricing, insured shipping, 14-day withdrawal rights, 3-year legal warranty, and licensing in our "
                 )}
                 <Link
                   href="/condiciones"
                   className="font-medium text-[#161614] underline decoration-[#D5CDBA] underline-offset-4 hover:text-[#8C5A3C]"
                 >
                   {t(
-                    "Condiciones de Compra, Envíos y Garantía por Daños",
-                    "Purchasing, Shipping & Final-Sale Terms"
+                    "Condiciones de Compra, Envíos, Devoluciones y Garantía",
+                    "Purchasing, Shipping, Returns & Warranty Terms"
                   )}
                 </Link>
                 .
@@ -406,23 +406,23 @@ export default function LegalPageContent() {
                 <span>/</span>
                 <h2>
                   {t(
-                    "Condiciones de Compra, Envío, Venta Final y Licencias",
-                    "Purchasing, Shipping, Final-Sale & Licensing Terms"
+                    "Condiciones de Compra, Envío, Desistimiento, Garantía y Licencias",
+                    "Purchasing, Shipping, Returns, Warranty & Licensing Terms"
                   )}
                 </h2>
               </div>
               <p>
                 {t(
-                  "Consulta el detalle completo de producción bajo pedido, envío en tubo rígido, impuestos aplicables, ausencia de devoluciones por cambio de opinión (con excepción de reposición por daño en tránsito acreditado) y términos de licencia en la página específica de ",
-                  "Read the complete terms covering made-to-order Fine Art production, rigid tube shipping, applicable taxes, our final-sale policy (covered only for documented transit damage), and reproduction licenses on the dedicated "
+                  "Consulta el detalle completo de producción bajo pedido, envío en tubo rígido, impuestos aplicables, derecho de desistimiento de 14 días naturales (devolución a cargo del comprador), garantía legal de 3 años y términos de licencia en la página específica de ",
+                  "Read the complete terms covering made-to-order Fine Art production, rigid tube shipping, applicable taxes, 14-calendar-day withdrawal rights (buyer pays return shipping), 3-year legal warranty, and reproduction licenses on the dedicated "
                 )}
                 <Link
                   href="/condiciones"
                   className="font-medium text-[#161614] underline underline-offset-4 decoration-[#D5CDBA] hover:text-[#161614]"
                 >
                   {t(
-                    "Condiciones de Compra, Envío y Licencias →",
-                    "Shipping, Final-Sale & Licensing Terms →"
+                    "Condiciones de Compra, Envío, Devoluciones y Licencias →",
+                    "Shipping, Returns, Warranty & Licensing Terms →"
                   )}
                 </Link>
               </p>

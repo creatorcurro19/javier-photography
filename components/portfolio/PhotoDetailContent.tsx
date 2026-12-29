@@ -16,8 +16,13 @@ import { useCurrency } from "@/lib/currency";
 import { startExpressStripeCheckout } from "@/lib/express-checkout";
 import { useLanguage } from "@/lib/i18n";
 import { getLocalizedPhoto } from "@/lib/i18n-works";
-import { getEditionAvailability } from "@/lib/edition";
-import { FREE_INTL_SHIPPING_THRESHOLD_EUR, type PrintFormat } from "@/types/cart";
+import { formatEditionLabel, getEditionAvailability } from "@/lib/edition";
+import {
+  FREE_INTL_SHIPPING_THRESHOLD_EUR,
+  getFirstDisabledFormatReason,
+  getHighestEnabledFormatId,
+  type PrintFormat,
+} from "@/types/cart";
 import { CATEGORY_METADATA, type Photo, type PhotoCategory } from "@/types/photo";
 
 const CATEGORY_EDITORIAL_CONTEXT: Record<
@@ -121,18 +126,26 @@ export default function PhotoDetailContent({
       : categoryInfo.title
     : rawPhoto.category;
   const formats = getFormatsForPhoto(rawPhoto, lang);
-  const [selectedFormatId, setSelectedFormatId] = useState<PrintFormat["id"]>("estudio");
+  const [rawSelectedFormatId, setRawSelectedFormatId] = useState<PrintFormat["id"]>("estudio");
+  const selectedFormatId = formats[rawSelectedFormatId].disabled
+    ? getHighestEnabledFormatId(formats)
+    : rawSelectedFormatId;
+  const setSelectedFormatId = (id: PrintFormat["id"]) => {
+    if (formats[id].disabled) return;
+    setRawSelectedFormatId(id);
+  };
   const [quickAdded, setQuickAdded] = useState(false);
   const [quickCheckingOut, setQuickCheckingOut] = useState(false);
   const [quickBuyError, setQuickBuyError] = useState("");
 
   const selectedFormat = formats[selectedFormatId];
+  const disabledFormatReason = getFirstDisabledFormatReason(formats);
   const selectedPriceEur = selectedFormat.price;
   const qualifiesFreeIntl = selectedPriceEur >= FREE_INTL_SHIPPING_THRESHOLD_EUR;
   const edition = getEditionAvailability(rawPhoto);
 
   const handleQuickAddToBag = () => {
-    if (edition.isSoldOut) return;
+    if (edition.isSoldOut || selectedFormat.disabled) return;
     setQuickBuyError("");
     addToCart({
       photoId: rawPhoto.id,
@@ -151,7 +164,7 @@ export default function PhotoDetailContent({
   };
 
   const handleQuickBuyNow = async () => {
-    if (edition.isSoldOut) return;
+    if (edition.isSoldOut || selectedFormat.disabled) return;
     setQuickBuyError("");
     const cartItem = addToCart(
       {
@@ -236,15 +249,7 @@ export default function PhotoDetailContent({
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="text-xs font-medium text-[#8C5A3C]">
-                        {edition.isSoldOut
-                          ? t(
-                              `Edición agotada (${edition.total}/${edition.total})`,
-                              `Edition sold out (${edition.total}/${edition.total})`
-                            )
-                          : t(
-                              `Edición limitada · Quedan ${edition.remaining} de ${edition.total}`,
-                              `Limited edition · ${edition.remaining} of ${edition.total} left`
-                            )}
+                        {formatEditionLabel(edition, lang)}
                       </p>
                       {edition.isLowStock && (
                         <span className="border border-[#8C5A3C]/40 bg-[#8C5A3C]/10 px-1.5 py-0.5 text-[10px] font-medium text-[#8C5A3C]">
@@ -298,23 +303,23 @@ export default function PhotoDetailContent({
                           {shortLabel}
                         </span>
                         <span className="mt-0.5 font-serif text-lg font-normal whitespace-nowrap">
-                          {formatShort(fmt.price)}
+                          {fmt.disabled ? t("No disp.", "N/A") : formatShort(fmt.price)}
                         </span>
                         <span
                           className={`text-[10px] truncate ${
                             isSelected ? "text-[#B5AEA1]" : "text-[#6B665D]"
                           }`}
                         >
-                          {fmt.dimensions}
+                          {fmt.disabled ? t("Máx. superado", "Max exceeded") : fmt.dimensions}
                         </span>
                       </button>
                     );
                   })}
                 </div>
 
-                {formats.coleccion.disabled && formats.coleccion.disabledReason && (
+                {disabledFormatReason && (
                   <p className="text-xs leading-relaxed text-[#5E5A51]">
-                    {formats.coleccion.disabledReason}
+                    {disabledFormatReason}
                   </p>
                 )}
 

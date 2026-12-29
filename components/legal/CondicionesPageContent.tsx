@@ -112,7 +112,7 @@ export default function CondicionesPageContent() {
             {/* 2. Pago e Impuestos */}
             <section id="pago-impuestos" className="space-y-3 border-t border-[#DDD6C8] pt-10">
               <h2 className="text-xs font-medium uppercase tracking-[0.14em] text-[#8C5A3C]">
-                {t("02 / Pago, Divisas y Aduanas", "02 / Secure Payment, Currency & US Customs")}
+                {t("02 / Pago, Divisas, IGIC y Aduanas", "02 / Secure Payment, Currency, IGIC & Customs")}
               </h2>
               <p>
                 {t(
@@ -123,11 +123,11 @@ export default function CondicionesPageContent() {
               <ul className="list-disc space-y-1.5 pl-5 text-[#5E5A51]">
                 <li>
                   <strong className="font-semibold text-[#161614]">
-                    {t("Precio final en carrito, impuestos y aduanas:", "Transparent checkout total & customs:")}
+                    {t("IGIC, impuestos y aduanas (a cargo del comprador):", "Canary Islands IGIC, taxes & customs (paid by buyer):")}
                   </strong>{" "}
                   {t(
-                    "El precio mostrado para cada obra más el envío aplicable (gratis en Canarias y desde 220 € en todo el mundo) es el importe final cobrado en Stripe, sin recargos adicionales ocultos al pagar. Los envíos fuera de Canarias y la UE viajan asegurados y declarados como obra Fine Art (código HS 4911.91); si el país de destino aplicara aranceles o tasas locales de importación, corren a cargo del destinatario.",
-                    `Printed prices plus disclosed insured shipping (free on orders $${freeThresholdUsd} USD+) equal the exact final amount billed at checkout with zero added checkout fees. Orders shipping outside the EU travel tracked and insured from the Canary Islands declared as original Fine Art (HS 4911.91); any local destination import duties or state sales taxes remain the buyer's responsibility.`
+                    `El importe cobrado en Stripe (obra + envío aplicable, gratis en Canarias y desde ${FREE_INTL_SHIPPING_THRESHOLD_EUR} € en todo el mundo) no tiene recargos ocultos de la pasarela. El IGIC aplicable en entregas en Canarias corre a cargo del cliente. En los envíos que salen de Canarias hacia Península, Baleares, resto de la Unión Europea o terceros países, el pedido viaja asegurado y declarado como obra Fine Art (código HS 4911.91); cualquier IVA, arancel, tasa local de importación o gestión de despacho aduanero (DUA) en destino corre a cargo del destinatario.`,
+                    `The amount charged in Stripe (artwork + disclosed shipping, free on orders $${freeThresholdUsd} USD+) includes no hidden checkout fees. Any applicable Canary Islands IGIC is paid by the buyer. Orders shipping outside the Canary Islands (to Mainland Spain, Balearics, the EU, or worldwide) travel tracked and insured declared as original Fine Art (HS 4911.91); any destination VAT, import duties, local taxes, or customs clearance fees (DUA) remain the buyer's responsibility.`
                   )}
                 </li>
                 <li>
@@ -142,58 +142,97 @@ export default function CondicionesPageContent() {
               </ul>
             </section>
 
-            {/* 3. Política de No Devolución y Daños en Tránsito */}
-            <section id="desistimiento" className="space-y-3 border-t border-[#DDD6C8] pt-10">
+            {/* 3. Derecho de Desistimiento (14 días) y Garantía Legal (3 años) */}
+            <section id="desistimiento" className="space-y-4 border-t border-[#DDD6C8] pt-10">
               <h2 className="text-xs font-medium uppercase tracking-[0.14em] text-[#8C5A3C]">
                 {t(
-                  "03 / Obras Bajo Pedido: Sin Devoluciones y Garantía por Daños en Tránsito",
-                  "03 / Made-to-Order Final Sale & Verified Transit Damage Policy"
+                  "03 / Derecho de Desistimiento (14 días) y Garantía Legal de 3 Años",
+                  "03 / 14-Day Right of Withdrawal & 3-Year Legal Warranty"
                 )}
               </h2>
               <p>
                 {t(
-                  "Todas las copias de JARAL se imprimen, revisan y numeran expresamente bajo pedido tras recibir el pago; no mantenemos stock almacenado:",
-                  "Every JARAL print is individually produced, color-checked, and hand-numbered to order after checkout; we do not hold pre-printed stock:"
+                  "En JARAL puedes ejercer tu derecho legal de desistimiento sobre las láminas adquiridas online, sin necesidad de justificar tu decisión:",
+                  "At JARAL you can exercise your statutory right of withdrawal on prints purchased online without giving any reason:"
                 )}
               </p>
-              <ul className="list-disc space-y-1.5 pl-5 text-[#5E5A51]">
+              <ul className="list-disc space-y-2 pl-5 text-[#5E5A51]">
                 <li>
                   <strong className="font-semibold text-[#161614]">
                     {t(
-                      "Obras bajo pedido — no se admiten devoluciones ni cambios por opinión:",
-                      "Made-to-Order Editions — Final Sale (No Returns or Size Exchanges):"
+                      "Plazo de 14 días naturales desde la entrega:",
+                      "14 calendar days from delivery:"
                     )}
                   </strong>{" "}
                   {t(
-                    "Al producirse expresamente conforme a tu elección de obra, formato y papel y tratarse de tiradas limitadas numeradas (supuesto legal del Art. 103.c del Real Decreto Legislativo 1/2007), una vez iniciada la impresión no se aceptan devoluciones, reembolsos ni cambios por cambio de opinión o error de medida. Por favor verifica bien las dimensiones de la pared antes de comprar.",
-                    "Because each edition is custom-produced for your chosen photograph and size (Art. 103.c Spanish/EU Consumer Act & international final-sale policy), all sales are final once production begins. We do not accept returns, refunds, or exchanges for change of mind or sizing errors—please check wall measurements carefully before ordering."
+                    "Dispones de 14 días naturales desde el día en que tú o un tercero indicado por ti reciba la lámina para comunicarnos tu decisión de desistir del contrato.",
+                    "You have 14 calendar days from the day you (or a third party indicated by you) receive the print to notify us of your decision to withdraw."
                   )}
                 </li>
                 <li>
                   <strong className="font-semibold text-[#161614]">
                     {t(
-                      "Única excepción cubierta — daño físico grave en transporte o defecto de impresión:",
-                      "Strict Exception Covered — Verified Transit Damage or Print Defect:"
+                      "Gastos de devolución a cargo del comprador:",
+                      "Return shipping paid by the buyer:"
                     )}
                   </strong>{" "}
                   {t(
-                    `Solo sustituimos una copia sin coste si el pedido sufre un daño real durante el envío (tubo aplastado o roto que marque la imagen) o presenta un defecto grave de laboratorio. Para activarlo debes escribirnos en un plazo máximo de 48 horas desde la entrega a ${SITE_CONFIG.contactEmail} con tu referencia (JE-...) adjuntando fotografías nítidas tanto del embalaje/tubo exterior completo con su etiqueta de transporte como del daño en la lámina.`,
-                    `We replace a print strictly if the shipment sustains physical damage during transit (crushed or breached shipping tube affecting the image) or shows a verified print defect. You must notify ${SITE_CONFIG.contactEmail} within 48 hours of delivery quoting your order ID (JE-...) and enclosing clear photos of both the intact outer tube/shipping label and the affected print.`
+                    "El coste directo de devolución de la lámina (en un embalaje rígido equivalente que la proteja durante el transporte) corre a cargo del comprador. Esta condición se informa siempre antes de finalizar la compra.",
+                    "The direct cost of returning the print (in an equivalent rigid protective tube) is paid by the buyer. This is always disclosed before purchase."
                   )}
                 </li>
                 <li>
                   <strong className="font-semibold text-[#161614]">
                     {t(
-                      "Qué no cubre la reposición:",
-                      "What is not covered:"
+                      "Reembolso en 14 días como máximo (incluye envío estándar de ida):",
+                      "Refund within 14 days max (including standard outbound shipping):"
                     )}
                   </strong>{" "}
                   {t(
-                    "No se emiten reposiciones ni reembolsos sin prueba fotográfica del daño y del tubo dentro de las 48 horas posteriores a la entrega, ni por daños ocasionados al manipular o enmarcar la lámina fuera del tubo, ni por marcas leves en el margen blanco exterior pensado para quedar oculto bajo el marco o paspartú.",
-                    "No replacements or refunds are issued without photographic proof of both tube and artwork within 48 hours of delivery, for creasing or damage caused during local unrolling/framing, or for minor handling marks along the outer white border intended to sit under a mat or frame."
+                    "Te reembolsaremos todos los pagos recibidos por la obra, incluidos los gastos de envío estándar de ida (no se incluyen suplementos si elegiste una entrega más cara que la estándar), utilizando el mismo medio de pago en un plazo máximo de 14 días naturales desde que recibamos la lámina devuelta o la prueba fehaciente de su envío, lo que ocurra primero.",
+                    "We will refund all payments received for the print, including standard outbound shipping costs, using the same payment method within 14 calendar days maximum from receiving the returned print or proof of return shipment, whichever occurs first."
+                  )}
+                </li>
+                <li>
+                  <strong className="font-semibold text-[#161614]">
+                    {t(
+                      "Garantía legal de 3 años:",
+                      "3-year legal warranty:"
+                    )}
+                  </strong>{" "}
+                  {t(
+                    "Todas las láminas cuentan con la garantía legal de conformidad de 3 años desde la entrega frente a defectos de fabricación o impresión conforme a la normativa aplicable.",
+                    "All prints are covered by the statutory 3-year legal conformity warranty from delivery against manufacturing or printing defects."
+                  )}
+                </li>
+                <li>
+                  <strong className="font-semibold text-[#161614]">
+                    {t(
+                      "Daños en transporte (48 h como recomendación):",
+                      "Transit damage (48h recommendation only):"
+                    )}
+                  </strong>{" "}
+                  {t(
+                    `Si al abrir el envío observas un golpe en el tubo o daño en la lámina, te recomendamos avisarnos en las primeras 48 horas en ${SITE_CONFIG.contactEmail} adjuntando fotos del embalaje y de la lámina para agilizar la reposición o reclamación al transportista. Este plazo es únicamente una recomendación práctica y nunca un límite a tus derechos legales.`,
+                    `If you notice damage to the tube or print upon delivery, we recommend notifying ${SITE_CONFIG.contactEmail} within 48 hours with photos of the tube and print to speed up the carrier claim and replacement. This is strictly a practical recommendation and never limits your statutory rights.`
                   )}
                 </li>
               </ul>
+
+              <div className="pt-2 flex flex-wrap gap-3">
+                <Link
+                  href={href("/desistimiento")}
+                  className="inline-flex min-h-[44px] items-center bg-[#161614] px-6 py-3 text-xs font-medium text-[#FAF7F2] transition hover:bg-[#8C5A3C]"
+                >
+                  {t("Desistir del contrato aquí", "Withdraw from contract here")}
+                </Link>
+                <Link
+                  href={`${href("/desistimiento")}#formulario-modelo`}
+                  className="inline-flex min-h-[44px] items-center border border-[#D5CDBA] bg-[#FAF7F2] px-5 py-3 text-xs font-medium text-[#161614] transition hover:border-[#161614]"
+                >
+                  {t("Ver formulario modelo", "View model withdrawal form")}
+                </Link>
+              </div>
             </section>
 
             {/* 4. Términos de Licencia */}

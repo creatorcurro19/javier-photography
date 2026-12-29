@@ -10,7 +10,7 @@ export default function GalleryTrustStrip() {
     t("Papel algodón de museo", "Archival cotton paper"),
     t("Máximo 12 a 30 copias por foto", "Strictly 12 to 30 copies per photo"),
     t("Sin cristal, en tubo rígido", "Unframed, shipped in a rigid tube"),
-    t("Impresión bajo pedido · Sin devoluciones salvo daño en tránsito", "Printed to order · Final sale (covered only if damaged in transit)"),
+    t("14 días de desistimiento · Garantía legal de 3 años", "14-day withdrawal right · 3-year legal warranty"),
   ];
 
   return (

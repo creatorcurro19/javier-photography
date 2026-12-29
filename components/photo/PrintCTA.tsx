@@ -6,11 +6,16 @@ import { AndalusianCornerOrnaments } from "@/components/ui/AndalusianMotif";
 import { PAGOS_ACTIVOS } from "@/data/site-config";
 import type { Photo } from "@/types/photo";
 import { getFormatsForPhoto, addToCart } from "@/lib/cart";
-import { FREE_INTL_SHIPPING_THRESHOLD_EUR, type PrintFormat } from "@/types/cart";
+import {
+  FREE_INTL_SHIPPING_THRESHOLD_EUR,
+  getFirstDisabledFormatReason,
+  getHighestEnabledFormatId,
+  type PrintFormat,
+} from "@/types/cart";
 import { useLanguage } from "@/lib/i18n";
 import { getLocalizedPhoto } from "@/lib/i18n-works";
 import { useCurrency } from "@/lib/currency";
-import { getEditionAvailability } from "@/lib/edition";
+import { formatEditionLabel, getEditionAvailability } from "@/lib/edition";
 import { startExpressStripeCheckout } from "@/lib/express-checkout";
 import PrintWallPreview from "@/components/photo/PrintWallPreview";
 
@@ -31,8 +36,12 @@ export default function PrintCTA({
   const photo = getLocalizedPhoto(rawPhoto, lang);
   const formats = getFormatsForPhoto(rawPhoto, lang);
   const [internalFormatId, setInternalFormatId] = useState<PrintFormat["id"]>("estudio");
-  const selectedFormatId = controlledFormatId ?? internalFormatId;
+  const rawSelectedFormatId = controlledFormatId ?? internalFormatId;
+  const selectedFormatId = formats[rawSelectedFormatId].disabled
+    ? getHighestEnabledFormatId(formats)
+    : rawSelectedFormatId;
   const setSelectedFormatId = (id: PrintFormat["id"]) => {
+    if (formats[id].disabled) return;
     setInternalFormatId(id);
     onSelectFormat?.(id);
   };
@@ -41,11 +50,13 @@ export default function PrintCTA({
   const [buyError, setBuyError] = useState("");
 
   const currentFormat = formats[selectedFormatId];
+  const disabledFormatReason = getFirstDisabledFormatReason(formats);
   const unitPrice = currentFormat.price;
   const qualifiesFreeUs = unitPrice >= FREE_INTL_SHIPPING_THRESHOLD_EUR;
   const edition = getEditionAvailability(rawPhoto);
 
   const handleAddToCart = () => {
+    if (edition.isSoldOut || currentFormat.disabled) return;
     setBuyError("");
     addToCart({
       photoId: rawPhoto.id,
@@ -65,6 +76,7 @@ export default function PrintCTA({
   };
 
   const handleBuyDirectly = async () => {
+    if (edition.isSoldOut || currentFormat.disabled) return;
     setBuyError("");
     const cartItem = addToCart(
       {
@@ -216,14 +228,8 @@ export default function PrintCTA({
         <div>
           <p className="text-xs font-medium text-[#8C5A3C]">
             {edition.isSoldOut
-              ? t(
-                  `Edición agotada (${edition.total}/${edition.total})`,
-                  `Sold out edition (${edition.total}/${edition.total})`
-                )
-              : t(
-                  `Edición limitada · Quedan ${edition.remaining} de ${edition.total} · Papel algodón mate`,
-                  `Limited edition · ${edition.remaining} of ${edition.total} remaining · Matte archival cotton paper`
-                )}
+              ? formatEditionLabel(edition, lang)
+              : `${formatEditionLabel(edition, lang)} · ${t("Papel algodón mate", "Matte archival cotton paper")}`}
           </p>
           <h2
             id="print-heading"
@@ -289,27 +295,29 @@ export default function PrintCTA({
                   )}
                 </div>
                 <span className="mt-2 whitespace-nowrap font-serif text-2xl font-normal">
-                  {formatShort(fmt.price)}
-                  {currency !== "eur" && (
+                  {isDisabled ? t("No disponible", "Unavailable") : formatShort(fmt.price)}
+                  {!isDisabled && currency !== "eur" && (
                     <span className={`ml-1.5 text-xs ${isSelected ? "text-[#B5AEA1]" : "text-[#6B665D]"}`}>
                       {currency.toUpperCase()}
                     </span>
                   )}
                 </span>
                 <span className={`mt-1 text-[11px] ${isSelected ? "text-[#DDD6C8]" : "text-[#5E5A51]"}`}>
-                  {fmt.dimensions}
+                  {isDisabled ? t("Supera el formato máximo", "Exceeds max format") : fmt.dimensions}
                 </span>
-                <span className={`mt-0.5 text-[11px] ${isSelected ? "text-[#B5AEA1]" : "text-[#6B665D]"}`}>
-                  {fmt.imageDimensions}
-                </span>
+                {!isDisabled && (
+                  <span className={`mt-0.5 text-[11px] ${isSelected ? "text-[#B5AEA1]" : "text-[#6B665D]"}`}>
+                    {fmt.imageDimensions}
+                  </span>
+                )}
               </button>
             );
           })}
         </div>
 
-        {formats.coleccion.disabled && formats.coleccion.disabledReason && (
+        {disabledFormatReason && (
           <p className="border-l-2 border-[#8C5A3C]/50 pl-3.5 py-1 text-xs leading-relaxed text-[#5E5A51]">
-            {formats.coleccion.disabledReason}
+            {disabledFormatReason}
           </p>
         )}
 
@@ -407,7 +415,16 @@ export default function PrintCTA({
           {t("Ediciones limitadas numeradas en papel algodón mate", "Limited numbered editions on matte archival cotton paper")}
         </p>
         <p>
-          {t("Bajo pedido (sin devoluciones salvo daño acreditado en envío)", "Final sale · Replaced only if damaged in transit")}
+          {t(
+            "14 días para desistir (devolución a cargo del comprador) · Garantía legal de 3 años. ",
+            "14-day withdrawal right (buyer pays return shipping) · 3-year legal warranty. "
+          )}
+          <Link
+            href="/desistimiento"
+            className="underline decoration-[#D5CDBA] underline-offset-4 hover:text-[#161614]"
+          >
+            {t("Desistir aquí", "Withdraw here")}
+          </Link>
         </p>
         <p>
           {isEn

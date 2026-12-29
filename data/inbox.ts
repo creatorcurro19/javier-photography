@@ -1,4 +1,4 @@
-export type InboxType = "pedido" | "consulta" | "rally" | "licencia";
+export type InboxType = "pedido" | "consulta" | "rally" | "licencia" | "desistimiento";
 export type InboxStatus = "pendiente" | "pagado" | "atendido" | "enviado" | "archivado";
 
 export interface InboxItem {

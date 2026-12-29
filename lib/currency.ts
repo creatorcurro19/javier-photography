@@ -10,6 +10,7 @@ import {
   formatApproxUsd,
   formatApproxUsdRange,
   formatApproxUsdShort,
+  formatConvertedAmount,
   formatCurrencyAmount,
   formatCurrencyRange,
   formatUsd,
@@ -29,6 +30,7 @@ export {
   formatApproxUsd,
   formatApproxUsdRange,
   formatApproxUsdShort,
+  formatConvertedAmount,
   formatCurrencyAmount,
   formatCurrencyRange,
   formatUsd,
@@ -185,6 +187,8 @@ export function useCurrency(lang: SiteLang) {
     rates,
     setCurrency: setPreferredCurrency,
     convert: (eur: number) => convertEurAmount(eur, currency, rates),
+    formatValue: (converted: number, withCode = false) =>
+      formatConvertedAmount(converted, currency, withCode),
     format: (eur: number, withCode = false) =>
       formatCurrencyAmount(eur, currency, rates, withCode),
     formatShort: (eur: number) => formatCurrencyAmount(eur, currency, rates, false),

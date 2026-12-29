@@ -99,7 +99,6 @@ function normalizeItemsList(
       !photo ||
       !photo.prints ||
       !format ||
-      format.disabled ||
       !Number.isInteger(rawQty) ||
       rawQty < 1 ||
       rawQty > MAX_QTY_PER_ITEM
@@ -109,6 +108,14 @@ function normalizeItemsList(
         error: isEn
           ? "One of the selected works or print sizes is not available for direct checkout."
           : "Una de las obras o formatos seleccionados no está disponible para pedido directo.",
+      };
+    }
+    if (format.disabled) {
+      return {
+        ok: false,
+        error: isEn
+          ? `The "${format.name}" format is not available for "${photo.title}" (exceeds this artwork's maximum print format).`
+          : `El formato «${format.name}» no está disponible para «${photo.title}» (supera el formato máximo permitido para esta obra).`,
       };
     }
     const quantity = rawQty;

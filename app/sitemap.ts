@@ -176,6 +176,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly",
       priority: 0.3,
     }),
+    ...buildBilingualEntry("/desistimiento", {
+      lastModified: new Date("2026-12-29T12:00:00.000Z"),
+      changeFrequency: "yearly",
+      priority: 0.3,
+    }),
   ];
 
   // Solo incluir artículos publicados con contenido sustancial (evitar thin-content drafts)

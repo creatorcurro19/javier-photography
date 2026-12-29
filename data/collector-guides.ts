@@ -212,8 +212,8 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
       {
         qEs: "¿Hacen envíos asegurados a Estados Unidos y toda Europa?",
         qEn: "Do you ship insured to the United States and Europe?",
-        aEs: "Sí. Enviamos desde Canarias en tubo rígido de alta densidad (3–4 mm) con seguimiento y cobertura por daños acreditados en el transporte. Envío gratis en Canarias siempre y en pedidos desde 220 € (~240 USD) a todo el mundo.",
-        aEn: "Yes. Every print ships in a crush-proof 3–4 mm rigid tube with tracked air delivery (covered against verified transit damage reported with photos within 48 hours)—FREE worldwide on orders over €220 (~$240 USD).",
+        aEs: "Sí. Enviamos desde Canarias en tubo rígido de alta densidad (3–4 mm) con seguimiento y garantía legal de 3 años. Envío gratis en Canarias siempre y en pedidos desde 210 € (229 USD) a todo el mundo.",
+        aEn: "Yes. Every print ships in a crush-proof 3–4 mm rigid tube with tracked air delivery and a 3-year legal warranty—FREE worldwide on orders over €210 ($229 USD).",
       },
     ],
   },
@@ -410,8 +410,8 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
       {
         qEs: "¿Se puede devolver un regalo si no encaja en el espacio?",
         qEn: "Can a gifted print be returned if it doesn't fit the room?",
-        aEs: "No: cada lámina se imprime expresamente bajo pedido y es venta final sin devoluciones (únicamente reponemos la copia sin coste si sufre un daño acreditado durante el transporte en las primeras 48 horas). Si dudas entre obras o medidas, elige la Tarjeta Regalo para que la persona elija la suya.",
-        aEn: "No—each limited-edition print is produced individually to order and is final sale (replacement applies strictly to verified transit damage reported within 48 hours). Whenever you're unsure of room size or taste, choose the Digital Gift Card so they can pick their own print.",
+        aEs: "Sí: dispones de 14 días naturales desde la entrega para ejercer el derecho de desistimiento sin dar motivo (el coste de devolución corre a cargo del comprador y reembolsamos incluyendo el envío estándar de ida en un máximo de 14 días tras recibir la lámina o la prueba de envío). Si dudas entre obras o medidas, la Tarjeta Regalo permite elegir la lámina directamente.",
+        aEn: "Yes—you have 14 calendar days from delivery to withdraw without giving a reason (return shipping is paid by the buyer, and we refund your payment including standard outbound shipping within 14 days max after receiving the print or proof of return shipment). If you're unsure of room size or taste, the Digital Gift Card lets them pick their own print.",
       },
     ],
   },

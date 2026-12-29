@@ -102,7 +102,9 @@ function appendLineItems(
   items.forEach((item, index) => {
     const spec = BASE_PRINT_FORMATS[item.format.id];
     const localizedTitle =
-      checkoutLang === "en" ? WORKS_EN[item.slug]?.title || item.title : item.title;
+      checkoutLang === "en"
+        ? WORKS_EN[item.photoId]?.title || WORKS_EN[item.slug]?.title || item.title
+        : item.title;
     const formatLabel =
       checkoutLang === "en" ? spec?.nameEn || item.format.name : item.format.name;
     const dimsLabel = formatPaperDimensions(
@@ -118,7 +120,7 @@ function appendLineItems(
         ? " · Collector Set -15% Applied"
         : " · Pack Coleccionista -15% aplicado"
       : "";
-    const description = `${formatLabel} (${dimsLabel}) · ${finishLabel}${bundleNote}`;
+    const description = `${formatLabel} · ${dimsLabel} · ${finishLabel}${bundleNote}`;
     const baseMajor = convertEurAmount(item.unitPrice, currency, fxRates);
     const discountedCents = hasBundleDiscount
       ? Math.round(baseMajor * (1 - BUNDLE_DISCOUNT_RATE) * 100)
@@ -173,8 +175,8 @@ function appendJaralCheckoutBranding(
   params.append(
     "custom_text[submit][message]",
     isEn
-      ? "Limited edition on matte archival cotton paper · Printed to order (final sale; covered only for verified transit damage)."
-      : "Edición limitada en papel algodón mate · Impresión bajo pedido (sin devoluciones salvo daño acreditado en envío)."
+      ? "14-day withdrawal right from delivery (buyer pays return shipping; refund incl. standard outbound shipping within 14 days max) · 3-year legal warranty."
+      : "Derecho de desistimiento de 14 días naturales desde la entrega (envío de devolución a cargo del comprador; reembolso con envío estándar de ida en 14 días máx.) · Garantía legal de 3 años."
   );
 }
 
@@ -275,8 +277,13 @@ export async function POST(request: Request) {
 
       const itemsSummary = expressRes.items
         .map((it) => {
-          const title = isEn ? WORKS_EN[it.slug]?.title || it.title : it.title;
-          return `${it.quantity}× ${title} (${it.format.name})`;
+          const title = isEn
+            ? WORKS_EN[it.photoId]?.title || WORKS_EN[it.slug]?.title || it.title
+            : it.title;
+          const fmtName = isEn
+            ? BASE_PRINT_FORMATS[it.format.id]?.nameEn || it.format.name
+            : it.format.name;
+          return `${it.quantity}× ${title} (${fmtName})`;
         })
         .join(", ")
         .slice(0, 500);
@@ -416,7 +423,7 @@ export async function POST(request: Request) {
             ? "FREE Insured Air Shipping · US & Worldwide (Rigid Tube)"
             : "Envío Asegurado GRATIS · Canarias, Península, Europa y EE. UU.",
           isEn ? 19 : 10,
-          isEn ? 30 : 24
+          isEn ? 35 : 30
         );
       } else {
         const intlCents = toCents(computeShippingCost("internacional", expressRes.subtotal));
@@ -429,28 +436,28 @@ export async function POST(request: Request) {
             intlCents,
             "Insured Tracked Air Shipping · US & Worldwide (Rigid Tube)",
             19,
-            30
+            35
           );
           appendShippingOption(
             1,
             euCents,
             "Europe (EU) · Insured Rigid Tube",
             17,
-            24
+            30
           );
           appendShippingOption(
             2,
             spainCents,
             "Mainland Spain & Balearic Islands (Registered Tube)",
-            13,
-            20
+            14,
+            25
           );
           appendShippingOption(
             3,
             0,
             "Canary Islands (Free Rigid Tube Delivery)",
             10,
-            16
+            17
           );
         } else {
           appendShippingOption(
@@ -458,28 +465,28 @@ export async function POST(request: Request) {
             0,
             "Tenerife e Islas Canarias (Envío Gratis Asegurado)",
             10,
-            16
+            17
           );
           appendShippingOption(
             1,
             spainCents,
             "España Peninsular y Baleares (Tubo Rígido Asegurado)",
-            13,
-            20
+            14,
+            25
           );
           appendShippingOption(
             2,
             euCents,
             "Europa UE (Tubo Rígido Asegurado)",
             17,
-            24
+            30
           );
           appendShippingOption(
             3,
             intlCents,
             "EE. UU. y Resto del Mundo (Envío Aéreo Asegurado)",
             19,
-            30
+            35
           );
         }
       }
@@ -545,8 +552,13 @@ export async function POST(request: Request) {
 
     const itemsSummary = order.items
       .map((it) => {
-        const title = isEn ? WORKS_EN[it.slug]?.title || it.title : it.title;
-        return `${it.quantity}× ${title} (${it.format.name})`;
+        const title = isEn
+          ? WORKS_EN[it.photoId]?.title || WORKS_EN[it.slug]?.title || it.title
+          : it.title;
+        const fmtName = isEn
+          ? BASE_PRINT_FORMATS[it.format.id]?.nameEn || it.format.name
+          : it.format.name;
+        return `${it.quantity}× ${title} (${fmtName})`;
       })
       .join(", ")
       .slice(0, 500);
@@ -654,7 +666,7 @@ export async function POST(request: Request) {
         `line_items[${shippingIdx}][price_data][product_data][description]`,
         zoneInfo?.deliveryDays ||
           (isEn
-            ? "Tracked insured delivery in high-density rigid cylindrical tube (12–20 business days to US)"
+            ? "Tracked insured delivery in high-density rigid cylindrical tube (12–25 business days indicative to US)"
             : "Entrega certificada en tubo rígido cilíndrico de alta densidad")
       );
     }

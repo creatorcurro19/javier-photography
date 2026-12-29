@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CondicionesPageContent from "@/components/legal/CondicionesPageContent";
+import DesistimientoPageContent from "@/components/legal/DesistimientoPageContent";
 import LegalPageContent from "@/components/legal/LegalPageContent";
 import JsonLd from "@/components/seo/JsonLd";
 import type { SiteLang } from "@/lib/i18n-helpers";
@@ -11,14 +12,53 @@ export function getCondicionesMetadata(lang: SiteLang): Metadata {
     lang,
     title:
       lang === "en"
-        ? "Shipping, Final Sale & Licensing | JARAL"
-        : "Condiciones de Compra y Licencias | JARAL",
+        ? "Shipping, 14-Day Returns & Licensing | JARAL"
+        : "Condiciones, Devoluciones y Garantía | JARAL",
     description:
       lang === "en"
-        ? "Terms for made-to-order cotton prints: rigid tube shipping worldwide, final-sale policy (covered for verified transit damage), taxes, and licensing."
-        : "Condiciones de venta de láminas impresas bajo pedido en tubo rígido: envío, política de no devolución salvo daño acreditado en tránsito y licencias.",
+        ? "Terms for Fine Art cotton prints: shipping, 14-day right of withdrawal (buyer pays return shipping), 3-year legal warranty, and licensing."
+        : "Condiciones de venta de láminas Fine Art: envíos, 14 días de desistimiento (devolución a cargo del comprador), garantía legal de 3 años y licencias.",
     path: "/condiciones",
   });
+}
+
+export function getDesistimientoMetadata(lang: SiteLang): Metadata {
+  return buildPageMetadata({
+    lang,
+    title:
+      lang === "en"
+        ? "Right of Withdrawal (14 Days) | JARAL"
+        : "Desistimiento (14 días naturales) | JARAL",
+    description:
+      lang === "en"
+        ? "Exercise your 14-calendar-day right of withdrawal online, receive a timestamped acknowledgment, and view the official EU model withdrawal form."
+        : "Ejerce tu derecho de desistimiento en 14 días naturales, recibe acuse de recibo con fecha y hora y consulta el formulario modelo oficial.",
+    path: "/desistimiento",
+  });
+}
+
+export function DesistimientoView({ lang }: { lang: SiteLang }) {
+  return (
+    <>
+      <JsonLd
+        data={generateBreadcrumbSchema(
+          [
+            { name: lang === "en" ? "Home" : "Inicio", path: "/" },
+            {
+              name: lang === "en" ? "Terms & Conditions" : "Condiciones de Compra",
+              path: "/condiciones",
+            },
+            {
+              name: lang === "en" ? "Right of Withdrawal" : "Desistimiento",
+              path: "/desistimiento",
+            },
+          ],
+          lang
+        )}
+      />
+      <DesistimientoPageContent />
+    </>
+  );
 }
 
 export function CondicionesView({ lang }: { lang: SiteLang }) {

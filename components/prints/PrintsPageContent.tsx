@@ -7,6 +7,7 @@ import CollectorSignup from "@/components/ui/CollectorSignup";
 import CuratedWallSetsSection from "@/components/prints/CuratedWallSetsSection";
 import DirectPrintsCatalog from "@/components/prints/DirectPrintsCatalog";
 import PaymentFeedback from "@/components/prints/PaymentFeedback";
+import RealPrintSection from "@/components/prints/RealPrintSection";
 import { getPlazos } from "@/data/plazos";
 import {
   BASE_PRINT_FORMATS,
@@ -65,7 +66,7 @@ export default function PrintsPageContent({
             </h1>
             <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-[#5E5A51] font-light">
               {isEn
-                ? "Pick a photograph and size. Each print is made to order in 7–10 business days and ships unframed in a tough protective tube (12–20 days to the US). Take two or more and 15% comes off automatically in your bag."
+                ? "Pick a photograph and size. Each print is made to order in 7–10 business days and ships unframed in a tough protective tube (indicative 10–20 days Europe / 12–25 days US, incl. customs buffer). Take two or more and 15% comes off automatically in your bag."
                 : "Elige foto y tamaño. Se imprimen de una en una cuando haces el pedido y salen en tubo duro, sin marco. Si compras dos o más, el 15 % baja solo en la cesta."}
             </p>
           </div>
@@ -101,11 +102,14 @@ export default function PrintsPageContent({
           </span>
           <span className="hidden sm:inline text-[#CBC3B5]" aria-hidden="true">·</span>
           <span>
-            {t("Impresión bajo pedido · Sin devoluciones", "Made to order · Final sale")}
+            {t(
+              "14 días de desistimiento (devolución a cargo del comprador)",
+              "14-day withdrawal right (buyer pays return shipping)"
+            )}
           </span>
           <span className="hidden sm:inline text-[#CBC3B5]" aria-hidden="true">·</span>
           <span>
-            {t("Reposición solo si llega dañada en transporte", "Replaced only if damaged in transit")}
+            {t("Garantía legal de 3 años", "3-year legal warranty")}
           </span>
         </div>
 
@@ -219,6 +223,8 @@ export default function PrintsPageContent({
         )}
 
         <CuratedWallSetsSection allPhotos={printable} />
+
+        <RealPrintSection />
 
         <DirectPrintsCatalog allPhotos={printable} />
 
