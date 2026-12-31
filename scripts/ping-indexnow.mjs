@@ -66,6 +66,14 @@ function buildAllUrls() {
     if (w.slug) addLocalizedPair(urls, `/portfolio/${w.slug}`);
   }
 
+  const guidesPath = path.join(process.cwd(), "data", "collector-guides.ts");
+  if (fs.existsSync(guidesPath)) {
+    const gSrc = fs.readFileSync(guidesPath, "utf8");
+    for (const m of gSrc.matchAll(/\bslug:\s*"([^"]+)"/g)) {
+      addLocalizedPair(urls, `/guias/${m[1]}`);
+    }
+  }
+
   return Array.from(urls);
 }
 

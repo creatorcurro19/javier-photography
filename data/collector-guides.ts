@@ -486,6 +486,83 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
       },
     ],
   },
+  {
+    slug: "laminas-rallye-isla-tenerife-historico",
+    badgeEs: "Motorsport · Tenerife · Ediciones Numeradas",
+    badgeEn: "Historic Rally · Tenerife · Numbered Editions",
+    titleEs: "Láminas del 52º Rallye Orvecame Isla Tenerife Histórico",
+    titleEn: "Prints from the 52nd Rallye Orvecame Isla Tenerife Histórico",
+    seoTitleEs: "Láminas Rallye Isla Tenerife Histórico · Vértice y Asistencia | JARAL",
+    seoTitleEn: "Historic Rally Tenerife Fine Art Prints · Action & Paddock | JARAL",
+    seoDescriptionEs:
+      "Fotografías numeradas del tramo de El Tanque y asistencia del 52º Rallye Orvecame Isla Tenerife Histórico: clásicos al vértice, BMW E30, Golf MK1 y A112 Abarth.",
+    seoDescriptionEn:
+      "Numbered archival prints from El Tanque stage and service park at the 52nd Rallye Orvecame Isla Tenerife Histórico: cornering classics, BMW E30, Golf MK1, and A112 Abarth.",
+    introEs:
+      "Clásicos atacando el vértice a tres ruedas en el tramo de El Tanque, humo de neumático al salir de horquilla y calma mecánica en el parque de asistencia. Todas las láminas de la serie del 52º Rallye Orvecame Isla Tenerife Histórico se imprimen bajo pedido en papel algodón mate, sin brillos ni cristal roto.",
+    introEn:
+      "Classic rally cars lifting an inside wheel through El Tanque's hairpins, tire smoke off the apex, and quiet mechanical focus inside the service park. Every print from the 52nd Rallye Orvecame Isla Tenerife Histórico is made to order on matte archival cotton paper and shipped unframed in a rigid tube.",
+    coverImage: "/images/portfolio/coches-rally/clasico-a-tres-ruedas.jpg",
+    filter: {
+      category: "coches-rally",
+      preferredSlugs: [
+        "clasico-a-tres-ruedas",
+        "cruzada-sobre-el-asfalto",
+        "rueda-en-el-aire",
+        "apoyo-del-autobianchi-a112",
+        "trazada-del-golf-mk1",
+        "frontal-clasico-bmw-e30",
+        "leyenda-con-librea-martini",
+        "optica-clasica-en-el-box",
+      ],
+    },
+    tips: [
+      {
+        titleEs: "Qué tamaño funciona en despacho, salón o garaje",
+        titleEn: "Choosing the Right Size for Office, Living Room, or Garage",
+        bodyEs:
+          "Para un rincón junto al escritorio o regalo a un piloto, el formato Estudio (30 × 45 cm; 32 × 40 cm en el frontal del BMW E30) encaja fácil. Sobre un aparador o pared de garaje/salón, Galería (50 × 70 cm) o Gran Colección (70 × 100 cm) dejan leer bien el apoyo, el dorsal y el asfalto.",
+        bodyEn:
+          "For a desk corner or driver gift, Studio (30 × 45 cm; 32 × 40 cm on the BMW E30 front portrait) fits cleanly. Above a sideboard, garage bench, or living-room wall, Gallery (50 × 70 cm) or Grand Collection (70 × 100 cm) gives apex detail and asphalt texture room to breathe.",
+      },
+      {
+        titleEs: "Acción en tramo + detalle de asistencia (−15 % en díptico)",
+        titleEn: "Stage Action + Service Park Pairing (−15% Bundle)",
+        bodyEs:
+          "Combinar una cruzada o apoyo al vértice («Al Límite del Vértice», «Humo y Asfalto» o «Despegue en la Rasante» a 600mm) con una toma de parque cerrado («El Ritual de las Manos» o «Últimas Notas») cuenta el rally entero y aplica un 15 % automático al llevar 2 o más láminas.",
+        bodyEn:
+          "Pairing hard stage action ('On the Apex Limit', 'Smoke & Asphalt', or the 600mm 'Airborne Crest') with service-park quietness ('The Hand Ritual' or 'Final Pacenotes') tells the full weekend story and automatically unlocks 15% off on 2+ prints.",
+      },
+      {
+        titleEs: "Papel mate sin reflejos y marco negro o aluminio",
+        titleEn: "Glare-Free Matte Cotton Paper & Slim Black Framing",
+        bodyEs:
+          "El papel algodón mate mantiene limpios los negros de los neumáticos, los faros ámbar del BMW E30 y la carrocería sin reflejos de ventana. Queda especialmente sólido en marco negro mate fino (con paspartú blanco roto si quieres aire de galería).",
+        bodyEn:
+          "Matte cotton paper holds deep tire blacks, warm BMW E30 amber lamps, and painted bodywork without harsh glare. A slim matte-black frame works cleanly, with an optional off-white mat for a gallery finish.",
+      },
+    ],
+    faqs: [
+      {
+        qEs: "¿Todas las obras de rally permiten llegar hasta Gran Colección (70 × 100 cm)?",
+        qEn: "Are all historic rally prints available up to Grand Collection size?",
+        aEs: "Sí. Las 16 láminas del 52º Rallye Orvecame Isla Tenerife Histórico están pensadas para formato máximo Colección (70 × 100 cm en las horizontales 3:2, 70 × 88 cm en el BMW E30 y 60 × 90 cm en las verticales).",
+        aEn: "Yes. All 16 prints from the 52nd Rallye Orvecame Isla Tenerife Histórico support up to Grand Collection (70 × 100 cm on 3:2 horizontals, 70 × 88 cm on the BMW E30, and 60 × 90 cm on verticals).",
+      },
+      {
+        qEs: "¿Cuánto cuesta el envío y cómo funcionan las devoluciones?",
+        qEn: "What are the shipping rates and return terms?",
+        aEs: "Envío incluido en tubo rígido para Canarias; Península y Baleares 18 € (gratis desde 210 €); Europa e internacional 29 € (gratis desde 210 € / $229 USD). Tienes 14 días naturales de desistimiento (devolución a cargo del comprador) y garantía legal de 3 años.",
+        aEn: "Insured rigid-tube shipping is included in the Canary Islands; mainland Spain & Balearics €18 (free from €210); Europe & international €29 (free from €210 / $229 USD). You have a 14-day withdrawal right (buyer pays return shipping) and a 3-year legal warranty.",
+      },
+      {
+        qEs: "¿Buscas otro dorsal o un coche concreto de esa edición?",
+        qEn: "Looking for a specific car number or crew from that rally?",
+        aEs: "Escríbenos desde /contact indicando el dorsal, el modelo o el tramo de El Tanque y reviso si tengo fotos sin publicar en mi archivo.",
+        aEn: "Write to us via /contact with the car number, model, or El Tanque stage reference and I will check my unpublished archive.",
+      },
+    ],
+  },
 ];
 
 export function getCollectorGuideBySlug(slug: string): CollectorGuide | undefined {
