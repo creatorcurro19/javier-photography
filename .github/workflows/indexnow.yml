@@ -1,0 +1,34 @@
+name: Notify Bing IndexNow
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/works.ts"
+      - "data/works-en.ts"
+      - "data/cuaderno.ts"
+      - "data/collector-guides.ts"
+      - "data/curated-sets.ts"
+      - "data/service-landings.ts"
+      - "data/service-landings-en.ts"
+      - "components/legal/**"
+      - "components/contact/**"
+  workflow_dispatch:
+
+jobs:
+  ping-indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Wait for Vercel deployment to propagate
+        run: sleep 300
+
+      - name: Ping IndexNow (Bing / Copilot)
+        run: node scripts/ping-indexnow.mjs
