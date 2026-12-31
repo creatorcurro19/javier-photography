@@ -930,7 +930,7 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     description:
       "Low sun drops behind high crests and grazes fine sand ripples, dressing the desert in antique gold.",
     story:
-      "At 60mm (f/6.3 · 1/500s · ISO 320) in late Sahara sun, low golden haze washes across the ridges and reveals soft footprints etched in the sand.",
+      "At 60mm (f/6.3 · 1/1600s · ISO 320) in late Sahara sun, low golden haze washes across the ridges and reveals soft footprints etched in the sand.",
   },
   "pd-16": {
     title: "Halo of the Full Moon",
@@ -1267,5 +1267,61 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
       "Balanced on a sunlit leaf rib, velvety black wings open into pale striated tails against soft chartreuse foliage.",
     story:
       "Handheld without flash in a Tenerife butterfly house at 95mm (f/8.0 · 1/100s · ISO 6400), stopping down to f/8 to hold crisp wing-scale dusting alongside the coiled proboscis.",
+  },
+  "au-14": {
+    title: "Candelaria Bell Tower",
+    alt: "White bell tower of the Basilica of Our Lady of Candelaria in Tenerife with dark wooden balconies, carved stone finials, and a warm late-afternoon sky",
+    description:
+      "The white bell tower of the Basilica of Candelaria lifts its carved wooden balconies and stone crosses against the warm gradient of late afternoon.",
+    story:
+      "Shot at 29mm (f/4.5 · 1/160s · ISO 100) from the plaza in Candelaria in December, framing the stone finials, terracotta eaves, and carved rosette crosses.",
+  },
+  "pd-24": {
+    title: "Gold & Granite Gorge",
+    alt: "Clear mountain stream stepping down lichen-covered granite boulders beneath sunlit green trees in La Vera, Cáceres",
+    description:
+      "Water steps down lichen-dusted granite boulders as late-afternoon sun lights the riverbank canopy above the gorge.",
+    story:
+      "Composed vertically at 35mm (f/8.0 · 1/800s · ISO 2500) in late August in La Vera, freezing the cascade across dark boulders and green foliage.",
+  },
+  "pd-25": {
+    title: "Granite Pothole",
+    alt: "Circular pothole carved into dark granite reflecting the sky above silky long-exposure cascades in a La Vera gorge, Cáceres",
+    description:
+      "Centuries of current carved a circular basin into dark granite, holding a quiet mirror of sky directly above the rushing foam.",
+    story:
+      "Shot at 18mm with a 1/4s shutter (f/8.0 · ISO 125) late in the afternoon in La Vera, softening the falling stream while keeping the sculpted rock sharp.",
+  },
+  "vc-52": {
+    title: "Three Clay Jars of Peppers",
+    alt: "Three clustered terracotta jars on a granite wall overflowing with bright red peppers beneath a vine trellis in Villanueva de la Vera, Cáceres",
+    description:
+      "Three terracotta jars rest on a weathered granite wall, brimming with red peppers beneath the shade of a backyard vine trellis.",
+    story:
+      "Captured at 18mm (f/8.0 · 1/1250s · ISO 2000) in early September in Villanueva de la Vera, where warm clay and bright peppers mark the close of summer.",
+  },
+  "vc-53": {
+    title: "Shelter in the Sunbeam",
+    alt: "Two ginger tabby cats tucked together inside a sharp diagonal shaft of sunlight against a shadowed earth slope",
+    description:
+      "A small ginger kitten closes its eyes behind an older tabby, both resting quietly inside the last diagonal band of afternoon sun.",
+    story:
+      "Photographed at 150mm (f/8.0 · 1/640s · ISO 500), letting the angled shaft of light separate warm orange fur from the pale floor and shaded slope behind.",
+  },
+  "fn-51": {
+    title: "Against the Breaking Wave",
+    alt: "Red-legged Sally Lightfoot crab gripping an algae-covered volcanic rock as a white Atlantic wave bursts behind it in Bocacangrejo, Tenerife",
+    description:
+      "Red legs anchor the rock crab onto algae-coated volcanic basalt in the exact split second a white wave breaks behind it.",
+    story:
+      "Shot at 150mm and 1/1600s (f/9.0 · ISO 640) along the coast of Bocacangrejo, freezing flying spray around the speckled carapace.",
+  },
+  "fn-52": {
+    title: "Wren on Mossy Branch",
+    alt: "Eurasian wren with upright tail perched on a mossy branch against soft green ferns and autumn leaf litter at 600mm in Puerto de la Cruz, Tenerife",
+    description:
+      "Tail cocked straight up, a Eurasian wren pauses briefly on a mossy branch before disappearing back into the ferns.",
+    story:
+      "Photographed at 600mm (f/6.3 · 1/2000s · ISO 6400) in shaded woodland, letting ferns and fallen leaves dissolve into soft bokeh behind the brown plumage.",
   },
 };

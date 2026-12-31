@@ -490,7 +490,14 @@ export default function DesistimientoPageContent() {
             <div className="border border-dashed border-[#B5AEA1] bg-[#FAF7F2] p-6 text-xs leading-relaxed text-[#161614] space-y-2.5">
               <p>
                 <strong>{t("A la atención de:", "To:")}</strong> Javier Espinosa Martínez (JARAL) ·
-                Puerto de la Cruz, 38400, Santa Cruz de Tenerife, {t("España", "Spain")} ·{" "}
+                Cruz Roja 2, 38400 Puerto de la Cruz, Santa Cruz de Tenerife, {t("España", "Spain")} ·{" "}
+                <a
+                  href="tel:+34680285548"
+                  className="underline decoration-[#D5CDBA] underline-offset-4 hover:text-[#8C5A3C]"
+                >
+                  +34 680 285 548
+                </a>{" "}
+                ·{" "}
                 <a
                   href={`mailto:${SITE_CONFIG.contactEmail}`}
                   className="underline decoration-[#D5CDBA] underline-offset-4 hover:text-[#8C5A3C]"
@@ -499,8 +506,8 @@ export default function DesistimientoPageContent() {
                 </a>
                 <span className="block text-[11px] text-[#6B665D]">
                   {t(
-                    "(Escríbenos antes de enviar el paquete para recibir la dirección postal exacta de entrega de devoluciones.)",
-                    "(Please email us before posting the return tube to receive the exact return delivery street address.)"
+                    "(Avísanos por correo antes de enviar el tubo para confirmar la recepción y agilizar la inspección.)",
+                    "(Please email us before posting the return tube so we can track receipt and speed up inspection.)"
                   )}
                 </span>
               </p>

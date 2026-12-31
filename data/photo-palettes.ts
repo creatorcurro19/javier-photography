@@ -493,5 +493,29 @@ export const PHOTO_COLOR_PALETTES: Record<string, PhotoColorTone[]> = {
   ],
   "mariposa-negra-cola-golondrina": [
     "warm"
+  ],
+  "basilica-de-la-candelaria-tenerife": [
+    "light"
+  ],
+  "garganta-y-granito-la-vera": [
+    "warm"
+  ],
+  "poza-de-granito-la-vera": [
+    "blue"
+  ],
+  "tinajas-de-pimientos-villanueva": [
+    "warm",
+    "green"
+  ],
+  "dos-gatos-naranjas-al-sol": [
+    "warm",
+    "dark"
+  ],
+  "cangrejo-moro-entre-olas": [
+    "blue"
+  ],
+  "chochin-en-rama-con-musgo": [
+    "warm",
+    "green"
   ]
 };

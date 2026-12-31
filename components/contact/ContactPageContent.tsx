@@ -19,10 +19,16 @@ export default function ContactPageContent() {
       note: `${t("Atención directa por el autor", "Direct author response")} · ${plazos.respuesta}`,
     },
     {
+      label: t("Teléfono de Atención al Cliente", "Customer Service Phone"),
+      value: "+34 680 285 548",
+      href: "tel:+34680285548",
+      note: t("Contacto directo · España / Islas Canarias", "Direct contact · Spain / Canary Islands"),
+    },
+    {
       label: t("Estudio y Despacho de Envíos", "Studio Base & Dispatch"),
       value: t(
-        "Puerto de la Cruz, 38400 · Tenerife (España)",
-        "Puerto de la Cruz, 38400 · Tenerife (Canary Islands, Spain)"
+        "Cruz Roja 2, 38400 Puerto de la Cruz · Tenerife (España)",
+        "Cruz Roja 2, 38400 Puerto de la Cruz · Tenerife (Canary Islands, Spain)"
       ),
       note: t(
         "Titular: Javier Espinosa Martínez · Ediciones producidas bajo pedido y enviadas en tubo rígido asegurado",

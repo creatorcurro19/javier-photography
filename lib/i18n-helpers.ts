@@ -106,6 +106,9 @@ const LOCATION_EN: Record<string, string> = {
   "Garganta de la Sierra de Gredos": "Sierra de Gredos Gorge",
   "Dehesa Ibérica, Extremadura": "Iberian Dehesa, Extremadura",
   "Villanueva de la Vera, Cáceres": "Villanueva de la Vera, Cáceres",
+  "Comarca de La Vera, Cáceres": "La Vera Region, Cáceres",
+  "Basílica de Nuestra Señora de la Candelaria, Candelaria, Tenerife":
+    "Basilica of Our Lady of Candelaria, Candelaria, Tenerife",
   "Madrasa de Marrakech": "Marrakech Madrasa",
   "Monte Mediterráneo": "Mediterranean Scrubland",
   "Zoco de Marrakech": "Marrakech Souk",
@@ -120,6 +123,10 @@ const LOCATION_EN: Record<string, string> = {
   "Costa Volcánica, Tenerife": "Volcanic Coast, Tenerife",
   "Encinar Ibérico": "Iberian Holm Oak Woodland",
   "Puerto de la Cruz, Tenerife": "Puerto de la Cruz, Tenerife",
+  "Bocacangrejo, Tenerife": "Bocacangrejo, Tenerife",
+  "Bocacangrejo, Tenerife, Islas Canarias": "Bocacangrejo, Tenerife, Canary Islands",
+  "Puerto de la Cruz, Tenerife, Islas Canarias":
+    "Puerto de la Cruz, Tenerife, Canary Islands",
   // realLocation / lugar / evento
   "Tenerife, Islas Canarias (medianías y zonas arboladas)":
     "Tenerife, Canary Islands (midlands & wooded areas)",
@@ -150,6 +157,8 @@ const LOCATION_EN: Record<string, string> = {
   Tenerife: "Tenerife",
   "52º Rallye Orvecame Isla Tenerife Histórico":
     "52nd Rallye Orvecame Isla Tenerife Histórico",
+  "Mariposario en Tenerife, Islas Canarias (recinto botánico cubierto)":
+    "Butterfly house in Tenerife, Canary Islands (covered botanical enclosure)",
 };
 
 export function translateLocation(loc: string | undefined, lang: SiteLang): string | undefined {
@@ -204,7 +213,7 @@ export function translateMaxFormatReason(
   }
 
   m = reason.match(
-    /^Archivo máster (?:vertical |horizontal )?de ([\d,]+ MP) \((?:([^,)]+),\s*)?ISO (\d+)\):\s*formato máximo recomendado Galería \(([^)]+)\).*$/i
+    /^Archivo máster (?:vertical |horizontal )?de ([\d,]+ MP) \((?:([^,)]+),\s*)?ISO (\d+)\)(?: con reducción de ruido AI)?:\s*formato máximo recomendado Galería \(([^)]+)\).*$/i
   );
   if (m) {
     const orientation = /vertical/i.test(reason)
@@ -213,7 +222,8 @@ export function translateMaxFormatReason(
       ? "horizontal "
       : "";
     const pxPart = m[2] ? `${m[2]}, ` : "";
-    return `${m[1].replace(",", ".")} ${orientation}master file (${pxPart}ISO ${m[3]}): maximum recommended format is Gallery (${dimsWithInches(m[4])}) to preserve crisp detail and clean texture.`;
+    const aiNote = reason.includes("con reducción de ruido AI") ? " with AI noise reduction" : "";
+    return `${m[1].replace(",", ".")} ${orientation}master file${aiNote} (${pxPart}ISO ${m[3]}): maximum recommended format is Gallery (${dimsWithInches(m[4])}) to preserve crisp detail and clean texture.`;
   }
 
   m = reason.match(

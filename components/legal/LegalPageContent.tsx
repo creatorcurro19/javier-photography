@@ -79,8 +79,8 @@ export default function LegalPageContent() {
                   </span>
                   <span className="mt-1 block font-medium text-[#161614]">
                     {t(
-                      "Puerto de la Cruz, 38400 (Santa Cruz de Tenerife, Islas Canarias, España)",
-                      "Puerto de la Cruz, 38400 (Santa Cruz de Tenerife, Canary Islands, Spain)"
+                      "Cruz Roja 2, 38400 Puerto de la Cruz (Santa Cruz de Tenerife, Islas Canarias, España)",
+                      "Cruz Roja 2, 38400 Puerto de la Cruz (Santa Cruz de Tenerife, Canary Islands, Spain)"
                     )}
                   </span>
                 </div>
@@ -91,6 +91,17 @@ export default function LegalPageContent() {
                   <span className="mt-1 block font-medium text-[#161614]">
                     {SITE_CONFIG.contactEmail}
                   </span>
+                </div>
+                <div>
+                  <span className="block text-[10px] font-medium uppercase tracking-[0.1em] text-[#6B665D]">
+                    {t("Teléfono de Atención al Cliente", "Customer Service Phone")}
+                  </span>
+                  <a
+                    href="tel:+34680285548"
+                    className="mt-1 block font-medium text-[#161614] underline decoration-[#D5CDBA] underline-offset-4 hover:text-[#8C5A3C]"
+                  >
+                    +34 680 285 548
+                  </a>
                 </div>
               </div>
               <p className="text-xs text-[#6B665D]">
