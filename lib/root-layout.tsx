@@ -55,6 +55,9 @@ export function buildRootMetadata(lang: SiteLang): Metadata {
       google:
         process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
         "mlxi0QGeNLmXxCnVUMclZhd9jt85PqqVvK9TFIkEDgo",
+      other: {
+        "msvalidate.01": "6D95073E0A5E5355D11C7BCFD0C054DF",
+      },
     },
 
     title: {
