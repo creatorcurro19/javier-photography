@@ -158,11 +158,11 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
   },
   "fn-05": {
     title: "Wardens of the Cliff",
-    alt: "Pair of griffon vultures watching over the canyon from a limestone crag in Monfragüe",
+    alt: "Pair of griffon vultures watching over the canyon from a limestone crag in Despeñaperros",
     description:
       "Two winged silhouettes keep watch along the limestone edge where the cliff drops into wind and open air.",
     story:
-      "From the vantage overlooking Monfragüe’s limestone crag, 150mm (f/6.3 · 1/800s) kept the steep rock face and canyon drop framing both griffon vultures.",
+      "From the vantage overlooking Despeñaperros’s limestone crag, 150mm (f/6.3 · 1/800s) kept the steep rock face and canyon drop framing both griffon vultures.",
   },
   "fn-06": {
     title: "Poise on Stone",
@@ -846,11 +846,11 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
   },
   "fn-17": {
     title: "Sail of Glass",
-    alt: "Macro detail of the translucent blue and violet float of a Portuguese man-of-war resting on wet volcanic rock in the Canary Islands",
+    alt: "Macro detail of the translucent blue and violet float of a Portuguese man-of-war resting on wet volcanic rock in Güímar, Tenerife",
     description:
       "A translucent flash of cobalt and violet, cast ashore by Atlantic swell like delicate glass on wet lava.",
     story:
-      "Found along Tenerife’s northern basalt shore, 86mm (f/5.6 · 1/500s · ISO 800) recorded the translucent blue-violet Portuguese man o’ war untouched on wet volcanic rock.",
+      "Found along Güímar’s volcanic shoreline in Tenerife, 86mm (f/5.6 · 1/500s · ISO 800) recorded the translucent blue-violet Portuguese man o’ war untouched on wet volcanic rock.",
   },
   "fn-18": {
     title: "Crimson on Basalt",
@@ -1300,14 +1300,6 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     story:
       "Captured at 18mm (f/8.0 · 1/1250s · ISO 2000) in early September in Villanueva de la Vera, where warm clay and bright peppers mark the close of summer.",
   },
-  "vc-53": {
-    title: "Shelter in the Sunbeam",
-    alt: "Two ginger tabby cats tucked together inside a sharp diagonal shaft of sunlight against a shadowed earth slope",
-    description:
-      "A small ginger kitten closes its eyes behind an older tabby, both resting quietly inside the last diagonal band of afternoon sun.",
-    story:
-      "Photographed at 150mm (f/8.0 · 1/640s · ISO 500), letting the angled shaft of light separate warm orange fur from the pale floor and shaded slope behind.",
-  },
   "fn-51": {
     title: "Against the Breaking Wave",
     alt: "Red-legged Sally Lightfoot crab gripping an algae-covered volcanic rock as a white Atlantic wave bursts behind it in Bocacangrejo, Tenerife",
@@ -1318,7 +1310,7 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
   },
   "fn-52": {
     title: "Wren on Mossy Branch",
-    alt: "Eurasian wren with upright tail perched on a mossy branch against soft green ferns and autumn leaf litter at 600mm in Puerto de la Cruz, Tenerife",
+    alt: "Eurasian wren with upright tail perched on a mossy branch against soft green ferns and autumn leaf litter at 600mm in Triberg, Germany",
     description:
       "Tail cocked straight up, a Eurasian wren pauses briefly on a mossy branch before disappearing back into the ferns.",
     story:

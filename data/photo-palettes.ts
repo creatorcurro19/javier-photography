@@ -507,10 +507,6 @@ export const PHOTO_COLOR_PALETTES: Record<string, PhotoColorTone[]> = {
     "warm",
     "green"
   ],
-  "dos-gatos-naranjas-al-sol": [
-    "warm",
-    "dark"
-  ],
   "cangrejo-moro-entre-olas": [
     "blue"
   ],

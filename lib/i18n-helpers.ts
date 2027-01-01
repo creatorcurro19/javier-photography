@@ -125,8 +125,16 @@ const LOCATION_EN: Record<string, string> = {
   "Puerto de la Cruz, Tenerife": "Puerto de la Cruz, Tenerife",
   "Bocacangrejo, Tenerife": "Bocacangrejo, Tenerife",
   "Bocacangrejo, Tenerife, Islas Canarias": "Bocacangrejo, Tenerife, Canary Islands",
+  "Güímar, Tenerife": "Güímar, Tenerife",
+  "Güímar, Tenerife, Islas Canarias": "Güímar, Tenerife, Canary Islands",
+  "Garachico, Tenerife": "Garachico, Tenerife",
+  "Garachico, Tenerife, Islas Canarias": "Garachico, Tenerife, Canary Islands",
   "Puerto de la Cruz, Tenerife, Islas Canarias":
     "Puerto de la Cruz, Tenerife, Canary Islands",
+  "Marrakech, Marruecos": "Marrakech, Morocco",
+  "Hausach, Alemania": "Hausach, Germany",
+  "Fischerbach, Alemania": "Fischerbach, Germany",
+  "Triberg, Alemania": "Triberg, Germany",
   // realLocation / lugar / evento
   "Tenerife, Islas Canarias (medianías y zonas arboladas)":
     "Tenerife, Canary Islands (midlands & wooded areas)",
@@ -163,7 +171,12 @@ const LOCATION_EN: Record<string, string> = {
 
 export function translateLocation(loc: string | undefined, lang: SiteLang): string | undefined {
   if (!loc || lang !== "en") return loc;
-  return LOCATION_EN[loc] ?? loc;
+  if (LOCATION_EN[loc]) return LOCATION_EN[loc];
+  return loc
+    .replace(/,\s*Alemania\b/g, ", Germany")
+    .replace(/,\s*Marruecos\b/g, ", Morocco")
+    .replace(/,\s*España\b/g, ", Spain")
+    .replace(/,\s*Islas Canarias\b/g, ", Canary Islands");
 }
 
 export function translatePaper(paper: string, lang: SiteLang): string {

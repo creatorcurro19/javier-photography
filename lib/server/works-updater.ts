@@ -511,6 +511,7 @@ export async function saveWork(
   imageBase64?: string,
   seriesCoverSlugs?: string[]
 ): Promise<SaveResult> {
+  await syncCatalogFromGithub(customGithubToken);
   let updatedPhoto = sanitizePhotoForCategory(incomingPhoto);
 
   let cleanBase64: string | undefined;
@@ -624,6 +625,7 @@ export async function batchCreateWorks(
   message: string;
   createdPhotos: Photo[];
 }> {
+  await syncCatalogFromGithub(customGithubToken);
   const createdPhotos: Photo[] = [];
   const filesToCommit: GithubFileEntry[] = [];
   const batchNowMs = Date.now();
@@ -706,6 +708,7 @@ export async function bulkUpdatePrices(
   updatedCount: number;
   message: string;
 }> {
+  await syncCatalogFromGithub(customGithubToken);
   let updatedCount = 0;
   for (const w of inMemoryWorks) {
     if (params.scope !== "all" && w.category !== params.scope) continue;
@@ -795,6 +798,7 @@ export async function saveSeriesItem(
   seriesItem: Project;
   message: string;
 }> {
+  await syncCatalogFromGithub(customGithubToken);
   const idx = inMemorySeries.findIndex((s) => s.slug === incomingSeries.slug || s.id === incomingSeries.id);
   const cleanSeries: Project = {
     ...incomingSeries,
@@ -851,6 +855,7 @@ export async function deleteSeriesItem(
   deletedSlug: string;
   message: string;
 }> {
+  await syncCatalogFromGithub(customGithubToken);
   const idx = inMemorySeries.findIndex(
     (s) => s.slug === seriesSlug || s.id === seriesSlug
   );
@@ -1215,6 +1220,7 @@ export async function deleteWork(
   photoId: string,
   customGithubToken?: string
 ): Promise<DeleteResult> {
+  await syncCatalogFromGithub(customGithubToken);
   const index = inMemoryWorks.findIndex((w) => w.id === photoId);
   if (index === -1) {
     return {
@@ -1300,6 +1306,7 @@ export async function bulkUpdateWorks(
   updatedCount: number;
   message: string;
 }> {
+  await syncCatalogFromGithub(customGithubToken);
   const targetIds = new Set(params.ids);
   let updatedCount = 0;
   let commitMessage = "";
@@ -1430,6 +1437,7 @@ export async function setPhotoSeries(
   persistedToGit: boolean;
   message: string;
 }> {
+  await syncCatalogFromGithub(customGithubToken);
   const photo = inMemoryWorks.find((w) => w.id === photoId);
   if (!photo) {
     return { ok: false, persistedToDisk: false, persistedToGit: false, message: "Obra no encontrada." };
@@ -1557,23 +1565,73 @@ function applyEditionIncrements(
 async function fetchLatestWorksTsFromGithub(githubToken: string): Promise<string | null> {
   const repoOwner = process.env.GITHUB_REPO_OWNER || "creatorcurro19";
   const repoName = process.env.GITHUB_REPO_NAME || "javier-photography";
-  const url = `https://api.github.com/repos/${repoOwner}/${repoName}/contents/data/works.ts?ref=main`;
+  const baseApi = `https://api.github.com/repos/${repoOwner}/${repoName}`;
+  const baseHeaders = {
+    Authorization: `Bearer ${githubToken}`,
+    "User-Agent": "JavierEspinosa-AdminPanel",
+  };
 
   try {
-    const res = await fetch(url, {
+    // 1. Resolver el SHA más reciente de main para evitar cualquier caché de borde en ref=main
+    let refParam = "main";
+    try {
+      const refRes = await fetch(`${baseApi}/git/ref/heads/main`, {
+        headers: { ...baseHeaders, Accept: "application/vnd.github+json" },
+        cache: "no-store",
+        signal: AbortSignal.timeout(4000),
+      });
+      if (refRes.ok) {
+        const refData = await refRes.json();
+        if (typeof refData?.object?.sha === "string" && refData.object.sha.length > 0) {
+          refParam = refData.object.sha;
+        }
+      }
+    } catch {
+      // Fallback a ref=main si falla la resolución previa del SHA
+    }
+
+    const res = await fetch(`${baseApi}/contents/data/works.ts?ref=${encodeURIComponent(refParam)}`, {
       headers: {
-        Authorization: `Bearer ${githubToken}`,
+        ...baseHeaders,
         Accept: "application/vnd.github.raw+json",
-        "User-Agent": "JavierEspinosa-StripeInventory",
       },
       cache: "no-store",
-      signal: AbortSignal.timeout(3000),
+      signal: AbortSignal.timeout(5000),
     });
     if (!res.ok) return null;
     return await res.text();
   } catch {
     return null;
   }
+}
+
+/**
+ * Hidrata `inMemoryWorks` e `inMemorySeries` desde el último commit real de GitHub `main`.
+ * Evita que una instancia serverless fría o con caché obsoleta pise ediciones previas de `/admin`.
+ */
+export async function syncCatalogFromGithub(customGithubToken?: string): Promise<boolean> {
+  const githubToken = customGithubToken?.trim() || process.env.GITHUB_TOKEN?.trim();
+  if (!githubToken) return false;
+
+  const remoteSource = await fetchLatestWorksTsFromGithub(githubToken);
+  if (!remoteSource) return false;
+
+  const parsed = parseWorksTsSource(remoteSource);
+  if (!parsed) return false;
+
+  inMemoryWorks.length = 0;
+  for (const w of parsed.works) {
+    inMemoryWorks.push({ ...w });
+  }
+  inMemorySeries.length = 0;
+  for (const s of parsed.series) {
+    inMemorySeries.push({
+      ...s,
+      statement: [...(s.statement ?? [])],
+      photoIds: [...(s.photoIds ?? [])],
+    });
+  }
+  return true;
 }
 
 /**

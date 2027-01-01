@@ -15,6 +15,7 @@ import {
   restoreCatalogSnapshot,
   bulkUpdateWorks,
   setPhotoSeries,
+  syncCatalogFromGithub,
 } from "@/lib/server/works-updater";
 import type { Photo, PhotoCategory, Project } from "@/types/photo";
 import type { SiteSettings, CuadernoPost } from "@/data/site-config";
@@ -45,6 +46,7 @@ export async function GET(request: Request) {
     );
   }
 
+  await syncCatalogFromGithub();
   const works = getCurrentWorks();
 
   return NextResponse.json(
