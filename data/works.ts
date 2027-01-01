@@ -6315,7 +6315,7 @@ export const WORKS: Photo[] = [
     "slug": "garza-real-luz-rasante",
     "title": "Estatua en la Escarcha",
     "category": "fauna-naturaleza",
-    "location": "Alemania",
+    "location": "Hausach, Alemania",
     "country": "Alemania",
     "year": 2025,
     "camera": "Canon EOS 750D",
