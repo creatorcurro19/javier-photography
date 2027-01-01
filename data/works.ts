@@ -4764,7 +4764,7 @@ export const WORKS: Photo[] = [
     "shutter": "1/500s",
     "focalLength": "86mm",
     "description": "Un destello azul y violeta traslúcido, traído por la marea como una joya frágil de cristal sobre la roca húmeda.",
-    "location": "Costa Atlántica, Islas Canarias",
+    "location": "Güímar, Islas Canarias",
     "country": "España",
     "year": 2026,
     "featured": false,
