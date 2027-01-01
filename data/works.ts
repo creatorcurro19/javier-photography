@@ -6480,7 +6480,7 @@ export const WORKS: Photo[] = [
     "slug": "herrerillo-comun-entre-flores",
     "title": "Pequeño Anuncio de Flor",
     "category": "fauna-naturaleza",
-    "location": "Alemania",
+    "location": "Triberg, Alemania",
     "country": "Alemania",
     "year": 2025,
     "camera": "Canon EOS 750D",
