@@ -6590,7 +6590,7 @@ export const WORKS: Photo[] = [
     "slug": "herrerillo-en-contraluz-dorado",
     "title": "Equilibrio en Contraluz",
     "category": "fauna-naturaleza",
-    "location": "Alemania",
+    "location": "Triberg",
     "country": "Alemania",
     "year": 2025,
     "camera": "Canon EOS R7",
