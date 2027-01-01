@@ -4816,7 +4816,7 @@ export const WORKS: Photo[] = [
     "shutter": "1/800s",
     "focalLength": "150mm",
     "description": "Sobre la lava negra recién bañada por el océano, el caparazón rojo y púrpura brilla con la fuerza mineral de la costa.",
-    "location": "Costa Atlántica, Tenerife",
+    "location": "Bocacangrejo, Tenerife",
     "country": "España",
     "year": 2026,
     "featured": false,
