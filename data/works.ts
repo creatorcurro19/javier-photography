@@ -399,7 +399,7 @@ export const WORKS: Photo[] = [
       "heron photography"
     ],
     "story": "El sol recién nacido perfiló las plumas blancas como hilos de seda mientras el agua permanecía aún dormida en la sombra.",
-    "location": "Humedal Ibérico",
+    "location": "Fischerbach",
     "country": "España",
     "pricing": {
       "estudio": 140,
