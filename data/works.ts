@@ -4933,7 +4933,7 @@ export const WORKS: Photo[] = [
       "canarias",
       "seabird portrait"
     ],
-    "location": "Litoral Atlántico, Canarias",
+    "location": "Puerto de la Cruz ",
     "country": "España",
     "pricing": {
       "estudio": 125,
