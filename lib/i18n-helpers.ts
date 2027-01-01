@@ -45,6 +45,7 @@ const COUNTRY_EN: Record<string, string> = {
   Alemania: "Germany",
   Marruecos: "Morocco",
   Austria: "Austria",
+  Francia: "France",
 };
 
 export function translateCountry(country: string | undefined, lang: SiteLang): string | undefined {
@@ -135,6 +136,13 @@ const LOCATION_EN: Record<string, string> = {
   "Hausach, Alemania": "Hausach, Germany",
   "Fischerbach, Alemania": "Fischerbach, Germany",
   "Triberg, Alemania": "Triberg, Germany",
+  "París, Francia": "Paris, France",
+  Marruecos: "Morocco",
+  "San Cristóbal de La Laguna, Tenerife": "San Cristóbal de La Laguna, Tenerife",
+  "Basílica de Nuestra Señora de la Candelaria, Tenerife":
+    "Basilica of Our Lady of Candelaria, Tenerife",
+  "Loro Parque, Puerto de la Cruz, Tenerife":
+    "Loro Parque, Puerto de la Cruz, Tenerife",
   // realLocation / lugar / evento
   "Tenerife, Islas Canarias (medianías y zonas arboladas)":
     "Tenerife, Canary Islands (midlands & wooded areas)",

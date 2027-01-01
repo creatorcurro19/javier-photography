@@ -488,5 +488,88 @@ export const PHOTO_COLOR_PALETTES: Record<string, PhotoColorTone[]> = {
   "chochin-en-rama-con-musgo": [
     "warm",
     "green"
+  ],
+  "pantera-negra-entre-rocas": [
+    "warm",
+    "green"
+  ],
+  "tigre-de-bengala-entre-troncos": [
+    "warm",
+    "green"
+  ],
+  "flamenco-sobre-verde-esmeralda": [
+    "green"
+  ],
+  "suricata-en-luz-dorada": [
+    "warm"
+  ],
+  "lori-arcoiris-en-perfil": [
+    "warm"
+  ],
+  "cacatua-rosada-en-tronco": [
+    "warm"
+  ],
+  "loro-eclecto-carmesi-y-cobalto": [
+    "warm",
+    "dark"
+  ],
+  "abrazo-de-primates-en-blanco-y-negro": [
+    "dark"
+  ],
+  "frailecillo-atlantico-en-reposo": [
+    "warm",
+    "dark"
+  ],
+  "mariposa-ala-de-pajaro-esmeralda": [
+    "warm",
+    "green"
+  ],
+  "mariposa-cometa-de-papel": [
+    "warm",
+    "green"
+  ],
+  "polilla-gigante-sobre-corteza": [
+    "warm",
+    "dark"
+  ],
+  "mariposa-naranja-en-vuelo-quieto": [
+    "warm"
+  ],
+  "cormoran-sobre-boya-en-el-sena": [
+    "warm"
+  ],
+  "artesonado-mudejar-la-laguna": [
+    "warm",
+    "dark"
+  ],
+  "nave-central-catedral-la-laguna": [
+    "warm",
+    "dark"
+  ],
+  "calleja-historica-al-sol-la-laguna": [
+    "warm",
+    "dark"
+  ],
+  "balcon-canario-de-terracota": [
+    "warm",
+    "dark"
+  ],
+  "monolito-volcanico-en-el-teide": [
+    "warm"
+  ],
+  "dos-gatos-en-el-haz-de-luz": [
+    "warm",
+    "dark"
+  ],
+  "manto-de-estrellas-candelaria": [
+    "warm",
+    "dark"
+  ],
+  "sombra-de-espinas-la-laguna": [
+    "warm"
+  ],
+  "pausa-bajo-el-sombrero-tenerife": [
+    "warm",
+    "dark"
   ]
 };
