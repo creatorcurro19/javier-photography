@@ -506,7 +506,7 @@ export const WORKS: Photo[] = [
       "cortado rocoso",
       "raptor photography"
     ],
-    "location": "Parque Nacional de Monfragüe, Cáceres",
+    "location": "Depeñaperros",
     "country": "España",
     "pricing": {
       "estudio": 105,
