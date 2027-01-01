@@ -6425,7 +6425,7 @@ export const WORKS: Photo[] = [
     "slug": "garza-real-sobre-pradera-verde",
     "title": "Trazos de Garza",
     "category": "fauna-naturaleza",
-    "location": "Alemania",
+    "location": "Hausach, Alemania",
     "country": "Alemania",
     "year": 2025,
     "camera": "Canon EOS 750D",
