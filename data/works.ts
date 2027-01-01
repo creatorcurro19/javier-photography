@@ -6906,7 +6906,7 @@ export const WORKS: Photo[] = [
     "slug": "herrerillo-comun-entre-ramas-rojizas",
     "title": "Refugio de Invierno",
     "category": "fauna-naturaleza",
-    "location": "Alemania",
+    "location": "Triberg",
     "country": "Alemania",
     "year": 2025,
     "camera": "Canon EOS 750D",
