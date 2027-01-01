@@ -6535,7 +6535,7 @@ export const WORKS: Photo[] = [
     "slug": "zorzal-comun-sobre-musgo",
     "title": "Canto sobre el Musgo",
     "category": "fauna-naturaleza",
-    "location": "Alemania",
+    "location": "Triberg",
     "country": "Alemania",
     "year": 2025,
     "camera": "Canon EOS R7",
