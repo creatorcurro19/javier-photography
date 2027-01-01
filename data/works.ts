@@ -6700,7 +6700,7 @@ export const WORKS: Photo[] = [
     "slug": "fachada-rosa-al-crepusculo-tenerife",
     "title": "Crepúsculo en Rosa y Palma",
     "category": "arquitectura-urbana",
-    "location": "Tenerife, Islas Canarias",
+    "location": "Puerto de la Cruz Tenerife, Islas Canarias",
     "country": "España",
     "year": 2025,
     "camera": "Canon EOS R7",
