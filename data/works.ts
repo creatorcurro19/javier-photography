@@ -4986,7 +4986,7 @@ export const WORKS: Photo[] = [
       "600mm",
       "shorebird photography"
     ],
-    "location": "Garachico, Tenerife",
+    "location": "Costa Volcánica, Tenerife",
     "country": "España",
     "pricing": {
       "estudio": 135,
@@ -6150,7 +6150,7 @@ export const WORKS: Photo[] = [
     "slug": "vuelvepiedras-en-la-lava",
     "title": "Paso sobre Basalto",
     "category": "fauna-naturaleza",
-    "location": "Costa Volcánica, Tenerife",
+    "location": "Puerto de la Cruz, Tenerife",
     "country": "España",
     "year": 2026,
     "camera": "Canon EOS R7",
