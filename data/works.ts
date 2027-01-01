@@ -2147,7 +2147,7 @@ export const WORKS: Photo[] = [
       "noche urbana",
       "night urban photography"
     ],
-    "location": "Paseo Urbano",
+    "location": "Marrakech",
     "country": "España",
     "pricing": {
       "estudio": 125,
