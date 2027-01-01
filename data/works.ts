@@ -6205,7 +6205,7 @@ export const WORKS: Photo[] = [
     "slug": "vuelvepiedras-ante-la-espuma",
     "title": "Atalaya de Espuma y Roca",
     "category": "fauna-naturaleza",
-    "location": "Costa Volcánica, Tenerife",
+    "location": "Puerto de la Cruz, Tenerife",
     "country": "España",
     "year": 2026,
     "camera": "Canon EOS R7",
