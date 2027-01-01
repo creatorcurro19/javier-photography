@@ -399,7 +399,7 @@ export const WORKS: Photo[] = [
       "heron photography"
     ],
     "story": "El sol recién nacido perfiló las plumas blancas como hilos de seda mientras el agua permanecía aún dormida en la sombra.",
-    "location": "Fischerbach",
+    "location": "Humedal Ibérico",
     "country": "España",
     "pricing": {
       "estudio": 140,
@@ -506,7 +506,7 @@ export const WORKS: Photo[] = [
       "cortado rocoso",
       "raptor photography"
     ],
-    "location": "Depeñaperros",
+    "location": "Parque Nacional de Monfragüe, Cáceres",
     "country": "España",
     "pricing": {
       "estudio": 105,
@@ -2147,7 +2147,7 @@ export const WORKS: Photo[] = [
       "noche urbana",
       "night urban photography"
     ],
-    "location": "Marrakech",
+    "location": "Paseo Urbano",
     "country": "España",
     "pricing": {
       "estudio": 125,
@@ -4764,7 +4764,7 @@ export const WORKS: Photo[] = [
     "shutter": "1/500s",
     "focalLength": "86mm",
     "description": "Un destello azul y violeta traslúcido, traído por la marea como una joya frágil de cristal sobre la roca húmeda.",
-    "location": "Güímar, Islas Canarias",
+    "location": "Costa Atlántica, Islas Canarias",
     "country": "España",
     "year": 2026,
     "featured": false,
@@ -4816,7 +4816,7 @@ export const WORKS: Photo[] = [
     "shutter": "1/800s",
     "focalLength": "150mm",
     "description": "Sobre la lava negra recién bañada por el océano, el caparazón rojo y púrpura brilla con la fuerza mineral de la costa.",
-    "location": "Bocacangrejo, Tenerife",
+    "location": "Costa Atlántica, Tenerife",
     "country": "España",
     "year": 2026,
     "featured": false,
@@ -4933,7 +4933,7 @@ export const WORKS: Photo[] = [
       "canarias",
       "seabird portrait"
     ],
-    "location": "Puerto de la Cruz ",
+    "location": "Litoral Atlántico, Canarias",
     "country": "España",
     "pricing": {
       "estudio": 125,
@@ -4986,7 +4986,7 @@ export const WORKS: Photo[] = [
       "600mm",
       "shorebird photography"
     ],
-    "location": "Costa Volcánica, Tenerife",
+    "location": "Garachico, Tenerife",
     "country": "España",
     "pricing": {
       "estudio": 135,
