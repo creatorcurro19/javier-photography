@@ -6370,7 +6370,7 @@ export const WORKS: Photo[] = [
     "slug": "busardo-ratonero-en-pradera",
     "title": "Vigía en Campo Dorado",
     "category": "fauna-naturaleza",
-    "location": "Alemania",
+    "location": "Fischerbach",
     "country": "Alemania",
     "year": 2025,
     "camera": "Canon EOS 750D",
