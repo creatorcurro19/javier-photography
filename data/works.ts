@@ -7525,53 +7525,6 @@ export const WORKS: Photo[] = [
     "maxFormatReason": "Archivo máster vertical de 26,7 MP (4222 × 6333 px, ISO 2000): apto para ampliación limpia hasta Gran Colección (60 × 90 cm)."
   },
   {
-    "id": "vc-53",
-    "slug": "dos-gatos-naranjas-al-sol",
-    "title": "Refugio en el Haz de Sol",
-    "category": "viajes-cultura",
-    "year": 2025,
-    "camera": "Canon EOS R7",
-    "lens": "Canon RF-S 18-150mm f/3.5-6.3 IS STM",
-    "focalLength": "150mm",
-    "aperture": "f/8.0",
-    "shutter": "1/640s",
-    "iso": 500,
-    "featured": false,
-    "prints": true,
-    "licensing": true,
-    "createdAt": "2026-12-30T17:04:00.000Z",
-    "image": "/images/portfolio/viajes-cultura/dos-gatos-naranjas-al-sol.jpg",
-    "width": 2133,
-    "height": 3200,
-    "alt": "Dos gatos atigrados naranjas resguardados juntos dentro de un recorte diagonal de sol frente a un talud en penumbra",
-    "description": "Un gatito naranja cierra los ojos detrás de la espalda de un gato adulto, ambos detenidos dentro del único rectángulo de sol de la tarde.",
-    "story": "A 150mm (f/8.0 · 1/640s · ISO 500) la franja de luz diagonal aísla el pelaje encendido sobre el suelo claro y la ladera de tierra oscura en segundo plano.",
-    "keywords": [
-      "gatos naranjas",
-      "gatito",
-      "claroscuro",
-      "luz de tarde",
-      "escena cotidiana",
-      "ginger cats",
-      "sunbeam shadow"
-    ],
-    "pricing": {
-      "estudio": 120,
-      "galeria": 215,
-      "coleccion": 355,
-      "dimensions": {
-        "estudio": "30 × 45 cm",
-        "galeria": "50 × 70 cm",
-        "coleccion": "60 × 90 cm"
-      },
-      "paper": "Papel Fine Art profesional de archivo",
-      "editionTotal": 25,
-      "score": 86
-    },
-    "maxRecommendedFormat": "galeria",
-    "maxFormatReason": "Archivo máster vertical de 9,7 MP (2540 × 3810 px, ISO 500): formato máximo recomendado Galería (50 × 70 cm) para mantener nitidez limpia en el pelaje."
-  },
-  {
     "id": "fn-51",
     "slug": "cangrejo-moro-entre-olas",
     "title": "Pulso con la Ola",
