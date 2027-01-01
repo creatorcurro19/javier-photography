@@ -7662,8 +7662,6 @@ export const WORKS: Photo[] = [
       "eurasian wren",
       "bird print"
     ],
-    "series": "Miradas de Fauna: Observación a 600mm",
-    "seriesSlug": "miradas-en-libertad",
     "pricing": {
       "estudio": 130,
       "galeria": 230,
@@ -7679,7 +7677,7 @@ export const WORKS: Photo[] = [
     },
     "maxRecommendedFormat": "galeria",
     "maxFormatReason": "Archivo máster de 21,2 MP (5640 × 3760 px, ISO 6400) con reducción de ruido AI: formato máximo recomendado Galería (50 × 75 cm) para conservar la textura fina del plumaje.",
-    "location": "Puerto de la Cruz, Tenerife",
+    "location": "Triberg",
     "realLocation": "Puerto de la Cruz, Tenerife, Islas Canarias",
     "country": "España"
   }
