@@ -44,7 +44,7 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
     seoTitleEs: "Guía de Tamaños de Láminas sobre Sofá y Pared | JARAL",
     seoTitleEn: "Wall Art Sizing Guide Above a Sofa or Bed | JARAL",
     seoDescriptionEs:
-      "Regla de los dos tercios, comparativa 30×40, 50×70 y 70×100 cm, y selección de fotos horizontales en papel algodón Fine Art mate.",
+      "Regla de los dos tercios, comparativa 30×45, 50×70 y 70×100 cm, y selección de fotos horizontales en papel algodón Fine Art mate.",
     seoDescriptionEn:
       "The 2/3 wall-art rule explained for 12×16, 20×28, and 28×40 in limited-edition Fine Art prints on archival paper, plus curated horizontal statement pieces.",
     introEs:
@@ -81,8 +81,8 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
           "Leave 8 to 10 inches between the top of your sofa back and the bottom of the frame so the artwork feels visually anchored to the room.",
       },
       {
-        titleEs: "Despachos, pasillos y rincones de lectura → Formato Estudio (30 × 40 cm)",
-        titleEn: "Home Offices, Hallways & Reading Nooks → Studio Format (12 × 16 in)",
+        titleEs: "Despachos, pasillos y rincones de lectura → Formato Estudio (30 × 45 cm)",
+        titleEn: "Home Offices, Hallways & Reading Nooks → Studio Format (30 × 45 cm / 11.8 × 17.7 in)",
         bodyEs:
           "Ideal sobre escritorios, estanterías o en composiciones de tríptico vertical de 3 piezas del mismo lenguaje cromático.",
         bodyEn:
@@ -128,7 +128,7 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
         "el-paso-del-lobo",
         "gato-montes-entre-follaje",
         "canario-sobre-tallo-verde",
-        "busardo-ratonero-en-pradera",
+        "zorzal-comun-sobre-musgo",
         "cuervo-canario-ante-las-cumbres",
         "despliegue-de-alas-en-la-cresta",
         "majestad-en-la-dehesa",
@@ -148,9 +148,9 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
         titleEs: "Usa la Lupa 1:1 en cada ficha para comprobar el enfoque en el ojo",
         titleEn: "Use Our 1:1 Detail Loupe to Inspect Eye Sharpness",
         bodyEs:
-          "Con 32,5 MP nativos (Canon EOS R7) puedes inspeccionar la nitidez real antes de encargar tamaños grandes de 50 × 70 o 70 × 100 cm.",
+          "Puedes inspeccionar la nitidez óptica real de cada captura (Canon EOS R7) directamente en su ficha antes de elegir entre Estudio, Galería o Gran Colección.",
         bodyEn:
-          "Captured at 32.5 MP on the Canon EOS R7, you can inspect 1:1 optical detail right inside every artwork page before choosing large Gallery or Collector sizes.",
+          "You can inspect 1:1 optical detail directly inside every artwork page (captured on the Canon EOS R7) before choosing Studio, Gallery, or Collector sizes.",
       },
     ],
     faqs: [
@@ -303,7 +303,7 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
         "cumbre-nevada-al-alba",
         "columnata-de-la-madrasa",
         "el-oficio-y-la-chispa",
-        "garza-blanca-al-sol",
+        "zorzal-comun-sobre-musgo",
       ],
     },
     tips: [
@@ -324,12 +324,12 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
           "Each artwork displays live remaining stock in its numbered run (12 to 30 prints). Once sold out, the edition is permanently closed.",
       },
       {
-        titleEs: "Control técnico nativo de 32,5 MP sin ampliaciones artificiales",
-        titleEn: "True 32.5 MP Optical Detail Without Artificial Upscaling",
+        titleEs: "Control técnico individual sin ampliaciones artificiales",
+        titleEn: "Individual Optical Resolution Control Without Artificial Upscaling",
         bodyEs:
-          "Limitamos el formato máximo disponible según el ISO y la nitidez óptica real de cada captura para que incluso el tamaño Gran Colección (70 × 100 cm) responda con detalle limpio.",
+          "Limitamos el formato máximo disponible según la resolución real del archivo máster, el ISO y la nitidez óptica de cada captura para que cada lámina responda con detalle limpio.",
         bodyEn:
-          "Maximum available sheet size is gated by the real ISO and optical sharpness of each file so even Collector prints (70 × 100 cm / 27.6 × 39.4 in) stay crisp.",
+          "Maximum available sheet size is gated individually by each master file's real resolution, ISO, and optical sharpness so every print stays crisp.",
       },
     ],
     faqs: [
@@ -363,10 +363,10 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
       "Regalar una obra fotográfica numerada convierte un regalo puntual en una pieza permanente para casa o despacho. Si conoces los gustos de la persona (naturaleza salvaje, paisaje volcánico, arquitectura o viajes) puedes regalar directamente una lámina en Formato Estudio o Galería; si prefieres que elija su obra y medidas exactas, la Tarjeta Regalo digital JARAL llega al instante y caduca a los 12 meses.",
     introEn:
       "Gifting a numbered Fine Art print turns an occasion into a lasting wall piece. When you know the recipient's taste—wildlife, volcanic peaks, Sahara dunes, or quiet architecture—choose a ready-to-frame Studio or Gallery edition; or send a digital JARAL Gift Card so they can test artworks right on their own wall and choose their favorite.",
-    coverImage: "/images/portfolio/fauna-naturaleza/garza-blanca-al-sol.jpg",
+    coverImage: "/images/portfolio/fauna-naturaleza/canario-sobre-tallo-verde.jpg",
     filter: {
       preferredSlugs: [
-        "garza-blanca-al-sol",
+        "canario-sobre-tallo-verde",
         "mar-de-dunas-al-ocaso",
         "cumbre-nevada-al-alba",
         "el-oficio-y-la-chispa",
@@ -387,9 +387,9 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
         titleEs: "¿Con dudas entre varias obras? Tarjeta Regalo instantánea",
         titleEn: "Let Them Choose: Instant Digital Fine Art Gift Card",
         bodyEs:
-          "Disponible desde 50 € hasta 305 € en /regalar: la persona destinataria recibe un código válido durante 12 meses para elegir obra, formato y probarla sobre su propia pared.",
+          "Disponible en importes de 120 €, 210 €, 350 € y 500 € en /regalar: funciona como saldo íntegro válido durante 12 meses para elegir obra, formato y probarla sobre su propia pared.",
         bodyEn:
-          "Available from $55+ in USD or EUR on our Gift Card page, delivered digitally with 12-month validity so the recipient can preview prints on their own wall.",
+          "Available in 120, 210, 350, and 500 EUR equivalents on our Gift Card page, delivered digitally with 12-month validity so the recipient can preview prints on their own wall.",
       },
       {
         titleEs: "Envío asegurado sin cristal ni riesgos",
@@ -481,8 +481,8 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
       {
         qEs: "¿Pueden utilizarse estas imágenes también en gran mural corporativo bajo licencia?",
         qEn: "Can architectural works be licensed for large corporate murals?",
-        aEs: "Sí. Además de las copias numeradas de 30 × 45 hasta 70 × 100 cm, nuestros archivos maestros TIFF de 32,5 MP permiten licencias para murales corporativos en /licensing.",
-        aEn: "Yes. Alongside numbered editions up to 70 × 100 cm, uncompressed 32.5 MP TIFF masters can be licensed for custom large-scale corporate murals on /licensing.",
+        aEs: "Sí. Además de las copias numeradas de 30 × 45 hasta 70 × 100 cm, nuestros archivos maestros TIFF en alta resolución permiten licencias para murales corporativos en /licensing.",
+        aEn: "Yes. Alongside numbered editions up to 70 × 100 cm, uncompressed high-resolution TIFF masters can be licensed for custom large-scale corporate murals on /licensing.",
       },
     ],
   },

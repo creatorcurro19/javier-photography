@@ -207,8 +207,8 @@ export default function PrintsPageContent({
                   {t("Envíos asegurados:", "US & Worldwide Shipping:")}
                 </strong>{" "}
                 {isEn
-                  ? `FREE Insured Air Shipping on orders over ${freeThresholdLabel} (Gallery & Grand Collection qualify automatically). Flat ${formatShort(29)} under ${freeThresholdLabel}. Billed natively via Stripe.`
-                  : `Canarias 0 € · Península 18 € · Europa y EE. UU. 29 € · Envío asegurado GRATIS en pedidos desde ${freeThresholdLabel}.`}
+                  ? `FREE Insured Air Shipping on orders over ${freeThresholdLabel} (Gallery & Grand Collection qualify automatically). Flat ${formatShort(29)} under ${freeThresholdLabel}. Outside the Canary Islands, local VAT/import taxes and customs clearance are paid upon delivery.`
+                  : `Canarias 0 € · Península 18 € · Europa y EE. UU. 29 € · Envío asegurado GRATIS en pedidos desde ${freeThresholdLabel}. Fuera de Canarias, los impuestos (IVA) y la gestión de aduana se pagan al recibir.`}
               </p>
               <p>
                 <strong className="text-[#161614] font-medium">

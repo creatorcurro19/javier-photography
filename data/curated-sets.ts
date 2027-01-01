@@ -120,19 +120,19 @@ export const CURATED_WALL_SETS: CuratedWallSet[] = [
   {
     id: "serenidad-atlantica-diptico",
     kind: "diptych",
-    titleEs: "Aves en Azul y Sol · Díptico",
-    titleEn: "Coastal Serenity in Blue · Diptych",
-    subtitleEs: "Garza blanca y gaviota · Azul limpio para dormitorio",
-    subtitleEn: "White egret & gull · Clean coastal blue for quiet walls",
+    titleEs: "Azul Atlántico · Díptico",
+    titleEn: "Atlantic Blue Serenity · Diptych",
+    subtitleEs: "Carabela portuguesa y gaviota · Azul limpio para dormitorio",
+    subtitleEn: "Portuguese man-of-war & gull · Clean Atlantic blue for quiet walls",
     descriptionEs:
-      "Garza y gaviota recortadas contra cielo azul limpio y luz de mañana. Quedan tranquilas encima de un cabecero sin recargar la habitación.",
+      "Dos estudios verticales de fauna atlántica en Tenerife con paleta limpia de azul cobalto y luz de costa. Quedan serenos encima de un cabecero sin recargar la habitación.",
     descriptionEn:
-      "A snowy egret and gull framed cleanly against deep blue sky and morning sun—calm enough to sit above a bedroom headboard without visual clutter.",
+      "Two vertical Atlantic wildlife studies from Tenerife sharing a calm cobalt-blue palette—serene enough to sit above a bedroom headboard without visual clutter.",
     roomNoteEs: "Pared recomendada: 120–180 cm sobre cabecero o cómoda tranquila",
     roomNoteEn: "Recommended wall: 47–70 in above linen headboard or dresser",
     defaultRoom: "dormitorio",
     defaultFormat: "estudio",
-    photoIds: ["fn-03", "fn-20"],
+    photoIds: ["fn-17", "fn-20"],
   },
 ];
 

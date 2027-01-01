@@ -448,6 +448,13 @@ export default function CartDrawer() {
                 </div>
               )}
 
+              <p className="text-[11px] leading-relaxed text-[#6B665D]">
+                {t(
+                  "Envío desde Tenerife: fuera de Canarias, los impuestos (IVA) y la gestión de aduana se pagan al recibir.",
+                  "Ships from the Canary Islands: outside the Canary Islands, local VAT/import taxes and customs clearance are paid upon delivery."
+                )}
+              </p>
+
               <div className="space-y-2 pt-1">
                 <button
                   type="button"

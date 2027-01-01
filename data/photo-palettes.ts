@@ -25,9 +25,6 @@ export const PHOTO_COLOR_PALETTES: Record<string, PhotoColorTone[]> = {
     "warm",
     "green"
   ],
-  "garza-blanca-al-sol": [
-    "blue"
-  ],
   "mirada-del-lince-boreal": [
     "green"
   ],
@@ -157,9 +154,6 @@ export const PHOTO_COLOR_PALETTES: Record<string, PhotoColorTone[]> = {
   "humo-y-atardecer-en-la-plaza": [
     "warm",
     "dark"
-  ],
-  "cisne-en-el-estanque": [
-    "green"
   ],
   "carbonero-en-la-niebla": [
     "light"
@@ -427,21 +421,6 @@ export const PHOTO_COLOR_PALETTES: Record<string, PhotoColorTone[]> = {
     "warm",
     "green"
   ],
-  "garza-real-luz-rasante": [
-    "warm",
-    "dark"
-  ],
-  "busardo-ratonero-en-pradera": [
-    "warm",
-    "green"
-  ],
-  "garza-real-sobre-pradera-verde": [
-    "warm",
-    "green"
-  ],
-  "herrerillo-comun-entre-flores": [
-    "warm"
-  ],
   "zorzal-comun-sobre-musgo": [
     "warm"
   ],
@@ -464,10 +443,6 @@ export const PHOTO_COLOR_PALETTES: Record<string, PhotoColorTone[]> = {
   ],
   "canario-silvestre-al-atardecer": [
     "warm"
-  ],
-  "herrerillo-comun-entre-ramas-rojizas": [
-    "warm",
-    "dark"
   ],
   "claroscuro-en-hojas-de-poto": [
     "green",

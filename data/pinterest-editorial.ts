@@ -76,7 +76,7 @@ export const PINTEREST_EDITORIAL_PINS: EditorialPinSpec[] = [
     subtitleOverrideEn: "Oak, Matte Black & Museum Mat Guide",
     pinTitle: "How to Frame an Unframed Fine Art Print (Mats, Glass & Oak Profiles)",
     pinDescription:
-      "A clear visual walkthrough on pairing unframed 30×40, 50×70, and 70×100 cm archival photography prints with natural oak or matte black frames, anti-reflective glazing, and acid-free borders—illustrated above a limestone mantel.",
+      "A clear visual walkthrough on pairing unframed 30×45, 50×70, and 70×100 cm archival photography prints with natural oak or matte black frames, anti-reflective glazing, and acid-free borders—illustrated above a limestone mantel.",
   },
   {
     id: "ed-serie-custodios",

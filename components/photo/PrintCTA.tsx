@@ -412,7 +412,10 @@ export default function PrintCTA({
 
       <div className="mt-5 grid grid-cols-1 gap-2.5 border-t border-[#E7E0D3] pt-4 sm:grid-cols-3 text-xs text-[#6B665D]">
         <p>
-          {t("Ediciones limitadas numeradas en papel algodón mate", "Limited numbered editions on matte archival cotton paper")}
+          {t(
+            "Fuera de Canarias, los impuestos (IVA) y la gestión de aduana se pagan al recibir.",
+            "Outside the Canary Islands, local VAT/import taxes and customs clearance are paid upon delivery."
+          )}
         </p>
         <p>
           {t(
@@ -428,8 +431,8 @@ export default function PrintCTA({
         </p>
         <p>
           {isEn
-            ? "Easy US framing: 3–5 cm border fits IKEA US / Framebridge"
-            : "Margen blanco 3–5 cm listo para enmarcar sin cristal roto"}
+            ? "Uncropped print with white archival borders · Ships unframed in rigid tube"
+            : "Sin recortar la imagen · Margen blanco perimetral listo para enmarcar"}
         </p>
       </div>
     </section>

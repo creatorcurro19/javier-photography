@@ -191,8 +191,8 @@ export default function LegalPageContent() {
               </div>
               <p>
                 {t(
-                  "De conformidad con el Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD), los datos personales facilitados voluntariamente a través del formulario de contacto (nombre, correo electrónico, teléfono y detalles de consulta) serán tratados bajo las siguientes garantías:",
-                  "In accordance with EU Regulation 2016/679 (GDPR) and Spanish Organic Law 3/2018 (LOPDGDD), personal data voluntarily submitted via our contact forms (name, email, phone number, and inquiry details) is processed under the following safeguards:"
+                  "De conformidad con el Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD), los datos personales facilitados a través de este sitio web (formulario de contacto, pedidos de láminas o tarjetas regalo, suscripción al boletín de coleccionistas y envío voluntario de opiniones o testimonios) se tratan bajo las siguientes garantías:",
+                  "In accordance with EU Regulation 2016/679 (GDPR) and Spanish Organic Law 3/2018 (LOPDGDD), personal data provided through this website (contact forms, print or gift card orders, collector newsletter sign-up, and voluntary customer reviews or testimonials) is processed under the following safeguards:"
                 )}
               </p>
               <div className="grid grid-cols-1 gap-4 border border-[#DDD6C8] bg-[#FAF7F2] p-6 sm:grid-cols-2">
@@ -201,32 +201,43 @@ export default function LegalPageContent() {
                     {t("Responsable del Tratamiento", "Data Controller")}
                   </p>
                   <p className="mt-1 text-xs font-medium text-[#161614]">
-                    {SITE_CONFIG.authorName} ({SITE_CONFIG.contactEmail})
+                    {SITE_CONFIG.authorName} · NIF 26505129K ({SITE_CONFIG.contactEmail})
                   </p>
                 </div>
                 <div>
                   <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-[#6B665D]">
-                    {t("Finalidad Exclusiva", "Sole Purpose")}
+                    {t("Contacto, Encargos y Licencias", "Contact, Commissions & Licensing")}
                   </p>
                   <p className="mt-1 text-xs text-[#4E4A42]">
                     {t(
-                      "Responder a solicitudes de presupuesto, encargos, licencias de imagen o adquisición de obra Fine Art.",
-                      "Responding to quote requests, commissions, image licensing inquiries, or Fine Art print acquisitions."
+                      "Nombre, correo, teléfono y consulta para responder presupuestos o solicitudes. Legitimación: consentimiento / medidas precontractuales. Conservación: duración de la consulta o relación comercial.",
+                      "Name, email, phone, and inquiry details to answer quotes or requests. Legal basis: consent / pre-contractual steps. Retention: duration of inquiry or commercial relationship."
                     )}
                   </p>
                 </div>
                 <div>
                   <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-[#6B665D]">
-                    {t("Legitimación y Conservación", "Legal Basis & Retention")}
+                    {t("Pedidos, Envíos y Tarjetas Regalo", "Orders, Shipping & Gift Cards")}
                   </p>
                   <p className="mt-1 text-xs text-[#4E4A42]">
                     {t(
-                      "Consentimiento expreso del interesado. Conservación limitada a la duración de la relación comercial o consulta.",
-                      "Explicit consent of the data subject. Retained only for the duration of the inquiry or commercial relationship."
+                      "Nombre, dirección postal, email, teléfono y datos de facturación/aduana para producir, enviar y facturar tu compra (los pagos con tarjeta/Apple Pay se procesan únicamente en Stripe; no almacenamos datos bancarios). Legitimación: ejecución de contrato y obligación fiscal. Conservación: 5–6 años según normativa tributaria y mercantil española.",
+                      "Name, delivery address, email, phone, and billing/customs data to produce, ship, and invoice your purchase (card/Apple Pay payments are processed solely by Stripe; we never store card numbers). Legal basis: contract performance and statutory tax obligation. Retention: 5–6 years under Spanish tax and commercial law."
                     )}
                   </p>
                 </div>
                 <div>
+                  <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-[#6B665D]">
+                    {t("Boletín (Newsletter) y Opiniones", "Newsletter & Customer Reviews")}
+                  </p>
+                  <p className="mt-1 text-xs text-[#4E4A42]">
+                    {t(
+                      "Boletín: tu correo se usa únicamente para avisos de nuevas obras o ediciones con tu consentimiento expreso y puedes darte de baja en cualquier momento. Opiniones o valoraciones: si nos envías voluntariamente una reseña o testimonio, solo se publicará (con tu nombre o inicial) previa autorización expresa y podrás solicitar su retirada en cualquier momento.",
+                      "Newsletter: your email is used solely for new-work and edition updates based on your explicit consent, and you may unsubscribe at any time. Reviews & testimonials: any feedback you voluntarily share is published (using your name or initials) only with your explicit permission and may be removed upon request at any time."
+                    )}
+                  </p>
+                </div>
+                <div className="sm:col-span-2 border-t border-[#DDD6C8] pt-4">
                   <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-[#6B665D]">
                     {t(
                       "Derechos del Usuario y Reclamación ante la AEPD",
@@ -235,8 +246,8 @@ export default function LegalPageContent() {
                   </p>
                   <p className="mt-1 text-xs text-[#4E4A42]">
                     {t(
-                      `Acceso, rectificación, supresión, limitación, oposición y portabilidad escribiendo a ${SITE_CONFIG.contactEmail}. Asimismo, tiene derecho a presentar una reclamación ante la `,
-                      `Right of access, rectification, erasure, restriction, objection, and portability by writing to ${SITE_CONFIG.contactEmail}. You also have the right to lodge a complaint with the `
+                      `Acceso, rectificación, supresión, limitación, oposición, retirada de consentimiento y portabilidad escribiendo a ${SITE_CONFIG.contactEmail}. Asimismo, tiene derecho a presentar una reclamación ante la `,
+                      `Right of access, rectification, erasure, restriction, objection, withdrawal of consent, and portability by writing to ${SITE_CONFIG.contactEmail}. You also have the right to lodge a complaint with the `
                     )}
                     <a
                       href="https://www.aepd.es"
@@ -261,8 +272,8 @@ export default function LegalPageContent() {
                   </p>
                   <p className="mt-1 text-xs text-[#4E4A42] leading-relaxed">
                     {t(
-                      "No se ceden ni venden datos personales a terceros salvo obligación legal. Actúan como encargados técnicos del tratamiento: ",
-                      "Personal data is never sold or shared with third-party data brokers unless legally required. Technical data processors are: "
+                      "No se ceden ni venden datos personales a terceros salvo obligación legal o necesidad logística para entregar tu pedido (operadores postales/mensajería y despacho aduanero). Actúan como encargados técnicos del tratamiento: ",
+                      "Personal data is never sold or shared with third-party data brokers unless legally required or strictly necessary to deliver your order (postal/courier carriers and customs clearance). Technical data processors are: "
                     )}
                     <strong className="font-semibold text-[#161614]">Vercel Inc.</strong>{" "}
                     {t(

@@ -18,7 +18,8 @@ export interface BasePrintFormatSpec {
 
 /**
  * ÚNICA FUENTE DE VERDAD PARA FORMATOS, MEDIDAS Y MÁRGENES FINE ART (/data/formatos.ts)
- * La mancha de imagen se calcula estrictamente como: papel - 2 × margen en ambos ejes.
+ * La mancha de imagen respeta siempre la proporción real de la obra sin recortes,
+ * centrada dentro del papel con un margen blanco mínimo de conservación (`marginCm`).
  */
 export const BASE_PRINT_FORMATS: Record<PrintFormatId, BasePrintFormatSpec> = {
   estudio: {
@@ -85,31 +86,50 @@ export function formatPaperDimensions(
 }
 
 /**
- * Calcula las medidas de mancha de imagen a partir del papel y el margen perimetral:
- * mancha = papel − 2 × margen
+ * Calcula las medidas reales de mancha de imagen sin recortar la fotografía:
+ * encaja la proporción real de la obra (3:2 por defecto) dentro del área útil
+ * (papel − 2 × margen mínimo), mostrando los márgenes blancos exactos en ambos ejes.
  */
 export function computeManchaDimensions(
   paperDims: string,
   formatId: PrintFormatId,
-  lang: SiteLang = "es"
+  lang: SiteLang = "es",
+  photoAspect?: number
 ): { widthCm: number; heightCm: number; marginCm: number; label: string } {
   const spec = BASE_PRINT_FORMATS[formatId];
   const nums = paperDims.match(/\d+(?:[.,]\d+)?/g);
-  const w = nums && nums.length >= 2 ? parseFloat(nums[0].replace(",", ".")) : NaN;
-  const h = nums && nums.length >= 2 ? parseFloat(nums[1].replace(",", ".")) : NaN;
+  const rawA = nums && nums.length >= 2 ? parseFloat(nums[0].replace(",", ".")) : NaN;
+  const rawB = nums && nums.length >= 2 ? parseFloat(nums[1].replace(",", ".")) : NaN;
+  const fallbackNums = (spec.dimensions.match(/\d+/g) ?? ["30", "45"]).map(Number);
 
-  const widthCm =
-    Number.isFinite(w) && Number.isFinite(h)
-      ? Math.round((w - 2 * spec.marginCm) * 10) / 10
-      : parseInt((spec.dimensions.match(/\d+/g) ?? ["30", "45"])[0], 10) - 2 * spec.marginCm;
+  const paperShort = Number.isFinite(rawA) && Number.isFinite(rawB) ? Math.min(rawA, rawB) : Math.min(fallbackNums[0], fallbackNums[1]);
+  const paperLong = Number.isFinite(rawA) && Number.isFinite(rawB) ? Math.max(rawA, rawB) : Math.max(fallbackNums[0], fallbackNums[1]);
 
-  const heightCm =
-    Number.isFinite(w) && Number.isFinite(h)
-      ? Math.round((h - 2 * spec.marginCm) * 10) / 10
-      : parseInt((spec.dimensions.match(/\d+/g) ?? ["30", "45"])[1], 10) - 2 * spec.marginCm;
+  const maxShort = Math.max(10, paperShort - 2 * spec.marginCm);
+  const maxLong = Math.max(10, paperLong - 2 * spec.marginCm);
+  const ratio =
+    photoAspect && Number.isFinite(photoAspect) && photoAspect > 0
+      ? Math.max(photoAspect, 1 / photoAspect)
+      : 1.5;
 
+  const scale = Math.min(maxShort, maxLong / ratio);
+  const widthCm = Math.round(scale * 10) / 10;
+  const heightCm = Math.round(scale * ratio * 10) / 10;
+
+  const mShort = Math.round(((paperShort - widthCm) / 2) * 10) / 10;
+  const mLong = Math.round(((paperLong - heightCm) / 2) * 10) / 10;
+  const uniformBorder = Math.abs(mShort - mLong) < 0.2;
+
+  const fmtEs = (n: number) => String(n).replace(".", ",");
   const widthIn = Math.round((widthCm / 2.54) * 10) / 10;
   const heightIn = Math.round((heightCm / 2.54) * 10) / 10;
+
+  const borderLabelEs = uniformBorder
+    ? `margen blanco ${fmtEs(mShort)} cm`
+    : `márgenes ${fmtEs(mShort)} / ${fmtEs(mLong)} cm`;
+  const borderLabelEn = uniformBorder
+    ? `${mShort} cm white border`
+    : `${mShort} / ${mLong} cm white borders`;
 
   return {
     widthCm,
@@ -117,8 +137,8 @@ export function computeManchaDimensions(
     marginCm: spec.marginCm,
     label:
       lang === "en"
-        ? `Image ${widthCm} × ${heightCm} cm / ${widthIn} × ${heightIn} in (${spec.marginCm} cm white border)`
-        : `Mancha ${widthCm} × ${heightCm} cm (margen blanco ${spec.marginCm} cm)`,
+        ? `Image ${widthCm} × ${heightCm} cm / ${widthIn} × ${heightIn} in (uncropped · ${borderLabelEn})`
+        : `Mancha ${fmtEs(widthCm)} × ${fmtEs(heightCm)} cm (sin recorte · ${borderLabelEs})`,
   };
 }
 

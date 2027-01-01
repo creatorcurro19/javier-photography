@@ -175,11 +175,7 @@ export async function processImageFileClient(file: File): Promise<{
     if (meta) {
       if (meta.Model) {
         const m = String(meta.Model);
-        exifPatch.camera = /R7/i.test(m)
-          ? "Canon EOS R7"
-          : /750D/i.test(m)
-          ? "Canon EOS 750D"
-          : m;
+        exifPatch.camera = /R7/i.test(m) ? "Canon EOS R7" : m;
       }
       const focalNum = Number(meta.FocalLength);
       if (Number.isFinite(focalNum) && focalNum > 0) {

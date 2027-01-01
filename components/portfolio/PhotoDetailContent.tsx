@@ -392,6 +392,12 @@ export default function PhotoDetailContent({
                       {t("Probar en pared ↓", "Preview on wall ↓")}
                     </a>
                   </div>
+                  <p className="text-[11px] leading-relaxed text-[#6B665D]">
+                    {t(
+                      "Fuera de Canarias, los impuestos (IVA) y la gestión de aduana se pagan al recibir.",
+                      "Outside the Canary Islands, local VAT/import taxes and customs clearance are paid upon delivery."
+                    )}
+                  </p>
                 </div>
               </div>
             ) : (

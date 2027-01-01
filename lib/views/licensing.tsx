@@ -20,7 +20,7 @@ export function getLicensingMetadata(lang: SiteLang): Metadata {
         : "Licencias de Imagen Editorial y Comercial TIFF | JARAL",
     description:
       lang === "en"
-        ? "Rights-Managed editorial, book, and commercial image licensing. 32.5 MP uncompressed 16-bit TIFF and 300 DPI masters available worldwide."
+        ? "Rights-Managed editorial, book, and commercial image licensing. Uncompressed 16-bit TIFF and 300 DPI high-resolution masters available worldwide."
         : "Cesión de derechos y licencias Rights-Managed en alta resolución (TIFF y JPEG) para editoriales, prensa, campañas e interiorismo.",
     path: "/licensing",
     image: "/images/portfolio/arquitectura-urbana/paseo-nocturno-bajo-las-farolas.jpg",

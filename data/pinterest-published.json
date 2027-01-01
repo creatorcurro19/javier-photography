@@ -65,7 +65,6 @@
       "vc-26"
     ],
     "fauna-naturaleza": [
-      "vc-06",
       "pd-05",
       "fn-06",
       "vc-12",
@@ -76,7 +75,7 @@
   },
   "fallbackAnchorByCategory": {
     "arquitectura-urbana": "vc-19",
-    "fauna-naturaleza": "vc-06"
+    "fauna-naturaleza": "pd-05"
   },
   "lockedPinSnapshots": {
     "vc-19": {
@@ -87,10 +86,10 @@
       "imgWidth": 1200,
       "imgHeight": 1800
     },
-    "vc-06": {
-      "slug": "cisne-en-el-estanque",
-      "title": "Pearl of Water — Wildlife Fine Art Print · 600mm Natural Light Wall Art",
-      "description": "One clear drop trembles at the tip of the bill before returning to the dark mirror of the pond. Photographed in Iberian Wetland, Spain (Canon EOS 750D · 403mm). Limited edition of 25 printed on professional archival Fine Art paper. Insured worldwide & US shipping. Use code COLLECTOR10 for 10% off your first print at JARAL.",
+    "pd-05": {
+      "slug": "ave-del-paraiso-al-sol",
+      "title": "Fire in the Shade — Canary Islands Botanical & Wildlife Fine Art Print · Wall Art",
+      "description": "Bird-of-paradise orange and violet petals catch late sun against deep tropical foliage in Tenerife, Canary Islands (Canon EOS R7 · 35mm). Limited edition of 25 printed on professional archival Fine Art paper. Insured worldwide & US shipping.",
       "pubDateIso": "2026-12-12T00:05:00.000Z",
       "imgWidth": 1200,
       "imgHeight": 1800

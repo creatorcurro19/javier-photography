@@ -10,7 +10,7 @@ export function getLicensingFaqs(lang: SiteLang): LicensingFaqItem[] {
     return [
       {
         q: "What file format and resolution are delivered for editorial or commercial licenses?",
-        a: "Direct licenses are delivered from Puerto de la Cruz (Tenerife) as full-resolution 32.5 MP masters (6960 × 4640 px) in uncompressed 16-bit TIFF or maximum-quality 300 DPI JPEG in Adobe RGB, complete with embedded IPTC captioning and EXIF metadata.",
+        a: "Direct licenses are delivered from Puerto de la Cruz (Tenerife) as high-resolution masters (up to 32.5 MP depending on original crop) in uncompressed 16-bit TIFF or maximum-quality 300 DPI JPEG in Adobe RGB, complete with embedded IPTC captioning and EXIF metadata.",
       },
       {
         q: "Should I license directly with the author or through Getty Images / iStock?",
@@ -30,7 +30,7 @@ export function getLicensingFaqs(lang: SiteLang): LicensingFaqItem[] {
   return [
     {
       q: "¿En qué formato y resolución se entregan los archivos bajo licencia?",
-      a: "Las licencias directas se entregan a resolución completa de 32,5 MP (6960 × 4640 píxeles) en TIFF de 16 bits sin compresión o JPEG máxima calidad a 300 DPI en Adobe RGB, con metadatos IPTC y EXIF íntegros.",
+      a: "Las licencias directas se entregan a resolución completa de cada archivo maestro (hasta 32,5 MP según encuadre original) en TIFF de 16 bits sin compresión o JPEG máxima calidad a 300 DPI en Adobe RGB, con metadatos IPTC y EXIF íntegros.",
     },
     {
       q: "¿Es mejor tramitar la licencia directamente con el autor o mediante Getty Images?",

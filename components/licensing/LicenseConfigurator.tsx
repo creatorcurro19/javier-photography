@@ -37,8 +37,8 @@ const USAGE_TYPES = [
     labelEn: "Commercial & Advertising",
     priceFromEs: "Desde\u00A0150\u00A0€",
     priceFromEn: "From\u00A0€150",
-    formatEs: "TIFF 16-bit Sin Comprimir · ProPhoto / Adobe RGB · 32,5 MP",
-    formatEn: "Uncompressed 16-bit TIFF · ProPhoto / Adobe RGB · 32.5 MP",
+    formatEs: "TIFF 16-bit Sin Comprimir · ProPhoto / Adobe RGB · Alta resolución",
+    formatEn: "Uncompressed 16-bit TIFF · ProPhoto / Adobe RGB · High resolution",
     rightsEs: "Cesión comercial multiplataforma para campañas de marca y exterior.",
     rightsEn: "Multi-channel commercial license for brand campaigns and out-of-home display.",
   },
@@ -245,7 +245,7 @@ export default function LicenseConfigurator() {
           <div>
             <div className="flex items-center justify-between border-b border-[#DDD6C8] pb-3 text-xs font-medium uppercase tracking-[0.12em] text-[#8C5A3C]">
               <span>{t("Resumen del archivo", "File summary")}</span>
-              <span>32.5 MP MASTER</span>
+              <span>TIFF 16-BIT MASTER</span>
             </div>
 
             <h3 className="mt-4 font-serif text-2xl font-normal text-[#161614]">

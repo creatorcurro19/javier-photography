@@ -103,8 +103,8 @@ export default function LicensingPageContent({
 
   const technicalSpecs = [
     {
-      label: t("Resolución Nativa", "Native Resolution"),
-      value: t("32,5 Megapíxeles (6960 × 4640 píxeles)", "32.5 Megapixels (6960 × 4640 px)"),
+      label: t("Resolución del Archivo", "Master Resolution"),
+      value: t("Sensor Canon EOS R7 · Hasta 32,5 MP (según encuadre)", "Canon EOS R7 sensor · Up to 32.5 MP (varies by crop)"),
     },
     {
       label: t("Sensor & Sistema", "Sensor & System"),
@@ -148,8 +148,8 @@ export default function LicensingPageContent({
           </h1>
           <p className="mt-6 text-base leading-relaxed text-[#4E4A42] sm:text-lg">
             {t(
-              "Si necesitas una imagen de este archivo para un artículo, un libro, un cartel o una web, podemos pactar el permiso directo conmigo. Te envío el archivo grande sin comprimir (32,5 MP, TIFF 16-bit o JPEG).",
-              "If you need a photograph from this archive for an article, book, poster, or website, you can license it straight from me. I send the full 32.5 MP master (16-bit TIFF or high-res JPEG) with clean captioning."
+              "Si necesitas una imagen de este archivo para un artículo, un libro, un cartel o una web, podemos pactar el permiso directo conmigo. Te envío el archivo maestro sin comprimir en alta resolución (TIFF 16-bit o JPEG).",
+              "If you need a photograph from this archive for an article, book, poster, or website, you can license it straight from me. I send the uncompressed high-resolution master (16-bit TIFF or JPEG) with clean captioning."
             )}
           </p>
 
@@ -327,7 +327,7 @@ export default function LicensingPageContent({
                     <div className="p-4 sm:p-5">
                       <p className="text-xs text-[#6B665D]">
                         {photo.location ? `${photo.location} · ` : ""}
-                        {photo.year} · {t("Archivo Master 32,5 MP", "32.5 MP Master File")}
+                        {photo.year} · {t("Archivo Master TIFF 16-bit", "16-bit TIFF Master File")}
                       </p>
                       <h3 className="mt-1.5 font-serif text-xl font-normal text-[#161614]">
                         {photo.title}

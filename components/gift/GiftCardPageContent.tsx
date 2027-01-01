@@ -13,24 +13,24 @@ import { useClientSearchParamsString } from "@/lib/url-search";
 
 const GIFT_TIERS = [
   {
-    amountEur: 100,
-    noteEs: "Ideal para Formato Estudio (30 × 40 cm)",
-    noteEn: "Ideal for Studio Format (12 × 16 in)",
+    amountEur: 120,
+    noteEs: "Saldo libre aplicable a cualquier obra y formato",
+    noteEn: "Flexible credit toward any artwork and print size",
   },
   {
-    amountEur: 200,
-    noteEs: "Ideal para Formato Galería (50 × 70 cm)",
-    noteEn: "Ideal for Gallery Format (20 × 28 in)",
+    amountEur: 210,
+    noteEs: "Saldo libre · Incluye envío asegurado gratis al canjear",
+    noteEn: "Flexible credit · Qualifies for free insured shipping",
   },
   {
     amountEur: 350,
-    noteEs: "Gran Colección o Díptico + Envío Gratis",
-    noteEn: "Collector Format or Diptych + Free Shipping",
+    noteEs: "Saldo amplio para gran formato o varias láminas",
+    noteEn: "Generous credit for large prints or multiple editions",
   },
   {
     amountEur: 500,
-    noteEs: "Gran Formato o Tríptico Coleccionista",
-    noteEn: "Statement Large Format or Triptych",
+    noteEs: "Saldo coleccionista para gran formato o conjunto",
+    noteEn: "Collector credit for statement prints or wall sets",
   },
 ] as const;
 
@@ -50,7 +50,7 @@ export default function GiftCardPageContent() {
   const confirmedFrom = searchParams.get("from") || "";
   const confirmedMsg = searchParams.get("msg") || "";
 
-  const [amountEur, setAmountEur] = useState<number>(200);
+  const [amountEur, setAmountEur] = useState<number>(210);
   const [recipientName, setRecipientName] = useState("");
   const [senderName, setSenderName] = useState("");
   const [recipientEmail, setRecipientEmail] = useState("");
@@ -456,8 +456,8 @@ export default function GiftCardPageContent() {
               </h3>
               <p className="text-sm leading-relaxed text-[#5E5A51]">
                 {t(
-                  "Elige entre 100 €, 200 €, 350 € o 500 € (también en USD o GBP), personaliza el mensaje y decide si quieres enviarla directo a su email o entregar el vale en mano.",
-                  "Pick 100, 200, 350, or 500 EUR equivalents in EUR, USD, or GBP, add your note, and choose direct recipient email delivery or printable hand delivery."
+                  "Elige entre 120 €, 210 €, 350 € o 500 € (también en USD o GBP), personaliza el mensaje y decide si quieres enviarla directo a su email o entregar el vale en mano. El importe funciona como saldo íntegro aplicable a cualquier lámina y tamaño.",
+                  "Pick 120, 210, 350, or 500 EUR equivalents in EUR, USD, or GBP, add your note, and choose direct recipient email delivery or printable hand delivery. The full value applies as flexible credit toward any edition and size."
                 )}
               </p>
             </div>

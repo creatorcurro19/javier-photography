@@ -1,7 +1,7 @@
 import { WORKS } from "@/data/works";
 import type { SiteLang } from "@/lib/i18n-helpers";
 
-export const GIFT_CARD_TIERS_EUR = [100, 200, 350, 500];
+export const GIFT_CARD_TIERS_EUR = [120, 210, 350, 500];
 export const PRINT_EDITIONS_COUNT = WORKS.filter((w) => w.prints).length;
 
 export function getGiftCardFaqs(lang: SiteLang): { q: string; a: string }[] {
@@ -13,11 +13,11 @@ export function getGiftCardFaqs(lang: SiteLang): { q: string; a: string }[] {
       },
       {
         q: "Which photographs and print sizes does it cover?",
-        a: `The gift card can be redeemed on any of our ${PRINT_EDITIONS_COUNT} numbered limited-edition prints across Wildlife (600mm), Landscapes (Teide, Anaga, Sahara), Architecture, and Documentary series—in Studio (30×40 cm), Gallery (50×70 cm), or Grand Collection (70×100 cm) sizes on professional archival Fine Art paper.`,
+        a: `The gift card applies as flexible credit toward any of our ${PRINT_EDITIONS_COUNT} numbered limited-edition prints across Wildlife (600mm), Landscapes (Teide, Anaga, Sahara), Architecture, and Documentary series—in Studio (30 × 45 cm), Gallery (50 × 70 cm), or Grand Collection (70 × 100 cm) sizes on professional archival Fine Art paper.`,
       },
       {
-        q: "How long is the gift code valid, and what about US or EU shipping?",
-        a: "Every gift code remains valid for 12 months from purchase and supports EUR (€), USD ($), and GBP (£). Orders over €210 ($229 USD) unlock free insured rigid-tube shipping worldwide, with a 14-day withdrawal right (buyer pays return shipping) and a 3-year legal warranty.",
+        q: "How long is the gift code valid, and what about shipping and customs?",
+        a: "Every gift code remains valid for 12 months from purchase and supports EUR (€), USD ($), and GBP (£). Orders over €210 ($229 USD) unlock free insured rigid-tube shipping worldwide; outside the Canary Islands, local VAT/import taxes and customs clearance are paid upon delivery. Includes a 14-day withdrawal right (buyer pays return shipping) and a 3-year legal warranty.",
       },
     ];
   }
@@ -29,11 +29,11 @@ export function getGiftCardFaqs(lang: SiteLang): { q: string; a: string }[] {
     },
     {
       q: "¿En qué obras y tamaños se puede canjear?",
-      a: `Es válida en cualquiera de las ${PRINT_EDITIONS_COUNT} láminas de edición limitada numeradas sobre papel Fine Art profesional de archivo (Fauna 600mm, Teide, Anaga, Sahara, Arquitectura y Documental), tanto en Formato Estudio como Galería o Gran Colección.`,
+      a: `Funciona como saldo íntegro aplicable a cualquiera de las ${PRINT_EDITIONS_COUNT} láminas de edición limitada numeradas sobre papel Fine Art profesional de archivo (Fauna 600mm, Teide, Anaga, Sahara, Arquitectura y Documental), en Formato Estudio (30 × 45 cm), Galería (50 × 70 cm) o Gran Colección (70 × 100 cm). Si la obra elegida supera el saldo, el destinatario solo abona la diferencia.`,
     },
     {
       q: "¿Qué caducidad tiene y cómo funciona el envío de la lámina elegida?",
-      a: "Tiene una validez de 12 meses desde la fecha de compra. Cuando la persona canjee su código al finalizar la compra en Stripe, producimos su lámina en 7–10 días laborables y la enviamos en tubo rígido asegurado (gratis en Canarias y en pedidos desde 210 €).",
+      a: "Tiene una validez de 12 meses desde la fecha de compra. Al canjear el código en Stripe, producimos la lámina en 7–10 días laborables y la enviamos en tubo rígido asegurado (gratis en Canarias y en pedidos desde 210 €). Fuera de Canarias, los impuestos y la gestión de aduana se pagan al recibir.",
     },
   ];
 }

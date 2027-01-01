@@ -13,7 +13,7 @@ import { SITE_URL } from "@/lib/metadata";
 import { isSameOriginRequest } from "@/lib/server/admin-auth";
 import { getClientIp, rateLimitAsync } from "@/lib/server/rate-limit";
 
-const ALLOWED_GIFT_TIERS_EUR = new Set([100, 200, 350, 500]);
+const ALLOWED_GIFT_TIERS_EUR = new Set([120, 210, 350, 500]);
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 async function getServerFxRates(): Promise<FxRates> {

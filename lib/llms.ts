@@ -78,7 +78,7 @@ export function buildLlmsSummary(): string {
     ),
     ``,
     `## Commissions & Rights-Managed Licensing`,
-    `- [Rights-Managed Image Licensing (32.5 MP 16-bit TIFF)](${SITE_URL}/en/licensing): Editorial, architectural, and commercial licensing`,
+    `- [Rights-Managed Image Licensing (16-bit TIFF Masters)](${SITE_URL}/en/licensing): Editorial, architectural, and commercial licensing`,
     ...SERVICE_LANDINGS.map((s) => {
       const enTitle = SERVICE_LANDINGS_EN[s.slug]?.title || s.title;
       return `- [${enTitle}](${SITE_URL}/en/servicios/${s.slug})`;

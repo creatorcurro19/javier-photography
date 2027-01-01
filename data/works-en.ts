@@ -140,14 +140,6 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     story:
       "Between low shaded branches, a brief shaft of light revealed every feather barb and the alert gleam of its eye.",
   },
-  "fn-03": {
-    title: "Silk at Dawn",
-    alt: "Great white egret preening in golden morning light against deep blue water at 600mm",
-    description:
-      "First morning light traces the curved neck of the egret above still, deep-blue water.",
-    story:
-      "The rising sun outlined white plumes like threads of silk while the pond still rested in blue shade.",
-  },
   "fn-04": {
     title: "Amber Eyes",
     alt: "Eurasian lynx resting on a moss-covered woodland rock looking directly into the lens at 232mm",
@@ -459,14 +451,6 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
       "Warm charcoal smoke rises into evening backlight as the square wakes beneath the distant minaret.",
     story:
       "Shooting into dusk backlight across Jemaa el-Fna, stopping down to f/11.0 (86mm · 1/100s · ISO 100) gave texture to rising grill smoke against the distant minaret silhouette.",
-  },
-  "vc-06": {
-    title: "Pearl of Water",
-    alt: "Close-up of a mute swan against dark water with a single clear droplet hanging from its orange bill",
-    description:
-      "One clear drop trembles at the tip of the bill before returning to the dark mirror of the pond.",
-    story:
-      "At 403mm and 1/1000s (f/6.0 · ISO 400), a fast shutter froze the water drop poised on the swan’s bill while shaded water simplified the background.",
   },
   "vc-07": {
     title: "Whisper in Fog",
@@ -948,14 +932,6 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     story:
       "At 451mm on the Sigma 150-600mm in woodland shade (f/6.3 · 1/1000s · ISO 6400), embracing high ISO without flash preserved emerald plumage emerging from darkness.",
   },
-  "fn-24": {
-    title: "Golden Stillness",
-    alt: "Great white egret standing motionless in profile beside calm golden water reflections at 600mm",
-    description:
-      "Still along the shoreline, a white silhouette waits quietly above golden water reflections.",
-    story:
-      "With the Canon EOS 750D and Sigma 150-600mm at full 600mm (f/8.0 · 1/500s · ISO 1600), long reach captured the stillness of the egret over golden reflections undisturbed.",
-  },
   "fn-25": {
     title: "Watchman in the Palms",
     alt: "Male rose-ringed parakeet facing forward on a dried palm frond showing its black neck ring against soft green blur at 600mm",
@@ -1116,38 +1092,6 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     story:
       "Photographed at a wildlife sanctuary in Austria at 335mm (f/5.6 · 1/1250s · ISO 1250), waiting for filtered sunlight through the canopy to catch its pale amber-green gaze.",
   },
-  "fn-36": {
-    title: "Statue in the Frost",
-    alt: "Grey heron standing still in a damp frosted winter meadow lit by low golden side sunlight in Germany",
-    description:
-      "Still in the center of a winter pasture, the grey heron catches low golden January sun against damp, frosted meadow blades.",
-    story:
-      "Photographed wild in open countryside in Germany at 361mm (f/5.6 · 1/2500s · ISO 1600), letting low lateral winter light ignite the surrounding frosted grass.",
-  },
-  "fn-37": {
-    title: "Sentry in the Golden Field",
-    alt: "Common buzzard perched upright in the middle of a golden grassy meadow in Germany photographed at 600mm",
-    description:
-      "Upright across the warm winter grass, a wild common buzzard surveys the open German pasture bathed in golden light.",
-    story:
-      "Observed wild in Germany at 600mm (f/13.0 · 1/2000s · ISO 1600), stopping down to retain crisp feather structure alongside sunlit dry meadow stems.",
-  },
-  "fn-38": {
-    title: "Heron in Soft Olive",
-    alt: "Grey heron in clean side profile standing above fresh green grass against a creamy olive bokeh backdrop in Germany at 600mm",
-    description:
-      "Pared back to a clean profile, head, neck, and slate-grey plumage float above fresh green blades and quiet olive bokeh.",
-    story:
-      "Captured wild in Germany at 600mm (f/6.3 · 1/2500s · ISO 800) with a graphic, minimalist eye—leaving only grass beneath the bird's chest and a smooth muted field behind.",
-  },
-  "fn-39": {
-    title: "Blossom & Blue Tit",
-    alt: "Eurasian blue tit perched among dark twigs and pale pink winter blossoms in Germany captured at 600mm",
-    description:
-      "Amid dark twigs dusted with pale pink blossoms, the blue and yellow of an Eurasian blue tit arrive as a quiet spark of early spring.",
-    story:
-      "Photographed wild in Germany at 600mm (f/6.3 · 1/1000s · ISO 1600) in January, catching the brief instant the songbird paused beside a cluster of winter petals.",
-  },
   "fn-40": {
     title: "Songbird on Moss",
     alt: "Song thrush standing upright on a thick green moss-covered branch against a warm amber backdrop in Germany at 600mm",
@@ -1203,14 +1147,6 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
       "Balanced along the diagonal of a dried palm frond, a wild Atlantic canary lifts its gaze toward the last amber light of late afternoon in Tenerife.",
     story:
       "Photographed wild at 600mm (f/6.3 · 1/500s · ISO 320), isolating the male's bright yellow plumage against a creamy backdrop of sunlit palms.",
-  },
-  "fn-44": {
-    title: "Blue Tit in Crimson Twigs",
-    alt: "Fluffed-up Eurasian blue tit sheltered among fine burgundy winter twigs in Germany at 600mm",
-    description:
-      "Fluffed against the winter chill, a Eurasian blue tit settles inside a delicate lattice of copper and burgundy dogwood twigs.",
-    story:
-      "Captured wild in January in Germany at 600mm (f/6.3 · 1/640s · ISO 1600), letting out-of-focus red stems frame the cobalt crown at the center.",
   },
   "pd-23": {
     title: "Botanical Chiaroscuro",

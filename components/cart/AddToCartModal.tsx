@@ -258,8 +258,8 @@ export default function AddToCartModal({
             </p>
             <p className="text-[11px] text-[#5E5A51] font-light leading-relaxed">
               {t(
-                "Impresa bajo pedido en 7–10 días laborables sobre papel algodón mate. Tienes 14 días naturales de desistimiento desde la entrega (envío de devolución a cargo del comprador; reembolso con envío estándar de ida en 14 días máx.) y garantía legal de 3 años.",
-                "Printed to order in 7–10 business days on matte cotton paper. 14-calendar-day withdrawal right from delivery (buyer pays return shipping; refund including standard outbound shipping within 14 days max) and 3-year legal warranty."
+                "Fuera de Canarias, los impuestos (IVA) y la gestión de aduana se pagan al recibir. Impresa bajo pedido en 7–10 días laborables sobre papel algodón mate. Tienes 14 días naturales de desistimiento desde la entrega (devolución a cargo del comprador) y garantía legal de 3 años.",
+                "Outside the Canary Islands, local VAT/import taxes and customs clearance are paid upon delivery. Printed to order in 7–10 business days on matte cotton paper. 14-calendar-day withdrawal right (buyer pays return shipping) and 3-year legal warranty."
               )}
             </p>
           </div>

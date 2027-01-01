@@ -192,17 +192,21 @@ export const PRINT_FORMATS: Record<PrintFormat["id"], PrintFormat> = {
 function computeImageArea(
   paperDims: string,
   tier: "estudio" | "galeria" | "coleccion",
-  lang: SiteLang = "es"
+  lang: SiteLang = "es",
+  photoAspect?: number
 ): string {
-  return computeManchaDimensions(paperDims, tier, lang).label;
+  return computeManchaDimensions(paperDims, tier, lang, photoAspect).label;
 }
 
 /**
- * Devuelve los 3 formatos con el precio, dimensiones exactas (papel vs mancha),
+ * Devuelve los 3 formatos con el precio, dimensiones exactas (papel vs mancha sin recortes),
  * límite de edición y restricción de formato máximo según resolución e ISO.
  */
 export function getFormatsForPhoto(
-  photo: Pick<Photo, "pricing" | "maxRecommendedFormat" | "maxFormatReason" | "iso" | "camera">,
+  photo: Pick<Photo, "pricing" | "maxRecommendedFormat" | "maxFormatReason" | "iso" | "camera"> & {
+    width?: number;
+    height?: number;
+  },
   lang: SiteLang = "es"
 ): Record<PrintFormat["id"], PrintFormat> {
   const p = photo.pricing;
@@ -210,13 +214,16 @@ export function getFormatsForPhoto(
   const estudioDims = p?.dimensions.estudio ?? PRINT_FORMATS.estudio.dimensions;
   const galeriaDims = p?.dimensions.galeria ?? PRINT_FORMATS.galeria.dimensions;
   const coleccionDims = p?.dimensions.coleccion ?? PRINT_FORMATS.coleccion.dimensions;
+  const photoAspect =
+    photo.width && photo.height && photo.width > 0 && photo.height > 0
+      ? photo.width / photo.height
+      : undefined;
 
   const isGaleriaDisabled = photo.maxRecommendedFormat === "estudio";
   const isColeccionDisabled =
     photo.maxRecommendedFormat === "galeria" ||
     photo.maxRecommendedFormat === "estudio" ||
-    (photo.iso !== undefined && photo.iso >= 3200) ||
-    Boolean(photo.camera && photo.camera.includes("750D"));
+    (photo.iso !== undefined && photo.iso >= 3200);
 
   const fallbackGaleriaDisabledReason =
     lang === "en"
@@ -235,7 +242,7 @@ export function getFormatsForPhoto(
       id: "estudio",
       name: lang === "en" ? BASE_PRINT_FORMATS.estudio.nameEn : BASE_PRINT_FORMATS.estudio.name,
       dimensions: formatPaperDimensions(estudioDims, lang),
-      imageDimensions: computeImageArea(estudioDims, "estudio", lang),
+      imageDimensions: computeImageArea(estudioDims, "estudio", lang, photoAspect),
       price: p?.estudio ?? PRINT_FORMATS.estudio.price,
       framePrice: 0,
       editionLimit,
@@ -244,7 +251,7 @@ export function getFormatsForPhoto(
       id: "galeria",
       name: lang === "en" ? BASE_PRINT_FORMATS.galeria.nameEn : BASE_PRINT_FORMATS.galeria.name,
       dimensions: formatPaperDimensions(galeriaDims, lang),
-      imageDimensions: computeImageArea(galeriaDims, "galeria", lang),
+      imageDimensions: computeImageArea(galeriaDims, "galeria", lang, photoAspect),
       price: p?.galeria ?? PRINT_FORMATS.galeria.price,
       framePrice: 0,
       editionLimit,
@@ -257,7 +264,7 @@ export function getFormatsForPhoto(
       id: "coleccion",
       name: lang === "en" ? BASE_PRINT_FORMATS.coleccion.nameEn : BASE_PRINT_FORMATS.coleccion.name,
       dimensions: formatPaperDimensions(coleccionDims, lang),
-      imageDimensions: computeImageArea(coleccionDims, "coleccion", lang),
+      imageDimensions: computeImageArea(coleccionDims, "coleccion", lang, photoAspect),
       price: p?.coleccion ?? PRINT_FORMATS.coleccion.price,
       framePrice: 0,
       editionLimit,

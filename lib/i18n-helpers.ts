@@ -256,12 +256,6 @@ export function translateMaxFormatReason(
     return `Low-light or high-shutter capture at ISO ${iso}${mpNote}: maximum recommended format is Gallery (${dimsWithInches(dims)}) to preserve organic texture and crisp detail.`;
   }
 
-  if (reason.includes("750D")) {
-    m = reason.match(/Galería \(([^)]+)\)/);
-    const dims = m ? m[1] : "50 × 70 cm";
-    return `Original Canon EOS 750D sensor (24.2 MP): maximum recommended format is Gallery (${dimsWithInches(dims)}) to ensure optical print density ≥ 240 ppi. Larger formats are unavailable for this work.`;
-  }
-
   if (/Obra exclusiva de archivo documental/i.test(reason)) {
     return "Documentary portfolio archive edition only (not offered for commercial print sales or licensing).";
   }

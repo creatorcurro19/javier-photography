@@ -684,8 +684,8 @@ export function generateLicensingServiceSchema(lang: SiteLang) {
       : "Licencias de Imagen Rights-Managed (TIFF 16-bit)",
     serviceType: "Rights-Managed Image Licensing",
     description: isEn
-      ? "Direct Rights-Managed licensing for magazines, books, cultural publications, commercial campaigns, and large-scale corporate displays at 32.5 MP 16-bit TIFF resolution."
-      : "Cesión directa de derechos Rights-Managed para prensa, libros, editoriales, campañas comerciales y murales corporativos en archivos TIFF de 16 bits a 32,5 MP.",
+      ? "Direct Rights-Managed licensing for magazines, books, cultural publications, commercial campaigns, and large-scale corporate displays in uncompressed 16-bit TIFF resolution."
+      : "Cesión directa de derechos Rights-Managed para prensa, libros, editoriales, campañas comerciales y murales corporativos en archivos TIFF de 16 bits en alta resolución.",
     url,
     image: absoluteUrl("/images/portfolio/arquitectura-urbana/paseo-nocturno-bajo-las-farolas.jpg"),
     provider: {

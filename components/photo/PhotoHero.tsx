@@ -171,7 +171,7 @@ export default function PhotoHero({ photo: rawPhoto, categoryPhotos }: PhotoHero
                   className="pointer-events-none absolute z-20 rounded-full border-2 border-[#FAF7F2] shadow-[0_14px_40px_rgba(0,0,0,0.45),inset_0_0_0_1px_rgba(22,22,20,0.3)]"
                 >
                   <span className="absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#161614]/88 px-2 py-0.5 text-[9px] font-medium text-[#FAF7F2]">
-                    1:1 · {photo.focalLength || "32.5 MP"}
+                    1:1 · {photo.focalLength || "Detalle"}
                   </span>
                 </div>
               )}

@@ -306,8 +306,7 @@ export default function SeriesManagerSection({
               (w) =>
                 w.maxRecommendedFormat === "galeria" ||
                 w.maxRecommendedFormat === "estudio" ||
-                (w.iso !== undefined && w.iso >= 3200) ||
-                Boolean(w.camera && w.camera.includes("750D"))
+                (w.iso !== undefined && w.iso >= 3200)
             );
             return (
               <div
