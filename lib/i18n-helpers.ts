@@ -141,8 +141,8 @@ const LOCATION_EN: Record<string, string> = {
   "San Cristóbal de La Laguna, Tenerife": "San Cristóbal de La Laguna, Tenerife",
   "Basílica de Nuestra Señora de la Candelaria, Tenerife":
     "Basilica of Our Lady of Candelaria, Tenerife",
-  "Loro Parque, Puerto de la Cruz, Tenerife":
-    "Loro Parque, Puerto de la Cruz, Tenerife",
+  "Recinto botánico y aviario en Tenerife, Islas Canarias":
+    "Botanical aviary & park in Tenerife, Canary Islands",
   // realLocation / lugar / evento
   "Tenerife, Islas Canarias (medianías y zonas arboladas)":
     "Tenerife, Canary Islands (midlands & wooded areas)",

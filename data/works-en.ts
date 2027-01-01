@@ -1252,30 +1252,6 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     story:
       "Photographed at 600mm (f/6.3 · 1/2000s · ISO 6400) in shaded woodland, letting ferns and fallen leaves dissolve into soft bokeh behind the brown plumage.",
   },
-  "fn-53": {
-    title: "Obsidian Eyes",
-    alt: "Black panther gazing directly toward the lens between warm rock and illuminated green foliage with piercing amber eyes in Puerto de la Cruz, Tenerife",
-    description: "Between warm stone and sunlit foliage, the dark coat of the melanistic jaguar dissolves into shadow, leaving every ounce of tension in its amber gaze.",
-    story: "Captured at 150mm (f/6.3 · 1/320s · ISO 6400) in Puerto de la Cruz, waiting for the exact pause when the panther locked eyes through the leaves.",
-  },
-  "fn-54": {
-    title: "Stride of Fire",
-    alt: "Bengal tiger walking head-on among fallen logs and dense green foliage with a locked gaze in Puerto de la Cruz, Tenerife",
-    description: "Moving unhurriedly through fallen timber and lush greenery, a Bengal tiger holds a direct frontal gaze that commands the vertical frame.",
-    story: "Shot vertically at 150mm (f/6.3 · 1/640s · ISO 3200) to follow the tiger's measured stride through branches and foliage, keeping crisp focus on the eyes.",
-  },
-  "fn-55": {
-    title: "Balance in Pink",
-    alt: "Pink flamingo poised on one leg with a curved neck against a clean minimalist deep-green meadow in Puerto de la Cruz, Tenerife",
-    description: "A single slender leg, a sweep of coral-pink plumage, and unbroken deep green create a minimalist study in stillness and color contrast.",
-    story: "Photographed at 150mm (f/6.3 · 1/320s · ISO 400), isolating the flamingo against an uncluttered green backdrop so the coral feathers stand alone.",
-  },
-  "fn-56": {
-    title: "Sand Sentinel",
-    alt: "Meerkat standing upright in profile on warm earth with golden side light illuminating its fur in Puerto de la Cruz, Tenerife",
-    description: "Standing upright in alert profile, a meerkat catches warm golden side light that outlines every strand of fur against deep earthy shadows.",
-    story: "Captured at 100mm (f/6.3 · 1/320s · ISO 3200), using a shaft of warm side light to carve out the fur texture against a dark ochre backdrop.",
-  },
   "fn-57": {
     title: "Spectrum Feather",
     alt: "Close-up side profile of a rainbow lorikeet showing cobalt-blue head, vibrant orange breast, coral beak, and emerald wings against soft dark bokeh",
@@ -1293,18 +1269,6 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     alt: "Vertical portrait of a female eclectus parrot with deep crimson plumage and cobalt-blue shoulder band against dark blurred forest foliage",
     description: "Set against deep shadowed foliage, the saturated crimson and electric cobalt plumage of a female eclectus parrot creates an unmistakable study in color.",
     story: "Captured at 118mm (f/6.3 · 1/250s · ISO 5000), separating the rich red and cobalt feathers from a quiet dark woodland background.",
-  },
-  "fn-60": {
-    title: "Embrace in Stone",
-    alt: "Fine art black-and-white photograph of two primates embracing quietly beneath textured pale stone in Puerto de la Cruz, Tenerife",
-    description: "Rendered in pure monochrome, two primates locked in a quiet embrace beneath raw stone take on a sculptural stillness defined by gesture, light, and fur texture.",
-    story: "Photographed at 150mm (f/6.3 · 1/200s · ISO 2000) and graded in rich black and white to strip away distraction and leave only the embrace.",
-  },
-  "fn-61": {
-    title: "Northern Stillness",
-    alt: "Atlantic puffin resting in side profile on dark stone with soft light touching its colorful beak in Puerto de la Cruz, Tenerife",
-    description: "Resting quietly on dark rock, an Atlantic puffin balances crisp monochrome feathers against the subtle warmth of its sculpted beak.",
-    story: "Captured at 62mm (f/6.3 · 1/40s · ISO 2500) during a calm pause, preserving fine white feather detail and gentle lighting across the beak.",
   },
   "fn-62": {
     title: "Nocturnal Emerald",
@@ -1329,12 +1293,6 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     alt: "Tropical butterfly with vibrant orange and white-spotted black wings poised on a leaf edge against creamy warm bokeh in Tenerife",
     description: "A flare of vivid orange and obsidian poised on the tip of a green leaf, suspended against soft golden bokeh.",
     story: "Shot at 150mm (f/8.0 · 1/250s · ISO 4000), using the 150mm reach to melt the background into warm cream behind the crisp orange wing scales.",
-  },
-  "fn-66": {
-    title: "Sentinel of the Seine",
-    alt: "Black cormorant perched calmly atop a red-and-white river buoy surrounded by calm silver-grey water on the Seine in Paris, France",
-    description: "A touch of red, a white marker, and the dark silhouette of a still cormorant over silvery water—quiet minimalism along the Seine.",
-    story: "Captured on an April morning along the Seine at 150mm (f/6.3 · 1/1000s · ISO 1250), leaving generous negative space around the bird to emphasize the stillness of the river.",
   },
   "au-15": {
     title: "Cedar Geometry",

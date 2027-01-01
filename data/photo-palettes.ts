@@ -489,20 +489,6 @@ export const PHOTO_COLOR_PALETTES: Record<string, PhotoColorTone[]> = {
     "warm",
     "green"
   ],
-  "pantera-negra-entre-rocas": [
-    "warm",
-    "green"
-  ],
-  "tigre-de-bengala-entre-troncos": [
-    "warm",
-    "green"
-  ],
-  "flamenco-sobre-verde-esmeralda": [
-    "green"
-  ],
-  "suricata-en-luz-dorada": [
-    "warm"
-  ],
   "lori-arcoiris-en-perfil": [
     "warm"
   ],
@@ -510,13 +496,6 @@ export const PHOTO_COLOR_PALETTES: Record<string, PhotoColorTone[]> = {
     "warm"
   ],
   "loro-eclecto-carmesi-y-cobalto": [
-    "warm",
-    "dark"
-  ],
-  "abrazo-de-primates-en-blanco-y-negro": [
-    "dark"
-  ],
-  "frailecillo-atlantico-en-reposo": [
     "warm",
     "dark"
   ],
@@ -533,9 +512,6 @@ export const PHOTO_COLOR_PALETTES: Record<string, PhotoColorTone[]> = {
     "dark"
   ],
   "mariposa-naranja-en-vuelo-quieto": [
-    "warm"
-  ],
-  "cormoran-sobre-boya-en-el-sena": [
     "warm"
   ],
   "artesonado-mudejar-la-laguna": [
