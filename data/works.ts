@@ -6645,7 +6645,7 @@ export const WORKS: Photo[] = [
     "slug": "pareja-de-grajillas-en-pradera",
     "title": "Dúo en Verde Intenso",
     "category": "fauna-naturaleza",
-    "location": "Alemania",
+    "location": "Hausach",
     "country": "Alemania",
     "year": 2025,
     "camera": "Canon EOS R7",
