@@ -2101,7 +2101,7 @@ export const WORKS: Photo[] = [
       "enmarcado natural",
       "architectural detail"
     ],
-    "location": "Jardín Histórico",
+    "location": "Villanueva de la vera",
     "country": "España",
     "pricing": {
       "estudio": 120,
