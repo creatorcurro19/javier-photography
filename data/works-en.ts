@@ -132,14 +132,6 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     story:
       "In the quiet of late afternoon, low light turned the background into a warm canvas where the silhouette hung still in silence.",
   },
-  "fn-02": {
-    title: "Green Pulse",
-    alt: "Close profile of a rose-ringed parakeet showing emerald plumage and crimson beak against shadowed foliage at 600mm",
-    description:
-      "From woodland shadow emerge finely textured green feathers and a bright red beak, held in a moment of quiet attention.",
-    story:
-      "Between low shaded branches, a brief shaft of light revealed every feather barb and the alert gleam of its eye.",
-  },
   "fn-04": {
     title: "Amber Eyes",
     alt: "Eurasian lynx resting on a moss-covered woodland rock looking directly into the lens at 232mm",
@@ -147,14 +139,6 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
       "Set against damp moss and weathered rock, two amber pupils hold the forest's stillness.",
     story:
       "Photographed at a wildlife sanctuary in Austria among moss-draped rocks under soft forest light.",
-  },
-  "fn-05": {
-    title: "Wardens of the Cliff",
-    alt: "Pair of griffon vultures watching over the canyon from a limestone crag in Despeñaperros",
-    description:
-      "Two winged silhouettes keep watch along the limestone edge where the cliff drops into wind and open air.",
-    story:
-      "From the vantage overlooking Despeñaperros’s limestone crag, 150mm (f/6.3 · 1/800s) kept the steep rock face and canyon drop framing both griffon vultures.",
   },
   "fn-06": {
     title: "Poise on Stone",
@@ -171,14 +155,6 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
       "Two motionless silhouettes perched on rough stone, merged with the silence of the mountain.",
     story:
       "At 92mm (f/8.0 · 1/1000s), balanced depth of field held both alert Spanish ibex and the rough rocky ridge of Despeñaperros in crisp focus.",
-  },
-  "fn-08": {
-    title: "Shadow Through the Leaves",
-    alt: "European wolf walking quietly across autumn leaf litter in deep forest shade at 600mm",
-    description:
-      "Silent paws across damp autumn leaves—an ancient presence drifting through woodland dusk.",
-    story:
-      "Observed from afar with a 600mm lens at an Alpine wildlife sanctuary in Austria along a leaf-strewn trail.",
   },
   "pd-01": {
     title: "Sentinels at Dusk",
@@ -219,14 +195,6 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
       "Like tongues of living flame, orange petals ignite against a shadowed backdrop.",
     story:
       "Metering directly for the sunlit orange petals at 35mm (f/5.0 · 1/400s · ISO 200) let the shaded wall fall naturally into a clean dark backdrop.",
-  },
-  "pd-06": {
-    title: "Path of Light",
-    alt: "Setting sun over the Atlantic casting a golden trail across wet black volcanic sand",
-    description:
-      "The sun sinks to touch the sea and lays a trail of liquid gold across wet volcanic sand.",
-    story:
-      "With low sun brushing the ocean, stopping down to f/7.1 at 1/1250s (18mm) preserved both the luminous trail across receding surf and the wet volcanic shore.",
   },
   "pd-07": {
     title: "Wind Calligraphy",
@@ -396,14 +364,6 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     story:
       "Careful metering at 24mm (f/4.0 · 1/40s · ISO 250) let morning light filter down through the canopy while retaining texture along Anaga’s damp trail walls.",
   },
-  "au-06": {
-    title: "Autumn Behind Iron",
-    alt: "Symmetrical view through a wrought-iron brick-wall grille looking onto bright autumn foliage",
-    description:
-      "Through dark wrought-iron geometry, glowing autumn leaves signal the turn of the season.",
-    story:
-      "The iron lattice acts as a natural geometric frame for autumn leaves; at 28mm and f/8.0 (1/1250s), both foreground ironwork and garden depth stay crisp.",
-  },
   "au-07": {
     title: "Crescent Above the Walk",
     alt: "Tree-lined urban promenade lit by streetlamps beneath a crisp crescent moon at night",
@@ -468,22 +428,6 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     story:
       "Observed from afar in a Black Forest meadow at 600mm (f/5.6 · 1/1000s · ISO 1250), telephoto compression softens the wet grass into a seamless green backdrop.",
   },
-  "vc-09": {
-    title: "Thread of Light",
-    alt: "Artisan seated at work in a narrow textile lane of the Marrakech souk surrounded by hanging fabrics",
-    description:
-      "A single shaft of sunlight falls straight onto the tailor's hands, carving calm amid hanging textiles.",
-    story:
-      "Inside the covered lane, one narrow roof opening lit only his hands and needle, untouched by passing foot traffic.",
-  },
-  "vc-10": {
-    title: "Stream Mirror",
-    alt: "Frog peering just above clear mountain stream water and submerged pebbles",
-    description:
-      "Flush with crystal mountain water, two still eyes break the surface among submerged granite stones.",
-    story:
-      "Low along a Sierra de Gredos mountain stream at 54mm (f/6.3 · 1/250s · ISO 6400) without flash, critical focus locks onto the eyes breaking the clear water surface.",
-  },
   "vc-11": {
     title: "Shared Bread",
     alt: "Two young craftsmen sharing lunch on the threshold of a traditional workshop in the Medina of Marrakech",
@@ -523,14 +467,6 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
       "Suspended in crisp autumn air, deep red peppers ripen slowly beneath mountain sunshine.",
     story:
       "Late summer brings brilliant red garlands drying along balconies—unmistakable scent and color of La Vera's harvest.",
-  },
-  "vc-16": {
-    title: "Carved Stillness",
-    alt: "Symmetrical colonnade with zellij tilework, carved stucco, and arches in a Marrakech madrasa courtyard",
-    description:
-      "Marble, glazed tile, and carved cedar arrange into quiet harmony where afternoon light rests across the courtyard.",
-    story:
-      "An ultra-wide 10mm lens (f/4.5 · 1/160s · ISO 4000) takes in the full symmetry of marble columns, zellij tilework, and carved cedar lit solely by natural courtyard daylight.",
   },
   "vc-17": {
     title: "Bronze Sculpture",
@@ -644,14 +580,6 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     story:
       "At 43mm and f/8.0 (1/800s · ISO 1000) under bright midday sun in Villanueva de la Vera, banners and flower-lined balconies animate the historic facades.",
   },
-  "vc-31": {
-    title: "Red on Whitewash",
-    alt: "Garlands of red drying peppers hanging beside an iron balcony over a whitewashed wall in Villanueva de la Vera",
-    description:
-      "Beside wrought-iron railings, strings of crimson peppers strike a bright note against quiet whitewash.",
-    story:
-      "The vivid contrast between sun-drying red peppers and whitewashed plaster in La Vera was captured at 39mm (f/8.0 · 1/800s · ISO 125) in pure natural light.",
-  },
   "cr-15": {
     title: "Little Giant",
     alt: "Classic Autobianchi A112 Abarth rally car #78 lifting its inside rear wheel mid-corner on tarmac",
@@ -723,14 +651,6 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
       "Successive planes of sand and stone dissolve into golden haze as dusk closes across the desert.",
     story:
       "With the sun almost down and fine sand suspended in the air, the horizon flattened into soft painted layers.",
-  },
-  "vc-41": {
-    title: "Footsteps in Vastness",
-    alt: "Vertical composition emphasizing the towering scale of a Sahara sand dune beneath two hikers on the ridge",
-    description:
-      "The sheer sweep of the great dune reduces two walking figures to a faint whisper along its crest.",
-    story:
-      "At 150mm (f/6.3 · 1/1600s · ISO 2000), telephoto compression across the towering Sahara dune highlights fragile footprints against vast untouched sand.",
   },
   "vc-42": {
     title: "Last Gleam Over the Erg",
@@ -844,14 +764,6 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     story:
       "On wet black basalt along Tenerife’s shoreline, 150mm (f/5.6 · 1/800s · ISO 800) captured the red rock crab undisturbed against stark volcanic stone.",
   },
-  "fn-19": {
-    title: "Sunlit Stained Glass",
-    alt: "Monarch butterfly wings backlit by natural sunlight among garden foliage in Tenerife",
-    description:
-      "Sunlight passes straight through open wings, turning them into a delicate stained-glass mosaic.",
-    story:
-      "Using natural backlight in Tenerife at 150mm and 1/1000s (f/7.1 · ISO 800), sunlight shines straight through open wings like tiny stained glass.",
-  },
   "fn-20": {
     title: "Stroke on Cobalt",
     alt: "Minimalist profile portrait of a yellow-legged gull set cleanly against deep cobalt Atlantic sky",
@@ -908,14 +820,6 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     story:
       "The crest curve split the dune cleanly in half—deep darkness to one side, living gold to the other, and one lone silhouette.",
   },
-  "pd-15": {
-    title: "Memory of the Wind",
-    alt: "Warm sunset backlight raking across wind ripples at the foot of Sahara sand dunes — photograph by Javier Espinosa",
-    description:
-      "Low sun drops behind high crests and grazes fine sand ripples, dressing the desert in antique gold.",
-    story:
-      "At 60mm (f/6.3 · 1/1600s · ISO 320) in late Sahara sun, low golden haze washes across the ridges and reveals soft footprints etched in the sand.",
-  },
   "pd-16": {
     title: "Halo of the Full Moon",
     alt: "Full moon at 600mm ringed by a silver atmospheric halo in night mist above Puerto de la Cruz, Tenerife — photograph by Javier Espinosa",
@@ -931,14 +835,6 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
       "A bright splash of emerald emerges from quiet shadow in the split second before taking flight.",
     story:
       "At 451mm on the Sigma 150-600mm in woodland shade (f/6.3 · 1/1000s · ISO 6400), embracing high ISO without flash preserved emerald plumage emerging from darkness.",
-  },
-  "fn-25": {
-    title: "Watchman in the Palms",
-    alt: "Male rose-ringed parakeet facing forward on a dried palm frond showing its black neck ring against soft green blur at 600mm",
-    description:
-      "Perched atop a weathered palm frond, the parakeet keeps quiet watch against deep green canopy blur.",
-    story:
-      "At full 600mm (f/6.3 · 1/500s · ISO 6400) among Tenerife palms, telephoto compression lifts the perched parakeet cleanly from the dense green canopy behind.",
   },
   "pd-17": {
     title: "Gold on Volcanic Spires",
@@ -1108,14 +1004,6 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     story:
       "Photographed wild in Germany at 600mm (f/6.3 · 1/1250s · ISO 800), using gentle golden backlighting to halo the fine feathers along its wings and cheek.",
   },
-  "fn-42": {
-    title: "Pair on Emerald Lawn",
-    alt: "Two western jackdaws side by side on vibrant green grass in Germany photographed at 600mm",
-    description:
-      "Side by side across vivid spring grass, two jackdaws pair slate-grey plumage and pale irises against deep emerald turf.",
-    story:
-      "Observed wild in Germany at 600mm (f/6.3 · 1/8000s · ISO 2500), with AI noise reduction applied cleanly to preserve the subtle sheen of their slate plumage.",
-  },
   "au-13": {
     title: "Pink Dusk & Tall Palm",
     alt: "Vertical dusk street view of a traditional Canarian pink facade with white balconies and a tall palm against a rose-violet sky in Tenerife",
@@ -1282,12 +1170,6 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     description: "Like India ink drawn on rice paper, a paper kite butterfly rests lightly on a bright green leaf with striking graphic clarity.",
     story: "Photographed at 45mm (f/6.3 · 1/800s · ISO 4000) from a low angle across the leaf, setting the graphic black-and-white wing pattern against soft emerald bokeh.",
   },
-  "fn-64": {
-    title: "Bark Wings",
-    alt: "Giant silk moth with wide outstretched wings in earthy umber, ivory, and sienna tones resting symmetrically on warm tree bark in Tenerife",
-    description: "With broad outstretched wings patterned in umber, ivory, and warm sienna, a giant silk moth appears sculpted directly out of the tree bark beneath it.",
-    story: "Captured at 54mm (f/6.3 · 1/800s · ISO 3200) parallel to the wing plane so every organic vein and fine velvet hair stays razor sharp.",
-  },
   "fn-65": {
     title: "Flame in the Air",
     alt: "Tropical butterfly with vibrant orange and white-spotted black wings poised on a leaf edge against creamy warm bokeh in Tenerife",
@@ -1324,12 +1206,6 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     description: "Before a sheer volcanic monolith lit gold by low afternoon sun, a single tiny figure on the ridge reveals the true monumental scale of the mountain.",
     story: "Shot at 95mm (f/8.0 · 1/800s · ISO 4000) in Teide National Park, using telephoto compression to make the weathered volcanic wall rise dramatically behind the lone hiker.",
   },
-  "vc-53": {
-    title: "Two Suns in the Shade",
-    alt: "Two ginger cats sitting close together inside a sharp diagonal shaft of golden sunlight surrounded by deep afternoon shadow in Morocco",
-    description: "Two ginger cats gather inside the exact same wedge of afternoon sun, creating a minimalist scene of warmth and quiet companionship.",
-    story: "Captured at 150mm (f/8.0 · 1/640s · ISO 500) in Morocco, framing the crisp diagonal light shaft so the pair of cats glow against the shadowed wall.",
-  },
   "vc-54": {
     title: "Cloak of Stars",
     alt: "Symmetrical rear view of the gold-brocaded cloak and metallic starry halo of Our Lady of Candelaria inside the sanctuary chamber in Tenerife",
@@ -1347,5 +1223,29 @@ export const WORKS_EN: Record<string, WorkTranslationEn> = {
     alt: "Rear portrait of a man in a pale fedora resting on a sunlit park bench framed by dark foreground foliage in Tenerife",
     description: "Framed by shadowed leaves and sunlit trees, a man in a pale hat rests quietly on a bench in a moment of stillness straight out of classic cinema.",
     story: "Shot at 100mm (f/6.3 · 1/2500s · ISO 6400), using foreground leaves to naturally frame the quiet silhouette and late-afternoon glow.",
+  },
+  "vc-57": {
+    title: "Slope to the Atlantic",
+    alt: "Man in a wide-brimmed hat climbing a sunlit cobblestone street lined with Canarian balconies, a tall palm tree, and handmade crochet awnings overlooking the Atlantic Ocean in Icod de los Vinos, Tenerife",
+    description: "Beneath woven crochet awnings and the fronds of a towering Canary palm, a local man climbs the cobbled lane while the bright Atlantic opens far below.",
+    story: "Shot in Icod de los Vinos at 86mm (f/6.3 · 1/500s · ISO 500), waiting until the hat silhouette aligned cleanly against the palm fronds and sunlit sea beyond.",
+  },
+  "pd-27": {
+    title: "Stone Sentinel",
+    alt: "Roque Cinchado volcanic rock monolith bathed in crisp golden afternoon sidelight against volcanic ridges and a clear blue sky in Teide National Park, Tenerife",
+    description: "Low afternoon sunlight carves every ochre and crimson stratum of Roque Cinchado, standing in quiet geological balance against the crisp blue high-altitude sky.",
+    story: "Photographed at 64mm (f/8.0 · 1/800s · ISO 2000) in Roques de García, using clean directional light to separate the monolith from the shadowed caldera wall behind it.",
+  },
+  "pd-28": {
+    title: "Volcanic Summit",
+    alt: "Monumental vertical portrait of Mount Teide showing sculpted dark lava ridges descending to highland broom scrub under crisp afternoon sun in Tenerife",
+    description: "Ancient lava flows cascade like sculpted ridges from the cone of Mount Teide down into Las Cañadas scrubland under clean golden afternoon light.",
+    story: "Captured vertically at 30mm (f/8.0 · 1/800s · ISO 1250) to emphasize the towering volcanic scale from foreground highland scrub to the sunlit summit.",
+  },
+  "vc-58": {
+    title: "Hands of Palm",
+    alt: "Warm black-and-white documentary photograph of a Canarian artisan weaving traditional palm hats beside studded timber doors in Masca, Tenerife",
+    description: "Beside weathered studded wooden doors and finished straw hats resting along the wall, an artisan quietly keeps Masca's traditional palm weaving alive.",
+    story: "Photographed in Masca at 24mm (f/8.0 · 1/320s · ISO 640) and graded in warm monochrome to unify the aged timber, braided palm, and unhurried craft.",
   },
 };

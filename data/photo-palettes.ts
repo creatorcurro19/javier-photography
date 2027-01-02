@@ -21,23 +21,13 @@ export const PHOTO_COLOR_PALETTES: Record<string, PhotoColorTone[]> = {
     "warm",
     "green"
   ],
-  "plumaje-esmeralda": [
-    "warm",
-    "green"
-  ],
   "mirada-del-lince-boreal": [
     "green"
-  ],
-  "vigias-del-risco": [
-    "warm"
   ],
   "descenso-en-la-roca": [
     "dark"
   ],
   "cabras-monteses-en-la-pena": [
-    "dark"
-  ],
-  "el-paso-del-lobo": [
     "dark"
   ],
   "palmeras-en-el-ocaso-atlantico": [
@@ -54,10 +44,6 @@ export const PHOTO_COLOR_PALETTES: Record<string, PhotoColorTone[]> = {
     "warm"
   ],
   "ave-del-paraiso-al-sol": [
-    "warm",
-    "dark"
-  ],
-  "reflejo-solar-en-la-orilla": [
     "warm",
     "dark"
   ],
@@ -130,9 +116,6 @@ export const PHOTO_COLOR_PALETTES: Record<string, PhotoColorTone[]> = {
   "luz-entre-la-niebla-del-monte": [
     "dark"
   ],
-  "celosia-de-hierro-y-otono": [
-    "warm"
-  ],
   "luna-creciente-sobre-el-paseo": [
     "warm",
     "dark"
@@ -162,14 +145,6 @@ export const PHOTO_COLOR_PALETTES: Record<string, PhotoColorTone[]> = {
     "green",
     "dark"
   ],
-  "artesano-en-el-callejon-textil": [
-    "warm",
-    "dark"
-  ],
-  "rana-en-la-corriente": [
-    "warm",
-    "dark"
-  ],
   "almuerzo-en-la-medina": [
     "warm",
     "dark"
@@ -188,10 +163,6 @@ export const PHOTO_COLOR_PALETTES: Record<string, PhotoColorTone[]> = {
   "secadero-de-pimientos-en-la-vera": [
     "blue",
     "green"
-  ],
-  "columnata-de-la-madrasa": [
-    "warm",
-    "dark"
   ],
   "macro-de-saltamontes": [
     "warm"
@@ -241,9 +212,6 @@ export const PHOTO_COLOR_PALETTES: Record<string, PhotoColorTone[]> = {
     "warm",
     "dark"
   ],
-  "ristras-en-la-fachada-verata": [
-    "warm"
-  ],
   "apoyo-del-autobianchi-a112": [
     "dark"
   ],
@@ -273,10 +241,6 @@ export const PHOTO_COLOR_PALETTES: Record<string, PhotoColorTone[]> = {
     "dark"
   ],
   "dunas-en-el-crepusculo": [
-    "warm",
-    "dark"
-  ],
-  "caminantes-en-la-inmensidad": [
     "warm",
     "dark"
   ],
@@ -324,10 +288,6 @@ export const PHOTO_COLOR_PALETTES: Record<string, PhotoColorTone[]> = {
   "cangrejo-moro-en-el-basalto": [
     "warm"
   ],
-  "mariposa-monarca-a-contraluz": [
-    "warm",
-    "dark"
-  ],
   "gaviota-sobre-azul-cobalto": [
     "blue"
   ],
@@ -344,18 +304,11 @@ export const PHOTO_COLOR_PALETTES: Record<string, PhotoColorTone[]> = {
   "sobre-el-filo-de-la-duna": [
     "warm"
   ],
-  "luz-rasante-sobre-la-arena": [
-    "warm"
-  ],
   "plenilunio-entre-la-bruma": [
     "dark"
   ],
   "esmeralda-en-penumbra": [
     "warm",
-    "dark"
-  ],
-  "cotorra-en-la-palmera": [
-    "green",
     "dark"
   ],
   "roques-de-garcia-al-ocaso": [
@@ -427,9 +380,6 @@ export const PHOTO_COLOR_PALETTES: Record<string, PhotoColorTone[]> = {
   "herrerillo-en-contraluz-dorado": [
     "warm",
     "dark"
-  ],
-  "pareja-de-grajillas-en-pradera": [
-    "green"
   ],
   "fachada-rosa-al-crepusculo-tenerife": [
     "dark"
@@ -507,10 +457,6 @@ export const PHOTO_COLOR_PALETTES: Record<string, PhotoColorTone[]> = {
     "warm",
     "green"
   ],
-  "polilla-gigante-sobre-corteza": [
-    "warm",
-    "dark"
-  ],
   "mariposa-naranja-en-vuelo-quieto": [
     "warm"
   ],
@@ -533,10 +479,6 @@ export const PHOTO_COLOR_PALETTES: Record<string, PhotoColorTone[]> = {
   "monolito-volcanico-en-el-teide": [
     "warm"
   ],
-  "dos-gatos-en-el-haz-de-luz": [
-    "warm",
-    "dark"
-  ],
   "manto-de-estrellas-candelaria": [
     "warm",
     "dark"
@@ -546,6 +488,21 @@ export const PHOTO_COLOR_PALETTES: Record<string, PhotoColorTone[]> = {
   ],
   "pausa-bajo-el-sombrero-tenerife": [
     "warm",
+    "dark"
+  ],
+  "camino-del-atlantico-icod": [
+    "warm",
+    "dark"
+  ],
+  "roque-cinchado-al-sol-teide": [
+    "blue",
+    "dark"
+  ],
+  "pico-del-teide-luz-de-tarde": [
+    "warm",
+    "blue"
+  ],
+  "artesana-de-sombreros-masca": [
     "dark"
   ]
 };

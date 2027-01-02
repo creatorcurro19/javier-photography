@@ -8,8 +8,6 @@
       "au-07",
       "vc-29",
       "vc-21",
-      "au-06",
-      "vc-16",
       "au-02",
       "au-01",
       "vc-18",
@@ -28,7 +26,6 @@
       "vc-44",
       "vc-25",
       "vc-34",
-      "vc-31",
       "vc-03",
       "vc-11",
       "vc-04",
@@ -36,7 +33,6 @@
       "vc-35",
       "vc-45",
       "vc-02",
-      "vc-09",
       "vc-33",
       "vc-30",
       "vc-24",
@@ -46,16 +42,13 @@
       "vc-40",
       "pd-21",
       "vc-39",
-      "pd-15",
       "pd-13",
       "au-05",
-      "vc-41",
       "vc-38",
       "pd-14",
       "vc-42",
       "au-04",
       "pd-22",
-      "pd-06",
       "pd-07",
       "pd-04",
       "pd-20",
@@ -117,14 +110,6 @@
       "pubDateIso": "2026-12-15T21:10:00.000Z",
       "imgWidth": 1000,
       "imgHeight": 1250
-    },
-    "fn-42": {
-      "slug": "pareja-de-grajillas-en-pradera",
-      "title": "Pair on Emerald Lawn — Wildlife Fine Art Wall Print",
-      "description": "Side by side across vivid spring grass, two jackdaws pair slate-grey plumage and pale irises against deep emerald turf. Natural-light frame from Germany (Canon EOS R7 · 600mm), printed in a numbered edition of 20 on matte archival cotton paper for modern living spaces.",
-      "pubDateIso": "2027-01-02T21:00:00.000Z",
-      "imgWidth": 1000,
-      "imgHeight": 1500
     }
   }
 }

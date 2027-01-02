@@ -29,7 +29,8 @@ export const SERIES: Project[] = [
       "vc-11",
       "vc-05",
       "vc-01",
-      "vc-15"
+      "vc-15",
+      "vc-58"
     ]
   },
   {
@@ -57,7 +58,9 @@ export const SERIES: Project[] = [
       "pd-04",
       "pd-01",
       "pd-18",
-      "pd-19"
+      "pd-19",
+      "pd-27",
+      "pd-28"
     ]
   },
   {
@@ -7230,6 +7233,206 @@ export const WORKS: Photo[] = [
     },
     "maxRecommendedFormat": "galeria",
     "maxFormatReason": "Archivo máster vertical de 28,7 MP (4372 × 6558 px, ISO 6400): formato máximo recomendado Galería (50 × 70 cm) con detalle y textura equilibrados."
+  },
+  {
+    "id": "vc-57",
+    "slug": "camino-del-atlantico-icod",
+    "title": "Camino del Atlántico",
+    "category": "viajes-cultura",
+    "location": "Icod de los Vinos, Tenerife",
+    "country": "España",
+    "year": 2026,
+    "camera": "Canon EOS R7",
+    "lens": "Canon RF-S 18-150mm f/3.5-6.3 IS STM",
+    "focalLength": "86mm",
+    "aperture": "f/6.3",
+    "shutter": "1/500s",
+    "iso": 500,
+    "featured": true,
+    "prints": true,
+    "licensing": true,
+    "createdAt": "2027-01-02T00:15:00.000Z",
+    "image": "/images/portfolio/viajes-cultura/camino-del-atlantico-icod.jpg",
+    "width": 2133,
+    "height": 3200,
+    "alt": "Hombre con sombrero subiendo una calle empedrada entre fachadas canarias, una gran palmera y toldos de ganchillo con el océano Atlántico al fondo en Icod de los Vinos, Tenerife",
+    "description": "Bajo los toldos tejidos de ganchillo y la sombra de una palmera canaria, un vecino con sombrero asciende por la calle empedrada mientras el Atlántico asoma luminoso al final de la cuesta.",
+    "story": "Tomada en Icod de los Vinos a 86mm (f/6.3 · 1/500s · ISO 500), esperando a que la figura con sombrero quedara recortada contra la palmera y el azul lejano del océano.",
+    "keywords": [
+      "icod de los vinos",
+      "tenerife",
+      "calle empedrada",
+      "arquitectura canaria",
+      "toldos de ganchillo",
+      "atlantico",
+      "street photography tenerife",
+      "fine art photography"
+    ],
+    "pricing": {
+      "estudio": 150,
+      "galeria": 265,
+      "coleccion": 440,
+      "dimensions": {
+        "estudio": "30 × 45 cm",
+        "galeria": "50 × 70 cm",
+        "coleccion": "60 × 90 cm"
+      },
+      "paper": "Papel Fine Art profesional de archivo",
+      "editionTotal": 15,
+      "score": 91
+    },
+    "maxRecommendedFormat": "coleccion",
+    "maxFormatReason": "Archivo máster vertical de 25,6 MP (4135 × 6203 px, ISO 500): limpieza y detalle óptimos hasta Gran Colección (60 × 90 cm)."
+  },
+  {
+    "id": "pd-27",
+    "slug": "roque-cinchado-al-sol-teide",
+    "title": "Centinela de Piedra",
+    "category": "paisajes-documental",
+    "location": "Roque Cinchado · Parque Nacional del Teide, Tenerife",
+    "country": "España",
+    "year": 2026,
+    "camera": "Canon EOS R7",
+    "lens": "Canon RF-S 18-150mm f/3.5-6.3 IS STM",
+    "focalLength": "64mm",
+    "aperture": "f/8.0",
+    "shutter": "1/800s",
+    "iso": 2000,
+    "featured": true,
+    "prints": true,
+    "licensing": true,
+    "createdAt": "2027-01-02T00:16:00.000Z",
+    "image": "/images/portfolio/paisajes-documental/roque-cinchado-al-sol-teide.jpg",
+    "width": 2134,
+    "height": 3200,
+    "alt": "El Roque Cinchado iluminado por el sol lateral dorado de la tarde sobre el relieve volcánico de Las Cañadas bajo un cielo azul limpio en el Parque Nacional del Teide, Tenerife",
+    "description": "El sol rasante de la tarde talla en oro y ocre los estratos volcánicos del Roque Cinchado, suspendido con serenidad mineral frente al azul limpio de la cumbre.",
+    "story": "Capturada a 64mm (f/8.0 · 1/800s · ISO 2000) en los Roques de García, aprovechando la luz lateral limpia para separar la silueta del monolito respecto a la pared de la caldera.",
+    "keywords": [
+      "roque cinchado",
+      "roques de garcia",
+      "teide",
+      "parque nacional del teide",
+      "tenerife",
+      "paisaje volcanico",
+      "fine art landscape",
+      "canary islands"
+    ],
+    "pricing": {
+      "estudio": 150,
+      "galeria": 265,
+      "coleccion": 440,
+      "dimensions": {
+        "estudio": "30 × 45 cm",
+        "galeria": "50 × 70 cm",
+        "coleccion": "60 × 90 cm"
+      },
+      "paper": "Papel Fine Art profesional de archivo",
+      "editionTotal": 18,
+      "score": 90
+    },
+    "maxRecommendedFormat": "coleccion",
+    "maxFormatReason": "Archivo máster vertical de 21,7 MP (3807 × 5710 px, f/8.0): gran nitidez mineral hasta Gran Colección (60 × 90 cm)."
+  },
+  {
+    "id": "pd-28",
+    "slug": "pico-del-teide-luz-de-tarde",
+    "title": "Geología de la Cumbre",
+    "category": "paisajes-documental",
+    "location": "Parque Nacional del Teide, Tenerife",
+    "country": "España",
+    "year": 2026,
+    "camera": "Canon EOS R7",
+    "lens": "Canon RF-S 18-150mm f/3.5-6.3 IS STM",
+    "focalLength": "30mm",
+    "aperture": "f/8.0",
+    "shutter": "1/800s",
+    "iso": 1250,
+    "featured": true,
+    "prints": true,
+    "licensing": true,
+    "createdAt": "2027-01-02T00:17:00.000Z",
+    "image": "/images/portfolio/paisajes-documental/pico-del-teide-luz-de-tarde.jpg",
+    "width": 2133,
+    "height": 3200,
+    "alt": "Retrato vertical monumental del Pico del Teide con sus coladas volcánicas y retamas en primer plano bañadas por luz dorada bajo cielo azul limpio en Tenerife",
+    "description": "Las coladas de lava descienden como pliegues escultóricos desde el cráter del Teide hasta las retamas de Las Cañadas, iluminadas por el sol limpio y lateral de la tarde.",
+    "story": "Tomada a 30mm (f/8.0 · 1/800s · ISO 1250) en encuadre vertical para subrayar la escala vertical del volcán y el diálogo entre las retamas en primer plano y la cumbre.",
+    "keywords": [
+      "pico del teide",
+      "teide",
+      "las canadas",
+      "volcan tenerife",
+      "paisaje volcanico",
+      "canary islands",
+      "fine art landscape",
+      "tenerife photography"
+    ],
+    "pricing": {
+      "estudio": 155,
+      "galeria": 270,
+      "coleccion": 450,
+      "dimensions": {
+        "estudio": "30 × 45 cm",
+        "galeria": "50 × 70 cm",
+        "coleccion": "60 × 90 cm"
+      },
+      "paper": "Papel Fine Art profesional de archivo",
+      "editionTotal": 15,
+      "score": 90
+    },
+    "maxRecommendedFormat": "coleccion",
+    "maxFormatReason": "Archivo máster vertical de 31,8 MP (4602 × 6903 px, f/8.0): máxima definición geológica hasta Gran Colección (60 × 90 cm)."
+  },
+  {
+    "id": "vc-58",
+    "slug": "artesana-de-sombreros-masca",
+    "title": "Manos de Palma",
+    "category": "viajes-cultura",
+    "location": "Masca, Tenerife",
+    "country": "España",
+    "year": 2026,
+    "camera": "Canon EOS R7",
+    "lens": "Canon RF-S 18-150mm f/3.5-6.3 IS STM",
+    "focalLength": "24mm",
+    "aperture": "f/8.0",
+    "shutter": "1/320s",
+    "iso": 640,
+    "featured": false,
+    "prints": true,
+    "licensing": true,
+    "createdAt": "2027-01-02T00:18:00.000Z",
+    "image": "/images/portfolio/viajes-cultura/artesana-de-sombreros-masca.jpg",
+    "width": 3200,
+    "height": 2133,
+    "alt": "Fotografía documental en blanco y negro cálido de una artesana tejiendo sombreros tradicionales de palma junto a un portón de madera en Masca, Tenerife",
+    "description": "Junto al portón de madera claveteada y los sombreros de palma alineados en el suelo, una artesana mantiene vivo en silencio el trenzado tradicional de Masca.",
+    "story": "Capturada en Masca a 24mm (f/8.0 · 1/320s · ISO 640) y revelada en blanco y negro cálido para unificar la madera antigua, la palma trenzada y el gesto sereno del oficio.",
+    "keywords": [
+      "masca",
+      "tenerife",
+      "artesania canaria",
+      "sombreros de palma",
+      "oficios tradicionales",
+      "blanco y negro",
+      "documentary photography",
+      "custodios"
+    ],
+    "pricing": {
+      "estudio": 135,
+      "galeria": 240,
+      "coleccion": 395,
+      "dimensions": {
+        "estudio": "30 × 45 cm",
+        "galeria": "50 × 70 cm",
+        "coleccion": "70 × 100 cm"
+      },
+      "paper": "Papel Fine Art profesional de archivo",
+      "editionTotal": 20,
+      "score": 85
+    },
+    "maxRecommendedFormat": "coleccion",
+    "maxFormatReason": "Archivo máster horizontal de 26,5 MP (6305 × 4203 px, ISO 640): textura documental limpia hasta Gran Colección (70 × 100 cm)."
   }
 ];
 

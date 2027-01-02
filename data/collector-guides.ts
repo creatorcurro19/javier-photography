@@ -59,7 +59,7 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
         "mirada-del-lince-boreal",
         "cumbre-nevada-al-alba",
         "cuervo-canario-ante-las-cumbres",
-        "el-paso-del-lobo",
+        "tunel-de-laurisilva-en-la-bruma",
         "paseo-nocturno-bajo-las-farolas",
       ],
     },
@@ -125,7 +125,6 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
       category: "fauna-naturaleza",
       preferredSlugs: [
         "mirada-del-lince-boreal",
-        "el-paso-del-lobo",
         "gato-montes-entre-follaje",
         "canario-sobre-tallo-verde",
         "zorzal-comun-sobre-musgo",
@@ -233,12 +232,12 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
       "Enviar sin marco en tubo rígido evita roturas de cristal, reduce el coste de transporte y te deja elegir la moldura que mejor va con tu pared (roble, nogal, negro mate o aluminio). Todas las láminas llegan con margen blanco de 3 a 5 cm listo para enmarcar.",
     introEn:
       "Shipping unframed in a crush-proof tube avoids broken glass, lowers shipping cost, and lets you match your own interior wood or matte-black finish. Every sheet arrives with a 3–5 cm archival white border ready for standard or custom frames.",
-    coverImage: "/images/portfolio/arquitectura-urbana/columnata-de-la-madrasa.jpg",
+    coverImage: "/images/portfolio/arquitectura-urbana/artesonado-mudejar-la-laguna.jpg",
     filter: {
       preferredSlugs: [
         "mar-de-dunas-al-ocaso",
         "mirada-del-lince-boreal",
-        "columnata-de-la-madrasa",
+        "artesonado-mudejar-la-laguna",
         "cumbre-nevada-al-alba",
         "el-oficio-y-la-chispa",
         "tunel-de-laurisilva-en-la-bruma",
@@ -301,7 +300,7 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
         "mar-de-dunas-al-ocaso",
         "mirada-del-lince-boreal",
         "cumbre-nevada-al-alba",
-        "columnata-de-la-madrasa",
+        "camino-del-atlantico-icod",
         "el-oficio-y-la-chispa",
         "zorzal-comun-sobre-musgo",
       ],
@@ -435,13 +434,13 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
     filter: {
       category: "arquitectura-urbana",
       preferredSlugs: [
-        "columnata-de-la-madrasa",
+        "artesonado-mudejar-la-laguna",
         "dintel-de-granito-y-madera",
         "fachada-rosa-al-crepusculo-tenerife",
         "farola-y-sombra-en-la-cal",
         "calleja-entre-muros-de-piedra",
         "paseo-nocturno-bajo-las-farolas",
-        "celosia-de-hierro-y-otono",
+        "balcon-canario-de-terracota",
         "ventanas-tomadas-por-el-bosque",
       ],
     },
@@ -450,9 +449,9 @@ export const COLLECTOR_GUIDES: CollectorGuide[] = [
         titleEs: "Simetría e interiorismo: arcos, celosías y piedra",
         titleEn: "Symmetry & Rhythm: Arches, Latticework & Aged Stone",
         bodyEs:
-          "Piezas como «Silencio Tallado» (Madrasa de Marrakech), «Umbral de Granito» o «La Sombra y la Cal» ordenan visualmente paredes amplias con una paleta cálida de arena, granito tallado, madera y sombra profunda.",
+          "Piezas como «Geometría del Cedro» (San Cristóbal de La Laguna), «Umbral de Granito» o «La Sombra y la Cal» ordenan visualmente paredes amplias con una paleta cálida de arena, granito tallado, madera y sombra profunda.",
         bodyEn:
-          "Pieces like 'Carved Stillness', 'Granite Threshold', and 'Shadow & Whitewash' anchor calm minimalist walls through balanced geometry and warm limestone, dressed granite, and shadow tones.",
+          "Pieces like 'Cedar Geometry', 'Granite Threshold', and 'Shadow & Whitewash' anchor calm minimalist walls through balanced geometry and warm timber, dressed granite, and shadow tones.",
       },
       {
         titleEs: "Dípticos arquitectónicos con −15 % automático",

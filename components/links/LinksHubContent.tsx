@@ -65,7 +65,7 @@ const FEATURED_LINKS = [
   },
   {
     href: "/dossier",
-    image: "/images/portfolio/arquitectura-urbana/columnata-de-la-madrasa.jpg",
+    image: "/images/portfolio/arquitectura-urbana/artesonado-mudejar-la-laguna.jpg",
     badgeEs: "Coleccionistas · Prensa · Encargos",
     badgeEn: "Collectors · Press · Commissions",
     titleEs: "Dossier de Autor y Licencias",

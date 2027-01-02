@@ -91,14 +91,14 @@ export const CURATED_WALL_SETS: CuratedWallSet[] = [
     subtitleEs: "Tenerife · Anaga, Teide y costa norte",
     subtitleEn: "Tenerife · Anaga forest mist, Teide & Atlantic coast",
     descriptionEs:
-      "Tres verticales de Tenerife desde el monte hasta el mar: niebla entre laureles en Anaga, agujas de roca en el Teide y sol bajo sobre arena negra.",
+      "Tres verticales de Tenerife desde el monte hasta el mar: niebla entre laureles en Anaga, agujas de roca en el Teide y carabela atlántica en azul cobalto sobre la orilla.",
     descriptionEn:
-      "Three vertical Tenerife views from high ridges to the sea: Anaga cloud mist, volcanic spires in Las Cañadas, and sunset over black Atlantic sand.",
+      "Three vertical Tenerife views from high ridges to the sea: Anaga cloud mist, volcanic spires in Las Cañadas, and translucent cobalt-blue marine life along the Atlantic shore.",
     roomNoteEs: "Pared recomendada: 180–260 cm en salón o estudio con luz cálida",
     roomNoteEn: "Recommended wall: 70–102 in in living room or bright study",
     defaultRoom: "roble",
     defaultFormat: "galeria",
-    photoIds: ["au-05", "pd-17", "pd-06"],
+    photoIds: ["au-05", "pd-17", "fn-17"],
   },
   {
     id: "claroscuro-botanico-diptico",

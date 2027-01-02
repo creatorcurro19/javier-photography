@@ -263,11 +263,6 @@ const nextConfig: NextConfig = {
         "destination": "/images/portfolio/paisajes-documental/siluetas-bajo-el-sol-del-desierto.jpg",
         "permanent": true
     },
-    {
-        "source": "/images/portfolio/viajes-cultura/caminantes-en-la-inmensidad.jpg",
-        "destination": "/images/portfolio/paisajes-documental/caminantes-en-la-inmensidad.jpg",
-        "permanent": true
-    },
     ...LEGACY_PORTFOLIO_REDIRECTS.filter((p) => p.length >= 2).flatMap(([oldSlug, destSlug]) => [
       {
         source: `/portfolio/${oldSlug}`,

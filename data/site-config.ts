@@ -218,7 +218,7 @@ export const CUADERNO_POSTS: CuadernoPost[] = [
     "date": "2026-12-07",
     "author": "Javier Espinosa Martínez",
     "categoryLabel": "Arquitectura y Espacio Urbano",
-    "relatedWorkSlug": "columnata-de-la-madrasa",
+    "relatedWorkSlug": "artesonado-mudejar-la-laguna",
     "status": "publicado",
     "body": [
       "En fotografía de arquitectura no siempre hace falta esperar a un edificio vacío o recurrir a grandes retoques para ordenar el espacio. Muchas veces basta situarse frente al eje exacto donde la geometría se calma y esperar a que la luz lateral marque el relieve de la piedra, la madera tallada o la cal.",
