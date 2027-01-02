@@ -6,7 +6,7 @@
     ],
     [
       "vuelo-rasante-fn-2",
-      "plumaje-esmeralda"
+      "fauna-naturaleza"
     ],
     [
       "garza-blanca-al-sol-fn-3",
@@ -18,7 +18,7 @@
     ],
     [
       "contemplacion-en-el-limite-fn-5",
-      "vigias-del-risco"
+      "fauna-naturaleza"
     ],
     [
       "perfil-en-el-sotobosque-fn-6",
@@ -30,7 +30,7 @@
     ],
     [
       "el-paso-del-lobo-fn-8",
-      "el-paso-del-lobo"
+      "fauna-naturaleza"
     ],
     [
       "curva-en-la-cresta-pd-1",
@@ -54,7 +54,7 @@
     ],
     [
       "ribera-y-silencio-pd-6",
-      "reflejo-solar-en-la-orilla"
+      "paisajes-documental"
     ],
     [
       "bruma-en-el-barranco-pd-7",
@@ -142,7 +142,7 @@
     ],
     [
       "esquinas-de-hormigon-au-6",
-      "celosia-de-hierro-y-otono"
+      "arquitectura-urbana"
     ],
     [
       "luces-en-la-penumbra-urbana-au-7",
@@ -182,11 +182,11 @@
     ],
     [
       "artesano-en-el-callejon-textil-vc-9",
-      "artesano-en-el-callejon-textil"
+      "viajes-cultura"
     ],
     [
       "color-y-muros-vc-10",
-      "rana-en-la-corriente"
+      "fauna-naturaleza"
     ],
     [
       "almuerzo-en-la-medina-vc-11",
@@ -210,7 +210,7 @@
     ],
     [
       "columnata-de-la-madrasa-au-8",
-      "columnata-de-la-madrasa"
+      "arquitectura-urbana"
     ],
     [
       "detalle-en-la-tela-vc-17",
@@ -270,7 +270,7 @@
     ],
     [
       "textura-de-los-sacos-vc-31",
-      "ristras-en-la-fachada-verata"
+      "viajes-cultura"
     ],
     [
       "apoyo-del-autobianchi-a112-cr-15",
@@ -310,7 +310,7 @@
     ],
     [
       "paso-en-la-sombra-vc-41",
-      "caminantes-en-la-inmensidad"
+      "paisajes-documental"
     ],
     [
       "olas-de-arena-vc-42",
@@ -390,7 +390,7 @@
     ],
     [
       "mariposa-monarca-a-contraluz-fn-19",
-      "mariposa-monarca-a-contraluz"
+      "fauna-naturaleza"
     ],
     [
       "gaviota-sobre-azul-cobalto-fn-20",
@@ -463,6 +463,70 @@
     [
       "herrerillo-comun-entre-ramas-rojizas",
       "fauna-naturaleza"
+    ],
+    [
+      "plumaje-esmeralda",
+      "fauna-naturaleza"
+    ],
+    [
+      "vigias-del-risco",
+      "fauna-naturaleza"
+    ],
+    [
+      "el-paso-del-lobo",
+      "fauna-naturaleza"
+    ],
+    [
+      "reflejo-solar-en-la-orilla",
+      "paisajes-documental"
+    ],
+    [
+      "celosia-de-hierro-y-otono",
+      "arquitectura-urbana"
+    ],
+    [
+      "artesano-en-el-callejon-textil",
+      "viajes-cultura"
+    ],
+    [
+      "rana-en-la-corriente",
+      "fauna-naturaleza"
+    ],
+    [
+      "columnata-de-la-madrasa",
+      "arquitectura-urbana"
+    ],
+    [
+      "ristras-en-la-fachada-verata",
+      "viajes-cultura"
+    ],
+    [
+      "caminantes-en-la-inmensidad",
+      "paisajes-documental"
+    ],
+    [
+      "mariposa-monarca-a-contraluz",
+      "fauna-naturaleza"
+    ],
+    [
+      "luz-rasante-sobre-la-arena",
+      "paisajes-documental"
+    ],
+    [
+      "cotorra-en-la-palmera",
+      "fauna-naturaleza"
+    ],
+    [
+      "pareja-de-grajillas-en-pradera",
+      "fauna-naturaleza"
+    ],
+    [
+      "polilla-gigante-sobre-corteza",
+      "fauna-naturaleza"
+    ],
+    [
+      "dos-gatos-en-el-haz-de-luz",
+      "viajes-cultura"
     ]
   ],
   "projects": [
