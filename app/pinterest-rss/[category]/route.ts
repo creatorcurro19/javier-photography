@@ -8,7 +8,12 @@ import legacySlotsData from "@/data/pinterest-legacy-slots.json";
 import publishedLedgerData from "@/data/pinterest-published.json";
 import { getLocalizedPhoto } from "@/lib/i18n-works";
 import { SITE_URL } from "@/lib/metadata";
-import { getAllPhotos, getPhotosByCategory, PHOTO_CATEGORIES } from "@/lib/photos";
+import {
+  getAllPhotos,
+  getPhotoBySlug,
+  getPhotosByCategory,
+  PHOTO_CATEGORIES,
+} from "@/lib/photos";
 import { CATEGORY_METADATA, type Photo, type PhotoCategory } from "@/types/photo";
 
 function escapeXml(value: string): string {
@@ -34,39 +39,39 @@ function escapeCdataHtmlAttr(value: string): string {
 
 const TITLE_VARIANTS_BY_CAT: Record<PhotoCategory, string[]> = {
   "fauna-naturaleza": [
-    "Wildlife Fine Art Print",
-    "Natural-Light Bird & Nature Wall Art",
-    "Framed Wildlife Photography Print",
-    "Quiet Nature Wall Print",
-    "Archival Wildlife Observation Print",
+    "Wildlife Wall Art Print",
+    "Bird & Nature Fine Art Print",
+    "Minimalist Wildlife Wall Decor",
+    "Nature Photography Wall Print",
+    "Fine Art Bird Wall Poster",
   ],
   "paisajes-documental": [
     "Volcanic & Desert Wall Art Print",
-    "Minimalist Landscape Photography Print",
-    "Atmospheric Fine Art Wall Print",
-    "Natural-Light Territory Photograph",
-    "Archival Landscape Cotton Print",
+    "Minimalist Landscape Wall Art",
+    "Modern Living Room Landscape Print",
+    "Earth Tone Landscape Wall Decor",
+    "Coastal & Mountain Fine Art Print",
   ],
   "coches-rally": [
-    "Classic Rally & Motorsport Print",
-    "Historic Racing Wall Art Photograph",
-    "Vintage Rally Collector Print",
-    "Natural-Light Motorsport Photography",
-    "Documentary Paddock & Stage Print",
+    "Classic Rally Car Wall Art Poster",
+    "Vintage Motorsport Photography Print",
+    "Historic Rally Car Garage Art",
+    "Classic Racing Wall Print",
+    "Retro Rally Car Fine Art Poster",
   ],
   "arquitectura-urbana": [
-    "Architectural Geometry Wall Print",
-    "Minimalist Interior & Stonework Print",
-    "Natural-Light Heritage Architecture",
-    "Quiet Shadow & Form Fine Art Print",
-    "Archival Architectural Photograph",
+    "Minimalist Architecture Wall Art Print",
+    "Warm Neutral Interior Wall Art",
+    "Mediterranean Architecture Print",
+    "Light & Shadow Fine Art Wall Decor",
+    "Modern Archival Architecture Print",
   ],
   "viajes-cultura": [
-    "Documentary Travel Photography Print",
-    "Natural-Light Craft & Street Art Print",
-    "Editorial Culture & Memory Print",
-    "Warm Interior Wall Art Photograph",
-    "Archival Documentary Cotton Print",
+    "Morocco & Spain Travel Wall Art Print",
+    "Warm Earth Tone Travel Print",
+    "Documentary Fine Art Wall Decor",
+    "Modern Travel Photography Wall Art",
+    "Editorial Culture Wall Art Print",
   ],
 };
 
@@ -167,17 +172,35 @@ function selectFeedEntries(params: {
   return fallbackEntry ? [fallbackEntry] : [];
 }
 
+function computeCleanPinDimensions(width?: number, height?: number): {
+  imgWidth: number;
+  imgHeight: number;
+} {
+  const srcW = width && width > 0 ? width : 1200;
+  const srcH = height && height > 0 ? height : 1800;
+  const scale = Math.min(1, 1400 / srcW);
+  return {
+    imgWidth: Math.round(srcW * scale),
+    imgHeight: Math.round(srcH * scale),
+  };
+}
+
 /** Construye un `<item>` RSS 2.0 + Media RSS congelando texto e imagen si existe snapshot verificado. */
 function buildRssItemXml(entry: ScheduledEntry, useRawImages: boolean): string {
   if (entry.kind === "editorial") {
     const { spec, pubTs } = entry;
+    const basePhoto = getPhotoBySlug(spec.photoSlug);
+    const { imgWidth, imgHeight } = computeCleanPinDimensions(
+      basePhoto?.width,
+      basePhoto?.height
+    );
     return buildItemEnvelope({
       url: `${SITE_URL}${spec.targetPath}`,
-      imgUrl: `${SITE_URL}/api/pin-image/${spec.imageSlug}?lang=en`,
+      imgUrl: `${SITE_URL}/api/pin-image/${spec.imageSlug}?clean=1`,
       imgType: "image/jpeg",
-      imgWidth: 1000,
-      imgHeight: 1500,
-      estLength: "420000",
+      imgWidth,
+      imgHeight,
+      estLength: "480000",
       pinTitle: spec.pinTitle,
       pinDesc: spec.pinDescription,
       pubTs,
@@ -196,11 +219,11 @@ function buildRssItemXml(entry: ScheduledEntry, useRawImages: boolean): string {
       url: `${SITE_URL}/en/portfolio/${snapshot.slug}`,
       imgUrl: isLegacySnapshot
         ? `${SITE_URL}/api/pin-image/${snapshot.slug}?legacy=1`
-        : `${SITE_URL}/api/pin-image/${snapshot.slug}?lang=en`,
+        : `${SITE_URL}/api/pin-image/${snapshot.slug}?clean=1`,
       imgType: "image/jpeg",
       imgWidth: snapshot.imgWidth,
       imgHeight: snapshot.imgHeight,
-      estLength: isLegacySnapshot ? "380000" : "420000",
+      estLength: isLegacySnapshot ? "380000" : "480000",
       pinTitle: snapshot.title,
       pinDesc: snapshot.description,
       pubTs,
@@ -208,8 +231,9 @@ function buildRssItemXml(entry: ScheduledEntry, useRawImages: boolean): string {
   }
 
   const photo = getLocalizedPhoto(raw, "en");
-  const imgWidth = useRawImages ? photo.width : 1000;
-  const imgHeight = useRawImages ? photo.height : 1500;
+  const cleanDims = computeCleanPinDimensions(photo.width, photo.height);
+  const imgWidth = useRawImages ? photo.width : cleanDims.imgWidth;
+  const imgHeight = useRawImages ? photo.height : cleanDims.imgHeight;
   const loc = photo.location
     ? `${photo.location}${photo.country && !photo.location.includes(photo.country) ? `, ${photo.country}` : ""}`
     : "Tenerife, Canary Islands";
@@ -228,14 +252,14 @@ function buildRssItemXml(entry: ScheduledEntry, useRawImages: boolean): string {
   const storyLead = photo.story?.trim() ? `${photo.story.trim()} ` : "";
   const descVariants = photo.prints
     ? [
-        `${photo.description} ${storyLead}Natural-light photograph from ${loc} (${photo.focalLength}), printed to order in an edition of ${editionTotal} on matte cotton rag paper.`,
-        `Wall art idea for calm modern interiors: ${photo.description} Shot on location in ${loc} (${photo.camera}) without staging. Numbered archival edition of ${editionTotal} by Javier Espinosa.`,
-        `${photo.description} Captured in ${loc} (${photo.year}). Available as an unframed museum-grade cotton print capped at ${editionTotal} copies, rolled safely for worldwide delivery.`,
-        `Minimalist interior styling with ${photo.title}: ${photo.description} ${storyLead}Matte archival pigment print from a numbered run of ${editionTotal}.`,
-        `Field observation in ${loc} (${photo.camera} · ${photo.focalLength}): ${photo.description} Printed on acid-free cotton paper in a numbered edition of ${editionTotal}.`,
+        `${photo.description} ${storyLead}Wall art print photographed in ${loc} (${photo.focalLength}), printed to order in a numbered edition of ${editionTotal} on matte archival cotton paper.`,
+        `Wall art idea for calm modern living rooms and bedrooms: ${photo.description} Photographed on location in ${loc} (${photo.camera}). Numbered fine art print edition of ${editionTotal} by Javier Espinosa.`,
+        `${photo.description} Captured in ${loc} (${photo.year}). Available as an unframed museum-grade cotton wall print in a limited run of ${editionTotal}, shipped safely in a rigid tube worldwide.`,
+        `Minimalist home decor print — ${photo.title}: ${photo.description} ${storyLead}Matte archival pigment wall print from a numbered edition of ${editionTotal}.`,
+        `Fine art photography wall decor from ${loc} (${photo.camera} · ${photo.focalLength}): ${photo.description} Printed on acid-free matte cotton paper in a numbered edition of ${editionTotal}.`,
       ]
     : [
-        `${photo.description} ${storyLead}Natural-light archive photograph captured in ${loc} (${photo.camera} · ${photo.focalLength}).`,
+        `${photo.description} ${storyLead}Archive photograph captured in ${loc} (${photo.camera} · ${photo.focalLength}).`,
         `${photo.description} Field frame from ${loc} (${photo.year}), available for editorial print or licensing inquiries through JARAL.`,
       ];
   const pinDesc = descVariants[h % descVariants.length];
@@ -244,11 +268,11 @@ function buildRssItemXml(entry: ScheduledEntry, useRawImages: boolean): string {
     url: `${SITE_URL}/en/portfolio/${photo.slug}`,
     imgUrl: useRawImages
       ? `${SITE_URL}${photo.image}`
-      : `${SITE_URL}/api/pin-image/${photo.slug}?lang=en`,
+      : `${SITE_URL}/api/pin-image/${photo.slug}?clean=1`,
     imgType: "image/jpeg",
     imgWidth,
     imgHeight,
-    estLength: useRawImages ? "1500000" : "420000",
+    estLength: useRawImages ? "1500000" : "480000",
     pinTitle,
     pinDesc,
     pubTs,

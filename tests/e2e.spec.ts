@@ -403,7 +403,7 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
       "vuelvepiedras-ante-la-espuma",
       "garza-real-luz-rasante",
       "zorzal-comun-sobre-musgo",
-      "pareja-de-grajillas-en-pradera",
+      "canario-silvestre-al-atardecer",
       "editorial-guia-tamanos-sobre-sofa",
       "editorial-como-enmarcar-lamina-fine-art",
       "editorial-custodios",
@@ -421,8 +421,8 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
     expect(readJpegDims(await legRes.body())).toEqual({ width: 1000, height: 1250 });
 
     const fnAllXml = await (await request.get("/pinterest-rss/fauna-naturaleza.xml?all=1")).text();
-    expect(fnAllXml).toContain("/api/pin-image/canario-silvestre-entre-canas?lang=en");
-    expect(fnAllXml).toContain('width="1000" height="1500"');
+    expect(fnAllXml).toContain("/api/pin-image/canario-silvestre-entre-canas?clean=1");
+    expect(fnAllXml).toContain('width="1400"');
     expect(fnAllXml).not.toContain("Signed ");
     // El único item con COLLECTOR10 es el snapshot histórico pre-17-dic; futuros y nuevos van limpios
     const withoutHistoric = fnAllXml.replace(/<item>[\s\S]*?cisne-en-el-estanque[\s\S]*?<\/item>/g, "");
@@ -430,7 +430,7 @@ test.describe("Javier Espinosa Photography — Seguridad, APIs y SEO", () => {
 
     const pdAllXml = await (await request.get("/pinterest-rss/paisajes-documental.xml?all=1")).text();
     expect(pdAllXml).toContain("/en/guias/guia-tamanos-sobre-sofa");
-    expect(pdAllXml).toContain("/api/pin-image/editorial-guia-tamanos-sobre-sofa?lang=en");
+    expect(pdAllXml).toContain("/api/pin-image/editorial-guia-tamanos-sobre-sofa?clean=1");
     const auAllXml = await (await request.get("/pinterest-rss/arquitectura-urbana.xml?all=1")).text();
     expect(auAllXml).toContain("/en/guias/como-enmarcar-lamina-fine-art");
 

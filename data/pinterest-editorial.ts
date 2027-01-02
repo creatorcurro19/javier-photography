@@ -88,9 +88,9 @@ export const PINTEREST_EDITORIAL_PINS: EditorialPinSpec[] = [
     pubDateIso: "2026-12-28T18:30:00.000Z",
     titleOverrideEn: "Custodians of Craft",
     subtitleOverrideEn: "Blacksmith Forge & Traditional Workshops Series",
-    pinTitle: "Custodians of Craft — Natural-Light Photography from Working Workshops",
+    pinTitle: "Custodians of Craft — Documentary Workshop Wall Art Prints",
     pinDescription:
-      "Inside old blacksmith forges, spice alleys, and neighborhood craft workshops photographed solely with ambient window and fire light—no flash, no staging. Explore the full documentary series by Javier Espinosa.",
+      "Inside traditional blacksmith forges, spice alleys, and neighborhood craft workshops photographed on location in Spain and Morocco. Explore the full documentary fine art series by Javier Espinosa.",
   },
   {
     id: "ed-guia-volcanica",
@@ -130,9 +130,9 @@ export const PINTEREST_EDITORIAL_PINS: EditorialPinSpec[] = [
     pubDateIso: "2026-12-31T18:30:00.000Z",
     titleOverrideEn: "Street Craft in Ambient Light",
     subtitleOverrideEn: "Field Journal · Marrakech Alleyways",
-    pinTitle: "Field Notes: Documenting Street Markets and Artisans in Natural Light",
+    pinTitle: "Street Markets & Artisans — Documentary Photography Wall Art",
     pinDescription:
-      "Why shooting covered medina alleys and local markets without flash preserves shadow depth and human atmosphere—notes from the field journal of photographer Javier Espinosa.",
+      "How ambient window light in covered medina alleys and local markets preserves shadow depth and human atmosphere—notes from the field journal of photographer Javier Espinosa.",
   },
   {
     id: "ed-cuaderno-tenerife",
@@ -158,9 +158,9 @@ export const PINTEREST_EDITORIAL_PINS: EditorialPinSpec[] = [
     pubDateIso: "2027-01-02T18:30:00.000Z",
     titleOverrideEn: "Timber Eaves & Quiet Angles",
     subtitleOverrideEn: "Field Journal · Architectural Framing",
-    pinTitle: "Geometry and Silence in Architectural Photography — Composition Notes",
+    pinTitle: "Minimalist Architecture Wall Art — Timber Eaves & Quiet Light",
     pinDescription:
-      "How converging timber eaves, granite sills, and late-afternoon glare shape rhythmic minimalist photographs that anchor quiet residential walls.",
+      "Converging timber eaves, granite sills, and late-afternoon shadows shape rhythmic minimalist architecture prints for modern living rooms, studies, and quiet hallways.",
   },
   {
     id: "ed-serie-medina",
@@ -172,9 +172,9 @@ export const PINTEREST_EDITORIAL_PINS: EditorialPinSpec[] = [
     pubDateIso: "2027-01-03T18:30:00.000Z",
     titleOverrideEn: "Medina, Atlas & Kasbah",
     subtitleOverrideEn: "Morocco Documentary Photo Series",
-    pinTitle: "Medina, Atlas & Kasbah — Ochre Stone and Daily Rhythm in Morocco",
+    pinTitle: "Morocco Wall Art Prints — Ochre Stone, Medina & High Atlas",
     pinDescription:
-      "Carved plaster archways, High Atlas earthen villages, and shaded medina courtyards gathered in a cohesive visual essay available in museum-grade cotton editions.",
+      "Warm ochre archways, High Atlas earthen villages, and shaded medina courtyards gathered in a cohesive Morocco fine art photography series on matte archival cotton paper.",
   },
   {
     id: "ed-guia-papel",
@@ -186,9 +186,9 @@ export const PINTEREST_EDITORIAL_PINS: EditorialPinSpec[] = [
     pubDateIso: "2027-01-04T18:30:00.000Z",
     titleOverrideEn: "Archival Matte Cotton Paper",
     subtitleOverrideEn: "Numbered Collector Editions Explained",
-    pinTitle: "Archival Cotton Rag Paper & Numbered Photography Editions Explained",
+    pinTitle: "Matte Cotton Fine Art Prints — Mount Teide Volcanic Wall Art",
     pinDescription:
-      "Why heavyweight acid-free cotton paper eliminates glass glare in sunlit rooms, holds deep black shadows, and guarantees gallery permanence—paired with coastal Atlantic study prints.",
+      "Why heavyweight acid-free matte cotton paper eliminates glare in sunlit living rooms and preserves deep volcanic rock textures—paired with Mount Teide fine art prints from Tenerife.",
   },
   {
     id: "ed-serie-villanueva",
@@ -200,9 +200,9 @@ export const PINTEREST_EDITORIAL_PINS: EditorialPinSpec[] = [
     pubDateIso: "2027-01-05T18:30:00.000Z",
     titleOverrideEn: "Timber, Adobe & Granite",
     subtitleOverrideEn: "Villanueva de la Vera Series",
-    pinTitle: "Villanueva de la Vera — Heritage Timber, Adobe and Stonework Prints",
+    pinTitle: "Rustic European Village Wall Art — Timber & Stone Architecture Prints",
     pinDescription:
-      "Centuries-old timber-framed facades, weathered chestnut eaves, and quiet granite alleys in Extremadura photographed in calm natural daylight.",
+      "Centuries-old timber-framed facades, weathered chestnut eaves, and quiet granite alleys in Extremadura, Spain — warm neutral wall art prints for calm modern homes.",
   },
 ];
 
